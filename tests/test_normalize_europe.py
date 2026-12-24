@@ -164,3 +164,9 @@ def test_deels_vervallen_handeling_blijft_in_werking(last):
     assert dossier.status.phase == Phase.IN_FORCE
     first = next(event for event in dossier.events if event.kind == "einde-geldigheid")
     assert first.label == "Einde van de geldigheid van een deel"
+
+
+def test_nieuw_voorstel_zonder_gebeurtenissen_heeft_een_begin():
+    dossier = only([proposal()])
+    assert [(event.kind, event.date) for event in dossier.events] == [("voorstel", "2025-01-10")]
+    assert dossier.status.phase == Phase.PROPOSED

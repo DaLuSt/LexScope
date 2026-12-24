@@ -1,0 +1,14 @@
+# Instellingen van de verwerking. Wijzigen gaat via een pull request.
+
+# Dossiers vanaf deze datum. Oudere dossiers komen mee als ze toen nog liepen.
+since = 2024-12-24
+
+# Grenzen waarboven niet gepubliceerd wordt, als aandeel (0.02 = 2%).
+[limits]
+decrease = 0.02        # minder records bij een bron, of verdwenen records
+increase = 0.15        # meer records bij een bron
+status_changes = 0.10  # dossiers met een andere fase
+date_changes = 0.05    # dossiers waarvan een al vaststaande datum wijzigt of verdwijnt
+
+# Zo vaak achter elkaar mag een dossier ontbreken voordat er een melding komt.
+missing_checks = 3

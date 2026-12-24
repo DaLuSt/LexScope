@@ -69,3 +69,4 @@ De website komt op `https://dalust.github.io/LexScope/`. Pull request 5 en 6 bou
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
 | [#21 Architectuur en bronnen voor andere landen](https://github.com/DaLuSt/LexScope/issues/21) | low | Groot | #14 |
+| [#25 Engelse versie van de website](https://github.com/DaLuSt/LexScope/issues/25) | medium | Middel | MVP |

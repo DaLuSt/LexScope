@@ -87,16 +87,22 @@ def _add_document(dossier: Dossier, item: dict, kind: str, day: str) -> None:
 
 
 def _procedure(proposal: dict) -> str:
-    """Kies bij meer dan één procedure die uit het jaar van het voorstel."""
-    codes = proposal["procedure"]
+    """Kies bij meer dan één procedure die uit het jaar van het voorstel.
+
+    Een nieuw voorstel heeft soms nog geen procedure. Dan geldt voorlopig het CELEX-nummer.
+    """
+    codes = proposal.get("procedure") or [proposal["celex"]]
     year = proposal["celex"][1:5]
     return next((code for code in codes if code.startswith(year)), codes[0])
 
 
 def _proposal(proposal: dict, labels: dict[str, str]) -> Dossier:
     procedure = _procedure(proposal)
-    dossier = _start(f"eu-{procedure.replace('/', '-').lower()}", proposal, labels)
-    dossier.identifiers["procedure"] = proposal["procedure"]
+    known = proposal.get("procedure", [])
+    slug = procedure.replace("/", "-").lower() if known else procedure
+    dossier = _start(f"eu-{slug}", proposal, labels)
+    if known:
+        dossier.identifiers["procedure"] = known
     _add_document(dossier, proposal, "Voorstel van de Commissie", proposal["document_date"][0])
     for event in proposal["events"]:
         dossier.events.append(
@@ -109,10 +115,16 @@ def _proposal(proposal: dict, labels: dict[str, str]) -> Dossier:
                 dossier.url,
             )
         )
-    if len(proposal["procedure"]) > 1:
+    # De stap van de Commissie volgt in de bron soms later dan het voorstel zelf.
+    if not any(event.kind.endswith("byCOM") for event in dossier.events):
+        day, state = proposal["document_date"][0], DateStatus.ESTABLISHED
+        dossier.events.append(
+            Event("voorstel", "Datum van het voorstel", day, state, CELLAR, dossier.url)
+        )
+    if len(known) > 1:
         dossier.contradict(
             "De bron koppelt dit voorstel aan meer dan één procedure: "
-            f"{', '.join(proposal['procedure'])}. "
+            f"{', '.join(known)}. "
             "De tijdlijn kan gebeurtenissen van beide bevatten."
         )
     return dossier

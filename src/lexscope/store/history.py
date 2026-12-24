@@ -1,0 +1,130 @@
+"""Nieuwe dossiers samenvoegen met de vorige versie en vastleggen wat er veranderde.
+
+Drie datums blijven gescheiden: wanneer iets officieel gebeurde (`date` van de gebeurtenis),
+wanneer de bron het record wijzigde (`source_modified`) en wanneer LexScope het zag (`discovered`).
+"""
+
+from dataclasses import dataclass, field
+
+TRACKED = ("title", "kind", "status", "transposition_deadlines", "quality")
+ITEMS = {
+    "events": ("kind", "label", "date", "date_status", "source"),
+    "documents": ("id",),
+    "relations": ("kind", "target"),
+}
+SOURCE, RULES, CALENDAR = "bron", "normalisatie", "kalender"
+
+
+@dataclass
+class Merge:
+    records: dict[str, dict]
+    changes: list[dict] = field(default_factory=list)
+    replaced: dict[str, str] = field(default_factory=dict)
+
+
+def merge(
+    previous: dict[str, dict], current: list[dict], today: str, *, same_rules: bool = True
+) -> Merge:
+    """Voeg samen. Verdwenen dossiers blijven staan, met een teller."""
+    result = Merge({})
+    cause = SOURCE if same_rules else RULES
+    for record in current:
+        old = previous.get(record["id"])
+        result.records[record["id"]] = _carry_over(old, record, today)
+        if old:
+            found = _compare(old, record, cause)
+        else:
+            found = [{"field": "dossier", "old": None, "new": record["title"], "cause": cause}]
+        if found and previous:
+            result.changes += [_entry(record, change, today) for change in found]
+        if found:
+            result.records[record["id"]]["last_changed"] = today
+
+    owners = {
+        (kind, value): record["id"]
+        for record in current
+        for kind, values in record["identifiers"].items()
+        if kind in ("staatsblad", "celex")
+        for value in values
+    }
+    for key, old in previous.items():
+        if key in result.records:
+            continue
+        if successor := _successor(old, owners):
+            result.replaced[key] = successor
+            change = {"field": "dossier", "old": old["title"], "new": successor, "cause": cause}
+            result.changes.append(_entry(old, change, today))
+        else:
+            result.records[key] = {**old, "missing_checks": old["missing_checks"] + 1}
+    return result
+
+
+def _carry_over(old: dict | None, record: dict, today: str) -> dict:
+    seen = {_key("events", event): event["discovered"] for event in (old or {}).get("events", [])}
+    return {
+        **record,
+        "events": [
+            {**event, "discovered": seen.get(_key("events", event), today)}
+            for event in record["events"]
+        ],
+        "first_fetched": old["first_fetched"] if old else today,
+        "last_changed": old["last_changed"] if old else today,
+        "missing_checks": 0,
+    }
+
+
+def _key(name: str, item: dict) -> tuple:
+    return tuple(item[part] for part in ITEMS[name])
+
+
+def _compare(old: dict, new: dict, cause: str) -> list[dict]:
+    found = []
+    for name in ITEMS:
+        before = {_key(name, item): item for item in old[name]}
+        after = {_key(name, item): item for item in new[name]}
+        for key in sorted(before.keys() - after.keys(), key=str):
+            found.append({"field": name, "old": _brief(before[key]), "new": None, "cause": cause})
+        for key in sorted(after.keys() - before.keys(), key=str):
+            found.append({"field": name, "old": None, "new": _brief(after[key]), "cause": cause})
+    events_changed = any(change["field"] == "events" for change in found)
+    for name in TRACKED:
+        if old[name] != new[name]:
+            # Zonder nieuwe gebeurtenis verandert een fase alleen doordat een datum is bereikt.
+            by_date = name == "status" and cause == SOURCE and not events_changed
+            found.append(
+                {
+                    "field": name,
+                    "old": old[name],
+                    "new": new[name],
+                    "cause": CALENDAR if by_date else cause,
+                }
+            )
+    return found
+
+
+def _brief(item: dict) -> dict:
+    return {key: value for key, value in item.items() if key not in ("discovered", "language")}
+
+
+def _entry(record: dict, change: dict, today: str) -> dict:
+    value = change["new"] or change["old"]
+    inner = value if isinstance(value, dict) else {}
+    return {
+        "discovered": today,
+        "dossier": record["id"],
+        **change,
+        "date": inner.get("date"),
+        "source": inner.get("source") or record["status"]["source"],
+        "source_modified": record["source_modified"],
+    }
+
+
+def _successor(old: dict, owners: dict[tuple[str, str], str]) -> str | None:
+    """Zoek het dossier dat alle officiële nummers van een verdwenen dossier overnam."""
+    numbers = [
+        (kind, value)
+        for kind in ("staatsblad", "celex")
+        for value in old["identifiers"].get(kind, [])
+    ]
+    found = {owners.get(number) for number in numbers}
+    return found.pop() if len(found) == 1 else None

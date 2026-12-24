@@ -1,0 +1,26 @@
+"""Instellingen uit `config.toml`."""
+
+import tomllib
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Limits:
+    decrease: float
+    increase: float
+    status_changes: float
+    date_changes: float
+    missing_checks: int
+
+
+@dataclass(frozen=True)
+class Config:
+    since: date
+    limits: Limits
+
+
+def load(path: Path) -> Config:
+    data = tomllib.loads(path.read_text("utf-8"))
+    return Config(since=data["since"], limits=Limits(**data["limits"]))

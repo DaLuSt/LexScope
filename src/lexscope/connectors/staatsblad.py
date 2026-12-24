@@ -45,7 +45,7 @@ def fetch_publications(
     ]
     if len({record["id"] for record in records}) != len(records):
         raise SourceError("dubbele publicaties ontvangen")
-    return records
+    return sorted(records, key=lambda record: record["id"])
 
 
 def _read(record: ElementTree.Element) -> dict:

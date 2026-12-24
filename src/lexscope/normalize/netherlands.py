@@ -39,6 +39,8 @@ PROPOSALS = (
     "Voorstel van wet (tweede lezing)",
 )
 ADVICE = "Advies Afdeling advisering Raad van State"
+# Werkt voor elke soort vergadering, ook plenair.
+MEETING = "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id="
 
 
 def is_budget(publication: dict) -> bool:
@@ -84,15 +86,13 @@ def _bill(bill: dict, today: str) -> Dossier:
     number = _number(bill)
     chamber = bill["Kamerstukdossier"][0]
     kingdom = (chamber["Toevoeging"] or "").startswith("(R")
-    query = urlencode({"cfg": "wetsvoorsteldetails", "qry": f"wetsvoorstel:{number}"})
-    url = f"https://www.tweedekamer.nl/kamerstukken/wetsvoorstellen/detail?{query}"
     actors = bill["ZaakActor"]
     dossier = Dossier(
         id=f"nl-{number}",
         origin="nl",
         kind="rijkswet" if kingdom else "wet",
         title=bill["Titel"].strip(),
-        url=url,
+        url=f"https://zoek.officielebekendmakingen.nl/dossier/{number}",
         alternative_titles=[bill["Citeertitel"]] if bill["Citeertitel"] else [],
         identifiers={
             "kamerstuk": [number + (f" {chamber['Toevoeging']}" if chamber["Toevoeging"] else "")],
@@ -114,8 +114,11 @@ def _bill(bill: dict, today: str) -> Dossier:
                 + urlencode({"id": item["Nummer"], "did": item["Nummer"]}),
             )
         )
-    dossier.events += _document_events(dossier.documents, bill["Datum"][:10], url)
-    dossier.events += _meeting_events(bill["Besluit"], url, today)
+    # De Kamer heeft lang niet voor elk wetsvoorstel een eigen pagina; elk stuk heeft die wel.
+    if proposal := _proposal(dossier.documents):
+        dossier.url = proposal.url
+    dossier.events += _document_events(dossier.documents, bill["Datum"][:10], dossier.url)
+    dossier.events += _meeting_events(bill["Besluit"], today)
     return dossier
 
 
@@ -125,15 +128,19 @@ def _role(function: str | None) -> str:
     return "Leden van de Tweede Kamer" if function == "Tweede Kamerlid" else function
 
 
+def _proposal(documents: list[Document]) -> Document | None:
+    by_date = sorted(documents, key=lambda d: (d.date, d.id))
+    return next((d for d in by_date if d.kind in PROPOSALS), None)
+
+
 def _document_events(documents: list[Document], opened: str, url: str) -> list[Event]:
     def event(kind: str, label: str, document: Document) -> Event:
         return Event(kind, label, document.date, DateStatus.ESTABLISHED, TWEEDE_KAMER, document.url)
 
     events = []
     by_date = sorted(documents, key=lambda d: (d.date, d.id))
-    proposal = next((d for d in by_date if d.kind in PROPOSALS), None)
     label = "Ingediend bij de Tweede Kamer"
-    if proposal:
+    if proposal := _proposal(documents):
         events.append(event("ingediend", label, proposal))
     else:
         events.append(Event("ingediend", label, opened, DateStatus.ESTABLISHED, TWEEDE_KAMER, url))
@@ -147,13 +154,14 @@ def _document_events(documents: list[Document], opened: str, url: str) -> list[E
     return events
 
 
-def _meeting_events(decisions: list[dict], url: str, today: str) -> list[Event]:
+def _meeting_events(decisions: list[dict], today: str) -> list[Event]:
     events = []
     for decision in decisions:
         meeting = (decision["Agendapunt"] or {}).get("Activiteit")
         if not meeting or meeting["Status"] == "Geannuleerd":
             continue
         day = meeting["Datum"][:10] if meeting["Datum"] else None
+        url = MEETING + meeting["Nummer"]
         planned = meeting["Status"] != "Uitgevoerd"
         if planned and day and day < today:
             continue  # De bron meldt niet of deze vergadering is doorgegaan.
@@ -161,7 +169,7 @@ def _meeting_events(decisions: list[dict], url: str, today: str) -> list[Event]:
         if day is None:
             date_status = DateStatus.UNKNOWN
 
-        def add(kind: str, label: str, day=day, date_status=date_status) -> None:
+        def add(kind: str, label: str, day=day, date_status=date_status, url=url) -> None:
             events.append(Event(kind, label, day, date_status, TWEEDE_KAMER, url))
 
         if meeting["Soort"] in MEETINGS:

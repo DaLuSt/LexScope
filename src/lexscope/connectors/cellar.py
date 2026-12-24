@@ -113,11 +113,18 @@ Row = tuple[str, ...]
 fetch_any_server = partial(fetch, timeout=20, attempts=8)
 
 
-def fetch_proposals(since: date, *, runs: int = RUNS, get=fetch_any_server) -> dict[str, dict]:
-    """Nieuwe voorstellen sinds `since`, plus oudere die de bron als lopend markeert."""
+def fetch_proposals(
+    since: date, *, known: Iterable[str] = (), runs: int = RUNS, get=fetch_any_server
+) -> dict[str, dict]:
+    """Nieuwe voorstellen sinds `since`, plus oudere die de bron als lopend markeert.
+
+    `known` zijn voorstellen die al gevolgd worden, ook als ze niet meer lopen.
+    """
     client = _Client(runs, get)
     items = client.items(
-        client.members(NEW_PROPOSALS, since) | client.members(PENDING_PROPOSALS, since)
+        client.members(NEW_PROPOSALS, since)
+        | client.members(PENDING_PROPOSALS, since)
+        | client.existing(known)
     )
     client.add_facts(items, "?w cdm:work_part_of_dossier ?dossier . ?dossier", DOSSIER_FACTS)
     for item in items.values():
@@ -171,6 +178,10 @@ class _Client:
         scope = scope.replace("SINCE", since.isoformat())
         query = f"SELECT DISTINCT ?celex WHERE {{ {scope} }}"
         return {celex for (celex,) in self.select([query] * self.runs, 1)}
+
+    def existing(self, numbers: Iterable[str]) -> set[str]:
+        """Welke van deze nummers de bron (nog) kent."""
+        return {celex for celex, _ in self.details(numbers, ("w",), "")}
 
     def items(self, members: set[str]) -> dict[str, dict]:
         """Maak per CELEX-nummer een record met kenmerken en titels."""

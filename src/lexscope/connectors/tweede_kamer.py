@@ -1,12 +1,15 @@
 """Wetsvoorstellen uit het Gegevensmagazijn van de Tweede Kamer (OData v5)."""
 
 import json
+from collections.abc import Iterable
 from datetime import date
+from uuid import UUID
 
 from lexscope.http import SourceError, fetch
 
 URL = "https://gegevensmagazijn.tweedekamer.nl/OData/v5/Zaak"
 PAGE_SIZE = 100  # De bron staat maximaal 250 toe.
+KNOWN_BATCH = 25
 
 # Namen van personen worden bewust niet opgevraagd.
 FIELDS = {
@@ -38,15 +41,28 @@ def bills_filter(since: date) -> str:
     )
 
 
-def fetch_bills(since: date, *, get=fetch) -> list[dict]:
-    """Haal alle wetsvoorstellen op, met dossier, documenten, besluiten en vergaderdata."""
+def fetch_bills(since: date, *, known: Iterable[str] = (), get=fetch) -> list[dict]:
+    """Haal alle wetsvoorstellen op, met dossier, documenten, besluiten en vergaderdata.
+
+    `known` zijn zaken die al gevolgd worden. Zonder die lijst zou een ouder voorstel uit beeld
+    raken zodra het is afgedaan.
+    """
+    bills = _fetch(bills_filter(since), get)
+    missing = sorted(set(known) - bills.keys())
+    for start in range(0, len(missing), KNOWN_BATCH):
+        choice = ",".join(str(UUID(item)) for item in missing[start : start + KNOWN_BATCH])
+        bills |= _fetch(f"Id in ({choice}) and Verwijderd eq false", get)
+    return [bills[key] for key in sorted(bills)]
+
+
+def _fetch(selection: str, get) -> dict[str, dict]:
     bills: dict[str, dict] = {}
     skip = 0
     while True:
         body = get(
             URL,
             {
-                "$filter": bills_filter(since),
+                "$filter": selection,
                 "$select": FIELDS["Zaak"],
                 "$expand": EXPAND,
                 "$orderby": "Id",
@@ -62,7 +78,7 @@ def fetch_bills(since: date, *, get=fetch) -> list[dict]:
             break
     if len(bills) != total:
         raise SourceError(f"{len(bills)} zaken ontvangen, {total} verwacht")
-    return list(bills.values())
+    return bills
 
 
 def _read_page(body: bytes) -> tuple[list[dict], int]:

@@ -1,0 +1,94 @@
+"""JSON-schema van een opgeslagen dossier, afgeleid van de waarden in het gegevensmodel."""
+
+from jsonschema import Draft202012Validator
+
+from lexscope.model import DateStatus, Phase, Quality
+from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
+
+TEXT = {"type": "string", "minLength": 1}
+TEXTS = {"type": "array", "items": TEXT, "uniqueItems": True}
+DAY = {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$"}
+MAYBE_DAY = {"anyOf": [DAY, {"type": "null"}]}
+SOURCE = {"enum": [TWEEDE_KAMER, STAATSBLAD, BWB, CELLAR]}
+URL = {
+    "type": "string",
+    "pattern": r"^https://(www\.tweedekamer\.nl|zoek\.officielebekendmakingen\.nl|eur-lex\.europa\.eu)/",
+}
+
+
+def _object(**properties) -> dict:
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
+def _list(**properties) -> dict:
+    return {"type": "array", "items": _object(**properties)}
+
+
+DOSSIER = _object(
+    id={
+        "type": "string",
+        "pattern": r"^(nl-(\d+|stb-\d{4}-\d+)|eu-(\d{4}-\d{4}-[a-z]+|\d{5}([RL]|PC)\d{4}))$",
+    },
+    origin={"enum": ["nl", "eu"]},
+    kind={"enum": ["wet", "rijkswet", "amvb", "rijks-amvb", "verordening", "richtlijn"]},
+    title=TEXT,
+    url=URL,
+    language={"enum": ["nl", "en"]},
+    alternative_titles=TEXTS,
+    identifiers={
+        "type": "object",
+        "additionalProperties": {**TEXTS, "minItems": 1},
+        "minProperties": 1,
+    },
+    subjects=TEXTS,
+    sectors=TEXTS,
+    responsible=TEXTS,
+    institutions=TEXTS,
+    status=_object(
+        phase={"enum": list(Phase)}, date=MAYBE_DAY, source=SOURCE, uncertainty={"type": "string"}
+    ),
+    events={
+        **_list(
+            kind=TEXT,
+            label=TEXT,
+            date=MAYBE_DAY,
+            date_status={"enum": list(DateStatus)},
+            source=SOURCE,
+            url=URL,
+            note={"type": "string"},
+            discovered=DAY,
+        ),
+        "minItems": 1,
+    },
+    documents={
+        **_list(
+            id=TEXT,
+            title=TEXT,
+            kind=TEXT,
+            date=MAYBE_DAY,
+            source=SOURCE,
+            url=URL,
+            language={"enum": ["nl", "en"]},
+        ),
+        "minItems": 1,
+    },
+    relations=_list(kind=TEXT, target=TEXT, source=SOURCE, url=URL, note={"type": "string"}),
+    transposition_deadlines={"type": "array", "items": DAY},
+    sources={"type": "array", "items": SOURCE, "minItems": 1},
+    source_modified={"type": ["string", "null"]},
+    quality={"enum": list(Quality)},
+    quality_notes=TEXTS,
+    first_fetched=DAY,
+    last_changed=DAY,
+    missing_checks={"type": "integer", "minimum": 0},
+)
+VALIDATOR = Draft202012Validator(DOSSIER)
+
+
+def errors(record: dict) -> list[str]:
+    return [f"{error.json_path}: {error.message[:200]}" for error in VALIDATOR.iter_errors(record)]

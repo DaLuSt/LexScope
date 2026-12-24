@@ -1,4 +1,3 @@
-import json
 from datetime import date
 
 import pytest
@@ -9,22 +8,24 @@ from lexscope.http import SourceError
 
 @pytest.fixture
 def sources(monkeypatch):
-    monkeypatch.setattr(ingest.tweede_kamer, "fetch_bills", lambda since: [{"Id": "a"}])
+    monkeypatch.setattr(
+        ingest.tweede_kamer, "fetch_bills", lambda since, known: [{"Id": "a", "known": known}]
+    )
     monkeypatch.setattr(
         ingest.staatsblad, "fetch_publications", lambda since: [{"id": "stb-2026-1"}]
     )
-    monkeypatch.setattr(ingest.cellar, "fetch_proposals", lambda since: {})
+    monkeypatch.setattr(ingest.cellar, "fetch_proposals", lambda since, known: {})
     monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since: {})
     monkeypatch.setattr(ingest.bwb, "fetch_all", lambda ids: {"ids": list(ids)})
     return monkeypatch
 
 
-def fail(*args):
+def fail(*args, **kwargs):
     raise SourceError("HTTP 503")
 
 
-def outcomes():
-    return {o.source: o for o in ingest.ingest(date(2024, 12, 24))}
+def outcomes(previous=None):
+    return ingest.ingest(date(2024, 12, 24), previous or {})
 
 
 def test_alle_bronnen(sources):
@@ -52,15 +53,20 @@ def test_onverwachte_fout_raakt_andere_niet(sources):
 
 def test_bwb_wacht_op_staatsblad(sources):
     sources.setattr(ingest.staatsblad, "fetch_publications", fail)
-    assert outcomes()["bwb"].error == "overgeslagen: Staatsblad is niet opgehaald"
+    result = outcomes()
+    assert result["bwb"].error == "overgeslagen: Staatsblad is niet opgehaald"
+    assert [name for name, outcome in result.items() if outcome.skipped] == ["bwb"]
 
 
-def test_storing_laat_eerder_bestand_staan(sources, tmp_path, capsys):
-    (tmp_path / "tweede-kamer.json").write_text('"eerder"')
-    sources.setattr(ingest.tweede_kamer, "fetch_bills", fail)
-    arguments = ["ingest", "--since", "2024-12-24", "--out", str(tmp_path)]
-    sources.setattr("sys.argv", arguments)
-    assert ingest.main() == 1
-    assert json.loads((tmp_path / "tweede-kamer.json").read_text()) == "eerder"
-    assert json.loads((tmp_path / "bwb.json").read_text()) == {"ids": ["stb-2026-1"]}
-    assert "tweede-kamer: HTTP 503" in capsys.readouterr().out
+def test_bekende_dossiers_blijven_gevolgd(sources):
+    seen = {}
+    sources.setattr(
+        ingest.cellar, "fetch_proposals", lambda since, known: seen.update(eu=known) or {}
+    )
+    previous = {
+        "tweede-kamer": [{"Id": "oud"}],
+        "eu-cellar": {"proposals": {"52019PC0001": {}}, "acts": {}},
+    }
+    result = outcomes(previous)
+    assert result["tweede-kamer"].data == [{"Id": "a", "known": ["oud"]}]
+    assert seen == {"eu": ["52019PC0001"]}
