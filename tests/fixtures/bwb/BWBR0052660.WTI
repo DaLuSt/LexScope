@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wetstechnische-informatie xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:overheid="http://standaarden.overheid.nl/owms/terms/" xmlns:owms="http://standaarden.overheid.nl/bwb/owms/" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-WTI/2016-1/xsd/wti_2016-1.xsd" bwb-id="BWBR0052660">
+  <algemene-informatie gegenereerd="2026-06-06T05:24:23">
+    <eerstverantwoordelijke>Infrastructuur en Waterstaat</eerstverantwoordelijke>
+    <citeertitel status="redactioneel">Wijzigingsbesluit Schepenbesluit 2004 (aanpassen bepalingen betreffende het nationaal veiligheidscertificaat en enige andere wijzigingen)</citeertitel>
+    <citeertitels>
+      <citeertitel status="redactioneel" geldig-tot="9999-12-31" geldig-van="2026-07-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-07-01">Wijzigingsbesluit Schepenbesluit 2004 (aanpassen bepalingen betreffende het nationaal veiligheidscertificaat en enige andere wijzigingen)</citeertitel>
+    </citeertitels>
+    <soort-regeling>rijksAMvB</soort-regeling>
+    <identificatienummer>BWBR0052660</identificatienummer>
+    <rechtsgebieden>
+      <rechtsgebied>
+        <hoofdgebied>Vervoersrecht</hoofdgebied>
+      </rechtsgebied>
+    </rechtsgebieden>
+    <overheidsdomeinen>
+      <overheidsdomein>Verkeer en vervoer</overheidsdomein>
+    </overheidsdomeinen>
+  </algemene-informatie>
+  <gerelateerde-regelgeving gegenereerd="2026-06-06T05:24:23">
+    <regeling>
+      <grondslagen>
+        <grondslag bwb-id="BWBR0001876" geldig-tot="9999-12-31" geldig-van="2026-07-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-07-01">
+          <extref label="Schepenwet" groep="artikel" doc="jci1.3:c:BWBR0001876&amp;artikel=3" bwb-id="BWBR0001876" verwijzing-id="3448295">Artikelen 3, tweede en derde lid</extref>, <extref label="Schepenwet" groep="artikel" doc="jci1.3:c:BWBR0001876&amp;artikel=3a" bwb-id="BWBR0001876" verwijzing-id="3448296">3a, eerste, derde en vierde lid</extref>, <extref label="Schepenwet" groep="artikel" doc="jci1.3:c:BWBR0001876&amp;artikel=4" bwb-id="BWBR0001876" verwijzing-id="3448297">4, tweede lid</extref>, en <extref label="Schepenwet" groep="artikel" doc="jci1.3:c:BWBR0001876&amp;artikel=6" bwb-id="BWBR0001876" verwijzing-id="3448298">6, tweede lid</extref>, Schepenwet</grondslag>
+      </grondslagen>
+      <wetsfamilie>
+        <gerelateerde-regeling bwb-id="BWBR0052660" geldig-tot="9999-12-31" geldig-van="2026-07-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-07-01">
+          <extref doc="jci1.3:c:BWBR0052660" bwb-id="BWBR0052660">Wijzigingsbesluit Schepenbesluit 2004 (aanpassen bepalingen betreffende het nationaal veiligheidscertificaat en enige andere wijzigingen)</extref>
+        </gerelateerde-regeling>
+        <gerelateerde-regeling bwb-id="BWBR0001876" geldig-tot="9999-12-31" geldig-van="2026-07-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-07-01">
+          <extref doc="jci1.3:c:BWBR0001876" bwb-id="BWBR0001876">Schepenwet</extref>
+        </gerelateerde-regeling>
+      </wetsfamilie>
+      <verwijzing-door>
+        <gerelateerd-regelingelement bwb-id="BWBR0052668" geldig-tot="9999-12-31" geldig-van="2026-07-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-07-01">
+          <extref label="Wijzigingsregeling Regeling veiligheid Arubaanse, Curaçaose en Sint Maartense zeeschepen (aanpassen bepalingen betreffende het nationaal veiligheidscertificaat en enkele andere wijzigingen)" groep="artikel" doc="jci1.3:c:BWBR0052668&amp;artikel=III" bwb-id="BWBR0052668" label-id="17761894">III</extref>
+        </gerelateerd-regelingelement>
+        <gerelateerd-regelingelement bwb-id="BWBR0052670" geldig-tot="9999-12-31" geldig-van="2026-07-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-07-01">
+          <extref label="Wijzigingsregeling Regeling veiligheid zeeschepen (aanpassen bepalingen betreffende het nationaal veiligheidscertificaat en enkele andere wijzigingen)" groep="artikel" doc="jci1.3:c:BWBR0052670&amp;artikel=III" bwb-id="BWBR0052670" label-id="17762234">III</extref>
+        </gerelateerd-regelingelement>
+      </verwijzing-door>
+    </regeling>
+    <regelingelementen />
+  </gerelateerde-regelgeving>
+  <wijzigingen gegenereerd="2026-06-06T05:24:26">
+    <regeling>
+      <datum waarde="2026-07-01">
+        <details>
+          <betreft>nieuwe-regeling</betreft>
+          <ontstaansbron>
+            <bron type="oorspronkelijk">
+              <ondertekening>2026-05-26</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                <publicatiedatum>2026-05-29</publicatiedatum>
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienummer>123</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </ontstaansbron>
+          <inwerkingtreding>
+            <bron xsi:type="bron_groot" type="oorspronkelijk">
+              <ondertekening>2026-05-26</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                <publicatiedatum>2026-05-29</publicatiedatum>
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienummer>123</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </inwerkingtreding>
+        </details>
+      </datum>
+    </regeling>
+    <regelingelementen>
+      <regelingelement label-id="17760014">
+        <datum waarde="2026-07-01" versie-id="31581772">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17760024">
+        <datum waarde="2026-07-01" versie-id="31581782">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17760034">
+        <datum waarde="2026-07-01" versie-id="31581792">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17760044">
+        <datum waarde="2026-07-01" label="Artikel I" versie-id="31581802">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17760054">
+        <datum waarde="2026-07-01" label="Artikel II" versie-id="31581812">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17760064">
+        <datum waarde="2026-07-01" label="Artikel III" versie-id="31581822">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17760074">
+        <datum waarde="2026-07-01" versie-id="31581832">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17760084">
+        <datum waarde="2026-07-01" versie-id="31581842">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-05-26</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-123">
+                  <publicatiedatum>2026-05-29</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>123</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+    </regelingelementen>
+  </wijzigingen>
+  <owms:meta owms-version="4.0">
+    <owms:kern>
+      <dcterms:identifier>BWBR0052660</dcterms:identifier>
+      <dcterms:title xml:lang="nl">Wijzigingsbesluit Schepenbesluit 2004 (aanpassen bepalingen betreffende het nationaal veiligheidscertificaat en enige andere wijzigingen)</dcterms:title>
+      <dcterms:language>nl</dcterms:language>
+      <dcterms:type>rijksAMvB</dcterms:type>
+      <dcterms:modified>2026-06-06</dcterms:modified>
+      <overheid:authority>Infrastructuur en Waterstaat</overheid:authority>
+    </owms:kern>
+  </owms:meta>
+</wetstechnische-informatie>

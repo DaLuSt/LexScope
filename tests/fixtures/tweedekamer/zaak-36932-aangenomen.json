@@ -1,0 +1,243 @@
+{
+    "@odata.context": "https://gegevensmagazijn.tweedekamer.nl/OData/v5/$metadata#Zaak(Kamerstukdossier(Id,Nummer,Toevoeging,Titel,Afgesloten,Kamer),Besluit(Id,Soort,Tekst,Status,Agendapunt(Id,Activiteit(Soort,Nummer,Datum,Status))),Document(Id,Soort,Titel,Onderwerp,Datum,Nummer,Ondernummer))",
+    "value": [
+        {
+            "Id": "3f931a5b-d304-47d3-a11b-e53934b1d611",
+            "Nummer": "2026Z08569",
+            "Soort": "Wetgeving",
+            "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+            "Citeertitel": "Wet vereenvoudiging partnerbegrip toeslagen",
+            "Alias": null,
+            "Onderwerp": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+            "Datum": "2026-04-21T00:00:00+02:00",
+            "Kamer": "Tweede Kamer",
+            "Voorhang": null,
+            "Termijn": null,
+            "Vergaderjaar": "2025-2026",
+            "Ondernummer": 0,
+            "Afgedaan": true,
+            "GewijzigdOp": "2026-10-08T13:04:59.093+02:00",
+            "ApiGewijzigdOp": "2026-11-05T11:05:00.9268832Z",
+            "Verwijderd": false,
+            "Kabinetsappreciatie": null,
+            "Kamerstukdossier": [
+                {
+                    "Id": "ec7101c0-b554-4315-9f6d-346d3612bec1",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Nummer": 36932,
+                    "Toevoeging": null,
+                    "Afgesloten": false,
+                    "Kamer": "Tweede Kamer"
+                }
+            ],
+            "Besluit": [
+                {
+                    "Id": "8f90b071-18dc-451e-89dd-1fa5dfa580ce",
+                    "Tekst": null,
+                    "Soort": "Leveren inbreng",
+                    "Status": "Besluit",
+                    "Agendapunt": {
+                        "Id": "9fd74355-1501-450d-bb95-e555acd4931c",
+                        "Activiteit": {
+                            "Soort": "Inbreng verslag (wetsvoorstel)",
+                            "Nummer": "2026A04167",
+                            "Datum": "2026-06-04T16:00:00+02:00",
+                            "Status": "Uitgevoerd"
+                        }
+                    }
+                },
+                {
+                    "Id": "d179aba0-02e9-4e51-8df3-6bfa90ac7634",
+                    "Tekst": null,
+                    "Soort": "Agenderen - plenair debat",
+                    "Status": "Besluit",
+                    "Agendapunt": {
+                        "Id": "b7a0f43b-a590-4a9b-b41b-23c58aab061b",
+                        "Activiteit": {
+                            "Soort": "Regeling van werkzaamheden",
+                            "Nummer": "2026A06239",
+                            "Datum": "2026-09-10T12:50:00+02:00",
+                            "Status": "Uitgevoerd"
+                        }
+                    }
+                },
+                {
+                    "Id": "5d7fdc70-0775-4a02-89aa-a1fd25a30036",
+                    "Tekst": null,
+                    "Soort": "Stemmen - zonder stemming aannemen",
+                    "Status": "Besluit",
+                    "Agendapunt": {
+                        "Id": "2999f208-8b6c-42e7-89fb-b8c3d2e67127",
+                        "Activiteit": {
+                            "Soort": "Hamerstukken",
+                            "Nummer": "2026A06441",
+                            "Datum": "2026-09-17T10:15:00+02:00",
+                            "Status": "Uitgevoerd"
+                        }
+                    }
+                },
+                {
+                    "Id": "69ed11bd-497b-4383-be80-a2925ffc3f54",
+                    "Tekst": null,
+                    "Soort": "Inbreng - verslag wetsvoorstel",
+                    "Status": "Besluit",
+                    "Agendapunt": {
+                        "Id": "5680372b-7200-4a4c-8474-077217b6461a",
+                        "Activiteit": {
+                            "Soort": "Procedurevergadering",
+                            "Nummer": "2026A01485",
+                            "Datum": "2026-05-21T10:00:00+02:00",
+                            "Status": "Uitgevoerd"
+                        }
+                    }
+                },
+                {
+                    "Id": "eb205682-d33c-45a1-b805-adbe83f6396e",
+                    "Tekst": null,
+                    "Soort": "LVIS - KB rondgezonden en gepubliceerd",
+                    "Status": "Besluit",
+                    "Agendapunt": {
+                        "Id": "ef887647-b572-4cae-973c-a747b1d0253f",
+                        "Activiteit": {
+                            "Soort": "Regeling van werkzaamheden",
+                            "Nummer": "2026A03590",
+                            "Datum": "2026-05-12T15:45:00+02:00",
+                            "Status": "Uitgevoerd"
+                        }
+                    }
+                },
+                {
+                    "Id": "0d31cac1-ca7f-4eea-ade2-c2f67b6ccc30",
+                    "Tekst": null,
+                    "Soort": "In handen van commissie stellen (algemeen)",
+                    "Status": "Besluit",
+                    "Agendapunt": {
+                        "Id": "ba0418ae-47fc-41aa-ab48-63018e699ff6",
+                        "Activiteit": {
+                            "Soort": "Regeling van werkzaamheden",
+                            "Nummer": "2026A03590",
+                            "Datum": "2026-05-12T15:45:00+02:00",
+                            "Status": "Uitgevoerd"
+                        }
+                    }
+                },
+                {
+                    "Id": "728a92ee-2393-44d5-aa5c-cd07a714fffe",
+                    "Tekst": null,
+                    "Soort": "Aanmelden voor plenaire behandeling",
+                    "Status": "Besluit",
+                    "Agendapunt": {
+                        "Id": "9f89c45e-2569-4b4e-9ca3-c412289ca26a",
+                        "Activiteit": {
+                            "Soort": "Procedurevergadering",
+                            "Nummer": "2026A01508",
+                            "Datum": "2026-09-09T16:45:00+02:00",
+                            "Status": "Uitgevoerd"
+                        }
+                    }
+                }
+            ],
+            "Document": [
+                {
+                    "Id": "3abc5faf-5808-4c1f-8888-117e38fce62d",
+                    "Soort": "Advies Afdeling advisering Raad van State",
+                    "Nummer": "2026D19220",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "36932 Advies Afdeling advisering Raad van State inzake wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Datum": "2026-04-20T00:00:00+02:00",
+                    "Ondernummer": -1
+                },
+                {
+                    "Id": "6eae9c00-7c3c-43d6-b7e4-169b90d6ebcf",
+                    "Soort": "Eindtekst",
+                    "Nummer": "2026D45759",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "Eindtekst",
+                    "Datum": "2026-09-17T00:00:00+02:00",
+                    "Ondernummer": -1
+                },
+                {
+                    "Id": "fd571352-f748-41e2-aad0-2c284a21b57d",
+                    "Soort": "Koninklijke boodschap",
+                    "Nummer": "2026D19229",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "Koninklijke boodschap",
+                    "Datum": "2026-04-20T00:00:00+02:00",
+                    "Ondernummer": 1
+                },
+                {
+                    "Id": "62dd1faa-6052-4da2-b4f2-3b20d33fac61",
+                    "Soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+                    "Nummer": "2026D36232",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "Nota naar aanleiding van het verslag ",
+                    "Datum": "2026-08-26T00:00:00+02:00",
+                    "Ondernummer": 6
+                },
+                {
+                    "Id": "e83377e2-bd0b-4def-a0e6-4295bd5970cd",
+                    "Soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+                    "Nummer": "2026D19222",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "36932 Advies Afdeling advisering Raad van State en Nader rapport inzake wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Datum": "2026-04-20T00:00:00+02:00",
+                    "Ondernummer": 4
+                },
+                {
+                    "Id": "411eb457-5b68-4ec0-b5b1-5d49b004c467",
+                    "Soort": "Bijgewerkte tekst",
+                    "Nummer": "2026D41147",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "36932, bijgewerkt t/m nr. 7 (NvW d.d. 26 augustus 2026)",
+                    "Datum": "2026-09-04T00:00:00+02:00",
+                    "Ondernummer": -1
+                },
+                {
+                    "Id": "f0b8954f-bc5b-4fd7-acbd-810f05dc5df3",
+                    "Soort": "Verslag (initiatief)wetsvoorstel (nader)",
+                    "Nummer": "2026D27524",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "Verslag ",
+                    "Datum": "2026-06-05T00:00:00+02:00",
+                    "Ondernummer": 5
+                },
+                {
+                    "Id": "ce4d6777-79c7-4ac9-b1ac-8ecab989fb2f",
+                    "Soort": "Memorie van toelichting",
+                    "Nummer": "2026D19215",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "36932 Memorie van toelichting inzake wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Datum": "2026-04-20T00:00:00+02:00",
+                    "Ondernummer": 3
+                },
+                {
+                    "Id": "e1ebfe39-07b8-4d53-b34a-dd3c7a67f937",
+                    "Soort": "Brief Eerste Kamer",
+                    "Nummer": "2026D49693",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "Besluit Eerste Kamer inzake wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Datum": "2026-10-06T00:00:00+02:00",
+                    "Ondernummer": -1
+                },
+                {
+                    "Id": "4cac2f4d-b019-4a63-b965-def08a056c3d",
+                    "Soort": "Voorstel van wet",
+                    "Nummer": "2026D19212",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "36932 Voorstel van wet inzake wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Datum": "2026-04-20T00:00:00+02:00",
+                    "Ondernummer": 2
+                },
+                {
+                    "Id": "b9f8c174-4504-4b20-85e7-fe0da28c4a51",
+                    "Soort": "Nota van wijziging",
+                    "Nummer": "2026D36235",
+                    "Titel": "Wijziging van de Algemene wet inkomensafhankelijke regelingen en enkele andere wetten met het oog op het vereenvoudigen van het partnerbegrip voor toeslagen (Wet vereenvoudiging partnerbegrip toeslagen)",
+                    "Onderwerp": "Nota van wijziging ",
+                    "Datum": "2026-08-26T00:00:00+02:00",
+                    "Ondernummer": 7
+                }
+            ]
+        }
+    ]
+}

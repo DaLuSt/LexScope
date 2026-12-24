@@ -1,0 +1,18 @@
+# Testfixtures
+
+Echte, ongewijzigde of alleen opnieuw ingesprongen bronantwoorden, opgehaald op 24 december 2026.
+Persoonsgegevens zijn niet opgevraagd: `ZaakActor`, `Stemming` en EU-ondertekenaars ontbreken bewust.
+
+| Bestand | Bron | Waarvoor |
+|---|---|---|
+| `tweedekamer/zaak-36932-aangenomen.json` | Tweede Kamer OData v5 | Volledig traject tot en met besluit Eerste Kamer |
+| `tweedekamer/zaak-36777-verworpen.json` | Tweede Kamer OData v5 | Verworpen wetsvoorstel |
+| `tweedekamer/fout-top-limiet.json` | Tweede Kamer OData v5 | Foutantwoord bij `$top` boven 250 |
+| `overheid/staatsblad-wet-amvb.xml` | repository.overheid.nl SRU 2.0 | Twee wetten (één met drie dossiers) en één AMvB |
+| `bwb/sru-stb-2026-27.xml` | zoekservice.overheid.nl, BWB | Van Staatsbladnummer naar geraakte regeling |
+| `bwb/BWBR0052660.WTI` | BWB-repository | Gestructureerde inwerkingtredingsdatum |
+| `eu/voorstel-52021PC0206.csv` | Cellar SPARQL | Eigenschappen van een Commissievoorstel |
+| `eu/verordening-32024R1689.csv` | Cellar SPARQL | Eigenschappen van een vastgestelde verordening |
+| `eu/gebeurtenissen-2021-106.csv` | Cellar SPARQL | Gebeurtenissen van één procedure |
+| `eu/datumannotaties-32024R1689.csv` | Cellar SPARQL | Onderscheid inwerkingtreding en toepassing |
+| `eu/nl-omzetting-32019L1937.csv` | Cellar SPARQL | Door Nederland gemelde omzettingsmaatregelen |
