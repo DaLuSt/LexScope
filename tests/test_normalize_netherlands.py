@@ -102,7 +102,12 @@ def test_geplande_vergadering(bill, state, day, expected):
             "Soort": "Stemmen - aangenomen",
             "Status": "Besluit",
             "Agendapunt": {
-                "Activiteit": {"Soort": "Plenair debat (wetgeving)", "Status": state, "Datum": day}
+                "Activiteit": {
+                    "Nummer": "2027A00001",
+                    "Soort": "Plenair debat (wetgeving)",
+                    "Status": state,
+                    "Datum": day,
+                }
             },
         }
     ]
@@ -185,3 +190,19 @@ def test_verbeterblad_hoort_bij_de_publicatie():
     result = normalize([], [law(type="AMvB"), correction])
     assert set(result) == {"nl-stb-2026-1"}
     assert [d.id for d in result["nl-stb-2026-1"].documents] == ["stb-2026-1", "stb-2026-1-n1"]
+
+
+def test_links_wijzen_naar_bestaande_officiele_paginas(bill):
+    """De pagina per wetsvoorstel bestaat vaak niet; die van het stuk en de vergadering wel."""
+    dossier = normalize([bill])["nl-36932"]
+    proposal = next(d for d in dossier.documents if d.kind == "Voorstel van wet")
+    assert dossier.url == proposal.url
+    meetings = {b["Agendapunt"]["Activiteit"]["Nummer"] for b in bill["Besluit"] if b["Agendapunt"]}
+    linked = {e.url.rpartition("=")[2] for e in dossier.events if e.kind.startswith("tk-")}
+    assert linked and linked <= meetings
+
+
+def test_voorstel_zonder_documenten_houdt_een_officiele_link(bill):
+    bill["Document"] = []
+    dossier = normalize([bill])["nl-36932"]
+    assert dossier.url == "https://zoek.officielebekendmakingen.nl/dossier/36932"
