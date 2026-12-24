@@ -13,9 +13,11 @@ Een fase start pas na een expliciete opdracht.
 | 4 | Validatie, afwijkingsdetectie, staging en opslag |
 | 5 | Dashboard en basisontwerp |
 | 6 | Dossierpagina's, zoeken, filters en tijdlijn |
-| 7 | Dagelijkse en wekelijkse workflows met publicatie |
+| 7 | Dagelijkse en wekelijkse workflows; **website online via GitHub Pages** |
 | 8 | RSS, JSON en CSV |
 | 9 | Storingsissues, statuspagina, documentatie en beveiliging |
+
+De website komt op `https://dalust.github.io/LexScope/`. Pull request 5 en 6 bouwen de pagina's; vanaf pull request 7 staan ze online en worden ze dagelijks bijgewerkt. Daarvoor moet de eigenaar eenmalig onder Settings → Pages de bron op "GitHub Actions" zetten.
 
 ## Phase 2 – Data enrichment
 

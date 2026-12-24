@@ -101,6 +101,14 @@ def test_details_worden_opnieuw_gevraagd_tot_ze_er_zijn():
     assert NEW in cellar.fetch_acts(SINCE, runs=1, get=get)
 
 
+def test_namen_worden_per_code_teruggegeven():
+    row = [f"{cellar.AUTHORITY}/event/PUB_OJ", "Publicatie in het Publicatieblad"]
+    labels = cellar.fetch_labels(
+        ["event/PUB_OJ"], runs=1, get=lambda url, params: csv_of(["code", "label"], row)
+    )
+    assert labels == {"event/PUB_OJ": "Publicatie in het Publicatieblad"}
+
+
 def test_ontbrekende_details_zijn_een_fout():
     with pytest.raises(SourceError, match=f"documentdatum ontbreekt bij {NEW}"):
         cellar.fetch_acts(SINCE, runs=1, get=FakeCellar(stale=(False,), without_details=[NEW]))

@@ -58,13 +58,6 @@ FILTER(?type IN (<{TYPE}/REG>, <{TYPE}/DIR>))
 FILTER(?day >= "SINCE"^^xsd:date)
 FILTER(regex(?celex, '^3[0-9]{{4}}[RL][0-9]{{4}}$'))
 """
-DIRECTIVES = f"""
-?w cdm:work_has_resource-type <{TYPE}/DIR> ; cdm:work_date_document ?day ;
-   cdm:resource_legal_id_celex ?celex .
-FILTER(?day >= "SINCE"^^xsd:date)
-FILTER(regex(?celex, '^3[0-9]{{4}}L[0-9]{{4}}$'))
-"""
-
 WORK_FACTS = {
     "work_has_resource-type": "type",
     "work_date_document": "document_date",
@@ -140,11 +133,25 @@ def fetch_acts(since: date, *, runs: int = RUNS, get=fetch) -> dict[str, dict]:
     return items
 
 
-def fetch_dutch_measures(since: date, *, runs: int = RUNS, get=fetch) -> list[dict]:
-    """Door Nederland gemelde omzetting van richtlijnen met een documentdatum sinds `since`."""
+def fetch_labels(codes: Iterable[str], *, runs: int = RUNS, get=fetch) -> dict[str, str]:
+    """Officiële Nederlandse namen voor codes als `event/PUB_OJ` of `corporate-body/EP`."""
+    wanted = sorted(set(codes))
+    queries = [
+        "SELECT DISTINCT ?code ?label WHERE { VALUES ?code { "
+        + " ".join(f"<{AUTHORITY}/{code}>" for code in wanted[i : i + BATCH])
+        + " } ?code <http://www.w3.org/2004/02/skos/core#prefLabel> ?label ."
+        + " FILTER(lang(?label) = 'nl') }"
+        for i in range(0, len(wanted), BATCH)
+    ]
+    rows = _Client(runs, get).select(queries * runs, 2)
+    return {code.removeprefix(f"{AUTHORITY}/"): label for code, label in sorted(rows)}
+
+
+def fetch_dutch_measures(directives: Iterable[str], *, runs: int = RUNS, get=fetch) -> list[dict]:
+    """Door Nederland gemelde omzetting van de richtlijnen met deze CELEX-nummers."""
     client = _Client(runs, get)
     columns = ("measure", "journal", "number", "date")
-    rows = client.details(client.members(DIRECTIVES, since), columns, MEASURES)
+    rows = client.details(directives, columns, MEASURES)
     return [dict(zip(("directive", *columns), row, strict=True)) for row in sorted(rows)]
 
 

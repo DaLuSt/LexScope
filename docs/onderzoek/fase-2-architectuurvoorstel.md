@@ -27,8 +27,7 @@ GitHub Actions (dagelijks)
 | Onderdeel | Taak |
 |---|---|
 | `connectors/` | Eén module per bron: ophalen, pagineren, opnieuw proberen, structuurcontrole |
-| `normalize/` | Bronvelden omzetten naar het interne model |
-| `resolve/` | Dossiers koppelen op officiële identificaties |
+| `normalize/` | Bronvelden omzetten naar het interne model en dossiers koppelen op officiële identificaties |
 | `validate/` | Schema's, wetgevingslogica, afwijkingsdetectie |
 | `store/` | Staging, wijzigingslog, laatst goede dataset |
 | `site/` | HTML, zoekindex, RSS, JSON en CSV genereren |
@@ -70,9 +69,10 @@ Alle velden uit paragraaf 6.2 van de opdracht komen terug. De belangrijkste keuz
 | Voorstel | Commissievoorstel |
 | In behandeling | Gebeurtenissen van Parlement of Raad |
 | Voorlopig akkoord | `ENDORSE_AGRPROV…`; uitdrukkelijk niet "vastgesteld" |
-| Vastgesteld | Vaststelling door de Raad, ondertekening of koppeling met handeling |
+| Vastgesteld | Vaststelling door de Raad of ondertekening. Goedkeuring door de Raad van een standpunt van het Parlement telt alleen als dat standpunt er is |
 | Gepubliceerd | Publicatieblad |
 | In werking | Datumcode `EV` bereikt; `MA` wordt apart getoond als toepassing |
+| Niet meer geldig | Einddatum van de geldigheid is verstreken |
 | Ingetrokken | Vlag "withdrawn" |
 
 AMvB's beginnen bij publicatie in het Staatsblad. Hun voorfase staat niet betrouwbaar in de onderzochte bronnen.

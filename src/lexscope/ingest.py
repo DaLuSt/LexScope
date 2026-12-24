@@ -39,7 +39,21 @@ def _run(source: str, load: Callable[[], object]) -> Outcome:
 
 
 def _load_eu(since: date) -> dict:
-    return {"proposals": cellar.fetch_proposals(since), "acts": cellar.fetch_acts(since)}
+    proposals, acts = cellar.fetch_proposals(since), cellar.fetch_acts(since)
+    items = [*proposals.values(), *acts.values()]
+    codes = {f"event/{event['type']}" for item in proposals.values() for event in item["events"]}
+    for item in items:
+        codes |= {f"subject-matter/{code}" for code in item.get("subjects", [])}
+        bodies = item.get("authors", []) + item.get("service", [])
+        codes |= {f"corporate-body/{code}" for code in bodies}
+    return {
+        "proposals": proposals,
+        "acts": acts,
+        "measures": cellar.fetch_dutch_measures(
+            c for c, act in acts.items() if "DIR" in act["type"]
+        ),
+        "labels": cellar.fetch_labels(codes),
+    }
 
 
 def _load_bwb(publications: Outcome) -> dict:

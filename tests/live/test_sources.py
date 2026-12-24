@@ -31,8 +31,14 @@ def test_eu_voorstellen_en_handelingen():
 
 
 def test_eu_nederlandse_omzetting():
-    measures = cellar.fetch_dutch_measures(date(2022, 1, 1), runs=3)
+    measures = cellar.fetch_dutch_measures(["32019L1937"], runs=3)
     assert any(m["number"] and m["date"] for m in measures)
+
+
+def test_eu_nederlandse_namen():
+    labels = cellar.fetch_labels(["event/PUB_OJ", "corporate-body/EP"], runs=3)
+    assert labels["event/PUB_OJ"] == "Publicatie in het Publicatieblad"
+    assert labels["corporate-body/EP"] == "Europees Parlement"
 
 
 def test_bwb_gefaseerde_inwerkingtreding():
