@@ -60,7 +60,7 @@ Alle velden uit paragraaf 6.2 van de opdracht komen terug. De belangrijkste keuz
 | In behandeling Tweede Kamer | Commissie- of plenair besluit |
 | Aangenomen door Tweede Kamer | Besluit "aangenomen" of "zonder stemming aannemen" |
 | Besluit Eerste Kamer genomen | Brief Eerste Kamer; uitkomst nog niet bevestigd |
-| Gepubliceerd | Staatsblad |
+| Gepubliceerd | Staatsblad noemt het dossier én de zaak is afgedaan |
 | In werking / gedeeltelijk in werking | BWB-datum is bereikt |
 | Verworpen | Besluit "verworpen" |
 | Beëindigd, reden onbekend | Afgedaan zonder aanname of verwerping |

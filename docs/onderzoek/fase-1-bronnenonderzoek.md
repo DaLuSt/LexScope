@@ -43,6 +43,7 @@ Alle drie de primaire bronnen zijn bereikbaar, vrij te hergebruiken en geschikt 
 - 231 van de 471 wetten en rijkswetten hebben "begroting" in de titel.
 - 458 van de 471 wetten noemen een Kamerstukdossier in `behandeldDossier`; 36 daarvan noemen er meer dan één. De 13 zonder dossiernummer worden zelfstandige dossiers.
 - Koppeling met de Tweede Kamer werkt: 93 van de 255 nieuwe voorstellen hebben een Staatsbladwet, en die zijn alle 93 ook als afgedaan gemarkeerd.
+- **Ook bij wetten bewijst een dossiernummer niet dat het voorstel wet is geworden.** Vier voorstellen (35844, 36047, 36295 en 36587) staan bij een Staatsbladwet genoemd, maar zijn volgens de Tweede Kamer niet afgedaan en hebben geen stemuitslag. LexScope telt een voorstel pas als gepubliceerd wanneer beide bronnen dat ondersteunen; anders geldt kwaliteitsstatus `tegenstrijdig`.
 - **Bij AMvB's is `behandeldDossier` geen dossieridentiteit.** Het besluit `stb-2026-338` over het Kadaster noemt ook 36761, het dossier over de Terugkeerverordening. LexScope toont dit als "genoemd Kamerstuk" en voegt dossiers er niet op samen.
 - **Het documenttype is niet foutloos.** `stb-2025-303` heeft type "Wet", maar de titel begint met "Besluit van". Validatie moet zulke gevallen signaleren.
 - `inwerkingtredingsdatum` staat in de index, maar was bij 0 van de 974 records gevuld.
