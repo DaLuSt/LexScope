@@ -1,7 +1,6 @@
 """De hele keten na het ophalen: storing, afwijking, herstel en historie."""
 
 import copy
-import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -12,45 +11,10 @@ from lexscope import update as pipeline
 from lexscope.ingest import Outcome
 from lexscope.store import files
 from lexscope.update import SOURCES, update
-from tests.test_normalize_europe import act, proposal
 from tests.test_normalize_netherlands import law
 
 START = datetime(2026, 12, 24, 4, tzinfo=UTC)
 SETTINGS = config.load(Path(__file__).parent.parent / "config.toml")
-
-
-@pytest.fixture
-def raw(fixture_bytes):
-    """Twee echte wetsvoorstellen, dertig AMvB's en een EU-voorstel met en zonder handeling."""
-    names = ("zaak-36932-aangenomen", "zaak-36777-verworpen")
-    bills = [json.loads(fixture_bytes(f"tweedekamer/{name}.json"))["value"][0] for name in names]
-    publications = [law(f"stb-2026-{n}", type="AMvB", dossiers=[]) for n in range(1, 31)]
-    pending = proposal(celex="52025PC0002", procedure=["2025/0002/COD"])
-    return {
-        "tweede-kamer": bills,
-        "officiele-publicaties": publications,
-        "bwb": {
-            "regulations": {item["id"]: ["BWBR0000001"] for item in publications},
-            "changes": {
-                "BWBR0000001": [
-                    {
-                        "publication": item["id"],
-                        "date": "2027-01-01",
-                        "change": "wijziging",
-                        "commencement": [],
-                        "dossiers": [],
-                    }
-                    for item in publications
-                ]
-            },
-        },
-        "eu-cellar": {
-            "proposals": {"52025PC0001": proposal(), "52025PC0002": pending},
-            "acts": {"32026R0001": act()},
-            "measures": [],
-            "labels": {},
-        },
-    }
 
 
 def run(root, raw, *, days=0, failing=(), accept=()):
