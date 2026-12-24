@@ -1,0 +1,48 @@
+"""Contracttests tegen de echte bronnen, met een klein venster. Uitvoeren met: pytest -m live"""
+
+from datetime import date, timedelta
+
+import pytest
+
+from lexscope.connectors import bwb, cellar, staatsblad, tweede_kamer
+
+pytestmark = pytest.mark.live
+SINCE = date.today() - timedelta(days=120)
+
+
+def test_tweede_kamer():
+    bills = tweede_kamer.fetch_bills(SINCE)
+    assert len(bills) > 50
+    assert all(len(bill["Kamerstukdossier"]) == 1 for bill in bills)
+
+
+def test_staatsblad_met_en_zonder_kleine_paginas():
+    publications = staatsblad.fetch_publications(SINCE)
+    assert len(publications) > 20
+    paged = staatsblad.fetch_publications(SINCE, page_size=25)
+    assert {p["id"] for p in paged} == {p["id"] for p in publications}
+
+
+def test_eu_voorstellen_en_handelingen():
+    assert all(p["events"] for p in cellar.fetch_proposals(SINCE, runs=3).values())
+    acts = cellar.fetch_acts(SINCE, runs=3)
+    assert len(acts) > 5
+    assert all(act["in_force"] for act in acts.values())
+
+
+def test_eu_nederlandse_omzetting():
+    measures = cellar.fetch_dutch_measures(date(2022, 1, 1), runs=3)
+    assert any(m["number"] and m["date"] for m in measures)
+
+
+def test_bwb_gefaseerde_inwerkingtreding():
+    result = bwb.fetch_all(["stb-2026-27"])
+    dates = {c["date"] for changes in result["changes"].values() for c in changes}
+    assert {"2027-01-01", "2028-01-01"} <= dates
+
+
+def test_bwb_noemt_het_dossier_waaruit_een_wet_voortkomt():
+    """Het Staatsblad noemt hier ook 36512, 36824; alleen 36881 is het eigen dossier."""
+    result = bwb.fetch_all(["stb-2026-155"])
+    dossiers = {d for changes in result["changes"].values() for c in changes for d in c["dossiers"]}
+    assert dossiers == {"36881"}

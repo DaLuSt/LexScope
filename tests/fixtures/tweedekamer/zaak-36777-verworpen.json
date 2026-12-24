@@ -1,318 +1,339 @@
 {
-    "@odata.context": "https://gegevensmagazijn.tweedekamer.nl/OData/v5/$metadata#Zaak(Kamerstukdossier(Id,Nummer,Toevoeging,Titel,Afgesloten,Kamer),Besluit(Id,Soort,Tekst,Status,Agendapunt(Id,Activiteit(Soort,Nummer,Datum,Status))),Document(Id,Soort,Titel,Onderwerp,Datum,Nummer,Ondernummer))",
-    "value": [
-        {
-            "Id": "1a56637e-c0d7-48a7-83da-7ea1e593a398",
-            "Nummer": "2025Z13580",
-            "Soort": "Wetgeving",
-            "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-            "Citeertitel": "Wet vrij en veilig onderwijs",
-            "Alias": null,
-            "Onderwerp": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-            "Datum": "2025-06-23T00:00:00+02:00",
-            "Kamer": "Tweede Kamer",
-            "Voorhang": null,
-            "Termijn": null,
-            "Vergaderjaar": "2024-2025",
-            "Ondernummer": 0,
-            "Afgedaan": true,
-            "GewijzigdOp": "2026-11-18T16:30:41.447+01:00",
-            "ApiGewijzigdOp": "2026-11-18T15:32:32.1137925Z",
-            "Verwijderd": false,
-            "Kabinetsappreciatie": null,
-            "Kamerstukdossier": [
-                {
-                    "Id": "3b506a8a-d5e8-4ad5-a2af-0a445ccdb87e",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Nummer": 36777,
-                    "Toevoeging": null,
-                    "Afgesloten": false,
-                    "Kamer": "Tweede Kamer"
-                }
-            ],
-            "Besluit": [
-                {
-                    "Id": "33a029e6-8671-427f-9f5e-0b545e416bea",
-                    "Tekst": null,
-                    "Soort": "Inbreng - verslag wetsvoorstel",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "591eb517-5815-4629-a337-346fc1a0696a",
-                        "Activiteit": {
-                            "Soort": "Procedurevergadering",
-                            "Nummer": "2024A01285",
-                            "Datum": "2025-07-03T10:15:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "a3b3b56e-6b6f-43ae-b260-15f88b4d7144",
-                    "Tekst": null,
-                    "Soort": "In handen van commissie stellen (algemeen)",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "ca753792-c521-459f-82b6-7e5439126e2e",
-                        "Activiteit": {
-                            "Soort": "Regeling van werkzaamheden",
-                            "Nummer": "2025A05167",
-                            "Datum": "2025-07-01T15:45:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "d4ca1499-e4f7-4b70-bdd2-359bc6824554",
-                    "Tekst": null,
-                    "Soort": "LVIS - KB rondgezonden en gepubliceerd",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "ea5a7a04-0005-4426-96f6-729515dde817",
-                        "Activiteit": {
-                            "Soort": "Regeling van werkzaamheden",
-                            "Nummer": "2025A05167",
-                            "Datum": "2025-07-01T15:45:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "0f04ffe8-67fc-4e1a-b1c1-3f97460181f1",
-                    "Tekst": null,
-                    "Soort": "Behandeling wordt voortgezet",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "6a6410b2-670f-4275-b859-8726e056c987",
-                        "Activiteit": {
-                            "Soort": "Plenair debat (wetgeving)",
-                            "Nummer": "2025A07444",
-                            "Datum": "2026-06-02T18:30:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "b7315bad-9625-468b-902a-5ae5da44058b",
-                    "Tekst": "Met handopsteken",
-                    "Soort": "Stemmen - verworpen",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "0854d1f6-8c84-49ae-aee9-856ee6e77970",
-                        "Activiteit": {
-                            "Soort": "Stemmingen",
-                            "Nummer": "2026A05432",
-                            "Datum": "2026-06-30T15:05:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "c4915b35-0ad8-4006-923d-7675bff2f7ab",
-                    "Tekst": null,
-                    "Soort": "Leveren inbreng",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "cdd285d9-34ce-4fe9-855d-98600831b7b7",
-                        "Activiteit": {
-                            "Soort": "Inbreng verslag (wetsvoorstel)",
-                            "Nummer": "2025A05373",
-                            "Datum": "2025-09-11T10:00:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "9345d675-4cc0-4284-bf0d-8cb0457e44e4",
-                    "Tekst": null,
-                    "Soort": "Behandelen [geen Parlisproces]",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "941a0c3d-4fc5-45dd-8d48-50b96208c869",
-                        "Activiteit": {
-                            "Soort": "Plenair debat (wetgeving)",
-                            "Nummer": "2026A04531",
-                            "Datum": "2026-06-17T10:35:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "ade3dbcc-f042-4872-b1c7-904ec22a7013",
-                    "Tekst": null,
-                    "Soort": "[Vrij tekstveld / geen Parlisproces]",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "793b9ba6-eb05-4b16-8214-5015a6ffe4bf",
-                        "Activiteit": {
-                            "Soort": "Procedurevergadering",
-                            "Nummer": "2024A08991",
-                            "Datum": "2025-07-03T09:30:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "ad880706-9893-495e-99be-968c954af1f7",
-                    "Tekst": null,
-                    "Soort": "Aanmelden voor plenaire behandeling",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "711957ea-e2d8-42eb-93a7-89f8c32eb0b5",
-                        "Activiteit": {
-                            "Soort": "Procedurevergadering",
-                            "Nummer": "2025A06890",
-                            "Datum": "2025-11-27T10:00:00+01:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "a5e4ba26-e800-445e-9d21-aa554442b204",
-                    "Tekst": null,
-                    "Soort": "Ter informatie",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "fb33d09b-33fb-4c63-b361-f026e4467cb1",
-                        "Activiteit": {
-                            "Soort": "Procedurevergadering",
-                            "Nummer": "2025A01128",
-                            "Datum": "2026-04-16T10:15:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "1e05547e-c1b5-48b0-93d0-b3d24e857df1",
-                    "Tekst": null,
-                    "Soort": "Agenderen - plenair debat",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "50def9e5-c4ec-4e5f-8a8c-877c0519cee6",
-                        "Activiteit": {
-                            "Soort": "Regeling van werkzaamheden",
-                            "Nummer": "2025A07260",
-                            "Datum": "2025-11-27T13:10:00+01:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                },
-                {
-                    "Id": "0b27c52c-d885-40b6-b41e-df0b237c8b32",
-                    "Tekst": null,
-                    "Soort": "Controversieel - niet controversieel verklaren [geen Parlisproces] (commissie)",
-                    "Status": "Besluit",
-                    "Agendapunt": {
-                        "Id": "591eb517-5815-4629-a337-346fc1a0696a",
-                        "Activiteit": {
-                            "Soort": "Procedurevergadering",
-                            "Nummer": "2024A01285",
-                            "Datum": "2025-07-03T10:15:00+02:00",
-                            "Status": "Uitgevoerd"
-                        }
-                    }
-                }
-            ],
-            "Document": [
-                {
-                    "Id": "5960eb9d-b73e-4ccd-b7ec-09688616c6b0",
-                    "Soort": "Advies Afdeling advisering Raad van State en Nader rapport",
-                    "Nummer": "2025D30750",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport",
-                    "Datum": "2025-06-23T00:00:00+02:00",
-                    "Ondernummer": 4
-                },
-                {
-                    "Id": "e072ac58-0e63-4af1-83f9-10bedd334e48",
-                    "Soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
-                    "Nummer": "2025D46925",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Nota naar aanleiding van het verslag ",
-                    "Datum": "2025-11-18T00:00:00+01:00",
-                    "Ondernummer": 7
-                },
-                {
-                    "Id": "aaafa076-d2d3-4070-acbf-110974948931",
-                    "Soort": "Verslag (initiatief)wetsvoorstel (nader)",
-                    "Nummer": "2025D39130",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Verslag",
-                    "Datum": "2025-09-15T00:00:00+02:00",
-                    "Ondernummer": 5
-                },
-                {
-                    "Id": "4bbb53c1-f36c-4530-a76f-25015fab58cd",
-                    "Soort": "Nota van wijziging",
-                    "Nummer": "2026D16051",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Tweede nota van wijziging",
-                    "Datum": "2026-04-07T00:00:00+02:00",
-                    "Ondernummer": 9
-                },
-                {
-                    "Id": "94b67bfe-cdcd-473e-b8c7-2f95ad4064c3",
-                    "Soort": "Eindtekst",
-                    "Nummer": "2026D59087",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Datum": "2026-11-18T00:00:00+01:00",
-                    "Ondernummer": -1
-                },
-                {
-                    "Id": "26e15885-c713-413b-9d1f-4d685438f341",
-                    "Soort": "Koninklijke boodschap",
-                    "Nummer": "2025D30751",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Koninklijke boodschap",
-                    "Datum": "2025-06-23T00:00:00+02:00",
-                    "Ondernummer": 1
-                },
-                {
-                    "Id": "2c672ac0-0b98-4685-aa63-6b5197b994d5",
-                    "Soort": "Memorie van toelichting",
-                    "Nummer": "2025D30749",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Memorie van toelichting ",
-                    "Datum": "2025-06-23T00:00:00+02:00",
-                    "Ondernummer": 3
-                },
-                {
-                    "Id": "fca968ca-0c20-4a2a-baad-afa1f144f949",
-                    "Soort": "Nota van wijziging",
-                    "Nummer": "2026D30295",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Derde nota van wijziging",
-                    "Datum": "2026-06-17T00:00:00+02:00",
-                    "Ondernummer": 37
-                },
-                {
-                    "Id": "f445f290-3dab-48a0-82c5-b8fa689e5720",
-                    "Soort": "Voorstel van wet",
-                    "Nummer": "2025D30748",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Voorstel van wet",
-                    "Datum": "2025-06-23T00:00:00+02:00",
-                    "Ondernummer": 2
-                },
-                {
-                    "Id": "953a25cb-c528-4f8c-be74-e10fb0d5c972",
-                    "Soort": "Bijgewerkte tekst",
-                    "Nummer": "2025D47285",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "36777, bijgewerkt t/m nr. 37 (3e NvW d.d.17 juni 2026)",
-                    "Datum": "2026-06-17T00:00:00+02:00",
-                    "Ondernummer": -1
-                },
-                {
-                    "Id": "41180f6a-2e8d-4ab7-bd31-f1688f5e5e80",
-                    "Soort": "Nota van wijziging",
-                    "Nummer": "2025D46928",
-                    "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
-                    "Onderwerp": "Nota van wijziging",
-                    "Datum": "2025-11-18T00:00:00+01:00",
-                    "Ondernummer": 8
-                }
-            ]
-        }
-    ]
+ "@odata.context": "https://gegevensmagazijn.tweedekamer.nl/OData/v5/$metadata#Zaak(Id,Nummer,Soort,Titel,Citeertitel,Datum,Vergaderjaar,Afgedaan,GewijzigdOp,Kamerstukdossier(Id,Nummer,Toevoeging,Titel),Document(Id,Soort,Nummer,Ondernummer,Titel,Onderwerp,Datum),Besluit(Id,Soort,Tekst,Status,Agendapunt(Id,Activiteit(Id,Soort,Nummer,Datum,Status))),ZaakActor(Id,Rol,Functie,Afkorting,Commissie(Id,NaamNL)))",
+ "@odata.count": 1,
+ "value": [
+  {
+   "Id": "1a56637e-c0d7-48a7-83da-7ea1e593a398",
+   "Nummer": "2025Z13580",
+   "Soort": "Wetgeving",
+   "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+   "Citeertitel": "Wet vrij en veilig onderwijs",
+   "Datum": "2025-06-23T00:00:00+02:00",
+   "Vergaderjaar": "2024-2025",
+   "Afgedaan": true,
+   "GewijzigdOp": "2026-11-18T16:30:41.447+01:00",
+   "Kamerstukdossier": [
+    {
+     "Id": "3b506a8a-d5e8-4ad5-a2af-0a445ccdb87e",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Nummer": 36777,
+     "Toevoeging": null
+    }
+   ],
+   "Document": [
+    {
+     "Id": "5960eb9d-b73e-4ccd-b7ec-09688616c6b0",
+     "Soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+     "Nummer": "2025D30750",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport",
+     "Datum": "2025-06-23T00:00:00+02:00",
+     "Ondernummer": 4
+    },
+    {
+     "Id": "e072ac58-0e63-4af1-83f9-10bedd334e48",
+     "Soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+     "Nummer": "2025D46925",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Nota naar aanleiding van het verslag ",
+     "Datum": "2025-11-18T00:00:00+01:00",
+     "Ondernummer": 7
+    },
+    {
+     "Id": "aaafa076-d2d3-4070-acbf-110974948931",
+     "Soort": "Verslag (initiatief)wetsvoorstel (nader)",
+     "Nummer": "2025D39130",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Verslag",
+     "Datum": "2025-09-15T00:00:00+02:00",
+     "Ondernummer": 5
+    },
+    {
+     "Id": "4bbb53c1-f36c-4530-a76f-25015fab58cd",
+     "Soort": "Nota van wijziging",
+     "Nummer": "2026D16051",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Tweede nota van wijziging",
+     "Datum": "2026-04-07T00:00:00+02:00",
+     "Ondernummer": 9
+    },
+    {
+     "Id": "94b67bfe-cdcd-473e-b8c7-2f95ad4064c3",
+     "Soort": "Eindtekst",
+     "Nummer": "2026D59087",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Datum": "2026-11-18T00:00:00+01:00",
+     "Ondernummer": -1
+    },
+    {
+     "Id": "26e15885-c713-413b-9d1f-4d685438f341",
+     "Soort": "Koninklijke boodschap",
+     "Nummer": "2025D30751",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Koninklijke boodschap",
+     "Datum": "2025-06-23T00:00:00+02:00",
+     "Ondernummer": 1
+    },
+    {
+     "Id": "2c672ac0-0b98-4685-aa63-6b5197b994d5",
+     "Soort": "Memorie van toelichting",
+     "Nummer": "2025D30749",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Memorie van toelichting ",
+     "Datum": "2025-06-23T00:00:00+02:00",
+     "Ondernummer": 3
+    },
+    {
+     "Id": "fca968ca-0c20-4a2a-baad-afa1f144f949",
+     "Soort": "Nota van wijziging",
+     "Nummer": "2026D30295",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Derde nota van wijziging",
+     "Datum": "2026-06-17T00:00:00+02:00",
+     "Ondernummer": 37
+    },
+    {
+     "Id": "f445f290-3dab-48a0-82c5-b8fa689e5720",
+     "Soort": "Voorstel van wet",
+     "Nummer": "2025D30748",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Voorstel van wet",
+     "Datum": "2025-06-23T00:00:00+02:00",
+     "Ondernummer": 2
+    },
+    {
+     "Id": "953a25cb-c528-4f8c-be74-e10fb0d5c972",
+     "Soort": "Bijgewerkte tekst",
+     "Nummer": "2025D47285",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "36777, bijgewerkt t/m nr. 37 (3e NvW d.d.17 juni 2026)",
+     "Datum": "2026-06-17T00:00:00+02:00",
+     "Ondernummer": -1
+    },
+    {
+     "Id": "41180f6a-2e8d-4ab7-bd31-f1688f5e5e80",
+     "Soort": "Nota van wijziging",
+     "Nummer": "2025D46928",
+     "Titel": "Wijziging van de Wet op het primair onderwijs, de Wet primair onderwijs BES, de Wet op de expertisecentra, de Wet voortgezet onderwijs 2020, de Wet medezeggenschap op scholen, de Wet educatie en beroepsonderwijs, de Wet educatie en beroepsonderwijs BES, de Wet op het hoger onderwijs en wetenschappelijk onderzoek en de Wet op het onderwijstoezicht in verband met de versterking van het veiligheidsbeleid op scholen (Wet vrij en veilig onderwijs)",
+     "Onderwerp": "Nota van wijziging",
+     "Datum": "2025-11-18T00:00:00+01:00",
+     "Ondernummer": 8
+    }
+   ],
+   "Besluit": [
+    {
+     "Id": "33a029e6-8671-427f-9f5e-0b545e416bea",
+     "Tekst": null,
+     "Soort": "Inbreng - verslag wetsvoorstel",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "591eb517-5815-4629-a337-346fc1a0696a",
+      "Activiteit": {
+       "Id": "e8d96836-e1cf-4863-871c-e2a1da625b5a",
+       "Soort": "Procedurevergadering",
+       "Nummer": "2024A01285",
+       "Datum": "2025-07-03T10:15:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "a3b3b56e-6b6f-43ae-b260-15f88b4d7144",
+     "Tekst": null,
+     "Soort": "In handen van commissie stellen (algemeen)",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "ca753792-c521-459f-82b6-7e5439126e2e",
+      "Activiteit": {
+       "Id": "bca76997-9d25-4838-a2cb-db29da39f054",
+       "Soort": "Regeling van werkzaamheden",
+       "Nummer": "2025A05167",
+       "Datum": "2025-07-01T15:45:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "d4ca1499-e4f7-4b70-bdd2-359bc6824554",
+     "Tekst": null,
+     "Soort": "LVIS - KB rondgezonden en gepubliceerd",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "ea5a7a04-0005-4426-96f6-729515dde817",
+      "Activiteit": {
+       "Id": "bca76997-9d25-4838-a2cb-db29da39f054",
+       "Soort": "Regeling van werkzaamheden",
+       "Nummer": "2025A05167",
+       "Datum": "2025-07-01T15:45:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "0f04ffe8-67fc-4e1a-b1c1-3f97460181f1",
+     "Tekst": null,
+     "Soort": "Behandeling wordt voortgezet",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "6a6410b2-670f-4275-b859-8726e056c987",
+      "Activiteit": {
+       "Id": "04894a19-7f4a-47f2-ab97-e5f3b323eebd",
+       "Soort": "Plenair debat (wetgeving)",
+       "Nummer": "2025A07444",
+       "Datum": "2026-06-02T18:30:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "b7315bad-9625-468b-902a-5ae5da44058b",
+     "Tekst": "Met handopsteken",
+     "Soort": "Stemmen - verworpen",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "0854d1f6-8c84-49ae-aee9-856ee6e77970",
+      "Activiteit": {
+       "Id": "498aa564-02cd-4a29-b38d-4868f46a3aa8",
+       "Soort": "Stemmingen",
+       "Nummer": "2026A05432",
+       "Datum": "2026-06-30T15:05:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "c4915b35-0ad8-4006-923d-7675bff2f7ab",
+     "Tekst": null,
+     "Soort": "Leveren inbreng",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "cdd285d9-34ce-4fe9-855d-98600831b7b7",
+      "Activiteit": {
+       "Id": "1573af00-ec77-4d11-ab11-0000f5f846b5",
+       "Soort": "Inbreng verslag (wetsvoorstel)",
+       "Nummer": "2025A05373",
+       "Datum": "2025-09-11T10:00:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "9345d675-4cc0-4284-bf0d-8cb0457e44e4",
+     "Tekst": null,
+     "Soort": "Behandelen [geen Parlisproces]",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "941a0c3d-4fc5-45dd-8d48-50b96208c869",
+      "Activiteit": {
+       "Id": "a2665663-b417-4c61-a498-884f320261fa",
+       "Soort": "Plenair debat (wetgeving)",
+       "Nummer": "2026A04531",
+       "Datum": "2026-06-17T10:35:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "ade3dbcc-f042-4872-b1c7-904ec22a7013",
+     "Tekst": null,
+     "Soort": "[Vrij tekstveld / geen Parlisproces]",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "793b9ba6-eb05-4b16-8214-5015a6ffe4bf",
+      "Activiteit": {
+       "Id": "053ed655-a0fd-46e5-8abb-d6c1a912819d",
+       "Soort": "Procedurevergadering",
+       "Nummer": "2024A08991",
+       "Datum": "2025-07-03T09:30:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "ad880706-9893-495e-99be-968c954af1f7",
+     "Tekst": null,
+     "Soort": "Aanmelden voor plenaire behandeling",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "711957ea-e2d8-42eb-93a7-89f8c32eb0b5",
+      "Activiteit": {
+       "Id": "de2a4a4f-636a-435d-834e-37b8e93cd6cb",
+       "Soort": "Procedurevergadering",
+       "Nummer": "2025A06890",
+       "Datum": "2025-11-27T10:00:00+01:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "a5e4ba26-e800-445e-9d21-aa554442b204",
+     "Tekst": null,
+     "Soort": "Ter informatie",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "fb33d09b-33fb-4c63-b361-f026e4467cb1",
+      "Activiteit": {
+       "Id": "07ab2abe-7265-4565-8bea-44fe1afcb84e",
+       "Soort": "Procedurevergadering",
+       "Nummer": "2025A01128",
+       "Datum": "2026-04-16T10:15:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "1e05547e-c1b5-48b0-93d0-b3d24e857df1",
+     "Tekst": null,
+     "Soort": "Agenderen - plenair debat",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "50def9e5-c4ec-4e5f-8a8c-877c0519cee6",
+      "Activiteit": {
+       "Id": "3d1c1974-5025-4a71-a8e5-5cfc3d647d9f",
+       "Soort": "Regeling van werkzaamheden",
+       "Nummer": "2025A07260",
+       "Datum": "2025-11-27T13:10:00+01:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "0b27c52c-d885-40b6-b41e-df0b237c8b32",
+     "Tekst": null,
+     "Soort": "Controversieel - niet controversieel verklaren [geen Parlisproces] (commissie)",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "591eb517-5815-4629-a337-346fc1a0696a",
+      "Activiteit": {
+       "Id": "e8d96836-e1cf-4863-871c-e2a1da625b5a",
+       "Soort": "Procedurevergadering",
+       "Nummer": "2024A01285",
+       "Datum": "2025-07-03T10:15:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    }
+   ],
+   "ZaakActor": [
+    {
+     "Id": "7368a990-25c6-436e-b165-374eb2a8fe55",
+     "Afkorting": "OCW",
+     "Functie": null,
+     "Rol": "Voortouwcommissie",
+     "Commissie": {
+      "Id": "3126fff1-9188-4cfc-9bd3-8bf0edfe032a",
+      "NaamNL": "Vaste commissie voor Onderwijs, Cultuur en Wetenschap"
+     }
+    },
+    {
+     "Id": "49eee59e-681d-4ef5-bfa9-b30741a2e336",
+     "Afkorting": null,
+     "Functie": "staatssecretaris van Onderwijs, Cultuur en Wetenschap",
+     "Rol": "Indiener",
+     "Commissie": null
+    }
+   ]
+  }
+ ]
 }

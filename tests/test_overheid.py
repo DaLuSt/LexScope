@@ -1,0 +1,163 @@
+from datetime import date
+
+import pytest
+
+from lexscope.connectors import bwb, staatsblad
+from lexscope.connectors.sru import search
+from lexscope.http import SourceError
+
+SINCE = date(2024, 12, 24)
+
+
+def sru_page(total, *ids, extra=""):
+    records = "".join(f"<recordData><identifier>{i}</identifier></recordData>" for i in ids)
+    return f"<r><numberOfRecords>{total}</numberOfRecords>{records}{extra}</r>".encode()
+
+
+def answers(*bodies):
+    requests = []
+
+    def get(url, params):
+        requests.append(params)
+        return bodies[len(requests) - 1]
+
+    get.requests = requests
+    return get
+
+
+def test_sru_haalt_alle_paginas_op():
+    get = answers(sru_page(3, "a", "b"), sru_page(3, "c"))
+    assert len(list(search("u", {}, "q", page_size=2, get=get))) == 3
+    assert [request["startRecord"] for request in get.requests] == ["1", "3"]
+
+
+def test_sru_onvolledige_lijst_is_een_fout():
+    with pytest.raises(SourceError, match="2 records ontvangen, 3 verwacht"):
+        list(search("u", {}, "q", get=answers(sru_page(3, "a", "b"), sru_page(3))))
+
+
+def test_sru_genegeerd_filter_is_een_fout():
+    extra = "<diagnostic><message>SEARCH-IGNOREDQTEXT</message></diagnostic>"
+    with pytest.raises(SourceError, match="SEARCH-IGNOREDQTEXT"):
+        list(search("u", {}, "q", get=answers(sru_page(1, "a", extra=extra))))
+
+
+def test_sru_leeg_resultaat_is_geen_fout():
+    assert list(search("u", {}, "q", get=answers(sru_page(0)))) == []
+
+
+def test_staatsblad_leest_echt_antwoord(fixture_bytes):
+    get = answers(fixture_bytes("overheid/staatsblad-wet-amvb.xml"))
+    items = {item["id"]: item for item in staatsblad.fetch_publications(SINCE, get=get)}
+    assert {key: item["type"] for key, item in items.items()} == {
+        "stb-2026-334": "Wet",
+        "stb-2026-338": "AMvB",
+        "stb-2026-484": "Wet",
+    }
+    act = items["stb-2026-484"]
+    assert sorted({d.partition(";")[0] for d in act["dossiers"]}) == ["36748", "36947", "37022"]
+    assert items["stb-2026-338"]["signed"] == "2026-10-19"
+    assert items["stb-2026-338"]["url"].endswith("/stb-2026-338.html")
+
+
+def test_staatsblad_ontbrekend_veld_is_een_fout():
+    with pytest.raises(SourceError, match="veld ontbreekt: title"):
+        staatsblad.fetch_publications(SINCE, get=answers(sru_page(1, "stb-2026-1")))
+
+
+def test_staatsblad_wijzigingsfilter():
+    get = answers(sru_page(0))
+    staatsblad.fetch_publications(SINCE, modified_since=date(2026, 12, 15), get=get)
+    assert get.requests[0]["query"].endswith("dt.date>=2024-12-24 AND dt.modified>=2026-12-15")
+
+
+def test_bwb_vindt_regeling_een_keer(fixture_bytes):
+    body = fixture_bytes("bwb/sru-stb-2026-27.xml").replace(
+        b"<numberOfRecords>20<", b"<numberOfRecords>2<"
+    )
+    assert bwb.fetch_regulations("stb-2026-27", get=answers(body)) == ["BWBR0037522"]
+
+
+def test_bwb_leest_ingangsdatum_en_inwerkingtredingsbesluit(fixture_bytes):
+    get = answers(fixture_bytes("bwb/BWBR0052660.WTI"))
+    dates = bwb.fetch_changes("BWBR0052660", get=get)
+    assert {(d["publication"], d["date"]) for d in dates} == {("stb-2026-123", "2026-07-01")}
+    assert all(d["commencement"] for d in dates)
+
+
+@pytest.mark.parametrize(
+    ("body", "message"),
+    [
+        (b"<html/>", "geen wetstechnische"),
+        (b"<wetstechnische-informatie>", "ongeldige XML"),
+        (b"<!DOCTYPE x><wetstechnische-informatie/>", "DTD"),
+    ],
+)
+def test_bwb_onbruikbaar_bestand_is_een_fout(body, message):
+    with pytest.raises(SourceError, match=message):
+        bwb.fetch_changes("BWBR0052660", get=answers(body))
+
+
+def test_bwb_houdt_wijzigingen_op_dezelfde_datum_uit_elkaar():
+    def details(change, source, order):
+        return (
+            f"<details><betreft>{change}</betreft>"
+            f'<ontstaansbron><bron><bekendmaking urlidentifier="{source}"/></bron></ontstaansbron>'
+            f'<inwerkingtreding><bron><bekendmaking urlidentifier="{order}"/></bron>'
+            "</inwerkingtreding></details>"
+        )
+
+    body = (
+        '<wetstechnische-informatie><datum waarde="2027-01-01">'
+        + details("wijziging", "stb-2026-250", "stb-2026-397")
+        + details("nieuw", "stb-2026-159", "stb-2026-376")
+        + "</datum></wetstechnische-informatie>"
+    )
+    dates = bwb.fetch_changes("BWBR0005537", get=answers(body.encode()))
+    assert [(d["publication"], d["change"], d["commencement"]) for d in dates] == [
+        ("stb-2026-159", "nieuw", ["stb-2026-376"]),
+        ("stb-2026-250", "wijziging", ["stb-2026-397"]),
+    ]
+
+
+def test_bwb_geeft_dossier_en_onbekende_ingangsdatum():
+    body = b"""<wetstechnische-informatie><datum>
+      <details><betreft>Aanhangig</betreft><ontstaansbron><bron>
+        <dossiernummer>36991</dossiernummer></bron></ontstaansbron></details>
+      <details><betreft>wijziging</betreft><ontstaansbron><bron>
+        <dossiernummer>36395</dossiernummer><bekendmaking urlidentifier="stb-2025-141"/>
+      </bron></ontstaansbron></details></datum></wetstechnische-informatie>"""
+    assert bwb.fetch_changes("BWBR0031788", get=answers(body)) == [
+        {
+            "publication": "stb-2025-141",
+            "date": None,
+            "change": "wijziging",
+            "commencement": [],
+            "dossiers": ["36395"],
+        }
+    ]
+
+
+def test_bwb_accepteert_verbeterblad():
+    assert bwb.fetch_regulations("stb-2025-188-n1", get=answers(sru_page(0))) == []
+
+
+@pytest.mark.parametrize("value", ['stb-2026-1" or x=="', "stcrt-2026-1", ""])
+def test_bwb_weigert_onbekend_nummer(value):
+    with pytest.raises(ValueError, match="geen Staatsbladnummer"):
+        bwb.fetch_regulations(value)
+
+
+def test_bwb_leest_elke_regeling_een_keer(fixture_bytes):
+    files = []
+
+    def get(url, params):
+        if url == bwb.SEARCH_URL:
+            return sru_page(1, "BWBR0052660")
+        files.append(url)
+        return fixture_bytes("bwb/BWBR0052660.WTI")
+
+    result = bwb.fetch_all(["stb-2026-123", "stb-2026-999"], get=get)
+    assert len(files) == 1
+    assert result["regulations"]["stb-2026-999"] == ["BWBR0052660"]
+    assert {d["publication"] for d in result["changes"]["BWBR0052660"]} == {"stb-2026-123"}

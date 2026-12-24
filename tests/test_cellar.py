@@ -1,0 +1,146 @@
+import json
+import re
+from datetime import date
+from itertools import count
+
+import pytest
+
+from lexscope.connectors import cellar
+from lexscope.http import SourceError
+
+SINCE = date(2024, 12, 24)
+CDM = "http://publications.europa.eu/ontology/cdm#"
+OLD, NEW = "32026R0001", "32026L0002"
+KIND = "{%s|http://publications.europa.eu/resource/authority/fd_335/%s}"
+
+
+def csv_of(header, *rows):
+    return "\n".join(",".join(f'"{v}"' for v in row) for row in (header, *rows)).encode()
+
+
+class FakeCellar:
+    """Twee servers om en om; de tweede kent `NEW` nog niet."""
+
+    def __init__(self, stale=(False, True), without_details=()):
+        self.stale = stale
+        self.without_details = without_details
+        self.turn = count()
+
+    def __call__(self, url, params):
+        query = params["query"]
+        known = {OLD} if self.stale[next(self.turn) % len(self.stale)] else {OLD, NEW}
+        if "VALUES ?celex" not in query:
+            return csv_of(["celex"], *[[c] for c in known])
+        asked = set(re.findall(r'"(3\d{4}[RL]\d{4})"', query))
+        ids = sorted((asked & known) - set(self.without_details))
+        if "?name ?value" in query:
+            rows = [[c, f"{CDM}work_date_document", "2026-01-02"] for c in ids]
+            rows += [[c, f"{CDM}work_has_resource-type", f"{cellar.TYPE}/REG"] for c in ids]
+            return csv_of(["celex", "name", "value"], *rows)
+        if "?title" in query:
+            language = f"{cellar.AUTHORITY}/language/NLD"
+            return csv_of(["celex", "language", "title"], *[[c, language, f"T {c}"] for c in ids])
+        if "?proposal" in query:
+            return csv_of(["celex", "proposal"], *[[c, "52025PC0001"] for c in ids])
+        dates = [("2026-02-01", "EV"), ("2027-01-01", "MA"), ("2028-01-01", "XX")]
+        rows = [[c, day, KIND % (code, code)] for c in ids for day, code in dates]
+        return csv_of(["celex", "date", "kind"], *rows)
+
+
+@pytest.fixture(autouse=True)
+def one_worker(monkeypatch):
+    monkeypatch.setattr(cellar, "WORKERS", 1)  # Vaste volgorde van de nagebootste servers.
+
+
+def replay(answers, kind, celex):
+    """Speel vastgelegde antwoorden af, herkend aan de gevraagde kolommen."""
+
+    def get(url, params):
+        query = params["query"]
+        if "VALUES ?celex" not in query:
+            return csv_of(["celex"], [celex])
+        columns = re.search(r"SELECT DISTINCT (.*?) WHERE", query)[1]
+        dossier = " dossier" if "?dossier . ?dossier" in query else ""
+        return "\n".join(answers[f"{kind} {columns}{dossier}"]).encode()
+
+    return get
+
+
+def test_leest_echte_richtlijn(fixture_bytes):
+    answers = json.loads(fixture_bytes("eu/koppeling.json"))
+    act = cellar.fetch_acts(SINCE, runs=1, get=replay(answers, "act", "32024L3237"))["32024L3237"]
+    assert act["type"] == ["DIR"]
+    assert act["published"] == ["2024-12-30"]
+    assert act["in_force"] == ["2025-01-19"]
+    assert act["transposition_deadlines"] == ["2027-07-20"]
+    assert act["adopts"] == ["52023PC0126"]
+    assert act["titles"]["NLD"].startswith("Richtlijn (EU) 2024/3237")
+
+
+def test_leest_echt_voorstel(fixture_bytes):
+    get = replay(json.loads(fixture_bytes("eu/koppeling.json")), "proposal", "52025PC0027")
+    proposal = cellar.fetch_proposals(SINCE, runs=1, get=get)["52025PC0027"]
+    assert proposal["procedure"] == ["2025/0012/COD"]
+    assert proposal["flag_adopted"] == ["1"]
+    events = [(event["date"], event["type"]) for event in proposal["events"]]
+    assert len(events) == 12
+    assert events[0] == ("2025-02-03", "ADP_PROPLEG_byCOM")
+    assert events[-1] == ("2025-04-22", "PUB_OJ")
+
+
+def test_achterlopende_server_verbergt_niets():
+    acts = cellar.fetch_acts(SINCE, runs=2, get=FakeCellar())
+    assert set(acts) == {OLD, NEW}
+    assert acts[NEW]["titles"] == {"NLD": f"T {NEW}"}
+    assert acts[NEW]["type"] == ["REG"]
+    assert acts[NEW]["adopts"] == ["52025PC0001"]
+
+
+def test_details_worden_opnieuw_gevraagd_tot_ze_er_zijn():
+    get = FakeCellar(stale=(False, True, True, False))
+    assert NEW in cellar.fetch_acts(SINCE, runs=1, get=get)
+
+
+def test_ontbrekende_details_zijn_een_fout():
+    with pytest.raises(SourceError, match=f"documentdatum ontbreekt bij {NEW}"):
+        cellar.fetch_acts(SINCE, runs=1, get=FakeCellar(stale=(False,), without_details=[NEW]))
+
+
+def test_inwerkingtreding_en_toepassing_blijven_gescheiden():
+    act = cellar.fetch_acts(SINCE, runs=1, get=FakeCellar(stale=(False,)))[OLD]
+    assert act["in_force"] == ["2026-02-01"]
+    assert act["application"] == ["2027-01-01"]
+
+
+@pytest.mark.parametrize("body", [b"<html>", b"", b'"a","b"\n"1"\n', b"\xff"])
+def test_onverwacht_antwoord_is_een_fout(body):
+    client = cellar._Client(1, lambda url, params: body)
+    with pytest.raises(SourceError):
+        client.details([OLD], ("proposal",), cellar.ADOPTS)
+
+
+def test_ontbrekende_ingangsdatum_wordt_opnieuw_gevraagd():
+    """Alleen het eerste antwoord met datums komt van de achterlopende server."""
+    fresh, stale = FakeCellar(stale=(False,)), FakeCellar(stale=(True,))
+    asked = []
+
+    def get(url, params):
+        if "?date ?kind" not in params["query"]:
+            return fresh(url, params)
+        asked.append(params)
+        return (stale if len(asked) == 1 else fresh)(url, params)
+
+    acts = cellar.fetch_acts(SINCE, runs=1, get=get)
+    assert acts[NEW]["in_force"] == acts[OLD]["in_force"] == ["2026-02-01"]
+    assert len(asked) == 2
+
+
+def test_echt_ontbrekende_ingangsdatum_is_geen_fout():
+    fresh = FakeCellar(stale=(False,))
+
+    def get(url, params):
+        if "?date ?kind" in params["query"]:
+            return csv_of(["celex", "date", "kind"])
+        return fresh(url, params)
+
+    assert cellar.fetch_acts(SINCE, runs=1, get=get)[OLD]["in_force"] == []

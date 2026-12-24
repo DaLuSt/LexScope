@@ -1,0 +1,78 @@
+"""Wetsvoorstellen uit het Gegevensmagazijn van de Tweede Kamer (OData v5)."""
+
+import json
+from datetime import date
+
+from lexscope.http import SourceError, fetch
+
+URL = "https://gegevensmagazijn.tweedekamer.nl/OData/v5/Zaak"
+PAGE_SIZE = 100  # De bron staat maximaal 250 toe.
+
+# Namen van personen worden bewust niet opgevraagd.
+FIELDS = {
+    "Zaak": "Id,Nummer,Soort,Titel,Citeertitel,Datum,Vergaderjaar,Afgedaan,GewijzigdOp",
+    "Kamerstukdossier": "Id,Nummer,Toevoeging,Titel",
+    "Document": "Id,Soort,Nummer,Ondernummer,Titel,Onderwerp,Datum",
+    "Besluit": "Id,Soort,Tekst,Status",
+    "Agendapunt": "Id",
+    "Activiteit": "Id,Soort,Nummer,Datum,Status",
+    "ZaakActor": "Id,Rol,Functie,Afkorting",
+    "Commissie": "Id,NaamNL",
+}
+EXPAND = (
+    "Kamerstukdossier($select={Kamerstukdossier}),"
+    "Document($select={Document};$filter=Verwijderd eq false),"
+    "Besluit($select={Besluit};$filter=Verwijderd eq false;$expand=Agendapunt($select={Agendapunt};"
+    "$expand=Activiteit($select={Activiteit}))),"
+    "ZaakActor($select={ZaakActor};$filter=Verwijderd eq false;"
+    "$expand=Commissie($select={Commissie}))"
+).format(**FIELDS)
+
+
+def bills_filter(since: date) -> str:
+    """Nieuw sinds `since`, nog open, of met een document sinds `since`."""
+    moment = f"{since.isoformat()}T00:00:00Z"
+    return (
+        "(Soort eq 'Wetgeving' or Soort eq 'Initiatiefwetgeving') and Verwijderd eq false and "
+        f"(Datum ge {moment} or Afgedaan eq false or Document/any(d:d/Datum ge {moment}))"
+    )
+
+
+def fetch_bills(since: date, *, get=fetch) -> list[dict]:
+    """Haal alle wetsvoorstellen op, met dossier, documenten, besluiten en vergaderdata."""
+    bills: dict[str, dict] = {}
+    skip = 0
+    while True:
+        body = get(
+            URL,
+            {
+                "$filter": bills_filter(since),
+                "$select": FIELDS["Zaak"],
+                "$expand": EXPAND,
+                "$orderby": "Id",
+                "$count": "true",
+                "$top": str(PAGE_SIZE),
+                "$skip": str(skip),
+            },
+        )
+        rows, total = _read_page(body)
+        bills.update((row["Id"], row) for row in rows)
+        skip += len(rows)
+        if skip >= total or not rows:
+            break
+    if len(bills) != total:
+        raise SourceError(f"{len(bills)} zaken ontvangen, {total} verwacht")
+    return list(bills.values())
+
+
+def _read_page(body: bytes) -> tuple[list[dict], int]:
+    try:
+        page = json.loads(body)
+        rows, total = page["value"], page["@odata.count"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise SourceError("geen OData-antwoord") from exc
+    expected = {*FIELDS["Zaak"].split(","), "Kamerstukdossier", "Document", "Besluit", "ZaakActor"}
+    for row in rows:
+        if missing := expected - row.keys():
+            raise SourceError(f"velden ontbreken: {', '.join(sorted(missing))}")
+    return rows, total

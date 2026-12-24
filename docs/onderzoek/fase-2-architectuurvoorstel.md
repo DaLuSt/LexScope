@@ -60,7 +60,7 @@ Alle velden uit paragraaf 6.2 van de opdracht komen terug. De belangrijkste keuz
 | In behandeling Tweede Kamer | Commissie- of plenair besluit |
 | Aangenomen door Tweede Kamer | Besluit "aangenomen" of "zonder stemming aannemen" |
 | Besluit Eerste Kamer genomen | Brief Eerste Kamer; uitkomst nog niet bevestigd |
-| Gepubliceerd | Staatsblad |
+| Gepubliceerd | Staatsblad, met een dossier dat het BWB bevestigt. Staat de wet nog niet in het BWB, dan alleen als het Staatsblad één dossier noemt en de zaak is afgedaan |
 | In werking / gedeeltelijk in werking | BWB-datum is bereikt |
 | Verworpen | Besluit "verworpen" |
 | Beëindigd, reden onbekend | Afgedaan zonder aanname of verwerping |
@@ -163,7 +163,7 @@ Spreken bronnen elkaar tegen, dan krijgt het dossier kwaliteitsstatus `tegenstri
 | Bron weigert GitHub-servers | Testen in de eerste pull request, vóór verdere bouw |
 | Migratie Tweede Kamer rond de jaarwisseling | Storingspad bewaart laatst goede gegevens |
 | Uitkomst Eerste Kamer niet gestructureerd | Neutrale status tot publicatie in het Staatsblad |
-| BWB-bestanden tot 59 MB | Kleinste bestand kiezen en resultaat bewaren |
+| BWB-bestanden tot 59 MB | Elke regeling één keer per run lezen, met beperkt geheugengebruik |
 | Geplande workflow stopt bij inactiviteit van de repository | Storing zichtbaar maken op de statuspagina; gedrag controleren in fase 4 |
 
 ## Zelf in te stellen in GitHub

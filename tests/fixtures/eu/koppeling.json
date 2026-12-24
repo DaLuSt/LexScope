@@ -1,0 +1,72 @@
+{
+ "act ?celex ?name ?value": [
+  "\"celex\",\"name\",\"value\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#resource_legal_date_end-of-validity\",9999-12-31",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#resource_legal_is_about_subject-matter\",\"http://publications.europa.eu/resource/authority/subject-matter/TRAN\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_created_by_agent\",\"http://publications.europa.eu/resource/authority/corporate-body/CONSIL\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_created_by_agent\",\"http://publications.europa.eu/resource/authority/corporate-body/EP\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_date_document\",2024-12-19",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_has_resource-type\",\"http://publications.europa.eu/resource/authority/resource-type/DIR\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"immc:PE 77 2024 REV 1\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"celex:32024L3237\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"eli:dir/2024/3237/oj\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"oj:L_202403237\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#directive_date_transposition\",2027-07-20",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#official-journal-act_date_publication\",2024-12-30"
+ ],
+ "act ?celex ?language ?title": [
+  "\"celex\",\"language\",\"title\"",
+  "\"32024L3237\",\"http://publications.europa.eu/resource/authority/language/ENG\",\"Directive (EU) 2024/3237 of the European Parliament and of the Council of 19 December 2024 amending Directive (EU) 2015/413 facilitating cross-border exchange of information on road-safety-related traffic offences (Text with EEA relevance)\"",
+  "\"32024L3237\",\"http://publications.europa.eu/resource/authority/language/NLD\",\"Richtlijn (EU) 2024/3237 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van Richtlijn (EU) 2015/413 ter facilitering van de grensoverschrijdende uitwisseling van informatie over verkeersveiligheidsgerelateerde verkeersovertredingen (Voor de EER relevante tekst)\""
+ ],
+ "act ?celex ?proposal": [
+  "\"celex\",\"proposal\"",
+  "\"32024L3237\",\"52023PC0126\""
+ ],
+ "act ?celex ?date ?kind": [
+  "\"celex\",\"date\",\"kind\"",
+  "\"32024L3237\",2025-01-19,\"{EV|http://publications.europa.eu/resource/authority/fd_335/EV}\""
+ ],
+ "proposal ?celex ?name ?value": [
+  "\"celex\",\"name\",\"value\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#resource_legal_date_end-of-validity\",2025-04-14",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#resource_legal_is_about_subject-matter\",\"http://publications.europa.eu/resource/authority/subject-matter/PCOM\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#resource_legal_is_about_subject-matter\",\"http://publications.europa.eu/resource/authority/subject-matter/TDC\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#resource_legal_service_responsible\",\"TRADE\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_created_by_agent\",\"http://publications.europa.eu/resource/authority/corporate-body/COM\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_created_by_agent\",\"http://publications.europa.eu/resource/authority/corporate-body/TRADE\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_date_document\",2025-02-03",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_has_resource-type\",\"http://publications.europa.eu/resource/authority/resource-type/PROP_REG\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"celex:52025PC0027\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"comnat:COM_2025_0027_FIN\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"immc:COM(2025)27 final\""
+ ],
+ "proposal ?celex ?language ?title": [
+  "\"celex\",\"language\",\"title\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/authority/language/NLD\",\"Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2018/196 van het Europees Parlement en de Raad van 7 februari 2018 betreffende aanvullende douanerechten op de invoer van bepaalde producten van oorsprong uit de Verenigde Staten van Amerika\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/authority/language/ENG\",\"Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL amending Regulation (EU) 2018/196 of the European Parliament and of the Council of 7 February 2018 on additional customs duties on imports of certain products originating in the United States of America\""
+ ],
+ "proposal ?celex ?name ?value dossier": [
+  "\"celex\",\"name\",\"value\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#dossier_not-adopted-proposal\",0",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#dossier_adopted-proposal\",1",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#dossier_pending-proposal\",0",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#dossier_withdrawn-proposal\",0",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#procedure_code_interinstitutional_reference_procedure\",\"2025/0012/COD\""
+ ],
+ "proposal ?celex ?event ?date ?kind": [
+  "\"celex\",\"event\",\"date\",\"kind\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0003\",2025-03-12,\"ADP_MAND_NGT_INST_COREPER_byCONSIL\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0008\",2025-04-01,\"ADP_R1_POS_byEP\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0013\",2025-04-22,\"PUB_OJ\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0001\",2025-02-03,\"ADP_PROPLEG_byCOM\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0007\",2025-04-14,\"APR_R1_byCONSIL\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0005\",2025-03-21,\"TABLING_toEP_PLENARY\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0004\",2025-03-26,\"ENDORSE_AGRPROV_COREPER_byCONSIL\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0006\",2025-03-27,\"TABLING_toEP_PLENARY\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0012\",2025-04-14,\"SIGN_byEP_CONSIL\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0014\",2025-04-01,\"VOTE_byEP\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0015\",2025-03-19,\"ADP_REP_byEP_CMT\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0016\",2025-03-10,\"REF_OF_byEP\""
+ ]
+}

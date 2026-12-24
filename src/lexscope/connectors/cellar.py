@@ -1,0 +1,239 @@
+"""EU-voorstellen, handelingen en gebeurtenissen uit Cellar (SPARQL).
+
+Achter dit adres staan servers die niet allemaal even ver bijgewerkt zijn, en elke vraag komt
+willekeurig bij een ervan uit. Dezelfde vraag gaf op 24 december 2026 nu eens 24 en dan weer
+47 oudere lopende voorstellen. Daarom:
+
+1. halen we eerst met een lichte, herhaalde vraag alle CELEX-nummers op;
+2. vragen we daarna de details per blok nummers, ook herhaald en samengevoegd;
+3. vragen we ontbrekende details opnieuw. Zonder datum of titel volgt een fout; zonder
+   gebeurtenissen of ingangsdatum niet, want dat kan in de bron echt zo zijn.
+
+Eén grote vraag voor alles werkt niet: die liep op één server steeds vast, waarna de herhaling
+ongemerkt het onvolledige antwoord van de andere gaf. Door het samenvoegen kan een kenmerk meer
+dan één waarde hebben; de normalisatie beslist wat dat betekent.
+"""
+
+import csv
+import io
+from collections import defaultdict
+from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+
+from lexscope.http import SourceError, fetch
+
+URL = "https://publications.europa.eu/webapi/rdf/sparql"
+RUNS = 8
+EXTRA_ROUNDS = 3
+WORKERS = 4
+BATCH = 100
+
+AUTHORITY = "http://publications.europa.eu/resource/authority"
+TYPE = f"{AUTHORITY}/resource-type"
+PREFIXES = """
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX ann: <http://publications.europa.eu/ontology/annotation#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+"""
+
+# De patronen sluiten rectificaties uit, zoals 32014L0035R(04).
+PROPOSALS = f"""
+?w cdm:work_has_resource-type ?type ; cdm:work_date_document ?day ;
+   cdm:resource_legal_id_celex ?celex .
+FILTER(?type IN (<{TYPE}/PROP_REG>, <{TYPE}/PROP_DIR>))
+FILTER(regex(?celex, '^5[0-9]{{4}}PC[0-9]{{4}}$'))
+"""
+NEW_PROPOSALS = PROPOSALS + 'FILTER(?day >= "SINCE"^^xsd:date)'
+PENDING_PROPOSALS = f"""{PROPOSALS}
+FILTER(?day >= "2010-01-01"^^xsd:date && ?day < "SINCE"^^xsd:date)
+?w cdm:work_part_of_dossier ?dossier . ?dossier cdm:dossier_pending-proposal ?pending .
+FILTER(str(?pending) IN ('1', 'true'))
+"""
+ACTS = f"""
+?w cdm:work_has_resource-type ?type ; cdm:official-journal-act_date_publication ?day ;
+   cdm:resource_legal_id_celex ?celex .
+FILTER(?type IN (<{TYPE}/REG>, <{TYPE}/DIR>))
+FILTER(?day >= "SINCE"^^xsd:date)
+FILTER(regex(?celex, '^3[0-9]{{4}}[RL][0-9]{{4}}$'))
+"""
+DIRECTIVES = f"""
+?w cdm:work_has_resource-type <{TYPE}/DIR> ; cdm:work_date_document ?day ;
+   cdm:resource_legal_id_celex ?celex .
+FILTER(?day >= "SINCE"^^xsd:date)
+FILTER(regex(?celex, '^3[0-9]{{4}}L[0-9]{{4}}$'))
+"""
+
+WORK_FACTS = {
+    "work_has_resource-type": "type",
+    "work_date_document": "document_date",
+    "work_id_document": "identifiers",
+    "work_created_by_agent": "authors",
+    "resource_legal_service_responsible": "service",
+    "resource_legal_is_about_subject-matter": "subjects",
+    "official-journal-act_date_publication": "published",
+    "directive_date_transposition": "transposition_deadlines",
+    "resource_legal_date_end-of-validity": "end_of_validity",
+}
+DOSSIER_FACTS = {
+    "procedure_code_interinstitutional_reference_procedure": "procedure",
+    "dossier_pending-proposal": "flag_pending",
+    "dossier_adopted-proposal": "flag_adopted",
+    "dossier_not-adopted-proposal": "flag_not_adopted",
+    "dossier_withdrawn-proposal": "flag_withdrawn",
+}
+FACT_NAMES = WORK_FACTS | DOSSIER_FACTS
+DATE_KINDS = {"EV": "in_force", "MA": "application"}
+
+EVENTS = """
+?w cdm:work_part_of_dossier ?dossier .
+?event cdm:event_legal_part_of_dossier ?dossier ; cdm:event_legal_date ?date ;
+       cdm:event_legal_type ?kind .
+"""
+EFFECTIVE_DATES = """
+?note owl:annotatedSource ?w ; owl:annotatedTarget ?date ; ann:type_of_date ?kind ;
+      owl:annotatedProperty cdm:resource_legal_date_entry-into-force .
+"""
+ADOPTS = (
+    "?w cdm:resource_legal_adopts_resource_legal ?p . ?p cdm:resource_legal_id_celex ?proposal ."
+)
+MEASURES = f"""
+?m cdm:measure_national_implementing_implements_resource_legal ?w ;
+   cdm:measure_national_implementing_implemented_by_country <{AUTHORITY}/country/NLD> ;
+   cdm:resource_legal_id_celex ?measure .
+OPTIONAL {{ ?m cdm:measure_national_implementing_name_official_journal ?journal }}
+OPTIONAL {{ ?m cdm:measure_national_implementing_number_official_journal ?number }}
+OPTIONAL {{ ?m cdm:measure_national_implementing_date_official_journal ?date }}
+"""
+TITLES = f"""
+VALUES ?language {{ <{AUTHORITY}/language/NLD> <{AUTHORITY}/language/ENG> }}
+?x cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language ?language ;
+   cdm:expression_title ?title .
+"""
+
+Row = tuple[str, ...]
+
+
+def fetch_proposals(since: date, *, runs: int = RUNS, get=fetch) -> dict[str, dict]:
+    """Nieuwe voorstellen sinds `since`, plus oudere die de bron als lopend markeert."""
+    client = _Client(runs, get)
+    items = client.items(
+        client.members(NEW_PROPOSALS, since) | client.members(PENDING_PROPOSALS, since)
+    )
+    client.add_facts(items, "?w cdm:work_part_of_dossier ?dossier . ?dossier", DOSSIER_FACTS)
+    for item in items.values():
+        item["events"] = []
+    client.complete(items, client.add_events, lambda item: item["events"])
+    return items
+
+
+def fetch_acts(since: date, *, runs: int = RUNS, get=fetch) -> dict[str, dict]:
+    """Verordeningen en richtlijnen die sinds `since` in het Publicatieblad staan."""
+    client = _Client(runs, get)
+    items = client.items(client.members(ACTS, since))
+    for item in items.values():
+        item.update(adopts=[], in_force=[], application=[])
+    for celex, proposal in sorted(client.details(items, ("proposal",), ADOPTS)):
+        items[celex]["adopts"].append(proposal)
+    client.complete(items, client.add_effective_dates, lambda item: item["in_force"])
+    return items
+
+
+def fetch_dutch_measures(since: date, *, runs: int = RUNS, get=fetch) -> list[dict]:
+    """Door Nederland gemelde omzetting van richtlijnen met een documentdatum sinds `since`."""
+    client = _Client(runs, get)
+    columns = ("measure", "journal", "number", "date")
+    rows = client.details(client.members(DIRECTIVES, since), columns, MEASURES)
+    return [dict(zip(("directive", *columns), row, strict=True)) for row in sorted(rows)]
+
+
+class _Client:
+    def __init__(self, runs: int, get):
+        self.runs = runs
+        self.get = get
+
+    def members(self, scope: str, since: date) -> set[str]:
+        scope = scope.replace("SINCE", since.isoformat())
+        query = f"SELECT DISTINCT ?celex WHERE {{ {scope} }}"
+        return {celex for (celex,) in self.select([query] * self.runs, 1)}
+
+    def items(self, members: set[str]) -> dict[str, dict]:
+        """Maak per CELEX-nummer een record met kenmerken en titels."""
+        items: dict[str, dict] = {celex: {"celex": celex} for celex in sorted(members)}
+        self.complete(items, self.add_work_facts, lambda i: "document_date" in i, "documentdatum")
+        for item in items.values():
+            item["titles"] = {}
+        self.complete(items, self.add_titles, lambda item: item["titles"], "titel")
+        return items
+
+    def complete(self, items: dict[str, dict], load, done, required: str = "") -> None:
+        """Laad details en herhaal dat voor records waar ze nog ontbreken."""
+        missing = items
+        for _ in range(1 + EXTRA_ROUNDS):
+            load(missing)
+            missing = {celex: item for celex, item in missing.items() if not done(item)}
+            if not missing:
+                return
+        if required:
+            raise SourceError(f"{required} ontbreekt bij {', '.join(list(missing)[:5])}")
+
+    def add_work_facts(self, items: dict[str, dict]) -> None:
+        self.add_facts(items, "?w", WORK_FACTS)
+
+    def add_facts(self, items: dict[str, dict], subject: str, facts: dict[str, str]) -> None:
+        names = " ".join(f"cdm:{name}" for name in facts)
+        pattern = f"VALUES ?name {{ {names} }} {subject} ?name ?value ."
+        found: dict[tuple[str, str], set[str]] = defaultdict(set)
+        for celex, name, value in self.details(items, ("name", "value"), pattern):
+            found[celex, FACT_NAMES[name.rpartition("#")[2]]].add(_code(value))
+        for (celex, name), values in sorted(found.items()):
+            items[celex][name] = sorted(values)
+
+    def add_events(self, items: dict[str, dict]) -> None:
+        events = self.details(items, ("event", "date", "kind"), EVENTS)
+        for celex, event, day, kind in sorted(events, key=lambda row: (row[2], row[3], row[1])):
+            items[celex]["events"].append(
+                {"id": event.rpartition("/")[2], "date": day, "type": kind}
+            )
+
+    def add_effective_dates(self, items: dict[str, dict]) -> None:
+        for celex, day, code in sorted(self.details(items, ("date", "kind"), EFFECTIVE_DATES)):
+            kind = DATE_KINDS.get(code.strip("{}").partition("|")[0])
+            if kind and day not in items[celex][kind]:
+                items[celex][kind].append(day)
+
+    def add_titles(self, items: dict[str, dict]) -> None:
+        for celex, language, title in sorted(self.details(items, ("language", "title"), TITLES)):
+            items[celex]["titles"].setdefault(_code(language), title)
+
+    def details(self, members: Iterable[str], columns: tuple[str, ...], pattern: str) -> set[Row]:
+        """Vraag `columns` op voor alle nummers. Geeft rijen die met het nummer beginnen."""
+        numbers = sorted(members)
+        variables = " ".join(f"?{column}" for column in columns)
+        queries = [
+            f"SELECT DISTINCT ?celex {variables} WHERE {{ VALUES ?celex {{ "
+            + " ".join(f'"{celex}"^^xsd:string' for celex in numbers[i : i + BATCH])
+            + f" }} ?w cdm:resource_legal_id_celex ?celex . {pattern} }}"
+            for i in range(0, len(numbers), BATCH)
+        ]
+        return self.select(queries * self.runs, 1 + len(columns))
+
+    def select(self, queries: list[str], width: int) -> set[Row]:
+        with ThreadPoolExecutor(WORKERS) as pool:
+            return set().union(*pool.map(lambda query: self._select(query, width), queries))
+
+    def _select(self, query: str, width: int) -> set[Row]:
+        body = self.get(URL, {"format": "text/csv", "query": PREFIXES + query})
+        try:
+            header, *rows = csv.reader(io.StringIO(body.decode("utf-8")))
+        except (ValueError, csv.Error) as exc:
+            raise SourceError("geen CSV-antwoord") from exc
+        if len(header) != width or any(len(row) != width for row in rows):
+            raise SourceError("onverwachte kolommen")
+        return {tuple(row) for row in rows}
+
+
+def _code(value: str) -> str:
+    """`…/authority/resource-type/REG` wordt `REG`; andere waarden blijven gelijk."""
+    return value.rpartition("/")[2] if value.startswith(AUTHORITY) else value

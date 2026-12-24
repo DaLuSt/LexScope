@@ -1,5 +1,6 @@
 """Ophalen van brongegevens: alleen https, bekende hosts en een begrensde omvang."""
 
+import http.client
 import time
 import urllib.error
 import urllib.parse
@@ -59,14 +60,18 @@ def fetch(
         try:
             with open_url(request, timeout=timeout) as response:
                 body = response.read(max_bytes + 1)
+                expected = response.headers.get("Content-Length")
         except urllib.error.HTTPError as exc:
             error = f"HTTP {exc.code}"
             if exc.code not in RETRY_STATUS:
                 break
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             error = f"{type(exc).__name__}: {exc}"
         else:
             if len(body) > max_bytes:
                 raise SourceError(f"antwoord groter dan {max_bytes} bytes")
-            return body
+            # `read` met een maximum meldt een te vroeg verbroken verbinding niet zelf.
+            if expected is None or len(body) == int(expected):
+                return body
+            error = f"antwoord afgebroken: {len(body)} van {expected} bytes"
     raise SourceError(error)
