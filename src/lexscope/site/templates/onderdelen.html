@@ -1,0 +1,38 @@
+{% macro title(record, root) %}
+<a href="{{ root }}dossier/{{ record.id }}.html"{% if record.language != "nl" %} lang="{{ record.language }}"{% endif %}>{{ record|lijsttitel }}</a>
+{%- endmacro %}
+
+{% macro tag(origin) %}<span class="tag {{ origin }}" title="{{ origins[origin] }}">{{ origin|upper }}</span>{% endmacro %}
+
+{# Zegt in woorden hoe zeker een datum in de toekomst is. #}
+{% macro certainty(day, status) %}
+{% if status == "verwacht" %} <span class="expected">verwachte datum</span>{% elif day and day > today %} <span class="fixed">vastgestelde datum</span>{% endif %}
+{% endmacro %}
+
+{% macro entry(item) %}
+<li>
+  <p class="when"><time datetime="{{ item.day }}">{{ item.day|datum }}</time> {{ tag(item.record.origin) }}{{ certainty(item.day, item.date_status) }}</p>
+  <h3>{{ title(item.record, "") }}</h3>
+  <p class="what">{{ item.labels|join(" · ") }}</p>
+</li>
+{% endmacro %}
+
+{% macro search_field() %}
+<label for="q">Zoek op titel of nummer</label>
+<input id="q" name="q" type="search" autocomplete="off" aria-describedby="q-uitleg">
+{% endmacro %}
+
+{% macro search_hint() %}<p id="q-uitleg" class="note">Bijvoorbeeld een Kamerstuk-, Staatsblad-, document-, CELEX- of COM-nummer.</p>{% endmacro %}
+
+{% macro choose(name, label, options, all) %}
+<div>
+  <label for="{{ name }}">{{ label }}</label>
+  <select id="{{ name }}" name="{{ name }}">
+    <option value="">{{ all }}</option>
+    {% for option in options %}
+    {% set value, text = (option, option|hoofdletter) if option is string else option %}
+    <option value="{{ value }}">{{ text }}</option>
+    {% endfor %}
+  </select>
+</div>
+{% endmacro %}

@@ -1,0 +1,9 @@
+{% extends "basis.html" %}
+{% from "onderdelen.html" import title %}
+{% block title %}Dossier verplaatst{% endblock %}
+{% block head %}<meta http-equiv="refresh" content="0; url={{ target.id }}.html">
+<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<h1>Dossier verplaatst</h1>
+<p class="lead">Dit dossier is opgegaan in {{ title(target, root) }}.</p>
+{% endblock %}

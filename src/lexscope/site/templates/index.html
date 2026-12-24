@@ -1,16 +1,6 @@
 {% extends "basis.html" %}
+{% from "onderdelen.html" import entry, search_field, search_hint with context %}
 {% block title %}Dashboard{% endblock %}
-
-{% macro entry(item) %}
-<li>
-  <p class="when"><time datetime="{{ item.day }}">{{ item.day|datum }}</time> <span class="tag {{ item.record.origin }}" title="{{ origins[item.record.origin] }}">{{ item.record.origin|upper }}</span></p>
-  <div>
-    <h3><a href="{{ item.record.url }}"{% if item.record.language != "nl" %} lang="{{ item.record.language }}" hreflang="{{ item.record.language }}"{% endif %}>{{ item.record|korte_titel }}</a></h3>
-    <p class="what">{{ item.labels|join(" · ") }}{% if item.date_status == "verwacht" %} <span class="expected">verwachte datum</span>{% endif %}</p>
-  </div>
-</li>
-{% endmacro %}
-
 {% block content %}
 <h1>Dashboard</h1>
 <p class="lead">{{ total }} dossiers, van voorstel tot inwerkingtreding. Bijgewerkt op <time datetime="{{ updated_iso }}">{{ updated }}</time>.</p>
@@ -18,12 +8,18 @@
 <p class="notice"><strong>{{ source.name }}: {{ source.status }}.</strong> De gegevens van deze bron zijn{% if source.last_success %} van {{ source.last_success|datum }}{% else %} niet bijgewerkt{% endif %}.</p>
 {% endfor %}
 
+<form class="search" action="dossiers.html" role="search">
+  <div class="field">{{ search_field() }}</div>
+  <button type="submit">Zoek</button>
+  {{ search_hint() }}
+</form>
+
 <section aria-labelledby="cijfers">
   <h2 id="cijfers" class="visually-hidden">Kerncijfers</h2>
   <dl class="figures">
     {% for figure in figures %}
     <div>
-      <dt>{{ figure.label }}</dt>
+      <dt><a href="dossiers.html?lijst={{ figure.key }}">{{ figure.label }}</a></dt>
       <dd><span class="value">{{ figure.value }}</span> <span class="note">{{ figure.note }}</span></dd>
     </div>
     {% endfor %}
@@ -37,6 +33,7 @@
     <ol class="entries">
       {% for item in recent %}{{ entry(item) }}{% endfor %}
     </ol>
+    <p class="more"><a href="nieuw.html">Alles wat nieuw is</a></p>
     {% else %}
     <p>In de afgelopen 30 dagen zijn geen gebeurtenissen gevonden.</p>
     {% endif %}
@@ -48,6 +45,7 @@
     <ol class="entries">
       {% for item in upcoming %}{{ entry(item) }}{% endfor %}
     </ol>
+    <p class="more"><a href="dossiers.html?lijst=binnenkort">Alles wat binnen 90 dagen ingaat</a></p>
     {% else %}
     <p>Er is geen wetgeving met een bekende toekomstige ingangsdatum.</p>
     {% endif %}
@@ -61,7 +59,7 @@
       <thead class="visually-hidden"><tr><th scope="col">Fase</th><th scope="col">Dossiers</th></tr></thead>
       <tbody>
         {% for phase, count in rows %}
-        <tr><th scope="row">{{ phase[0]|upper ~ phase[1:] }}</th><td>{{ count }}</td></tr>
+        <tr><th scope="row"><a href="dossiers.html?fase={{ phase|urlencode }}">{{ phase|hoofdletter }}</a></th><td>{{ count }}</td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -72,7 +70,7 @@
     <h2 id="vergelijking">Nederland versus Europa</h2>
     <p class="note">Gepubliceerd in de afgelopen twaalf maanden, per type.</p>
     <div class="bars" aria-hidden="true">
-      {% for row in kinds %}
+      {% for row in comparison %}
       <span class="name">{{ row.label }}</span>
       <span class="bar"><svg class="{{ row.origin }}" height="16" width="{{ row.share * 0.85 }}%"><rect width="100%" height="16" rx="4"/>{% if row.published %}<rect width="4" height="16"/>{% endif %}</svg> {{ row.published }}</span>
       {% endfor %}
@@ -82,7 +80,7 @@
       <caption class="visually-hidden">Dossiers per type regelgeving</caption>
       <thead><tr><th scope="col">Type</th><th scope="col">Actief</th><th scope="col">Nieuw, 30 dagen</th><th scope="col">Gepubli&shy;ceerd, 12 maanden</th></tr></thead>
       <tbody>
-        {% for row in kinds %}
+        {% for row in comparison %}
         <tr><th scope="row">{{ row.label }} <span class="tag {{ row.origin }}">{{ row.origin|upper }}</span></th><td>{{ row.active }}</td><td>{{ row.new }}</td><td>{{ row.published }}</td></tr>
         {% endfor %}
       </tbody>

@@ -1,0 +1,61 @@
+"""Compacte gegevens waarmee de browser kan zoeken, filteren en de tijdlijn kan tonen."""
+
+from lexscope.model import DateStatus
+from lexscope.site import figures
+
+SEARCHABLE = ("kamerstuk", "staatsblad", "celex", "com", "procedure", "bwb", "zaak")
+
+
+def index(records: list[dict], today: str, short_title, list_title) -> list[dict]:
+    """Eén rij per dossier, met de meest recente bovenaan."""
+    rows = []
+    for record in records:
+        numbers = [n for kind in SEARCHABLE for n in record["identifiers"].get(kind, [])]
+        numbers += [document["id"] for document in record["documents"]]
+        row = {
+            "id": record["id"],
+            "herkomst": record["origin"],
+            "type": record["kind"],
+            "fase": record["status"]["phase"],
+            "jaar": figures.started(record)[:4],
+            "inwerking": figures.effect(record, today),
+            "lijst": figures.selections(record, today),
+            "laatst": _last(record, today),
+            "titel": list_title(record),
+            "nummers": sorted(set(numbers)),
+        }
+        # Andere titels zijn wel te vinden, maar staan niet in de lijst. Bij de EU is dat alleen
+        # de titel van het voorstel, die bijna gelijk is.
+        others = [short_title(record), record["title"]]
+        others += record["alternative_titles"] if record["origin"] == "nl" else []
+        if others := [title for title in dict.fromkeys(others) if title != row["titel"]]:
+            row["ook"] = others
+        if record["language"] != "nl":
+            row["taal"] = record["language"]
+        rows.append(row)
+    return sorted(rows, key=lambda row: (row["laatst"], row["id"]), reverse=True)
+
+
+def timeline(records: list[dict]) -> dict:
+    """Gebeurtenissen als [datum, dossier, naam, verwacht], met dossiers en namen als verwijzing.
+
+    Alleen mijlpalen, en alles met een verwachte datum, zoals een gepland debat.
+    """
+    ids, labels = {}, {}
+    rows = set()
+    for record in records:
+        for event in record["events"]:
+            expected = event["date_status"] == DateStatus.EXPECTED
+            if event["date"] and (expected or event["kind"] in figures.MILESTONES):
+                dossier = ids.setdefault(record["id"], len(ids))
+                label = labels.setdefault(event["label"].partition(" (stb-")[0], len(labels))
+                rows.add((event["date"], dossier, label, int(expected)))
+    return {"dossiers": list(ids), "namen": list(labels), "gebeurtenissen": sorted(rows)}
+
+
+def _last(record: dict, today: str) -> str:
+    """De meest recente datum tot en met vandaag, of leeg."""
+    return max(
+        (e["date"] for e in record["events"] if e["date"] and not figures.is_ahead(e, today)),
+        default="",
+    )

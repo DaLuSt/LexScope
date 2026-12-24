@@ -206,3 +206,8 @@ def test_voorstel_zonder_documenten_houdt_een_officiele_link(bill):
     bill["Document"] = []
     dossier = normalize([bill])["nl-36932"]
     assert dossier.url == "https://zoek.officielebekendmakingen.nl/dossier/36932"
+
+
+def test_gepubliceerde_wet_linkt_naar_het_staatsblad(bill):
+    dossier = normalize([{**bill, "Afgedaan": True}], [law()], bwb(None))["nl-36932"]
+    assert dossier.url == "https://zoek.officielebekendmakingen.nl/stb-2026-1.html"

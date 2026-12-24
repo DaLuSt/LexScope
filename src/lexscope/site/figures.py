@@ -26,8 +26,34 @@ KINDS = {
 }
 
 
+FIGURES = {
+    "actief": ("Actief", "nog niet in Staatsblad of Publicatieblad"),
+    "nieuw": ("Nieuw", f"eerste datum in de afgelopen {RECENT_DAYS} dagen"),
+    "parlement": ("In het parlement", "bij de Tweede Kamer of bij Parlement en Raad"),
+    "vastgesteld": ("Recent vastgesteld", f"gepubliceerd in de afgelopen {RECENT_DAYS} dagen"),
+    "binnenkort": ("Binnenkort van kracht", f"geheel of deels, binnen {SOON_DAYS} dagen"),
+    "termijn": ("Met omzettingstermijn", "EU-richtlijnen met een deadline die nog komt"),
+}
+EFFECTS = {
+    "ja": "In werking",
+    "deels": "Gedeeltelijk in werking",
+    "toekomst": "Nog niet, datum bekend",
+    "onbekend": "Nog niet, geen datum bekend",
+    "verlopen": "Niet meer geldig",
+}
+# Mijlpalen voor de tijdlijn. Alle andere stappen staan op de dossierpagina.
+MILESTONES = {
+    *("ingediend", "tk-aangenomen", "tk-verworpen", "ek-besluit", "gepubliceerd", "in-werking"),
+    *("toepassing", "omzettingstermijn", "einde-geldigheid", "voorstel"),
+    *("ADP_PROPLEG_byCOM", "ADP_byCOM", "ADP_R1_POS_byEP", "ADP_APPRGEN_byCONSIL"),
+    *("ENDORSE_AGRPROV_COREPER_byCONSIL", "APR_R2_POS_CONSIL_byEP", "APR_R1_byCONSIL"),
+    *("ADP_FRM_byCONSIL", "SIGN_byEP_CONSIL"),
+}
+
+
 @dataclass(frozen=True)
 class Figure:
+    key: str
     label: str
     value: int
     note: str
@@ -64,46 +90,47 @@ def published(record: dict) -> str:
     )
 
 
-def key_figures(records: list[dict], today: str) -> list[Figure]:
+def selections(record: dict, today: str) -> list[str]:
+    """In welke kerncijfers dit dossier meetelt. Cijfer en lijst komen zo altijd overeen."""
     since, until = _shift(today, -RECENT_DAYS), _shift(today, SOON_DAYS)
-    phases = Counter(record["status"]["phase"] for record in records)
-    return [
-        Figure(
-            "Actief",
-            sum(phases[phase] for phase in ACTIVE),
-            "nog niet in Staatsblad of Publicatieblad",
-        ),
-        Figure(
-            "Nieuw",
-            sum(since <= started(record) <= today for record in records),
-            f"begonnen in de afgelopen {RECENT_DAYS} dagen",
-        ),
-        Figure(
-            "In het parlement",
-            sum(phases[phase] for phase in IN_PARLIAMENT),
-            "bij de Tweede Kamer of bij Parlement en Raad",
-        ),
-        Figure(
-            "Recent vastgesteld",
-            sum(since <= published(record) <= today for record in records),
-            f"gepubliceerd in de afgelopen {RECENT_DAYS} dagen",
-        ),
-        Figure(
-            "Binnenkort van kracht",
-            sum(item.day <= until for item in upcoming(records, today)),
-            f"geheel of deels, binnen {SOON_DAYS} dagen",
-        ),
-        Figure(
-            "Met omzettingstermijn",
-            sum(max(r["transposition_deadlines"], default="") >= today for r in records),
-            "EU-richtlijnen met een deadline die nog komt",
-        ),
+    phase = record["status"]["phase"]
+    tests = {
+        "actief": phase in ACTIVE,
+        "nieuw": since <= started(record) <= today,
+        "parlement": phase in IN_PARLIAMENT,
+        "vastgesteld": since <= published(record) <= today,
+        "binnenkort": today < next_start(record, today) <= until,
+        "termijn": max(record["transposition_deadlines"], default="") >= today,
+    }
+    return [name for name, applies in tests.items() if applies]
+
+
+def key_figures(records: list[dict], today: str) -> list[Figure]:
+    count = Counter(name for record in records for name in selections(record, today))
+    return [Figure(key, label, count[key], note) for key, (label, note) in FIGURES.items()]
+
+
+def next_start(record: dict, today: str) -> str:
+    """De eerstvolgende ingangsdatum na vandaag, of leeg."""
+    ahead = [
+        event["date"]
+        for event in record["events"]
+        if event["kind"] == "in-werking" and event["date"] and event["date"] > today
     ]
+    return min(ahead, default="")
 
 
-def recent(records: list[dict], today: str) -> list[Item]:
+def effect(record: dict, today: str) -> str:
+    """Inwerkingtredingsstatus, voor het filter."""
+    phase = record["status"]["phase"]
+    if phase in {Phase.IN_FORCE, Phase.PARTLY_IN_FORCE, Phase.EXPIRED}:
+        return {Phase.IN_FORCE: "ja", Phase.PARTLY_IN_FORCE: "deels"}.get(phase, "verlopen")
+    return "toekomst" if next_start(record, today) else "onbekend"
+
+
+def recent(records: list[dict], today: str, days: int = RECENT_DAYS) -> list[Item]:
     """Gebeurtenissen tot en met vandaag, nieuwste eerst, per dossier en dag samengevoegd."""
-    since = _shift(today, -RECENT_DAYS)
+    since = _shift(today, -days)
     items = [
         Item(record, day, labels)
         for record in records
@@ -111,6 +138,13 @@ def recent(records: list[dict], today: str) -> list[Item]:
         if since <= day <= today
     ]
     return sorted(items, key=lambda item: (_days(item.day), item.record["id"]), reverse=True)
+
+
+def new(records: list[dict], today: str) -> list[Item]:
+    """Dossiers met hun eerste datum in de afgelopen dagen, nieuwste eerst."""
+    found = [record for record in records if "nieuw" in selections(record, today)]
+    items = [Item(r, started(r), _by_day(r["events"]).get(started(r), [])) for r in found]
+    return sorted(items, key=lambda item: (item.day, item.record["id"]), reverse=True)
 
 
 def upcoming(records: list[dict], today: str) -> list[Item]:
@@ -156,6 +190,39 @@ def kinds(records: list[dict], today: str) -> list[KindRow]:
         )
     largest = max(row[-1] for row in rows) or 1
     return [KindRow(*row, share=round(100 * row[-1] / largest, 1)) for row in rows]
+
+
+def steps(record: dict, today: str) -> list[tuple[str, Item | None]]:
+    """De eerste, meest recente en eerstvolgende datum, als korte beschrijving."""
+    past = [(day, labels) for day, labels in _by_day(record["events"]).items() if day <= today]
+    ahead = [event for event in record["events"] if is_ahead(event, today)]
+    found = []
+    if past:
+        last = max(past)
+        if min(past) != last:
+            found.append(("Eerste datum", Item(record, *min(past))))
+        found.append(("Meest recent", Item(record, *last)))
+    if ahead:
+        event = min(ahead, key=lambda event: event["date"])
+        same = [
+            e
+            for e in ahead
+            if (e["date"], e["date_status"]) == (event["date"], event["date_status"])
+        ]
+        labels = list(dict.fromkeys(e["label"] for e in same))
+        found.append(("Hierna", Item(record, event["date"], labels, event["date_status"])))
+    elif record["status"]["phase"] in {*ACTIVE, Phase.PUBLISHED, Phase.PARTLY_IN_FORCE}:
+        found.append(("Hierna", None))
+    return found
+
+
+def is_ahead(event: dict, today: str) -> bool:
+    """Nog te komen. Een verwachte datum van vandaag is nog niet bevestigd en telt dus mee."""
+    if not event["date"]:
+        return False
+    return event["date"] > today or (
+        event["date"] == today and event["date_status"] == DateStatus.EXPECTED
+    )
 
 
 def _by_day(events: list[dict]) -> dict[str, list[str]]:

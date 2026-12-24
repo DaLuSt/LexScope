@@ -1,0 +1,24 @@
+{% extends "basis.html" %}
+{% from "onderdelen.html" import choose, search_field, search_hint %}
+{% block title %}Dossiers{% endblock %}
+{% block head %}<script type="module" src="static/dossiers.js"></script>{% endblock %}
+{% block content %}
+<h1>Dossiers</h1>
+<noscript><p class="notice">Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers op één pagina</a> bekijken.</p></noscript>
+<form id="filters" class="filters many" role="search" autocomplete="off" hidden>
+  <div class="wide">{{ search_field() }}{{ search_hint() }}</div>
+  {{ choose("herkomst", "Herkomst", origins.items(), "Alle") }}
+  {{ choose("type", "Type", types.items(), "Alle typen") }}
+  {{ choose("fase", "Huidige fase", phases, "Alle fasen") }}
+  {{ choose("jaar", "Jaar van eerste datum", years, "Alle jaren") }}
+  {{ choose("inwerking", "In werking", effects.items(), "Alle") }}
+  {{ choose("lijst", "Kerncijfer", lists, "Geen selectie") }}
+  <button type="reset">Wis filters</button>
+</form>
+<section id="resultaten" class="narrow" aria-labelledby="gevonden">
+  <h2 id="gevonden" class="visually-hidden">Gevonden dossiers</h2>
+  <p id="aantal" class="count" role="status"></p>
+  <ol class="entries"></ol>
+  <button type="button" hidden>Toon meer</button>
+</section>
+{% endblock %}

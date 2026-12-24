@@ -1,10 +1,14 @@
+import json
 import re
+from html import unescape
+from urllib.parse import unquote, urlsplit
 
 import pytest
 
-from lexscope.site import figures
+from lexscope.site import figures, search
 from lexscope.site.build import build, dutch_date, short_title
 from lexscope.store import files
+from lexscope.validate import schema
 from tests.test_update import run
 
 
@@ -108,6 +112,91 @@ def test_korte_titel_eu_blijft_volledig():
     assert short_title(item) == "Verordening van de Raad"
 
 
+def test_beschrijving_noemt_eerste_recente_en_volgende_datum():
+    events = [
+        ("a", "2026-01-01", FIXED),
+        ("b", "2026-06-01", FIXED),
+        ("c", "2026-06-01", FIXED),
+        ("d", "2027-03-01", FIXED),
+        ("e", TODAY, EXPECTED),
+        ("f", None, "onbekend"),
+    ]
+    found = figures.steps(record(events=events), TODAY)
+    assert [(label, item.day, item.labels, item.date_status) for label, item in found] == [
+        ("Eerste datum", "2026-01-01", ["a"], FIXED),
+        ("Meest recent", "2026-06-01", ["b", "c"], FIXED),
+        ("Hierna", TODAY, ["e"], EXPECTED),
+    ]
+
+
+def test_beschrijving_zegt_alleen_bij_lopende_dossiers_dat_de_volgende_datum_onbekend_is():
+    events = [("ingediend", "2026-01-01", FIXED)]
+    pending = figures.steps(record(phase="ingediend", events=events), TODAY)
+    assert pending[-1] == ("Hierna", None)
+    assert [label for label, _ in figures.steps(record(events=events), TODAY)] == ["Meest recent"]
+
+
+def test_tijdlijn_bevat_mijlpalen_en_alles_met_een_verwachte_datum():
+    events = [
+        ("ingediend", "2026-01-01", FIXED),
+        ("ingediend", "2026-01-01", FIXED),
+        ("tk-vergadering", "2026-02-01", FIXED),
+        ("tk-vergadering", "2027-01-15", EXPECTED),
+        ("in-werking", None, "onbekend"),
+    ]
+    assert search.timeline([record(events=events)]) == {
+        "dossiers": ["nl-1"],
+        "namen": ["ingediend", "tk-vergadering"],
+        "gebeurtenissen": [("2026-01-01", 0, 0, 0), ("2027-01-15", 0, 1, 1)],
+    }
+
+
+def test_lange_titel_is_ingekort_in_lijsten_maar_vindbaar(tmp_path, dataset):
+    title = "Wijziging van " + "een heel lange naam en " * 20 + "slotwoord"
+    dataset.records["nl-36777"].update(title=title, alternative_titles=["Trefwoord"])
+    build(dataset, tmp_path / "site")
+    rows = json.loads((tmp_path / "site/zoekindex.json").read_text())
+    (row,) = [row for row in rows if row["id"] == "nl-36777"]
+    assert len(row["titel"]) <= 180
+    assert row["titel"].endswith(" …")
+    assert row["ook"] == [title, "Trefwoord"]
+    assert title in (tmp_path / "site/dossier/nl-36777.html").read_text()
+
+
+def test_genoemd_kamerstuk_verwijst_naar_het_dossier(tmp_path, dataset):
+    """Ook als dat een toevoeging heeft, zoals een rijkswet."""
+    dataset.records["nl-36777"]["identifiers"]["kamerstuk"] = ["36777 (R2211)"]
+    source = {"source": "eu-cellar", "url": "https://eur-lex.europa.eu/x"}
+    dataset.records["nl-stb-2026-1"]["relations"] = [
+        {"kind": "nederlandse-omzetting", "target": "72025L0001", "note": "", **source},
+        {"kind": "genoemd-kamerstuk", "target": "36777", "note": "Geen bewijs.", **source},
+    ]
+    html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
+    assert re.search(r'Noemt Kamerstuk 36777: \s*<a href="../dossier/nl-36777.html"', html)
+    assert "Geen bewijs." in html
+
+
+def test_richtlijn_toont_omzetting_in_nederland(tmp_path, dataset):
+    item = next(r for r in dataset.records.values() if r["origin"] == "eu")
+    item["kind"] = "richtlijn"
+    html = page(dataset, tmp_path / "site", f"dossier/{item['id']}.html")
+    assert "De bron vermeldt geen uiterste datum." in html
+    assert "geen Nederlandse regelgeving die bij deze richtlijn is gemeld" in html
+    item["transposition_deadlines"] = ["2027-06-01"]
+    item["relations"] = [
+        {
+            "kind": "nederlandse-omzetting",
+            "target": "72025L0001",
+            "source": "eu-cellar",
+            "url": item["url"],
+            "note": "Staatsblad, 449, 2025-12-23",
+        }
+    ]
+    html = page(dataset, tmp_path / "site", f"dossier/{item['id']}.html")
+    assert ">1 juni 2027</time>" in html
+    assert "Staatsblad, 449, 23 december 2025" in html
+
+
 def test_datum():
     assert dutch_date("2027-01-01") == "1 januari 2027"
 
@@ -131,16 +220,52 @@ def test_storing_staat_op_het_dashboard(tmp_path, raw):
     assert "24 december 2026" in html
 
 
+def check_links(out):
+    """Elke interne link moet in deze build bestaan, ook op dossierpagina's en met een `?`."""
+    pages = {path.resolve(): path.read_text() for path in out.rglob("*.html")}
+    for path, html in pages.items():
+        for link in re.findall(r'(?:href|src)="([^"]*)"', html):
+            if link.startswith("https://"):
+                continue
+            url = urlsplit(unescape(link))
+            target = (path.parent / unquote(url.path)).resolve() if url.path else path
+            assert target.is_file(), f"{path.name}: {link}"
+            assert target.is_relative_to(out.resolve()), f"{path.name}: {link}"
+            if url.fragment:
+                assert f'id="{url.fragment}"' in pages[target], f"{path.name}: {link}"
+
+
 def test_interne_links_bestaan(tmp_path, dataset):
-    out = tmp_path / "site"
-    build(dataset, out)
-    for path in out.glob("*.html"):
-        html = path.read_text()
-        for link in re.findall(r'(?:href|src)="([^"]+)"', html):
-            if link.startswith("#"):
-                assert f'id="{link[1:]}"' in html
-            elif not link.startswith("https://"):
-                assert (out / link).is_file(), f"{path.name}: {link}"
+    dataset.meta["replaced"] = {"nl-stb-2026-99": "nl-36932"}
+    build(dataset, tmp_path / "site")
+    check_links(tmp_path / "site")
+    assert "nl-36932.html" in (tmp_path / "site/dossier/nl-stb-2026-99.html").read_text()
+
+
+def test_verwijzing_overschrijft_nooit_een_dossier(tmp_path, dataset):
+    dataset.meta["replaced"] = {"nl-36777": "nl-36932"}
+    html = page(dataset, tmp_path / "site", "dossier/nl-36777.html")
+    assert "Dossier verplaatst" not in html
+    assert "36777" in html
+
+
+def test_document_en_gebeurtenis_zonder_datum(tmp_path, dataset):
+    """Het schema staat een onbekende datum toe, ook naast een bekende."""
+    item = dataset.records["nl-36777"]
+    item["documents"].append({**item["documents"][0], "id": "zonder-datum", "date": None})
+    undated = dataset.records["nl-stb-2026-1"]
+    for part in (*undated["events"], *undated["documents"]):
+        part["date"] = None
+    for event in undated["events"]:
+        event["date_status"] = "onbekend"
+    assert not schema.errors(item) + schema.errors(undated)
+
+    html = page(dataset, tmp_path / "site", "dossier/nl-36777.html")
+    listed = re.findall(r'<span class="note">(.*?)</span>', html[html.index('id="documenten"') :])
+    assert "zonder-datum" in listed[-1]
+    assert "datum onbekend" in listed[-1]
+    assert "Datum onbekend" in (tmp_path / "site/dossier/nl-stb-2026-1.html").read_text()
+    assert "<option></option>" not in (tmp_path / "site/dossiers.html").read_text()
 
 
 def test_oude_paginas_verdwijnen(tmp_path, dataset):
@@ -148,3 +273,11 @@ def test_oude_paginas_verdwijnen(tmp_path, dataset):
     (tmp_path / "site" / "oud.html").write_text("oud")
     build(dataset, tmp_path / "site")
     assert not (tmp_path / "site" / "oud.html").exists()
+
+
+def test_elke_gebeurtenis_linkt_naar_haar_bron(tmp_path, dataset):
+    build(dataset, tmp_path / "site")
+    for key, item in dataset.records.items():
+        timeline = page(dataset, tmp_path / "site", f"dossier/{key}.html").split("<section")[1]
+        linked = [unescape(link) for link in re.findall(r'<a href="(https:[^"]+)"', timeline)]
+        assert linked == [event["url"] for event in item["events"]]

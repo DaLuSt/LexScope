@@ -1,0 +1,35 @@
+{% extends "basis.html" %}
+{% from "onderdelen.html" import choose %}
+{% block title %}Tijdlijn{% endblock %}
+{% block head %}<script type="module" src="static/tijdlijn.js"></script>{% endblock %}
+{% macro list(id, title) %}
+<section id="{{ id }}" class="narrow" aria-labelledby="{{ id }}-kop" hidden>
+  <h2 id="{{ id }}-kop">{{ title }}</h2>
+  <ol class="entries"></ol>
+  <button type="button" hidden>Toon meer</button>
+</section>
+{% endmacro %}
+{% block content %}
+<h1>Tijdlijn</h1>
+<p class="lead">Belangrijke datums en geplande vergaderingen. Alle andere datums staan bij het dossier zelf.</p>
+<noscript><p class="notice">De tijdlijn werkt alleen met JavaScript. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.</p></noscript>
+<form id="filters" class="filters" autocomplete="off" hidden>
+  {{ choose("herkomst", "Herkomst", origins.items(), "Alle") }}
+  {{ choose("type", "Type", types.items(), "Alle typen") }}
+  {{ choose("fase", "Huidige fase", phases, "Alle fasen") }}
+  {{ choose("jaar", "Jaar", (), "Alle jaren") }}
+  <button type="reset">Wis filters</button>
+</form>
+<section id="grafiek" aria-labelledby="periode" data-vandaag="{{ today }}" hidden>
+  <div class="period">
+    <h2 id="periode"></h2>
+    <button id="uit" type="button">Zoom uit</button>
+  </div>
+  <p id="uitleg" class="note">Kies een staaf om in te zoomen.</p>
+  <p class="legend"><span class="key nl"></span> Nederland <span class="key eu"></span> Europese Unie</p>
+  <div id="staven" class="columns-chart" role="group" aria-labelledby="periode"></div>
+</section>
+<p id="aantal" class="count" role="status"></p>
+{{ list("toekomst", "Nog te komen") }}
+{{ list("verleden", "Geweest") }}
+{% endblock %}

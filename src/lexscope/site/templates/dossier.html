@@ -1,0 +1,113 @@
+{% extends "basis.html" %}
+{% from "onderdelen.html" import title, tag, certainty with context %}
+{% set name = record|korte_titel %}
+{% set phase = record.status.phase %}
+{% block title %}{{ name|truncate(80) }}{% endblock %}
+{% macro source(item) %}<a href="{{ item.url }}">{{ source_names[item.source] }}</a>{% endmacro %}
+{% macro day(value) %}<time datetime="{{ value }}">{{ value|datum }}</time>{% endmacro %}
+{% block content %}
+<article>
+<p class="when">{{ tag(record.origin) }} {{ kinds[record.kind] }}</p>
+<h1 class="long"{% if record.language != "nl" %} lang="{{ record.language }}"{% endif %}>{{ name }}</h1>
+{% if name != record.title %}<p class="lead">{{ record.title }}</p>{% endif %}
+{% if record.language != "nl" %}<p class="note">De bron heeft geen Nederlandse titel.</p>{% endif %}
+
+<div class="status">
+  <p><strong>{{ phase|hoofdletter }}</strong>{% if record.status.date %} {{ "na" if phase == "niet meer geldig" else "op" if phase in moments else "sinds" }} {{ day(record.status.date) }}{% endif %}</p>
+  {% if record.status.uncertainty %}<p>{{ record.status.uncertainty }}</p>{% endif %}
+  <dl class="steps">
+    {% for label, item in steps %}
+    <div>
+      <dt>{{ label }}</dt>
+      <dd>{% if item %}{{ day(item.day) }}: {{ item.labels|join(" · ") }}{{ certainty(item.day, item.date_status) }}{% else %}Geen datum bekend{% endif %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+  <p class="more"><a href="{{ record.url }}">Bekijk bij de officiële bron</a></p>
+  <p class="note">Status afgeleid uit gegevens van {{ source_names[record.status.source] }}</p>
+</div>
+{% if record.quality != "in orde" %}
+<div class="notice"><p><strong>De bron spreekt zichzelf tegen.</strong></p>{% for note in record.quality_notes %}<p>{{ note|datums }}</p>{% endfor %}</div>
+{% elif record.quality_notes %}
+<div class="notice">{% for note in record.quality_notes %}<p>{{ note|datums }}</p>{% endfor %}</div>
+{% endif %}
+{% if record.missing_checks %}
+<p class="notice">Dit dossier ontbrak bij de laatste controle in de bron. Je ziet de laatst bekende gegevens.</p>
+{% endif %}
+<p class="jump small"><a href="#tijdlijn">Tijdlijn</a> <a href="#gegevens">Gegevens</a> <a href="#documenten">Documenten</a></p>
+
+<div class="columns">
+<section aria-labelledby="tijdlijn">
+  <h2 id="tijdlijn">Tijdlijn</h2>
+  <ol class="entries">
+    {% for event in record.events %}
+    <li{% if is_ahead(event, today) %} class="ahead"{% endif %}>
+      <p class="when">{% if event.date %}{{ day(event.date) }}{% else %}Datum onbekend{% endif %}{{ certainty(event.date, event.date_status) }}</p>
+      <h3>{{ event.label }}</h3>
+      <p class="what">{% if event.note %}{{ event.note }} · {% endif %}{{ source(event) }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<div>
+<section aria-labelledby="gegevens">
+  <h2 id="gegevens">Gegevens</h2>
+  <dl class="facts">
+    <dt>Herkomst</dt><dd>{{ origins[record.origin] }}</dd>
+    <dt>Type</dt><dd>{{ kinds[record.kind] }}</dd>
+    {% for label, values in (("Verantwoordelijk", record.responsible), ("Betrokken", record.institutions|reject("in", record.responsible)|list), ("Onderwerpen", record.subjects)) if values %}
+    <dt>{{ label }}</dt>{% for value in values %}<dd>{{ value|hoofdletter }}</dd>{% endfor %}
+    {% endfor %}
+    {% for kind, values in record.identifiers.items() %}
+    <dt>{{ identifier_names[kind] }}</dt><dd>{{ values|join(", ") }}</dd>
+    {% endfor %}
+  </dl>
+</section>
+
+{% if record.kind == "richtlijn" %}
+{% set measures = record.relations|selectattr("kind", "equalto", "nederlandse-omzetting")|list %}
+<section aria-labelledby="omzetting">
+  <h2 id="omzetting">Omzetting in Nederland</h2>
+  {% if record.transposition_deadlines|length > 1 %}
+  <p>De bron noemt meer dan één uiterste datum:</p>
+  <ul>{% for value in record.transposition_deadlines %}<li>{{ day(value) }}</li>{% endfor %}</ul>
+  {% elif record.transposition_deadlines %}
+  <p>Uiterste datum: {{ day(record.transposition_deadlines[0]) }}.</p>
+  {% else %}
+  <p>De bron vermeldt geen uiterste datum.</p>
+  {% endif %}
+  {% if measures %}
+  <p>Nederland meldde deze regelgeving bij de EU, volgens {{ source(measures[0]) }}:</p>
+  <ul>{% for measure in measures %}<li>{{ (measure.note or measure.target)|datums }}</li>{% endfor %}</ul>
+  {% else %}
+  <p>De bron bevat geen Nederlandse regelgeving die bij deze richtlijn is gemeld.</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if related %}
+<section aria-labelledby="verwant">
+  <h2 id="verwant">Genoemde stukken</h2>
+  <ul>
+    {% for relation, target in related %}
+    <li>{{ relation_names[relation.kind] }} {{ relation.target }}{% if target and target.id != record.id %}: {{ title(target, root) }}{% endif %} (bron: {{ source(relation) }})</li>
+    {% endfor %}
+  </ul>
+  {% for note in related|map(attribute="0.note")|select|unique %}<p class="note">{{ note }}</p>{% endfor %}
+</section>
+{% endif %}
+
+<section aria-labelledby="documenten">
+  <h2 id="documenten">Documenten</h2>
+  <ul class="documents">
+    {% for document in documents %}
+    <li><a href="{{ document.url }}">{{ document_names[document.kind]|default(document.kind) }}</a> <span class="note">{{ document.date|datum if document.date else "datum onbekend" }}, {{ document.id }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+</div>
+</div>
+<p class="note updated">LexScope volgt dit dossier sinds {{ record.first_fetched|datum }}. Laatste wijziging gezien op {{ record.last_changed|datum }}. Laatst bijgewerkt: {{ updated }}. Bronnen: {% for name in record.sources %}{{ source_names[name] }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+</article>
+{% endblock %}
