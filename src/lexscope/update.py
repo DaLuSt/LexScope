@@ -9,7 +9,7 @@ import sys
 import traceback
 from collections import Counter
 from collections.abc import Collection, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -17,6 +17,8 @@ from zoneinfo import ZoneInfo
 from lexscope import config
 from lexscope.config import Config, Limits
 from lexscope.ingest import Outcome, ingest
+from lexscope.monitor import signals
+from lexscope.monitor.signals import Signal
 from lexscope.normalize import (
     BWB,
     CELLAR,
@@ -51,6 +53,7 @@ SOURCES = {
 class Report:
     published: bool
     lines: list[str]
+    signals: list[Signal] = field(default_factory=list)
 
 
 def update(
@@ -71,11 +74,11 @@ def update(
     raw, sources, lines = _accept_sources(old, outcomes, settings.limits, now, accept)
 
     if missing := [name for name in SOURCES if name not in raw]:
-        files.write_sources(root, sources)
-        return Report(False, [*lines, f"geblokkeerd: nog geen gegevens van {', '.join(missing)}"])
-
-    merged, notes, blocking = _attempt(old, raw, settings.limits, today, accept)
-    if blocking:
+        merged, notes = Merge({}), []
+        blocking = [f"nog geen gegevens van {', '.join(missing)}"]
+    else:
+        merged, notes, blocking = _attempt(old, raw, settings.limits, today, accept)
+    if blocking and not missing:
         suspects = [
             name
             for name, state in sources.items()
@@ -94,10 +97,18 @@ def update(
             lines.append(f"{name}: vorige gegevens blijven gelden: {reason}")
             raw[name] = old.raw[name]
             merged, notes, blocking = results[name]
-    lines += notes
+    gone = [
+        f"{key} ontbreekt al {record['missing_checks']} keer in de bron"
+        for key, record in merged.records.items()
+        if record["missing_checks"] >= settings.limits.missing_checks
+    ]
+    lines += notes + [f"let op: {line}" for line in gone]
+    found = _source_signals(sources)
+    found.append(Signal("dossiers", "publicatie", bool(blocking), "\n".join(blocking)))
     if blocking:
         files.write_sources(root, sources)
-        return Report(False, [*lines, *(f"geblokkeerd: {reason}" for reason in blocking)])
+        return Report(False, lines + [f"geblokkeerd: {reason}" for reason in blocking], found)
+    found.append(Signal("dossiers", "verdwenen", bool(gone), "\n".join(gone)))
 
     for state in sources.values():
         if state["status"] == "in orde":
@@ -114,7 +125,22 @@ def update(
     }
     files.write(root, Dataset(merged.records, raw, sources, meta), merged.changes, today)
     lines.append(f"opgeslagen: {len(merged.records)} dossiers, {len(merged.changes)} wijzigingen")
-    return Report(True, lines)
+    return Report(True, lines, found)
+
+
+def _source_signals(sources: dict[str, dict]) -> list[Signal]:
+    """Bij een storing is een eerdere afwijking niet te beoordelen, dus daarover geen signaal."""
+    found = []
+    for name, state in sources.items():
+        status = state["status"]
+        if status == "storing":
+            found.append(Signal(name, "storing", True, state["last_error"]["message"]))
+        elif status == "afwijking":
+            found.append(Signal(name, "storing", False))
+            found.append(Signal(name, "afwijking", True, state["last_error"]["message"]))
+        elif status == "in orde":
+            found += [Signal(name, "storing", False), Signal(name, "afwijking", False)]
+    return found
 
 
 def _day(moment: datetime) -> str:
@@ -158,11 +184,6 @@ def _process(
     if "dossiers" not in accept:
         blocking += anomalies.check_dossiers(old.records, merged.records, limits, since, today)
     notes = [f"let op: {p.dossier}: {p.message}" for p in problems if not p.blocking]
-    notes += [
-        f"let op: {key} ontbreekt al {record['missing_checks']} keer in de bron"
-        for key, record in merged.records.items()
-        if record["missing_checks"] >= limits.missing_checks
-    ]
     return merged, notes, blocking
 
 
@@ -233,12 +254,15 @@ def main() -> int:
         choices=[*SOURCES, "dossiers"],
         help="accepteer eenmalig een grote afwijking die je hebt nagekeken",
     )
+    parser.add_argument("--signals", type=Path, help="bestand voor de signalen")
     options = parser.parse_args()
     report = update(
         options.data, config.load(options.config), datetime.now(UTC), accept=options.accept
     )
     for line in report.lines:
         print(" ".join(line.split()))
+    if options.signals:
+        signals.write(options.signals, report.signals)
     return 0 if report.published else 3
 
 

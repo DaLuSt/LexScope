@@ -1,0 +1,70 @@
+# Controles die te zwaar zijn voor elke dag. Schrijft niets naar branch `data`.
+name: Wekelijks
+
+on:
+  schedule:
+    - cron: "41 6 * * 0" # UTC, na de dagelijkse run
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: wekelijks
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # Met pipefail
+
+jobs:
+  bronnen:
+    if: github.repository == 'DaLuSt/LexScope' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[dev]"
+      - name: Contracttests tegen de echte bronnen
+        run: bash .github/afgeschermd.sh pytest -m live tests/live
+
+  dataset:
+    if: github.repository == 'DaLuSt/LexScope' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      poging: ${{ github.run_attempt }} # Zie dagelijks.yml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+      - name: Dataset ophalen
+        run: bash .github/data-ophalen.sh
+      # Code 3 betekent dat er iets gevonden is. Dat staat in de signalen.
+      - name: Opgeslagen dataset nakijken
+        run: >-
+          bash .github/afgeschermd.sh python -m lexscope.monitor.dataset
+          --data dataset --signals signalen/dataset.json || [ "$?" -eq 3 ]
+      - name: Links naar de bronnen nakijken
+        if: ${{ !cancelled() }}
+        run: >-
+          bash .github/afgeschermd.sh python -m lexscope.monitor.links
+          --data dataset --signals signalen/links.json || [ "$?" -eq 3 ]
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }} # Ook als een controle vastliep
+        with:
+          name: signalen-${{ github.run_attempt }}
+          path: signalen
+          retention-days: 7
