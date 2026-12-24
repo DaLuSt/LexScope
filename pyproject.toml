@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lexscope"
+version = "0.1.0"
+description = "Onafhankelijke wetgevingsmonitor voor Nederland en Europa"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+# S310 en S314: http.py staat alleen bekende https-hosts toe, parse_xml weigert een DTD.
+ignore = ["S310", "S314", "S405"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

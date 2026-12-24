@@ -1,10 +1,10 @@
 # Fase 2 – Architectuurvoorstel
 
-Status: **wacht op akkoord**. Er is nog niets geïmplementeerd. Onderbouwing: [fase 1](fase-1-bronnenonderzoek.md).
+Status: **goedgekeurd op 24 december 2026**, inclusief alle vijf adviezen hieronder. Onderbouwing: [fase 1](fase-1-bronnenonderzoek.md).
 
-## Te nemen besluiten
+## Genomen besluiten
 
-| # | Besluit | Advies | Gevolg van het alternatief |
+| # | Besluit | Uitkomst | Gevolg van het alternatief |
 |---|---|---|---|
 | 1 | BWB als vierde bron toevoegen? | **Ja** | Zonder BWB toont "Binnenkort van kracht" vrijwel alleen EU-wetgeving |
 | 2 | Gedelegeerde en uitvoeringsverordeningen van de EU opnemen? | **Nee**, later | Wel opnemen voegt tot circa 3.000 vooral technische handelingen toe aan circa 1.300 dossiers |
