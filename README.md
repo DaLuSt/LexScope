@@ -8,6 +8,7 @@ LexScope wordt een openbare website die Nederlandse en Europese wetgeving volgt,
 
 ## Wat er nu is
 
+- Koppelingen die ruwe gegevens ophalen bij de Tweede Kamer, het Staatsblad, het Basiswettenbestand en het EU-publicatiebureau.
 - Een controle die test of de vier bronnen antwoorden met de verwachte structuur.
 - Geautomatiseerde tests met echte, vastgelegde bronantwoorden.
 
@@ -25,7 +26,9 @@ python -m pip install -e ".[dev]"
 |---|---|
 | `pytest` | Tests, zonder netwerk |
 | `ruff check . && ruff format --check .` | Codestijl |
-| `python -m lexscope.monitor.reachability` | Bronnen live controleren |
+| `pytest -m live` | Contracttests tegen de echte bronnen |
+| `python -m lexscope.monitor.reachability` | Snelle controle of de bronnen antwoorden |
+| `python -m lexscope.ingest --since 2024-12-24 --out ruw` | Ruwe gegevens ophalen naar de map `ruw` |
 
 ## Documentatie
 

@@ -1,7 +1,7 @@
 # Testfixtures
 
 Echte, ongewijzigde of alleen opnieuw ingesprongen bronantwoorden, opgehaald op 24 december 2026.
-Persoonsgegevens zijn niet opgevraagd: `ZaakActor`, `Stemming` en EU-ondertekenaars ontbreken bewust.
+Persoonsgegevens zijn niet opgevraagd: `ZaakActor` staat er zonder naam in; `Stemming` en EU-ondertekenaars ontbreken bewust.
 
 | Bestand | Bron | Waarvoor |
 |---|---|---|
@@ -16,3 +16,4 @@ Persoonsgegevens zijn niet opgevraagd: `ZaakActor`, `Stemming` en EU-ondertekena
 | `eu/gebeurtenissen-2021-106.csv` | Cellar SPARQL | Gebeurtenissen van één procedure |
 | `eu/datumannotaties-32024R1689.csv` | Cellar SPARQL | Onderscheid inwerkingtreding en toepassing |
 | `eu/nl-omzetting-32019L1937.csv` | Cellar SPARQL | Door Nederland gemelde omzettingsmaatregelen |
+| `eu/koppeling.json` | Cellar SPARQL | Antwoorden op de vragen van de koppeling, voor één richtlijn en één voorstel (per vraag een lijst CSV-regels) |

@@ -1,5 +1,8 @@
 import io
+import socket
+import threading
 import urllib.error
+import urllib.request
 
 import pytest
 
@@ -20,7 +23,9 @@ class FakeServer:
         answer = self.answers.pop(0)
         if isinstance(answer, Exception):
             raise answer
-        return io.BytesIO(answer)
+        response = io.BytesIO(answer)
+        response.headers = {}
+        return response
 
 
 def http_error(code):
@@ -77,3 +82,28 @@ def test_onbekend_adres_wordt_geweigerd(url):
 def test_doorverwijzing_naar_onbekend_adres_wordt_geweigerd():
     with pytest.raises(SourceError, match="niet toegestaan"):
         _CheckedRedirects().redirect_request(None, None, 302, "", {}, "https://example.org/")
+
+
+def test_afgebroken_antwoord_wordt_opnieuw_geprobeerd():
+    """Een echte server die de verbinding halverwege sluit, en daarna volledig antwoordt."""
+    server = socket.create_server(("127.0.0.1", 0))
+
+    def serve():
+        for body in (b"half", b"helemaal"):
+            connection, _ = server.accept()
+            connection.recv(4096)
+            connection.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 8\r\n\r\n" + body)
+            connection.close()
+
+    thread = threading.Thread(target=serve)
+    thread.start()
+    direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    address = f"http://127.0.0.1:{server.getsockname()[1]}/"
+    waits = []
+    body = fetch(
+        URL, open_url=lambda _, timeout: direct.open(address, timeout=timeout), sleep=waits.append
+    )
+    thread.join()
+    server.close()
+    assert body == b"helemaal"
+    assert waits == [2]

@@ -1,11 +1,8 @@
-from pathlib import Path
-
 import pytest
 
 from lexscope.http import SourceError
 from lexscope.monitor import reachability as r
 
-FIXTURES = Path(__file__).parent / "fixtures"
 DIAGNOSTIC = (
     b'<r xmlns:d="urn:d"><identifier>stb-2026-1</identifier>'
     b"<d:diagnostic><d:message>SEARCH-IGNOREDQTEXT</d:message></d:diagnostic></r>"
@@ -20,8 +17,8 @@ DIAGNOSTIC = (
         (r.check_bwb, "bwb/sru-stb-2026-27.xml"),
     ],
 )
-def test_echt_bronantwoord_voldoet(check, path):
-    check((FIXTURES / path).read_bytes())
+def test_echt_bronantwoord_voldoet(check, path, fixture_bytes):
+    check(fixture_bytes(path))
 
 
 def test_cellar_antwoord_voldoet():
@@ -47,9 +44,9 @@ def test_afwijkend_antwoord_wordt_afgekeurd(check, body, message):
         check(body)
 
 
-def test_foutantwoord_tweede_kamer_wordt_afgekeurd():
+def test_foutantwoord_tweede_kamer_wordt_afgekeurd(fixture_bytes):
     with pytest.raises(SourceError, match="geen OData"):
-        r.check_tweede_kamer((FIXTURES / "tweedekamer/fout-top-limiet.json").read_bytes())
+        r.check_tweede_kamer(fixture_bytes("tweedekamer/fout-top-limiet.json"))
 
 
 def test_storing_bij_een_bron_blokkeert_andere_niet(monkeypatch, capsys):

@@ -12,11 +12,13 @@ import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from xml.etree import ElementTree
 
+from lexscope.connectors import tweede_kamer
+from lexscope.connectors.sru import check_diagnostics
 from lexscope.http import SourceError, fetch
+from lexscope.xmltools import parse_xml, texts
 
-ZAAK_FIELDS = {"Id", "Nummer", "Soort", "Titel", "Datum", "Afgedaan", "ApiGewijzigdOp"}
+ZAAK_FIELDS = set(tweede_kamer.FIELDS["Zaak"].split(","))
 
 
 @dataclass(frozen=True)
@@ -35,20 +37,6 @@ class Result:
     seconds: float
 
 
-def parse_xml(body: bytes) -> ElementTree.Element:
-    """Lees XML zonder DTD. Een DTD hoort niet in deze antwoorden en kan entiteiten misbruiken."""
-    if b"<!DOCTYPE" in body or b"<!ENTITY" in body:
-        raise SourceError("XML bevat een DTD")
-    try:
-        return ElementTree.fromstring(body)
-    except ElementTree.ParseError as exc:
-        raise SourceError(f"ongeldige XML: {exc}") from exc
-
-
-def _texts(root: ElementTree.Element, name: str) -> list[str]:
-    return [e.text or "" for e in root.iter() if e.tag.rpartition("}")[2] == name]
-
-
 def check_tweede_kamer(body: bytes) -> None:
     try:
         rows = json.loads(body)["value"]
@@ -61,12 +49,9 @@ def check_tweede_kamer(body: bytes) -> None:
 
 
 def check_sru(body: bytes, identifier: str) -> None:
-    """Een diagnostische melding telt als fout: de dienst negeert dan een deel van de vraag."""
     root = parse_xml(body)
-    if any(e.tag.rpartition("}")[2] == "diagnostic" for e in root.iter()):
-        raise SourceError(f"diagnostische melding: {' '.join(_texts(root, 'message'))}".strip())
-    identifiers = _texts(root, "identifier")
-    if not any(re.fullmatch(identifier, value) for value in identifiers):
+    check_diagnostics(root)
+    if not any(re.fullmatch(identifier, value) for value in texts(root, "identifier")):
         raise SourceError("verwachte identificatie ontbreekt")
 
 
@@ -88,7 +73,7 @@ SOURCES = (
     Source(
         "tweede-kamer",
         "Tweede Kamer (OData v5)",
-        "https://gegevensmagazijn.tweedekamer.nl/OData/v5/Zaak",
+        tweede_kamer.URL,
         {"$filter": "Soort eq 'Wetgeving' and Verwijderd eq false", "$top": "1"},
         check_tweede_kamer,
     ),

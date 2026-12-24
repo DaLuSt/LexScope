@@ -163,7 +163,7 @@ Spreken bronnen elkaar tegen, dan krijgt het dossier kwaliteitsstatus `tegenstri
 | Bron weigert GitHub-servers | Testen in de eerste pull request, vóór verdere bouw |
 | Migratie Tweede Kamer rond de jaarwisseling | Storingspad bewaart laatst goede gegevens |
 | Uitkomst Eerste Kamer niet gestructureerd | Neutrale status tot publicatie in het Staatsblad |
-| BWB-bestanden tot 59 MB | Kleinste bestand kiezen en resultaat bewaren |
+| BWB-bestanden tot 59 MB | Elke regeling één keer per run lezen, met beperkt geheugengebruik |
 | Geplande workflow stopt bij inactiviteit van de repository | Storing zichtbaar maken op de statuspagina; gedrag controleren in fase 4 |
 
 ## Zelf in te stellen in GitHub

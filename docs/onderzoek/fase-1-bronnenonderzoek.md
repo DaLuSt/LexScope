@@ -56,6 +56,7 @@ Alle drie de primaire bronnen zijn bereikbaar, vrij te hergebruiken en geschikt 
 
 - 246 Commissievoorstellen voor verordeningen of richtlijnen, alle met procedurenummer: 196 COD, 36 NLE, 9 CNS en 5 APP. Daarnaast zijn 47 oudere voorstellen als lopend gemarkeerd.
 - 377 vastgestelde verordeningen en richtlijnen: 131 van Parlement en Raad, 95 van de Raad en 151 van Commissie of ECB.
+- **Verschillende servers:** het adres verdeelt vragen willekeurig over servers die niet even ver zijn bijgewerkt. Dezelfde vraag gaf nu eens 371 en dan weer 377 handelingen. Een grote vraag voor alle kenmerken liep bovendien op één server steeds vast. De koppeling haalt daarom eerst de nummers op, vraagt details per 100 nummers en voegt herhaalde antwoorden samen.
 - Een ongefilterde telling is bijna vier keer te hoog door rectificaties. Alleen CELEX-nummers als `32025R0130` en `52025PC0101` tellen mee.
 - **Tijdlijn uit officiële gebeurtenissen:** elke procedure heeft gebeurtenissen met datum, type en instelling, en officiële Nederlandse labels. Het voorlopig akkoord (`ENDORSE_AGRPROV…`) staat los van vaststelling (`APR_R1_byCONSIL`) en ondertekening (`SIGN_byEP_CONSIL`).
 - **Voorstel naar wet:** `resource_legal_adopts_resource_legal` koppelt 87 van de 246 voorstellen aan de vastgestelde handeling.
@@ -73,7 +74,10 @@ Alle drie de primaire bronnen zijn bereikbaar, vrij te hergebruiken en geschikt 
 - Het WTI-bestand van zo'n regeling noemt per ingangsdatum het wijzigende Staatsblad, het Kamerstukdossier en het inwerkingtredingsbesluit.
 - In een steekproef van 24 wetten en AMvB's (zonder begrotingswetten) werd voor 21 een datum gevonden met het kleinste bestand per publicatie. Twee stonden niet in het BWB.
 - Gefaseerde inwerkingtreding is zichtbaar: `stb-2026-27` heeft 1 januari 2027 en 1 januari 2028.
-- Bestanden zijn meestal kleiner dan 5 MB, met uitschieters tot 59 MB. Kies dus het kleinste bestand en bewaar het resultaat.
+- Bestanden zijn meestal kleiner dan 5 MB, met uitschieters tot 59 MB. Het kleinste bestand is niet genoeg: gefaseerde inwerkingtreding kan per regeling verschillen. De koppeling leest daarom elke geraakte regeling, één keer per run.
+- Zoekresultaten zijn versies van regelingen, tot 2.247 per publicatie. Pagineren is dus nodig.
+- Op één ingangsdatum kunnen wijzigingen uit verschillende Staatsbladen samenkomen, elk met een eigen inwerkingtredingsbesluit. Ze staan in aparte `details`-blokken.
+- Verbeterbladen (`stb-2025-188-n1`) en losse bijlagen (`stb-2026-396-b4`) gaven bij zes geteste nummers geen treffers.
 - Zonder BWB blijft alleen de wettekst over. Die verwijst vaak naar "een bij koninklijk besluit te bepalen tijdstip" en vergt interpretatie.
 
 ## Overige aanvullende bronnen
@@ -88,7 +92,6 @@ Alle drie de primaire bronnen zijn bereikbaar, vrij te hergebruiken en geschikt 
 
 ## Niet vastgesteld
 
-- Of de bronnen aanvragen vanaf GitHub Actions-servers toelaten. Dit is getest vanuit een andere cloudomgeving en wordt de eerste controle van fase 3.
 - Expliciete rate limits van overheid.nl en Cellar. Enkele parallelle aanvragen aan overheid.nl werden wel verbroken.
 - Een licentie die specifiek voor Cellar-metadata geldt. De gelezen voorwaarden gaan over EU-inhoud in het algemeen.
 - De exacte uitschakeldatum van v4. De aankondiging spreekt zichzelf tegen over jaartallen, maar niet over de overstap.
