@@ -1,0 +1,187 @@
+import json
+
+import pytest
+
+from lexscope.model import DateStatus, Phase
+from lexscope.normalize import netherlands
+
+TODAY = "2026-12-24"
+
+
+@pytest.fixture
+def bill(fixture_bytes):
+    """Een echt wetsvoorstel, zonder de stappen vanaf de stemming."""
+    row = json.loads(fixture_bytes("tweedekamer/zaak-36932-aangenomen.json"))["value"][0]
+    row["Besluit"] = [b for b in row["Besluit"] if not b["Soort"].startswith("Stemmen")]
+    row["Document"] = [d for d in row["Document"] if d["Soort"] != "Brief Eerste Kamer"]
+    row["Afgedaan"] = False
+    return row
+
+
+def law(identifier="stb-2026-1", dossiers=("36932",), **changes):
+    return {
+        "id": identifier,
+        "title": "Wet van 1 oktober 2026 tot wijziging van iets",
+        "type": "Wet",
+        "creator": "Ministerie van Financiën",
+        "published": "2026-10-19",
+        "modified": "2026-10-19",
+        "url": f"https://zoek.officielebekendmakingen.nl/{identifier}.html",
+        "signed": "2026-10-07",
+        "alternative_title": None,
+        "subjects": [],
+        "dossiers": list(dossiers),
+        **changes,
+    }
+
+
+def bwb(*dates, publication="stb-2026-1", dossiers=()):
+    changes = [
+        {
+            "publication": publication,
+            "date": day,
+            "change": "wijziging",
+            "commencement": [],
+            "dossiers": list(dossiers),
+        }
+        for day in dates
+    ]
+    return {"changes": {"BWBR0000001": changes}}
+
+
+def normalize(bills=(), publications=(), changes=None, today=TODAY):
+    result = netherlands.normalize(
+        list(bills), list(publications), changes or {"changes": {}}, today
+    )
+    return {dossier.id: dossier for dossier in result}
+
+
+def test_echt_aangenomen_voorstel(fixture_bytes):
+    rows = json.loads(fixture_bytes("tweedekamer/zaak-36932-aangenomen.json"))["value"]
+    dossier = normalize(rows)["nl-36932"]
+    assert dossier.status.phase is Phase.EK_DECIDED
+    assert dossier.status.date == "2026-10-06"
+    assert dossier.status.uncertainty == "De bron vermeldt de uitkomst niet."
+    assert [(e.date, e.kind) for e in dossier.events] == [
+        ("2026-04-20", "ingediend"),
+        ("2026-04-20", "rvs-advies"),
+        ("2026-05-12", "tk-commissie"),
+        ("2026-06-04", "tk-vergadering"),
+        ("2026-09-17", "tk-aangenomen"),
+        ("2026-10-06", "ek-besluit"),
+    ]
+
+
+def test_echt_verworpen_voorstel(fixture_bytes):
+    rows = json.loads(fixture_bytes("tweedekamer/zaak-36777-verworpen.json"))["value"]
+    assert normalize(rows)["nl-36777"].status.phase is Phase.REJECTED
+
+
+def test_voorstel_in_behandeling(bill):
+    assert normalize([bill])["nl-36932"].status.phase is Phase.TK_PENDING
+
+
+def test_afgedaan_zonder_uitkomst_is_niet_actief(bill):
+    status = normalize([{**bill, "Afgedaan": True}])["nl-36932"].status
+    assert status.phase is Phase.ENDED
+    assert status.uncertainty
+
+
+@pytest.mark.parametrize(
+    ("state", "day", "expected"),
+    [
+        ("Gepland", "2027-01-20T10:00:00+01:00", [("2027-01-20", DateStatus.EXPECTED)]),
+        ("Gepland", None, [(None, DateStatus.UNKNOWN)]),
+        ("Gepland", "2026-12-01T10:00:00+01:00", []),
+        ("Geannuleerd", "2026-12-01T10:00:00+01:00", []),
+    ],
+)
+def test_geplande_vergadering(bill, state, day, expected):
+    bill["Besluit"] = [
+        {
+            "Soort": "Stemmen - aangenomen",
+            "Status": "Besluit",
+            "Agendapunt": {
+                "Activiteit": {"Soort": "Plenair debat (wetgeving)", "Status": state, "Datum": day}
+            },
+        }
+    ]
+    dossier = normalize([bill])["nl-36932"]
+    events = [(e.date, e.date_status) for e in dossier.events if e.kind == "tk-vergadering"]
+    assert events == expected
+    assert dossier.status.phase is Phase.SUBMITTED
+
+
+@pytest.mark.parametrize(
+    ("dates", "phase", "day"),
+    [
+        ([], Phase.PUBLISHED, "2026-10-19"),
+        ([None], Phase.PUBLISHED, "2026-10-19"),
+        (["2027-01-01"], Phase.PUBLISHED, "2026-10-19"),
+        (["2026-11-01"], Phase.IN_FORCE, "2026-11-01"),
+        (["2026-11-01", "2027-01-01"], Phase.PARTLY_IN_FORCE, "2026-11-01"),
+        (["2026-11-01", None], Phase.PARTLY_IN_FORCE, "2026-11-01"),
+    ],
+)
+def test_inwerkingtreding_volgt_uit_bwb(bill, dates, phase, day):
+    bill["Afgedaan"] = True
+    dossier = normalize([bill], [law()], bwb(*dates))["nl-36932"]
+    assert (dossier.status.phase, dossier.status.date) == (phase, day)
+    unknown = phase is Phase.PUBLISHED and not any(dates)
+    assert bool(dossier.status.uncertainty) == unknown
+
+
+def test_bwb_bepaalt_het_eigen_dossier(bill):
+    """Het Staatsblad noemt ook 36932, maar de wet komt uit 36881."""
+    bill["Afgedaan"] = True
+    other = {**bill, "Kamerstukdossier": [{"Nummer": 36881, "Toevoeging": None}]}
+    dossiers = normalize(
+        [bill, other],
+        [law(dossiers=["36932;5", "36881"])],
+        bwb("2026-11-01", dossiers=["36881"]),
+    )
+    assert set(dossiers) == {"nl-36932", "nl-36881"}
+    assert dossiers["nl-36881"].status.phase is Phase.IN_FORCE
+    assert [r.target for r in dossiers["nl-36881"].relations] == ["36932"]
+    assert "staatsblad" not in dossiers["nl-36932"].identifiers
+
+
+@pytest.mark.parametrize(("closed", "dossiers"), [(True, ["36932", "36881"]), (False, ["36932"])])
+def test_onbevestigd_dossier_wordt_niet_gekoppeld(bill, closed, dossiers):
+    bill["Afgedaan"] = closed
+    result = normalize([bill], [law(dossiers=dossiers)])
+    assert set(result) == {"nl-36932", "nl-stb-2026-1"}
+    assert result["nl-stb-2026-1"].quality_notes
+    assert result["nl-36932"].status.phase is not Phase.PUBLISHED
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"subjects": ["Financiën | Begroting"]},
+        {"title": "Wet tot vaststelling van de begrotingsstaat van Financiën"},
+        {"title": "Wet houdende jaarverslag en slotwet Staten-Generaal 2025"},
+        {"type": "Klein Koninklijk Besluit"},
+    ],
+)
+def test_buiten_de_mvp(changes):
+    assert normalize([], [law(**changes)]) == {}
+
+
+def test_wet_over_overheidsfinancien_is_geen_begrotingswet():
+    title = "Wet tot wijziging van de Wet houdbare overheidsfinanciën"
+    assert set(normalize([], [law(title=title)])) == {"nl-stb-2026-1"}
+
+
+def test_amvb_blijft_los_van_genoemd_kamerstuk(bill):
+    result = normalize([bill], [law(type="AMvB")])
+    assert result["nl-stb-2026-1"].kind == "amvb"
+    assert [r.kind for r in result["nl-stb-2026-1"].relations] == ["genoemd-kamerstuk"]
+    assert "staatsblad" not in result["nl-36932"].identifiers
+
+
+def test_verbeterblad_hoort_bij_de_publicatie():
+    correction = law("stb-2026-1-n1", type="Verbeterblad")
+    result = normalize([], [law(type="AMvB"), correction])
+    assert set(result) == {"nl-stb-2026-1"}
+    assert [d.id for d in result["nl-stb-2026-1"].documents] == ["stb-2026-1", "stb-2026-1-n1"]

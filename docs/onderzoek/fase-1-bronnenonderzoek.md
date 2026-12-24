@@ -44,7 +44,8 @@ Alle drie de primaire bronnen zijn bereikbaar, vrij te hergebruiken en geschikt 
 - 458 van de 471 wetten noemen een Kamerstukdossier in `behandeldDossier`; 36 daarvan noemen er meer dan één. De 13 zonder dossiernummer worden zelfstandige dossiers.
 - Koppeling met de Tweede Kamer werkt: 93 van de 255 nieuwe voorstellen hebben een Staatsbladwet, en die zijn alle 93 ook als afgedaan gemarkeerd.
 - **Ook bij wetten bewijst een dossiernummer niet dat dat voorstel wet is geworden.** Van de 202 wetten buiten de begroting noemen er 36 meer dan één dossier. Soms loopt een genoemd voorstel nog (35844, 36047, 36295 en 36587), en 35968 staat bij drie wetten.
-- **Het BWB noemt wel het eigen dossier.** Van 26 onderzochte wetten met meerdere dossiers gaf het BWB er bij 24 precies één. De twee andere zijn van december 2026 en stonden nog niet in het BWB. LexScope koppelt zulke wetten pas als het BWB het dossier bevestigt.
+- **Het BWB noemt wel het eigen dossier.** Bij 33 wetten met meerdere genoemde dossiers gaf het BWB er precies één. Drie wetten van 21 december 2026 stonden er nog niet met een dossier in; LexScope koppelt die pas als het BWB het dossier bevestigt.
+- **Noemt het Staatsblad één dossier, dan klopt dat bijna altijd.** In 127 van de 128 vergelijkbare gevallen kwam het overeen met het BWB. Bij `stb-2025-35` niet (33136 tegenover 36544); het BWB gaat voor.
 - **Bij AMvB's is `behandeldDossier` geen dossieridentiteit.** Het besluit `stb-2026-338` over het Kadaster noemt ook 36761, het dossier over de Terugkeerverordening. LexScope toont dit als "genoemd Kamerstuk" en voegt dossiers er niet op samen.
 - **Het documenttype is niet foutloos.** `stb-2025-303` heeft type "Wet", maar de titel begint met "Besluit van". Validatie moet zulke gevallen signaleren.
 - `inwerkingtredingsdatum` staat in de index, maar was bij 0 van de 974 records gevuld.

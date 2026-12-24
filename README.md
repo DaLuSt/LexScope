@@ -9,6 +9,7 @@ LexScope wordt een openbare website die Nederlandse en Europese wetgeving volgt,
 ## Wat er nu is
 
 - Koppelingen die ruwe gegevens ophalen bij de Tweede Kamer, het Staatsblad, het Basiswettenbestand en het EU-publicatiebureau.
+- Een gegevensmodel en regels die ruwe gegevens omzetten naar dossiers met tijdlijn en status.
 - Een controle die test of de vier bronnen antwoorden met de verwachte structuur.
 - Geautomatiseerde tests met echte, vastgelegde bronantwoorden.
 
