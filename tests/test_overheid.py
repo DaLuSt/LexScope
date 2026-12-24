@@ -80,7 +80,7 @@ def test_bwb_vindt_regeling_een_keer(fixture_bytes):
 
 def test_bwb_leest_ingangsdatum_en_inwerkingtredingsbesluit(fixture_bytes):
     get = answers(fixture_bytes("bwb/BWBR0052660.WTI"))
-    dates = bwb.fetch_effective_dates("BWBR0052660", get=get)
+    dates = bwb.fetch_changes("BWBR0052660", get=get)
     assert {(d["publication"], d["date"]) for d in dates} == {("stb-2026-123", "2026-07-01")}
     assert all(d["commencement"] for d in dates)
 
@@ -95,7 +95,7 @@ def test_bwb_leest_ingangsdatum_en_inwerkingtredingsbesluit(fixture_bytes):
 )
 def test_bwb_onbruikbaar_bestand_is_een_fout(body, message):
     with pytest.raises(SourceError, match=message):
-        bwb.fetch_effective_dates("BWBR0052660", get=answers(body))
+        bwb.fetch_changes("BWBR0052660", get=answers(body))
 
 
 def test_bwb_houdt_wijzigingen_op_dezelfde_datum_uit_elkaar():
@@ -113,10 +113,28 @@ def test_bwb_houdt_wijzigingen_op_dezelfde_datum_uit_elkaar():
         + details("nieuw", "stb-2026-159", "stb-2026-376")
         + "</datum></wetstechnische-informatie>"
     )
-    dates = bwb.fetch_effective_dates("BWBR0005537", get=answers(body.encode()))
+    dates = bwb.fetch_changes("BWBR0005537", get=answers(body.encode()))
     assert [(d["publication"], d["change"], d["commencement"]) for d in dates] == [
         ("stb-2026-159", "nieuw", ["stb-2026-376"]),
         ("stb-2026-250", "wijziging", ["stb-2026-397"]),
+    ]
+
+
+def test_bwb_geeft_dossier_en_onbekende_ingangsdatum():
+    body = b"""<wetstechnische-informatie><datum>
+      <details><betreft>Aanhangig</betreft><ontstaansbron><bron>
+        <dossiernummer>36991</dossiernummer></bron></ontstaansbron></details>
+      <details><betreft>wijziging</betreft><ontstaansbron><bron>
+        <dossiernummer>36395</dossiernummer><bekendmaking urlidentifier="stb-2025-141"/>
+      </bron></ontstaansbron></details></datum></wetstechnische-informatie>"""
+    assert bwb.fetch_changes("BWBR0031788", get=answers(body)) == [
+        {
+            "publication": "stb-2025-141",
+            "date": None,
+            "change": "wijziging",
+            "commencement": [],
+            "dossiers": ["36395"],
+        }
     ]
 
 
@@ -142,4 +160,4 @@ def test_bwb_leest_elke_regeling_een_keer(fixture_bytes):
     result = bwb.fetch_all(["stb-2026-123", "stb-2026-999"], get=get)
     assert len(files) == 1
     assert result["regulations"]["stb-2026-999"] == ["BWBR0052660"]
-    assert {d["publication"] for d in result["effective_dates"]["BWBR0052660"]} == {"stb-2026-123"}
+    assert {d["publication"] for d in result["changes"]["BWBR0052660"]} == {"stb-2026-123"}

@@ -37,5 +37,12 @@ def test_eu_nederlandse_omzetting():
 
 def test_bwb_gefaseerde_inwerkingtreding():
     result = bwb.fetch_all(["stb-2026-27"])
-    dates = {c["date"] for changes in result["effective_dates"].values() for c in changes}
+    dates = {c["date"] for changes in result["changes"].values() for c in changes}
     assert {"2027-01-01", "2028-01-01"} <= dates
+
+
+def test_bwb_noemt_het_dossier_waaruit_een_wet_voortkomt():
+    """Het Staatsblad noemt hier ook 36512, 36824; alleen 36881 is het eigen dossier."""
+    result = bwb.fetch_all(["stb-2026-155"])
+    dossiers = {d for changes in result["changes"].values() for c in changes for d in c["dossiers"]}
+    assert dossiers == {"36881"}

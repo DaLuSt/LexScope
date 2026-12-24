@@ -1,4 +1,4 @@
-"""Inwerkingtredingsdatums uit het Basiswettenbestand (BWB).
+"""Inwerkingtredingsdatums en dossiernummers uit het Basiswettenbestand (BWB).
 
 Eén publicatie kan regelingen op verschillende datums wijzigen. Voor een volledig beeld
 zijn dus de gegevens van alle geraakte regelingen nodig, niet alleen van de eerste.
@@ -34,8 +34,12 @@ def fetch_regulations(publication: str, *, page_size: int = 1000, get=fetch) -> 
     return sorted(found)
 
 
-def fetch_effective_dates(regulation: str, *, get=fetch) -> list[dict]:
-    """Geef per publicatie de datums waarop zij deze regeling wijzigt."""
+def fetch_changes(regulation: str, *, get=fetch) -> list[dict]:
+    """Geef per publicatie de wijzigingen van deze regeling.
+
+    `date` is None als de ingangsdatum nog niet bekend is. `dossiers` bevat het Kamerstukdossier
+    waaruit de publicatie voortkomt; het Staatsblad noemt soms ook andere dossiers.
+    """
     if not re.fullmatch(r"BWB[A-Z]\d{7}", regulation):
         raise ValueError(f"geen BWB-nummer: {regulation}")
     body = get(FILE_URL.format(regulation), None)
@@ -44,7 +48,7 @@ def fetch_effective_dates(regulation: str, *, get=fetch) -> list[dict]:
     seen_root = False
     try:
         for _, element in ElementTree.iterparse(io.BytesIO(body)):
-            if local(element) == "datum" and element.get("waarde"):
+            if local(element) == "datum":
                 changes.update(_read_date(element))
                 element.clear()  # Bestanden lopen op tot 59 MB.
             seen_root = local(element) == "wetstechnische-informatie"
@@ -53,8 +57,14 @@ def fetch_effective_dates(regulation: str, *, get=fetch) -> list[dict]:
     if not seen_root:
         raise SourceError("geen wetstechnische informatie")
     return [
-        {"publication": publication, "date": day, "change": change, "commencement": list(orders)}
-        for publication, day, change, orders in sorted(changes)
+        {
+            "publication": publication,
+            "date": day or None,
+            "change": change,
+            "commencement": list(orders),
+            "dossiers": list(dossiers),
+        }
+        for publication, day, change, orders, dossiers in sorted(changes)
     ]
 
 
@@ -63,17 +73,20 @@ def _read_date(element: ElementTree.Element) -> Iterable[tuple]:
     for details in find(element, "details"):
         change = next(iter(texts(details, "betreft")), "")
         orders = tuple(sorted(_publications(details, "inwerkingtreding")))
-        for publication in _publications(details, "ontstaansbron"):
-            yield publication, element.get("waarde"), change, orders
+        for publication, dossiers in _publications(details, "ontstaansbron").items():
+            yield publication, element.get("waarde", ""), change, orders, dossiers
 
 
-def _publications(element: ElementTree.Element, role: str) -> set[str]:
-    return {
-        identifier
-        for part in find(element, role)
-        for notice in find(part, "bekendmaking")
-        if (identifier := notice.get("urlidentifier"))
-    }
+def _publications(element: ElementTree.Element, role: str) -> dict[str, tuple[str, ...]]:
+    """Geef per publicatie in deze rol de bijbehorende dossiernummers."""
+    found: dict[str, set[str]] = {}
+    for part in find(element, role):
+        for source in find(part, "bron"):
+            for notice in find(source, "bekendmaking"):
+                if identifier := notice.get("urlidentifier"):
+                    dossiers = filter(None, texts(source, "dossiernummer"))
+                    found.setdefault(identifier, set()).update(dossiers)
+    return {identifier: tuple(sorted(dossiers)) for identifier, dossiers in found.items()}
 
 
 def fetch_all(publications: Iterable[str], *, get=fetch) -> dict:
@@ -83,15 +96,15 @@ def fetch_all(publications: Iterable[str], *, get=fetch) -> dict:
         found = pool.map(lambda item: fetch_regulations(item, get=get), wanted)
         regulations = dict(zip(wanted, found, strict=True))
         unique = sorted({item for items in regulations.values() for item in items})
-        dates = dict(
-            zip(unique, pool.map(lambda x: fetch_effective_dates(x, get=get), unique), strict=True)
+        changes = dict(
+            zip(unique, pool.map(lambda x: fetch_changes(x, get=get), unique), strict=True)
         )
     relevant = set(wanted)
     return {
         "regulations": regulations,
-        "effective_dates": {
+        "changes": {
             regulation: kept
-            for regulation, changes in dates.items()
-            if (kept := [c for c in changes if c["publication"] in relevant])
+            for regulation, items in changes.items()
+            if (kept := [c for c in items if c["publication"] in relevant])
         },
     }
