@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from lexscope import config
+from lexscope import update as pipeline
 from lexscope.ingest import Outcome
 from lexscope.store import files
 from lexscope.update import SOURCES, update
@@ -239,3 +240,96 @@ def test_voorstel_zonder_procedure_krijgt_later_zijn_vaste_id(tmp_path, raw):
     dataset = files.read(tmp_path)
     assert "eu-52025PC0002" not in dataset.records
     assert dataset.meta["replaced"] == {"eu-52025PC0002": "eu-2025-0002-cod"}
+
+
+@pytest.mark.parametrize(("published", "code"), [(True, 0), (False, 3)])
+def test_afsluitcode_en_uitvoer_op_een_regel(tmp_path, monkeypatch, capsys, published, code):
+    report = pipeline.Report(published, ["let op: titel\r\n::error::nep", "klaar"])
+    monkeypatch.setattr(pipeline, "update", lambda *a, **k: report)
+    settings = str(Path(__file__).parent.parent / "config.toml")
+    monkeypatch.setattr("sys.argv", ["update", "--data", str(tmp_path), "--config", settings])
+    assert pipeline.main() == code
+    assert capsys.readouterr().out == "let op: titel ::error::nep\nklaar\n"
+
+
+def test_fout_bij_verwerken_blokkeert_en_bewaart_de_bronstatus(tmp_path, raw, capsys):
+    run(tmp_path, raw)
+    before = snapshot(tmp_path)
+    del raw["tweede-kamer"][0]["Titel"]
+    report = run(tmp_path, raw, days=1, failing=["bwb"])
+    assert not report.published
+    assert report.lines[-1] == "geblokkeerd: verwerking mislukt: KeyError: 'Titel'"
+    assert "Traceback" in capsys.readouterr().err
+    assert snapshot(tmp_path) == before
+    sources = files.read(tmp_path).sources
+    assert sources["bwb"]["status"] == "storing"
+    assert sources["tweede-kamer"]["last_attempt"] == "2026-12-25T04:00:00+00:00"
+
+
+def test_moment_van_de_gebruikte_gegevens(tmp_path, raw):
+    def moments():
+        return {name: s["data_from"] for name, s in files.read(tmp_path).sources.items()}
+
+    first, second, fourth = (f"2026-12-{day}T04:00:00+00:00" for day in (24, 25, 27))
+    run(tmp_path, raw, failing=["bwb"])
+    assert moments() == dict.fromkeys(SOURCES)
+    run(tmp_path, raw)
+    assert moments() == dict.fromkeys(SOURCES, first)
+    run(tmp_path, raw, days=1, failing=["bwb"])
+    assert moments() == {**dict.fromkeys(SOURCES, second), "bwb": first}
+
+    title = raw["tweede-kamer"][0].pop("Titel")
+    assert not run(tmp_path, raw, days=2).published
+    assert moments() == {**dict.fromkeys(SOURCES, second), "bwb": first}
+    raw["tweede-kamer"][0]["Titel"] = title
+    run(tmp_path, raw, days=3)
+    assert moments() == dict.fromkeys(SOURCES, fourth)
+
+
+def test_oudere_dataset_zonder_moment_van_de_gegevens(tmp_path, raw):
+    run(tmp_path, raw)
+    sources = files.read(tmp_path).sources
+    for state in sources.values():
+        state.pop("data_from", None)
+    files.write_sources(tmp_path, sources)
+    run(tmp_path, raw, days=1, failing=["bwb"])
+    assert files.read(tmp_path).sources["bwb"]["data_from"] == "2026-12-24T04:00:00+00:00"
+
+
+def test_overgeslagen_bron_heeft_een_eigen_status(tmp_path, raw):
+    run(tmp_path, raw)
+
+    def fetch_all(since, previous):
+        result = {name: Outcome(name, raw[name], None, 0) for name in SOURCES}
+        result["bwb"] = Outcome("bwb", None, "Staatsblad is niet opgehaald", 0, skipped=True)
+        return result
+
+    update(tmp_path, SETTINGS, START + timedelta(days=1), fetch_all=fetch_all)
+    state = files.read(tmp_path).sources["bwb"]
+    assert (state["status"], state["failures"]) == ("overgeslagen", 1)
+    assert state["last_error"]["kind"] == "overgeslagen"
+
+
+def test_teruggekeerd_dossier_is_niet_meer_vervangen(tmp_path, raw):
+    """Verliest een voorstel zijn procedure weer, dan bestaat het oude ID opnieuw."""
+    proposal = raw["eu-cellar"]["proposals"]["52025PC0002"]
+    procedure = proposal.pop("procedure")
+    run(tmp_path, raw)
+    proposal["procedure"] = procedure
+    run(tmp_path, raw, days=1)
+    del proposal["procedure"]
+    run(tmp_path, raw, days=2)
+    dataset = files.read(tmp_path)
+    assert "eu-52025PC0002" in dataset.records
+    assert dataset.meta["replaced"] == {"eu-2025-0002-cod": "eu-52025PC0002"}
+
+
+def test_dossier_zonder_datum_wordt_bewaard(tmp_path, raw):
+    run(tmp_path, raw)
+    dataset = files.read(tmp_path)
+    record = dataset.records["nl-stb-2026-1"]
+    for item in (*record["events"], *record["documents"]):
+        item["date"] = None
+    files.write(tmp_path, dataset, [], "2026-12-24")
+    assert files.read(tmp_path).records == dataset.records
+    assert (tmp_path / "dossiers/nl/onbekend.json").exists()

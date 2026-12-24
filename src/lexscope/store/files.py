@@ -61,7 +61,7 @@ def write_sources(root: Path, sources: dict[str, dict]) -> None:
 
 def _year(record: dict) -> str:
     dates = [item["date"] for item in (*record["events"], *record["documents"]) if item["date"]]
-    return min(dates)[:4]
+    return min(dates)[:4] if dates else "onbekend"
 
 
 def _load(path: Path, default: object = None):

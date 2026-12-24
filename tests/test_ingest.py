@@ -53,7 +53,9 @@ def test_onverwachte_fout_raakt_andere_niet(sources):
 
 def test_bwb_wacht_op_staatsblad(sources):
     sources.setattr(ingest.staatsblad, "fetch_publications", fail)
-    assert outcomes()["bwb"].error == "overgeslagen: Staatsblad is niet opgehaald"
+    result = outcomes()
+    assert result["bwb"].error == "overgeslagen: Staatsblad is niet opgehaald"
+    assert [name for name, outcome in result.items() if outcome.skipped] == ["bwb"]
 
 
 def test_bekende_dossiers_blijven_gevolgd(sources):

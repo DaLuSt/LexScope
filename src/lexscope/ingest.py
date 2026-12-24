@@ -18,6 +18,7 @@ class Outcome:
     data: object | None
     error: str | None
     seconds: float
+    skipped: bool = False  # Niet opgehaald, omdat een andere bron uitviel.
 
 
 def _run(source: str, load: Callable[[], object]) -> Outcome:
@@ -49,10 +50,11 @@ def _load_eu(since: date, known: list[str]) -> dict:
     }
 
 
-def _load_bwb(publications: Outcome) -> dict:
-    if publications.data is None:
-        raise SourceError("overgeslagen: Staatsblad is niet opgehaald")
-    return bwb.fetch_all(item["id"] for item in publications.data)
+def _run_bwb(publications: Outcome) -> Outcome:
+    if publications.error:
+        reason = "overgeslagen: Staatsblad is niet opgehaald"
+        return Outcome(BWB, None, reason, 0, skipped=True)
+    return _run(BWB, lambda: bwb.fetch_all(item["id"] for item in publications.data))
 
 
 def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
@@ -65,6 +67,6 @@ def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
             pool.submit(_run, CELLAR, lambda: _load_eu(since, proposals)),
         ]
         publications = _run(STAATSBLAD, lambda: staatsblad.fetch_publications(since))
-        regulations = _run(BWB, lambda: _load_bwb(publications))
+        regulations = _run_bwb(publications)
         outcomes = [*(future.result() for future in futures), publications, regulations]
     return {outcome.source: outcome for outcome in outcomes}
