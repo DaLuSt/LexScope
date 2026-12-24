@@ -1,0 +1,325 @@
+# Contracten tussen Backend en Frontend
+
+Dit document legt vast wat Backend en Frontend van elkaar mogen verwachten, zodat ze los van elkaar kunnen werken. De [architectuur](../ARCHITECTURE.md) beschrijft het geheel.
+
+- **Bestaand** is nagekeken in de code. **Nieuw** moet nog gemaakt worden, precies zoals hier staat.
+- Wil je van een contract afwijken, meld dat dan eerst. Pas het niet eenzijdig aan.
+
+## 1. Eigendom van bestanden
+
+| Bestanden | Eigenaar |
+|---|---|
+| `src/lexscope/site/templates/**`, `site/static/**`, `site/build.py`, `site/figures.py`, `site/search.py` | Frontend |
+| `tests/test_site.py`, `tests/browser/**` | Frontend |
+| `src/lexscope/{update,config,ingest,http,xmltools}.py`, `store/`, `monitor/`, `validate/`, `connectors/`, `normalize/` | Backend |
+| `src/lexscope/site/exports.py`, `tests/test_exports.py` | Backend |
+| Overige `tests/test_*.py`, `tests/live/**`, `tests/fixtures/**` | Backend |
+| `.github/**`, `pyproject.toml`, `config.toml`, `README.md` | Backend |
+| `ARCHITECTURE.md` | Backend, alleen om *(gepland)* weg te halen zodra iets bestaat |
+| `src/lexscope/model.py`, `tests/conftest.py`, `site/__init__.py` | Niemand; wijzigen na overleg |
+| `ROADMAP.md`, `docs/**` | Coördinator |
+
+- Heeft Frontend iets nodig in een bestand van Backend, bijvoorbeeld een zin in de README, dan staat dat in het eindverslag en verwerkt Backend of de coördinator het.
+- `pyproject.toml` neemt alle bestanden direct in `static/` en `templates/` mee. Maak daar dus geen submappen.
+- Er komen geen nieuwe afhankelijkheden bij voor de keten of de website.
+
+**Bevroren voor de ander.** Deze namen en betekenissen blijven gelijk, omdat de andere kant ze gebruikt:
+
+- `files.read(root) -> Dataset` met `records`, `raw`, `sources` en `meta`; `files.Dataset`.
+- `build(dataset, out) -> None`, `short_title(record) -> str` en `figures.started`, `figures.published`, `figures.next_start`.
+- De constanten in `lexscope.normalize`, en `run(root, raw, *, days, failing, accept)` in `tests/test_update.py`.
+
+## 2. Volgorde
+
+| Stap | Wie | Inhoud | Hangt af van |
+|---|---|---|---|
+| F1 | Frontend | PR 6 afmaken | – |
+| B1 | Backend | PR 7: veranderingen aan `update`, workflows, wekelijkse controles | – |
+| B2 | Backend | PR 8: `exports.py` met tests | – |
+| F2 | Frontend | PR 9: pagina `bronnen.html` | – |
+| B3 | Backend | PR 9: storingsissues, CodeQL, Dependabot | B1 |
+| K | Frontend of coördinator | Koppeling van de exports, zie 3.6 | F1 en B2 samengevoegd |
+
+F1 en F2 zijn aparte commits, net als B1, B2 en B3, zodat ze los in een pull request passen. Elke commit slaagt zelfstandig voor `ruff` en `pytest`. Eén uitzondering: op de startcommit faalt `test_interne_links_bestaan` al, omdat die test links met een `?` niet kent. F1 lost dat op.
+
+## 3. Exports (nieuw, `site/exports.py`)
+
+### 3.1 Aanroep
+
+```python
+SITE_URL = "https://dalust.github.io/LexScope/"
+
+def write(
+    out: Path,
+    dataset: Dataset,
+    *,
+    moment: datetime,                       # met tijdzone Europe/Amsterdam
+    short_title: Callable[[dict], str],
+    base_url: str = SITE_URL,               # eindigt op "/"
+) -> None:
+```
+
+- `out` bestaat al en is leeg wat exports betreft. `write` maakt zelf `out/export/`.
+- "Vandaag" is `moment.date()`. De functie leest geen klok, netwerk of omgeving; dezelfde invoer geeft byte voor byte dezelfde uitvoer.
+- `exports.py` importeert niets uit `build.py`, want dat zou een kring geven. Importeren uit `figures.py` mag.
+- `dataset` wordt niet gewijzigd. Volledige adressen worden altijd `base_url + pad`.
+
+| Bestand | Inhoud | Omvang met de proefdataset |
+|---|---|---|
+| `rss.xml` | Alle ontwikkelingen van de afgelopen 30 dagen | circa 0,5 MB, 719 items |
+| `export/dossiers.json` | Alle dossiers, volledig | circa 6 MB |
+| `export/dossiers.csv` | Alle dossiers, één regel per dossier | klein |
+
+Alles is UTF-8. Deze paden veranderen niet meer na publicatie.
+
+### 3.2 RSS
+
+RSS 2.0, gemaakt met `xml.etree.ElementTree`.
+
+**Kanaal:** `title` "LexScope: ontwikkelingen in wetgeving", `link` = `base_url`, `description`, `language` `nl`, `lastBuildDate` = `moment`, `ttl` 1440, `copyright` (tekst uit 3.5) en `atom:link` met `rel="self"` naar `base_url + "rss.xml"`.
+
+**Selectie:** gebeurtenissen met `date_status == "vastgesteld"` en een `date` van 30 dagen terug tot en met vandaag. Dat is dezelfde periode als "Recente ontwikkelingen" op het dashboard. Toekomstige en verwachte datums horen er niet in; een ingangsdatum verschijnt op de dag zelf. Er is geen maximum aantal items.
+
+**Item:** één per combinatie van dossier, `kind` en `date`. Hebben meerdere gebeurtenissen die combinatie, dan worden hun labels samengevoegd met " · ".
+
+| Element | Waarde |
+|---|---|
+| `title` | `{labels}: {short_title(record)}` |
+| `link` | `{base_url}dossier/{id}.html` |
+| `guid` | `tag:dalust.github.io,2026:LexScope/{id}/{kind}/{date}`, met `isPermaLink="false"` |
+| `pubDate` | De officiële datum, 00:00 uur Nederlandse tijd, in RFC 822-vorm |
+| `description` | Labels, soort, herkomst, huidige fase en een link naar de officiële bron, als HTML |
+
+Volgorde: datum aflopend, daarna dossier-ID en `kind` aflopend.
+
+- **Stabiel:** `guid` hangt niet af van titel, label, `base_url` of volgorde. De vaste tekst `tag:…LexScope/` verandert nooit, ook niet als de site verhuist.
+- **Bekende beperking:** gaat een dossier op in een ander dossier, dan verschijnen zijn recente gebeurtenissen eenmalig opnieuw onder het nieuwe ID.
+- **Veilig:** tekens die XML 1.0 verbiedt, gaan eruit. `description` is HTML, dus elke waarde gaat eerst door `html.escape`; daarna escapet ElementTree het geheel.
+
+### 3.3 JSON
+
+Compact, `ensure_ascii=False`:
+
+```json
+{
+  "name": "LexScope",
+  "homepage": "https://dalust.github.io/LexScope/",
+  "generated": "2026-12-24T19:40:07+00:00",
+  "since": "2024-12-24",
+  "count": 1312,
+  "disclaimer": "…",
+  "licences": [{"applies_to": "nl", "name": "CC0 1.0", "url": "…", "attribution": "…"}],
+  "dossiers": []
+}
+```
+
+- `generated` en `since` komen uit `dataset.meta`. `licences` heeft een regel voor `nl` en een voor `eu`.
+- Elk dossier bevat alle velden van het opgeslagen dossier volgens `validate/schema.py`, plus `page` met het volledige adres op LexScope. Alleen `sectors` valt weg, want dat veld is in de MVP altijd leeg.
+- Volgorde: op ID.
+
+### 3.4 CSV
+
+UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`. Zo opent het bestand goed in Excel met Nederlandse instellingen. Volgorde: op ID. Kolommen, in deze volgorde:
+
+| Kolom | Waarde |
+|---|---|
+| `id`, `herkomst`, `type`, `titel`, `taal` | `id`, `origin`, `kind`, `title`, `language` |
+| `korte_titel` | `short_title(record)` |
+| `fase`, `fase_sinds`, `fase_toelichting` | `status.phase`, `status.date`, `status.uncertainty` |
+| `kwaliteit` | `quality` |
+| `begonnen`, `gepubliceerd`, `volgende_ingangsdatum` | `figures.started`, `figures.published`, `figures.next_start` |
+| `omzettingstermijnen` | `transposition_deadlines` |
+| `kamerstuk`, `zaak`, `staatsblad`, `bwb`, `procedure`, `com`, `celex` | `identifiers[…]` |
+| `verantwoordelijk` | `responsible` |
+| `laatste_wijziging` | `last_changed` |
+| `bron`, `lexscope` | `url`, volledig adres van de dossierpagina |
+| `licentie` | `CC0 1.0` bij `nl`, `CC BY 4.0, © Europese Unie` bij `eu` |
+
+- Meerdere waarden in één cel worden gescheiden door ` | `. Onbekend is een lege cel. Datums zijn `JJJJ-MM-DD`.
+- **Formules:** voeg in elke cel eerst witruimte samen tot één spatie. Begint de cel dan met `=`, `+`, `-`, `@` of de brede varianten `＝`, `＋`, `－`, `＠`, zet er dan een `'` voor. Dit geldt voor elke kolom, ook als de bron nu geen zulke waarden heeft.
+
+### 3.5 Licentie en bronvermelding
+
+> Nederlandse gegevens: CC0 1.0. EU-inhoud: © Europese Unie, CC BY 4.0. Samengevoegd en bewerkt door LexScope. Geen officiële publicatie.
+
+Deze tekst staat in RSS (`copyright`) en komt inhoudelijk terug in JSON (`licences`, `disclaimer`) en CSV (`licentie`). Licentieadressen: `https://creativecommons.org/publicdomain/zero/1.0/` en `https://creativecommons.org/licenses/by/4.0/`.
+
+### 3.6 Koppeling in de website (stap K)
+
+Frontend linkt pas naar de exports als `exports.py` op dezelfde branch staat. Tot die tijd staat er geen link en geen aankondiging. De koppeling is één commit met alleen:
+
+1. `build.py`: `from lexscope.site import exports, figures, search`, en als laatste regel van `build()`:
+   `exports.write(out, dataset, moment=moment, short_title=short_title)`
+2. `basis.html`, in `<head>`:
+   `<link rel="alternate" type="application/rss+xml" title="LexScope: ontwikkelingen in wetgeving" href="{{ root }}rss.xml">`
+3. `nieuw.html`: een zichtbare link naar `rss.xml`.
+4. `over.html`, onder "Bronnen": een kop "Gegevens hergebruiken" met links naar RSS, CSV en JSON, en de vermelding dat de CSV `;` als scheidingsteken heeft. De licentietekst staat er direct bij.
+5. `tests/test_site.py`: de drie bestanden bestaan na `build()`.
+
+## 4. Toestand van de bronnen (`bronnen.json`)
+
+Een object met de sleutels `tweede-kamer`, `officiele-publicaties`, `bwb` en `eu-cellar`, in die volgorde. In Python is dit `dataset.sources`.
+
+| Veld | Betekenis |
+|---|---|
+| `name`, `url`, `content` | Naam, website en inhoud van de bron |
+| `status` | `in orde`, `storing`, `afwijking` of **nieuw** `overgeslagen` |
+| `last_attempt` | Moment van de laatste run, ook als die mislukte |
+| `last_success` | Laatste keer dat de bron bruikbaar antwoordde, of `null` |
+| `last_structure_check` | Laatste keer dat het antwoord de verwachte structuur had, of `null` |
+| `last_error` | `null` of `{"time", "kind", "message"}`. Blijft na herstel staan als laatste storing |
+| `failures` | Aantal runs op rij zonder nieuwe bruikbare gegevens |
+| `records` | Aantal records bij `last_success` |
+| `data_from` | **Nieuw.** Moment waarop de nu gebruikte gegevens zijn opgehaald, of `null` |
+
+Tijdstippen zijn ISO 8601 in UTC, op de seconde.
+
+**Nieuw voor Backend**
+
+- `data_from` is het moment van de run waarvan de gegevens echt zijn opgeslagen. Bij een geblokkeerde run of een bron zonder nieuwe gegevens houdt het zijn vorige waarde. Ontbreekt het in een oudere dataset, neem dan de vorige `last_success`. Dit is nodig omdat `last_success` ook bij een geblokkeerde run vooruitgaat.
+- `overgeslagen` geldt als het BWB niet is opgehaald omdat het Staatsblad uitviel. `Outcome` krijgt daarvoor `skipped: bool = False`. De andere velden werken als bij een storing.
+
+**Afleiden door Frontend**
+
+- *Laatste run niet opgeslagen:* het grootste `last_attempt` is later dan `meta["generated"]`. Bij een geslaagde run zijn ze gelijk.
+- Gebruik `source.get("data_from") or source["last_success"]`, zodat de pagina ook met een oudere dataset werkt.
+
+### 4.1 Statuspagina (nieuw, `bronnen.html`)
+
+Menunaam "Bronnen", tussen "Dossiers" en "Over LexScope", zoals in het goedgekeurde ontwerp. De pagina toont:
+
+- wanneer de laatste run was en van wanneer de getoonde dossiers zijn;
+- bij een niet opgeslagen run: een melding dat de vorige versie zichtbaar blijft. Deze melding staat ook op `index.html`;
+- per bron: naam met link, inhoud, status in woorden, laatste poging, laatste succes, datum van de gebruikte gegevens, laatste structuurcontrole en aantal records;
+- de laatste fout met datum. Bij status `in orde` heet die "Laatste storing", zodat die niet actueel lijkt.
+
+`last_error.message` is tekst van buiten: alleen tonen via autoescaping.
+
+Een statische pagina merkt niet dat de dagelijkse run zelf stilligt. Daarom toont `static/bronnen.js` een verborgen melding als de laatste run langer dan 48 uur geleden is. Zonder JavaScript blijft de datum zichtbaar.
+
+## 5. Adressen en links
+
+De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg.
+
+| Adres | Status | Parameters |
+|---|---|---|
+| `index.html`, `nieuw.html`, `alle-dossiers.html`, `over.html` | bestaand | – |
+| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `fase`, `jaar`, `inwerking`, `lijst` |
+| `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode` |
+| `dossier/{id}.html` | bestaand | – |
+| `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |
+| `bronnen.html` | nieuw (F2) | – |
+| `rss.xml`, `export/dossiers.json`, `export/dossiers.csv` | nieuw (B2, zichtbaar na K) | – |
+
+- `dossier/{id}.html` is een vast adres: RSS, exports en links van anderen rekenen erop. Een ID in `meta["replaced"]` krijgt een verwijspagina, **behalve** als dat ID weer als dossier bestaat.
+- Een link mag alleen in de site staan als het doel in dezelfde build bestaat. `test_interne_links_bestaan` bewaakt dat, ook voor dossierpagina's en links met een `?`.
+
+## 6. Opdrachten en afsluitcodes
+
+Voor elke opdracht geldt: `0` is goed, `3` is een inhoudelijke uitkomst waar de workflow op verdergaat, en elke andere code is een programmafout. Python gebruikt zelf `1` voor een onverwachte fout en `2` voor verkeerde argumenten.
+
+| Opdracht | 0 | 3 |
+|---|---|---|
+| `python -m lexscope.update --data MAP [--config F] [--accept X]… [--signals F]` | Opgeslagen | Geblokkeerd; alleen `bronnen.json` is bijgewerkt |
+| `python -m lexscope.site.build --data MAP --out MAP` | Website gemaakt | – |
+| `python -m lexscope.monitor.dataset --data MAP --signals F` | Dataset in orde | Er is iets gevonden |
+| `python -m lexscope.monitor.links --data MAP --signals F` | Geen dode links gevonden | Dode links gevonden |
+| `python -m lexscope.monitor.incidents --workflow NAAM --result success\|failure --run-url URL [--signals F]… [--dry-run]` | Issues bijgewerkt | – |
+
+`update`, `site.build` en `monitor.reachability` bestaan. De andere opdrachten, `--signals` en code `3` zijn nieuw.
+
+### 6.1 `update` (wijzigingen voor Backend)
+
+- Geblokkeerd geeft `3` in plaats van `1`. Nu is een blokkade niet te onderscheiden van een programmafout.
+- Een onverwachte fout bij normaliseren, samenvoegen of valideren wordt een blokkade met reden "verwerking mislukt: …" en een traceback op stderr. Nu gaat dan ook de bronstatus verloren.
+- `meta["replaced"]` bevat geen ID's die weer als dossier bestaan.
+- Een dossier zonder enige datum mag `files.write` niet laten stoppen.
+- Elke afgedrukte regel is één regel: vervang witruimte door een spatie.
+
+### 6.2 `build`
+
+De workflow roept `build` alleen aan als `MAP/meta.json` bestaat. Dat bestand ontbreekt zolang er nog nooit iets is opgeslagen. De build moet tegen elke dataset kunnen die het schema toelaat, dus ook tegen een document zonder datum.
+
+### 6.3 Signalen
+
+`--signals` schrijft een JSON-lijst. `monitor.incidents` is de enige lezer.
+
+```json
+[{"source": "bwb", "kind": "storing", "active": true, "message": "HTTP 503"}]
+```
+
+`active: true` opent of werkt een issue bij, `false` sluit het. Is iets niet vast te stellen, dan ontbreekt het signaal en verandert er niets.
+
+| `source` | `kind` | Actief | Hersteld |
+|---|---|---|---|
+| elke bron | `storing` | status `storing` | `in orde` of `afwijking` |
+| elke bron | `afwijking` | status `afwijking` | `in orde` |
+| `dossiers` | `publicatie` | run geblokkeerd | run opgeslagen |
+| `dossiers` | `verdwenen` | een dossier ontbreekt minstens `missing_checks` keer | geen zulke dossiers; alleen na een opgeslagen run |
+| `dossiers` | `dataset` | `monitor.dataset` vindt iets | niets gevonden |
+| elke bron | `links` | dode links bij die bron | alle links gecontroleerd en geen dode |
+| `dagelijks`, `wekelijks` | `workflow` | `--result failure` | `--result success` |
+
+Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron.
+
+### 6.4 Storingsissues (`monitor.incidents`)
+
+- Gebruikt de GitHub-API via `urllib`, los van `http.py`, met `GITHUB_TOKEN` en `GITHUB_REPOSITORY` uit de omgeving.
+- Herkent een issue aan het label `storing`, de maker `github-actions[bot]` en de regel `<!-- lexscope: {source}/{kind} -->` in de tekst. Alle drie moeten kloppen, want iedereen kan een issue openen.
+- Hoogstens één open issue per `source` en `kind`. Zolang het duurt, wordt de tekst bijgewerkt, zonder nieuwe reacties. Bij herstel volgt één reactie en gaat het dicht. Een latere storing krijgt een nieuw issue.
+- De titel komt uit een vaste lijst. `message` staat in een codeblok, ingekort en zonder backticks, zodat er geen vermeldingen of opmaak ontstaan.
+- Een ontbrekend signaalbestand mag alleen bij `--result failure`.
+
+### 6.5 Wekelijkse controles
+
+- `monitor.dataset` draait `rules.check` op de opgeslagen dossiers, met de dag van `meta["generated"]` als vandaag. Het meldt blokkerende problemen en een dataset die ouder is dan drie dagen.
+- `monitor.links` controleert het veld `url` van elk dossier, met een eigen vaste lijst van de drie hosts uit het schema. Per host één aanvraag per seconde. `robots.txt` wordt gevolgd: wat daar niet mag, wordt niet gecontroleerd.
+- Alleen 404 en 410 zijn dood. Elk ander antwoord dan 200 is "niet vast te stellen"; EUR-Lex gaf in het onderzoek bijvoorbeeld een leeg 202-antwoord. Na vijf zulke antwoorden op rij stopt de controle van die host.
+
+## 7. Workflows (Backend)
+
+### 7.1 `dagelijks.yml`
+
+`schedule` (niet op het hele uur) en `workflow_dispatch`. Alleen in `DaLuSt/LexScope` en vanaf `main`. `concurrency: publicatie`, zonder een lopende run af te breken. Bovenaan staat `permissions: {}`.
+
+| Taak | Rechten | Stappen |
+|---|---|---|
+| `verwerken` | `contents: read` | `data` ophalen, `update`, dataset en signalen als artifact, dan `build` en het Pages-artifact |
+| `opslaan` | `contents: write` | `data` ophalen, inhoud vervangen, committen en pushen. Geen Python, geen pakketten |
+| `publiceren` | `pages: write`, `id-token: write` | Pages-artifact publiceren, omgeving `github-pages` |
+| `storingen` (vanaf B3) | `contents: read`, `issues: write` | `monitor.incidents`, ook als een eerdere taak mislukte |
+
+| `update` | `opslaan` | `publiceren` | Uitkomst van de workflow |
+|---|---|---|---|
+| 0 | Hele dataset | Nieuwe site | Groen |
+| 3, met `meta.json` | Alleen `bronnen.json` verschilt | Site uit de laatst goede dossiers, met de nieuwe bronstatus | Groen, met issue |
+| 3, zonder `meta.json` | `bronnen.json` | Overgeslagen | Groen, met issue |
+| Anders, of `build` mislukt | Overgeslagen | Overgeslagen; de site blijft staan | Rood, met issue |
+
+- **Branch `data` ophalen:** controleer eerst met `git ls-remote --exit-code`. Alleen code `2` betekent dat de branch niet bestaat; dan begint een lege. Elke andere fout stopt de run. Anders zou een netwerkfout de historie kunnen vervangen.
+- **Pushen** gebeurt nooit met `--force`. Verwijderde bestanden worden ook op `data` verwijderd. De committekst bevat alleen vaste tekst en de datum.
+- **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen`, de vier bronnen en `dossiers`. Die gaat via een omgevingsvariabele naar `--accept`. Zonder deze keuze is een terechte grote afwijking op `data` niet door te laten.
+- **Uitvoer van `update`** kan tekst van bronnen bevatten. Zet er `::stop-commands::` met een willekeurige sleutel omheen, zodat GitHub die nooit als opdracht leest.
+- `storingen` geeft `--result success` alleen als geen taak `failure` of `cancelled` is.
+
+### 7.2 Overige workflows
+
+- `wekelijks.yml`: contracttests (`pytest -m live tests/live`), `monitor.dataset` en `monitor.links` met `contents: read`, en daarna `storingen` zoals hierboven. Schrijft niets naar `data`.
+- `controle.yml`: blijft `contents: read`. Erbij komt een controle van nieuwe afhankelijkheden. Er wordt nooit `pull_request_target` gebruikt.
+- `codeql.yml`: Python, JavaScript en Actions, met `security-events: write` alleen op die taak.
+- Elke action staat vast op een commit-SHA, met de versie erachter als commentaar.
+
+## 8. Tests
+
+| Wie | Dekt |
+|---|---|
+| Backend | Afsluitcodes van `update`; bronstatus en `data_from` na een blokkade, storing en herstel; `overgeslagen`; fout tijdens normaliseren; teruggekeerd ID |
+| Backend | `exports`: stabiele `guid` bij gewijzigde titel, unieke `guid`'s, geldige XML met vijandige tekst, HTML-escaping, formules, BOM, kolommen, licentie, dezelfde uitvoer bij dezelfde invoer |
+| Backend | `incidents`: openen, bijwerken, sluiten, geen dubbele, vervalst issue van een ander, vijandige foutmelding. Alles met een nagebootste API |
+| Frontend | Alle pagina's gebouwd uit `raw`, interne links, dossier zonder documentdatum, teruggekeerd ID, statuspagina bij elke status en bij een geblokkeerde run |
+| Frontend | Browsertests op mobiel en desktop, licht en donker, met axe: zoeken, filters, tijdlijn, dossierpagina en statuspagina |
+| QA | Onafhankelijke controle van deze contracten en van een build met de volledige dataset |
+
+- Browsertests laden de site via een lokale webserver onder `/LexScope/`, niet via `file://`. Modules en `fetch` werken daar niet, en zo wordt het basispad meegetest.
+- Tests gebruiken geen netwerk. Alleen tests met markering `live` doen dat.
+- Nieuwe fixtures staan in het eigen testbestand, niet in `tests/conftest.py`.

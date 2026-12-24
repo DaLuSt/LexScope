@@ -244,6 +244,7 @@ def _published(item: dict, kind: str) -> Dossier:
 def _add_publication(
     dossier: Dossier, item: dict, changes: list[dict], corrections: list[dict]
 ) -> None:
+    dossier.url = item["url"]
     dossier.identifiers.setdefault("staatsblad", []).append(item["id"])
     dossier.subjects = sorted({*dossier.subjects, *item["subjects"]})
     if item["creator"] not in dossier.responsible:

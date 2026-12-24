@@ -1,0 +1,149 @@
+# Architectuur
+
+LexScope haalt één keer per dag wetgevingsgegevens op bij vier officiële bronnen, zet ze om naar dossiers, controleert ze en maakt er een statische website van. Er is geen server en geen database: alles draait in GitHub Actions en staat op GitHub Pages.
+
+De keuzes zijn onderbouwd in het [bronnenonderzoek](docs/onderzoek/fase-1-bronnenonderzoek.md) en het [goedgekeurde architectuurvoorstel](docs/onderzoek/fase-2-architectuurvoorstel.md). De afspraken tussen de onderdelen staan in [docs/contracten.md](docs/contracten.md).
+
+**Leeswijzer:** wat met *(gepland, PR n)* is gemarkeerd, bestaat nog niet. PR-nummers verwijzen naar de [roadmap](ROADMAP.md).
+
+## Overzicht
+
+```
+Tweede Kamer ─┐
+Staatsblad ───┤ connectors → normalize → history → validate ─┬─ goed ──→ dataset (JSON)
+BWB ──────────┤  + ingest                                    └─ fout ──→ alleen bronnen.json
+EU (Cellar) ──┘                                                              │
+                                                 dataset (nieuw of vorige) ──┴→ site.build → HTML
+```
+
+## Onderdelen
+
+| Onderdeel | Taak |
+|---|---|
+| `http.py` | Ophalen via https, alleen bij bekende hosts, met herhaling en een maximale omvang |
+| `connectors/` | Eén module per bron; `sru.py` is gedeeld. Een onverwachte structuur geeft een `SourceError` |
+| `ingest.py` | Alle bronnen parallel ophalen. Een fout bij één bron raakt de andere niet; alleen het BWB wacht op het Staatsblad |
+| `model.py` | Het gegevensmodel: dossier, gebeurtenis, document, relatie, status en fasen |
+| `normalize/` | Bronvelden omzetten naar dossiers. De status volgt uit gebeurtenissen |
+| `store/history.py` | Samenvoegen met de vorige versie en wijzigingen vastleggen |
+| `store/files.py` | De dataset lezen en schrijven |
+| `validate/` | JSON-schema (`schema.py`), wetgevingslogica (`rules.py`) en afwijkingen (`anomalies.py`) |
+| `update.py` | De keten van ophalen tot opslaan, als opdracht |
+| `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
+| `site/exports.py` | RSS, JSON en CSV *(gepland, PR 8)* |
+| `monitor/reachability.py` | Snelle controle of de bronnen met de verwachte structuur antwoorden |
+| `monitor/` (overig) | Storingsissues *(gepland, PR 9)*, wekelijkse controle van dataset en links *(gepland, PR 7)* |
+
+De keten draait op Python 3.13 met twee afhankelijkheden: Jinja2 en jsonschema. De website gebruikt gewone JavaScript zonder framework of bundler.
+
+## Bijwerken: van bron tot dataset
+
+`python -m lexscope.update --data MAP` doet dit, in deze volgorde:
+
+1. **Lezen** van de vorige dataset. Dossiers die al gevolgd worden, blijven meekomen als ze buiten de periode vallen.
+2. **Ophalen** van alle bronnen, altijd volledig.
+3. **Per bron beoordelen.** Een storing, een leeg antwoord of een te groot verschil met de vorige keer betekent: de vorige ruwe gegevens van die bron blijven gelden.
+4. **Normaliseren** van alle bronnen samen, dus ook van de vorige gegevens van een bron die uitviel.
+5. **Samenvoegen** met de vorige dossiers. Verdwenen dossiers blijven staan, met een teller.
+6. **Valideren** van elk dossier en vergelijken van het geheel met de vorige versie.
+7. **Opslaan**, alleen als niets blokkeert. Anders wordt alleen `bronnen.json` bijgewerkt.
+
+De grenzen voor afwijkingen staan in [`config.toml`](config.toml). Een mens kan een nagekeken afwijking eenmalig accepteren met `--accept`.
+
+## Opslag
+
+`main` bevat alleen code. De dataset is een map met JSON-bestanden, bedoeld voor een aparte branch `data` *(gepland, PR 7)*:
+
+| Pad | Inhoud |
+|---|---|
+| `dossiers/{nl,eu}/JJJJ.json` | Dossiers, per herkomst en jaar van de eerste bekende datum |
+| `wijzigingen/JJJJ-MM.json` | Waargenomen wijzigingen per maand, met oude en nieuwe waarde en oorzaak |
+| `ruw/{bron}.json` | Laatst goede ruwe gegevens per bron |
+| `bronnen.json` | Toestand van elke bron, ook na een geblokkeerde run |
+| `meta.json` | Moment van publicatie, begindatum, regelversie, aantal dossiers en vervangen dossier-ID's |
+
+Elk bestand wordt eerst tijdelijk geschreven en dan hernoemd. Dat de bestanden sámen kloppen, wordt geborgd door één commit per run *(gepland, PR 7)*.
+
+Drie datums blijven gescheiden: wanneer iets gebeurde (`date`), wanneer de bron het record wijzigde (`source_modified`) en wanneer LexScope het zag (`discovered`). `RULES_VERSION` maakt zichtbaar of een wijziging uit de bron komt of uit onze eigen regels.
+
+Namen van personen worden niet opgevraagd en dus ook niet in `ruw/` bewaard.
+
+## Als er iets misgaat
+
+| Situatie | Dossiers | Bronstatus | Website |
+|---|---|---|---|
+| Eén bron valt uit | Vorige gegevens van die bron, andere bronnen gaan door | `storing` | Bijgewerkt, met melding op het dashboard |
+| Bron levert leeg of sterk afwijkend antwoord | Als hierboven | `afwijking` | Als hierboven |
+| Ongeldig dossier of te veel gewijzigde dossiers | Niets opgeslagen | Wel bijgewerkt | Laatst goede versie *(gepland, PR 7)* |
+| Allereerste run mist een bron | Niets opgeslagen | Wel bijgewerkt | Geen |
+| Programmafout | Niets opgeslagen | Niet bijgewerkt | Ongewijzigd *(gepland, PR 7)* |
+
+Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou één verouderd dossier alle andere tegenhouden.
+
+## Website
+
+`python -m lexscope.site.build --data MAP --out MAP` leest alleen de dataset en gebruikt geen netwerk. "Vandaag" is de dag waarop de dataset is opgeslagen, zodat cijfers en gegevens bij elkaar horen.
+
+| Pagina | Inhoud | Zonder JavaScript |
+|---|---|---|
+| `index.html` | Kerncijfers, recente ontwikkelingen, binnenkort van kracht, fasen, vergelijking NL en EU | Volledig |
+| `nieuw.html` | Ontwikkelingen van 7 dagen en nieuwe dossiers van 30 dagen | Volledig |
+| `tijdlijn.html` | Mijlpalen per jaar, maand en dag, met lijst | Verwijst naar andere pagina's |
+| `dossiers.html` | Zoeken en filteren; de keuze staat in de URL | Verwijst naar `alle-dossiers.html` |
+| `alle-dossiers.html` | Eén lijst met alle dossiers | Volledig |
+| `dossier/{id}.html` | Eén dossier, of een verwijzing als het in een ander dossier is opgegaan | Volledig |
+| `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |
+| `bronnen.html` | Toestand per bron *(gepland, PR 9)* | Volledig, behalve de melding dat de controle zelf stilligt |
+
+De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen *(gepland, PR 8)*. Het adres wordt `https://dalust.github.io/LexScope/` *(gepland, PR 7)*.
+
+## Workflows
+
+| Workflow | Wanneer | Taak |
+|---|---|---|
+| `controle.yml` | Elk pull request en elke push naar `main` | Codestijl, tests en browsertests |
+| `bronnen.yml` | Handmatig, en bij wijzigingen aan de koppelingen | Bereikbaarheid en contracttests tegen de echte bronnen |
+| `dagelijks.yml` *(gepland, PR 7)* | Elke nacht en handmatig | Bijwerken, opslaan op `data`, website bouwen en publiceren |
+| `wekelijks.yml` *(gepland, PR 7)* | Zondag en handmatig | Contracttests, opgeslagen dataset en bronlinks nakijken |
+| `codeql.yml` *(gepland, PR 9)* | Pull request en wekelijks | Beveiligingsanalyse |
+
+### Dagelijkse keten *(gepland, PR 7; storingsissues PR 9)*
+
+Bijwerken, bouwen en publiceren gebeuren in één workflow, omdat een push met `GITHUB_TOKEN` geen andere workflow start. Elke taak krijgt alleen de rechten die ze nodig heeft:
+
+```
+verwerken ──────→ opslaan ─────────→ publiceren ───────→ storingen
+contents: read    contents: write    pages, id-token     issues: write
+bijwerken+bouwen  commit op `data`   GitHub Pages        draait ook na een fout
+```
+
+- De taak die gegevens van buiten verwerkt, heeft geen schrijfrechten. De taak die schrijft, voert geen Python of pakketten uit.
+- De website wordt pas gepubliceerd als de dataset op `data` staat. Elke versie van de site is zo te herleiden tot een commit.
+- Een geblokkeerde run doorloopt dezelfde keten: `bronnen.json` komt op `data` en de site wordt opnieuw gemaakt uit de laatst goede dossiers.
+- Er draait één publicatie tegelijk; een lopende run wordt niet afgebroken.
+
+## Beveiliging
+
+**Bestaand**
+
+- Ophalen kan alleen via https bij hosts op een vaste lijst, ook na een doorverwijzing. XML met een DTD wordt geweigerd.
+- Links in dossiers moeten volgens het schema naar drie bekende officiële hosts wijzen.
+- Sjablonen escapen alle tekst automatisch; JavaScript zet brontekst alleen neer als tekst.
+- Een Content-Security-Policy staat alleen eigen scripts, stijlen en gegevens toe. Er zijn geen cookies, geen bezoekmeting en geen externe bestanden.
+- Actions staan vast op een commit, workflows hebben alleen leesrechten en `checkout` bewaart geen token.
+
+**Gepland**
+
+- Schrijfrechten per taak en alleen in workflows die vanaf `main` draaien, nooit voor code uit een fork (PR 7).
+- Gegevens van buiten komen nooit rechtstreeks in een shellopdracht of workflowopdracht terecht (PR 7).
+- Cellen in de CSV-export kunnen geen formule worden (PR 8).
+- Foutmeldingen van bronnen staan in issues als platte tekst (PR 9).
+- CodeQL, Dependabot en controle van nieuwe afhankelijkheden (PR 9).
+
+Er zijn geen geheimen nodig: alle bronnen zijn openbaar en GitHub levert per run een tijdelijk token.
+
+## Tests
+
+- **Eenheid en keten:** `pytest`, zonder netwerk, met vastgelegde echte bronantwoorden in `tests/fixtures`.
+- **Browser:** `pytest -m browser`, met Playwright en axe-core.
+- **Contract:** `pytest -m live`, tegen de echte bronnen. Staat los van `controle.yml`, zodat een storing bij een bron geen ander werk tegenhoudt.

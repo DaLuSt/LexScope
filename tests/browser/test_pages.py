@@ -1,18 +1,45 @@
-"""De website in een echte browser. Draai met: pytest -m browser"""
+"""De website in een echte browser. Draai met: pytest -m browser
+
+Een lokale webserver biedt de site aan onder /LexScope/, net als GitHub Pages.
+"""
+
+import re
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
 from lexscope.site.build import build
 from lexscope.store import files
+from lexscope.validate import schema
 from tests.test_update import run
 
 pytest.importorskip("playwright", reason="installeer .[browser]")
 from axe_playwright_python.sync_playwright import Axe  # noqa: E402
-from playwright.sync_api import sync_playwright  # noqa: E402
+from playwright.sync_api import expect, sync_playwright  # noqa: E402
 
 pytestmark = pytest.mark.browser
-PAGES = ("index.html", "over.html")
+PAGES = (
+    "index.html",
+    "nieuw.html",
+    "tijdlijn.html",
+    "tijdlijn.html?periode=alles",
+    "tijdlijn.html?periode=2027-01",
+    "dossiers.html",
+    "dossiers.html?q=bestaat-niet",
+    "alle-dossiers.html",
+    "over.html",
+    "dossier/nl-36777.html",
+    "dossier/nl-stb-2026-1.html",
+    "dossier/eu-2025-0002-cod.html",
+)
 SIZES = {"mobiel": (320, 700), "desktop": (1280, 900)}
+
+
+class Server(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
 
 
 @pytest.fixture(scope="module")
@@ -24,10 +51,36 @@ def browser():
 
 
 @pytest.fixture
-def site(tmp_path, raw):
+def dataset(tmp_path, raw):
+    """De proefgegevens, met een verwachte datum, een tegenspraak en een Engelse titel."""
     run(tmp_path / "data", raw)
-    build(files.read(tmp_path / "data"), tmp_path / "site")
-    return (tmp_path / "site").as_uri()
+    dataset = files.read(tmp_path / "data")
+    bill = dataset.records["nl-36777"]
+    debate = {**bill["events"][0], "kind": "tk-vergadering", "label": "Plenair debat"}
+    bill["events"] += [
+        {**debate, "date": "2027-01-20", "date_status": "verwacht"},
+        {**debate, "date": None, "date_status": "onbekend"},
+    ]
+    proposal = dataset.records["eu-2025-0002-cod"]
+    proposal["identifiers"]["com"] = ["COM(2025) 2"]
+    proposal.update(
+        title="Proposal for a Regulation",
+        language="en",
+        quality="tegenstrijdig",
+        quality_notes=["De bron noemt twee procedures."],
+    )
+    assert not [error for record in dataset.records.values() for error in schema.errors(record)]
+    return dataset
+
+
+@pytest.fixture
+def site(tmp_path, dataset):
+    build(dataset, tmp_path / "www/LexScope")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Server, directory=tmp_path / "www"))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{server.server_port}/LexScope"
+    server.shutdown()
+    server.server_close()
 
 
 @pytest.fixture
@@ -44,12 +97,20 @@ def open_page(browser, site):
         page.on("console", lambda message: errors.append(message.text))
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"{site}/{name}")
+        if name.startswith(("dossiers", "tijdlijn")) and options.get("java_script_enabled", True):
+            expect(page.locator("#aantal")).not_to_be_empty()
         return page
 
     yield open_page
     for context in contexts:
         context.close()
     assert errors == []
+
+
+def found(page):
+    """Het aantal gevonden dossiers volgens de pagina."""
+    text = page.locator("#aantal").inner_text()
+    return 0 if text.startswith("Geen") else int(re.match(r"[\d.]+", text)[0].replace(".", ""))
 
 
 @pytest.mark.parametrize("scheme", ["light", "dark"])
@@ -79,7 +140,16 @@ def test_themakeuze_blijft_bewaard(open_page):
 def test_zonder_javascript(open_page):
     page = open_page(scheme="dark", java_script_enabled=False)
     assert page.get_by_role("heading", name="Recente ontwikkelingen").is_visible()
-    assert not page.get_by_role("button").is_visible()
+    assert not page.locator("#thema").is_visible()
+    # Zoeken kan niet zonder JavaScript, maar loopt ook niet dood.
+    page.get_by_role("button", name="Zoek").click()
+    assert not page.locator("#filters").is_visible()
+    page.get_by_role("link", name="alle dossiers op één pagina").click()
+    page.get_by_role("link", name="Wet vrij en veilig onderwijs").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Wet vrij en veilig onderwijs")
+    page = open_page("tijdlijn.html", java_script_enabled=False)
+    assert not page.get_by_role("button").count()
+    assert page.get_by_role("link", name="recente ontwikkelingen").is_visible()
 
 
 def test_toetsenbord(open_page):
@@ -88,3 +158,169 @@ def test_toetsenbord(open_page):
     assert page.evaluate("document.activeElement.textContent") == "Naar de inhoud"
     page.keyboard.press("Enter")
     assert page.evaluate("document.activeElement.id") == "inhoud"
+
+
+def test_elk_cijfer_op_het_dashboard_klopt_met_de_lijst(open_page):
+    page = open_page()
+    figures = page.locator(".figures > div")
+    links = [
+        (item.locator("a").get_attribute("href"), int(item.locator(".value").inner_text()))
+        for item in figures.all()
+    ]
+    rows = page.locator("section[aria-labelledby=behandeling] tbody tr")
+    links += [
+        (row.locator("a").get_attribute("href"), int(row.locator("td").inner_text()))
+        for row in rows.all()
+    ]
+    assert len(links) == 14
+    assert sum(value for _, value in links) > 0
+    for link, value in links:
+        assert found(open_page(link)) == value, link
+
+
+@pytest.mark.parametrize(
+    ("query", "record"),
+    [
+        ("vrij en VEILIG onderwijs", "nl-36777"),
+        ("36 777", "nl-36777"),
+        ("2025Z13580", "nl-36777"),
+        ("Stb. 2026, 30", "nl-stb-2026-30"),
+        ("52025PC0002", "eu-2025-0002-cod"),
+        ("COM(2025) 2 final", "eu-2025-0002-cod"),
+        ("com(2025)0002", "eu-2025-0002-cod"),
+        ("2025/0002(COD)", "eu-2025-0002-cod"),
+        ("propósal for a regulation", "eu-2025-0002-cod"),
+    ],
+)
+def test_zoeken(open_page, query, record):
+    page = open_page()
+    page.get_by_role("searchbox").fill(query)
+    page.get_by_role("button", name="Zoek").click()
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    link = page.locator("#resultaten li a")
+    assert link.get_attribute("href") == f"dossier/{record}.html"
+    link.click()
+    assert page.url.endswith(f"/LexScope/dossier/{record}.html")
+
+
+def test_zoeken_op_documentnummer(open_page, dataset):
+    number = dataset.records["nl-36777"]["documents"][0]["id"]
+    page = open_page(f"dossiers.html?q={number}")
+    assert found(page) == 1
+    assert page.locator("#resultaten a").get_attribute("href") == "dossier/nl-36777.html"
+
+
+def test_het_exacte_nummer_staat_bovenaan(open_page):
+    page = open_page("dossiers.html?q=stb-2026-3")
+    links = [item.get_attribute("href") for item in page.locator("#resultaten li a").all()]
+    assert links == ["dossier/nl-stb-2026-3.html", "dossier/nl-stb-2026-30.html"]
+
+
+def test_filters_staan_in_de_url(open_page):
+    page = open_page("dossiers.html")
+    everything = found(page)
+    page.get_by_label("Herkomst").select_option("nl")
+    dutch = found(page)
+    page.get_by_label("Type").select_option("AMvB")
+    decrees = found(page)
+    assert everything > dutch > decrees == 30
+    page.get_by_role("searchbox").fill("stb-2026-7")
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    assert page.url.endswith("dossiers.html?q=stb-2026-7&herkomst=nl&type=amvb")
+
+    page.reload()
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    assert page.get_by_label("Type").input_value() == "amvb"
+
+    page.go_back()
+    expect(page.locator("#aantal")).to_have_text(f"{dutch} dossiers")
+    assert page.get_by_label("Type").input_value() == ""
+    page.go_forward()
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    page.get_by_role("button", name="Wis filters").click()
+    expect(page.locator("#aantal")).to_have_text(f"{everything} dossiers")
+    assert page.url.endswith("/dossiers.html")
+
+
+@pytest.mark.parametrize(
+    ("query", "count"),
+    [("fase=verworpen", 1), ("jaar=2025", 3), ("inwerking=toekomst", 30), ("type=onzin", 34)],
+)
+def test_filter_uit_een_gedeelde_link(open_page, query, count):
+    assert found(open_page(f"dossiers.html?{query}")) == count
+
+
+def test_toon_meer(open_page, dataset, site, tmp_path):
+    for number in range(100, 130):
+        copy = {**dataset.records["nl-stb-2026-1"], "id": f"nl-stb-2026-{number}"}
+        dataset.records[copy["id"]] = copy
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossiers.html")
+    items = page.locator("#resultaten li")
+    assert (found(page), items.count()) == (64, 50)
+    more = page.get_by_role("button", name="Toon meer")
+    more.click()
+    assert items.count() == 64
+    assert not more.is_visible()
+    assert items.nth(50).locator("a").evaluate("link => link === document.activeElement")
+
+
+def test_tijdlijn_in_en_uitzoomen(open_page):
+    page = open_page("tijdlijn.html")
+    heading = page.locator("#periode")
+    expect(heading).to_have_text("2026")
+    page.get_by_role("button", name="Zoom uit").click()
+    expect(heading).to_have_text("Alle jaren")
+    page.get_by_role("button", name=re.compile("^2027: ")).click()
+    expect(heading).to_have_text("2027")
+    assert page.get_by_label("Jaar").input_value() == "2027"
+    page.get_by_role("button", name=re.compile("^januari 2027: ")).click()
+    expect(heading).to_have_text("januari 2027")
+    assert page.url.endswith("tijdlijn.html?periode=2027-01")
+    assert found(page) == 31
+
+    page.get_by_label("Herkomst").select_option("eu")
+    assert found(page) == 0
+    page.go_back()
+    expect(page.locator("#aantal")).to_have_text(
+        "31 datums: 0 geweest, 31 nog te komen, waarvan 1 verwacht"
+    )
+    page.go_back()
+    expect(heading).to_have_text("2027")
+    page.get_by_label("Huidige fase").select_option("verworpen")
+    item = page.locator("#toekomst li")
+    expect(item).to_have_count(1)
+    item.get_by_role("link").click()
+    assert page.url.endswith("/dossier/nl-36777.html")
+
+
+def test_verwachte_en_vaste_datum_verschillen_in_woorden(open_page):
+    page = open_page("tijdlijn.html?periode=2027-01")
+    items = page.locator("#toekomst li")
+    page.locator("#toekomst").get_by_role("button", name="Toon meer").click()
+    page.locator("#toekomst").get_by_role("button", name="Toon meer").click()
+    page.locator("#toekomst").get_by_role("button", name="Toon meer").click()
+    assert items.filter(has_text="vastgestelde datum").count() == 30
+    expect(items.filter(has_text="verwachte datum")).to_contain_text("Plenair debat")
+
+    page = open_page("dossier/nl-36777.html")
+    timeline = page.locator("section[aria-labelledby=tijdlijn] li")
+    expect(timeline.filter(has_text="verwachte datum")).to_contain_text("20 januari 2027")
+    expect(timeline.filter(has_text="Datum onbekend")).to_contain_text("Plenair debat")
+    expect(page.locator(".status")).to_contain_text("Verworpen op 30 juni 2026")
+
+
+def test_storing_bij_het_laden_wordt_gemeld(browser, site):
+    page = browser.new_page()
+    page.route("**/zoekindex.json", lambda route: route.abort())
+    page.goto(f"{site}/dossiers.html")
+    expect(page.locator("#aantal")).to_contain_text("konden niet worden geladen")
+    assert not page.locator("#filters").is_visible()
+    page.get_by_role("link", name="alle dossiers").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Alle dossiers")
+    page.close()
+
+
+def test_maanden_hebben_de_gebruikelijke_afkorting(open_page):
+    ticks = open_page("tijdlijn.html").locator("#staven .tick").all_inner_texts()
+    assert ticks == "jan feb mrt apr mei jun jul aug sep okt nov dec".split()

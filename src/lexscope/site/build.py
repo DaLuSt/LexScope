@@ -4,29 +4,66 @@ Gebruik: python -m lexscope.site.build --data dataset --out build/site
 """
 
 import argparse
+import json
 import re
 import shutil
+import textwrap
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from lexscope.model import Phase
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
-from lexscope.site import figures
+from lexscope.site import figures, search
 from lexscope.store import files
 from lexscope.store.files import Dataset
 
 HERE = Path(__file__).parent
 LIST_SIZE = 10
+NEWS_DAYS = 7
+TITLE_LENGTH = 180  # In lijsten; op de dossierpagina staat de hele titel.
 # Alternatieve titels zijn soms losse trefwoorden, zoals "Alcoholmeter".
 CITED = re.compile(r"(wet|wetboek|besluit)\b", re.IGNORECASE)
 UNFINISHED = re.compile(r"\.\.|#")  # Zoals "Spoorwegwet 20.."
 KETEN_ID = re.compile(r"\s*[\[(]\s*(Keten[ -]?ID[^\])]*|WGK\d+)[\])]", re.IGNORECASE)
+DAY = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 MONTHS = (
     "januari februari maart april mei juni juli augustus september oktober november december"
 ).split()
 ORIGINS = {"nl": "Nederland", "eu": "Europese Unie"}
+KIND_NAMES = {
+    "wet": "Wet",
+    "rijkswet": "Rijkswet",
+    "amvb": "AMvB",
+    "rijks-amvb": "Rijks-AMvB",
+    "verordening": "Verordening",
+    "richtlijn": "Richtlijn",
+}
+IDENTIFIERS = {
+    "kamerstuk": "Kamerstuk",
+    "zaak": "Zaak Tweede Kamer",
+    "staatsblad": "Staatsblad",
+    "bwb": "Regeling in het Basiswettenbestand",
+    "procedure": "Procedure",
+    "com": "COM-nummer",
+    "celex": "CELEX-nummer",
+}
+RELATIONS = {
+    "genoemd-kamerstuk": "Noemt Kamerstuk",
+    "vastgesteld-voorstel": "Komt voort uit voorstel",
+}
+# De Tweede Kamer gebruikt een paar soortnamen met alle varianten erin.
+DOCUMENTS = {
+    "Nota n.a.v. het (nader/tweede nader/enz.) verslag": "Nota naar aanleiding van een verslag",
+    "Verslag (initiatief)wetsvoorstel (nader)": "Verslag van een commissie",
+}
+# Deze fasen horen bij één moment. Alle andere duren voort "sinds" een datum.
+MOMENTS = {
+    *(Phase.SUBMITTED, Phase.TK_ADOPTED, Phase.EK_DECIDED, Phase.REJECTED, Phase.ENDED),
+    *(Phase.ADOPTED, Phase.WITHDRAWN, Phase.PUBLISHED),
+}
 SOURCE_NAMES = {
     TWEEDE_KAMER: "Tweede Kamer",
     STAATSBLAD: "Staatsblad",
@@ -42,14 +79,18 @@ def build(dataset: Dataset, out: Path) -> None:
     )
     today = moment.date().isoformat()
     records = list(dataset.records.values())
+    rows = search.index(records, today, short_title, list_title)
     environment = _environment()
     environment.globals.update(
         updated=f"{dutch_date(today)}, {moment:%H:%M} uur",
         updated_iso=moment.isoformat(),
         origins=ORIGINS,
+        kinds=KIND_NAMES,
         source_names=SOURCE_NAMES,
         since=dataset.meta["since"],
         total=f"{len(records):,}".replace(",", "."),
+        today=today,
+        is_ahead=figures.is_ahead,
     )
     pages = {
         "index.html": {
@@ -57,17 +98,88 @@ def build(dataset: Dataset, out: Path) -> None:
             "recent": figures.recent(records, today)[:LIST_SIZE],
             "upcoming": figures.upcoming(records, today)[:LIST_SIZE],
             "phases": figures.phases(records),
-            "kinds": figures.kinds(records, today),
+            "comparison": figures.kinds(records, today),
             "failing": [s for s in dataset.sources.values() if s["status"] != "in orde"],
         },
+        "nieuw.html": {
+            "new": figures.new(records, today),
+            "recent": figures.recent(records, today, NEWS_DAYS),
+            "days": NEWS_DAYS,
+        },
+        "tijdlijn.html": _filters(rows),
+        "dossiers.html": _filters(rows)
+        | {
+            "years": sorted({row["jaar"] for row in rows} - {""}, reverse=True),
+            "effects": figures.EFFECTS,
+            "lists": [(key, f"{name}: {note}") for key, (name, note) in figures.FIGURES.items()],
+        },
+        "alle-dossiers.html": {"rows": rows},
         "over.html": {"sources": dataset.sources.values()},
     }
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(HERE / "static", out / "static")
+    (out / "dossier").mkdir()
+
+    def write(path: str, template: str, **context) -> None:
+        root = "../" * path.count("/")
+        html = environment.get_template(template).render(page=path, root=root, **context)
+        (out / path).write_text(html, "utf-8")
+
     for name, context in pages.items():
-        html = environment.get_template(name).render(page=name, **context)
-        (out / name).write_text(html, "utf-8")
+        write(name, name, **context)
+    owners = _owners(records)
+    for record in records:
+        write(
+            f"dossier/{record['id']}.html",
+            "dossier.html",
+            record=record,
+            related=[
+                (relation, owners.get(relation["target"]))
+                for relation in record["relations"]
+                if relation["kind"] in RELATIONS
+            ],
+            steps=figures.steps(record, today),
+            documents=_newest_first(record["documents"]),
+        )
+    for old, new in dataset.meta["replaced"].items():
+        if new in dataset.records and old not in dataset.records:
+            write(f"dossier/{old}.html", "verplaatst.html", target=dataset.records[new])
+    _json(out / "zoekindex.json", rows)
+    _json(out / "tijdlijn.json", search.timeline(records))
+
+
+def _filters(rows: list[dict]) -> dict:
+    """Fasen en typen die voorkomen, in de volgorde van het gegevensmodel.
+
+    Fasen waar het dashboard naar verwijst, staan er altijd bij: anders toont een link bij het
+    cijfer 0 alle dossiers.
+    """
+    found = {row["fase"] for row in rows} | figures.ACTIVE
+    types = {row["type"] for row in rows}
+    return {
+        "phases": [str(phase) for phase in Phase if phase in found],
+        "types": {kind: name for kind, name in KIND_NAMES.items() if kind in types},
+    }
+
+
+def _owners(records: list[dict]) -> dict[str, dict]:
+    """Zoek bij een Kamerstuk- of CELEX-nummer het dossier in LexScope."""
+    return {
+        number.partition(" ")[0]: record  # Zonder toevoeging, zoals "(R2193)" bij een rijkswet.
+        for record in records
+        for kind in ("kamerstuk", "celex")
+        for number in record["identifiers"].get(kind, [])
+    }
+
+
+def _newest_first(documents: list[dict]) -> list[dict]:
+    """Documenten zonder datum komen achteraan."""
+    return sorted(documents, key=lambda item: (item["date"] or "", item["id"]), reverse=True)
+
+
+def _json(path: Path, data: object) -> None:
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
 
 def _environment() -> Environment:
@@ -78,8 +190,24 @@ def _environment() -> Environment:
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    environment.filters.update(datum=dutch_date, korte_titel=short_title)
+    environment.filters.update(
+        datum=dutch_date,
+        datums=lambda text: DAY.sub(lambda match: dutch_date(match[0]), text),
+        korte_titel=short_title,
+        lijsttitel=list_title,
+        hoofdletter=_capital,
+    )
+    environment.globals.update(
+        identifier_names=IDENTIFIERS,
+        relation_names=RELATIONS,
+        document_names=DOCUMENTS,
+        moments=MOMENTS,
+    )
     return environment
+
+
+def _capital(text: str) -> str:
+    return text[:1].upper() + text[1:]
 
 
 def dutch_date(day: str) -> str:
@@ -95,6 +223,11 @@ def short_title(record: dict) -> str:
     names = record["alternative_titles"] if record["origin"] == "nl" else []
     names = [name for name in names if CITED.search(name) and not UNFINISHED.search(name)]
     return min((_clean(name) for name in [record["title"], *names]), key=len)
+
+
+def list_title(record: dict) -> str:
+    """De korte titel, voor lijsten afgekapt op een heel woord."""
+    return textwrap.shorten(short_title(record), TITLE_LENGTH, placeholder=" …")
 
 
 def _clean(title: str) -> str:

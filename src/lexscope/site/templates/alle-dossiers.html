@@ -1,0 +1,11 @@
+{% extends "basis.html" %}
+{% block title %}Alle dossiers{% endblock %}
+{% block content %}
+<h1>Alle dossiers</h1>
+<p class="lead">{{ total }} dossiers, met de meest recente bovenaan. <a href="dossiers.html">Zoeken en filteren</a></p>
+<ul class="plain">
+  {% for row in rows %}
+  <li><a href="dossier/{{ row.id }}.html"{% if row.taal is defined %} lang="{{ row.taal }}"{% endif %}>{{ row.titel }}</a> <span class="note">{{ row.herkomst|upper }}, {{ row.fase }}</span></li>
+  {% endfor %}
+</ul>
+{% endblock %}

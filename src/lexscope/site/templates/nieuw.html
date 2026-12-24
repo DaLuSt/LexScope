@@ -1,0 +1,20 @@
+{% extends "basis.html" %}
+{% from "onderdelen.html" import entry with context %}
+{% block title %}Nieuw{% endblock %}
+{% block content %}
+<h1>Nieuw</h1>
+<p class="lead">Bijgewerkt op <time datetime="{{ updated_iso }}">{{ updated }}</time>.</p>
+<p class="jump"><a href="#ontwikkelingen">Ontwikkelingen, {{ recent|length }}</a> <a href="#dossiers">Nieuwe dossiers, {{ new|length }}</a></p>
+<div class="narrow">
+  <section aria-labelledby="ontwikkelingen">
+    <h2 id="ontwikkelingen">Ontwikkelingen in de afgelopen {{ days }} dagen</h2>
+    {% if recent %}<ol class="entries">{% for item in recent %}{{ entry(item) }}{% endfor %}</ol>
+    {% else %}<p>In deze periode zijn geen gebeurtenissen gevonden.</p>{% endif %}
+  </section>
+  <section aria-labelledby="dossiers">
+    <h2 id="dossiers">Nieuwe dossiers in de afgelopen 30 dagen</h2>
+    {% if new %}<ol class="entries">{% for item in new %}{{ entry(item) }}{% endfor %}</ol>
+    {% else %}<p>In deze periode zijn geen nieuwe dossiers gevonden.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}
