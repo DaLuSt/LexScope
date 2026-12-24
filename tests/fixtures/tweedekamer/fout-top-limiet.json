@@ -1,0 +1,12 @@
+{
+    "error": {
+        "code": "",
+        "message": "The query specified in the URI is not valid. The limit of '250' for Top query has been exceeded. The value from the incoming request is '251'.",
+        "details": [],
+        "innererror": {
+            "message": "The limit of '250' for Top query has been exceeded. The value from the incoming request is '251'.",
+            "type": "Microsoft.OData.ODataException",
+            "stacktrace": "   at Microsoft.AspNetCore.OData.Query.Validator.TopQueryValidator.Validate(TopQueryOption topQueryOption, ODataValidationSettings validationSettings)\r\n   at Microsoft.AspNetCore.OData.Query.Validator.ODataQueryValidator.Validate(ODataQueryOptions options, ODataValidationSettings validationSettings)\r\n   at Microsoft.AspNetCore.OData.Query.EnableQueryAttribute.ValidateQuery(HttpRequest request, ODataQueryOptions queryOptions)\r\n   at Microsoft.AspNetCore.OData.Query.EnableQueryAttribute.OnActionExecuting(ActionExecutingContext actionExecutingContext)"
+        }
+    }
+}
