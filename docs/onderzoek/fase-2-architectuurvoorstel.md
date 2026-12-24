@@ -80,7 +80,7 @@ Spreken bronnen elkaar tegen, dan krijgt het dossier kwaliteitsstatus `tegenstri
 
 ## Synchronisatie
 
-1. **Dagelijks:** gewijzigde records met een overlap van 14 dagen. Wekelijks worden alle open dossiers volledig opgehaald.
+1. **Dagelijks:** alle bronnen volledig. Dat duurt ongeveer tien minuten en maakt een aparte wijzigingsquery met overlap overbodig. Dossiers die al gevolgd worden, blijven meekomen als ze buiten de periode vallen.
 2. **EU:** elke lijstquery meermaals uitvoeren en de resultaten samenvoegen.
 3. **SRU:** elke `diagnostic` in een antwoord is een fout, nooit een resultaat.
 4. **Verdwenen records** worden niet verwijderd. Na drie opeenvolgende gemiste volledige controles volgt een melding.
@@ -103,7 +103,7 @@ Spreken bronnen elkaar tegen, dan krijgt het dossier kwaliteitsstatus `tegenstri
 
 - **Schema:** verplichte velden, geldige datums, unieke identificaties, bestaande verwijzingen.
 - **Wetgevingslogica:** alle voorbeelden uit paragraaf 13.2 worden losse, geteste regels.
-- **Afwijkingen**, instelbaar in één configuratiebestand. Startwaarden per bron: meer dan 2% daling, meer dan 15% stijging of meer dan 10% statuswijzigingen blokkeert publicatie.
+- **Afwijkingen**, instelbaar in één configuratiebestand. Bij meer dan 2% verdwenen records of meer dan 15% stijging blijven de vorige gegevens van die bron staan. Bij meer dan 10% statuswijzigingen of meer dan 5% gewijzigde vaststaande datums wordt er niets gepubliceerd. Een fase die alleen verandert doordat een bekende datum is bereikt, telt niet mee; anders zou elke 1 januari blokkeren.
 - **Structuur:** dagelijkse vergelijking van vereiste velden met de werkelijke respons. Een uitgefaseerde API zoals v4 valt dan direct op.
 
 ## Dashboardontwerp

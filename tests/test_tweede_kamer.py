@@ -64,3 +64,17 @@ def test_vraagt_geen_namen_van_personen(fixture_bytes):
     assert "$select=Id,Rol,Functie,Afkorting;" in EXPAND
     for name in ("zaak-36932-aangenomen", "zaak-36777-verworpen"):
         assert b'"Naam"' not in fixture_bytes(f"tweedekamer/{name}.json")
+
+
+def test_afgedaan_voorstel_blijft_gevolgd(fixture_bytes):
+    old, new = "3f931a5b-d304-47d3-a11b-e53934b1d611", "436d0dde-0c4c-4b96-a3f7-08625abf1d7b"
+    get = pages(page(fixture_bytes, 1, new), page(fixture_bytes, 1, old))
+    bills = fetch_bills(SINCE, known=[old, new], get=get)
+    assert [bill["Id"] for bill in bills] == [old, new]
+    assert get.requests[1]["$filter"] == f"Id in ({old}) and Verwijderd eq false"
+
+
+def test_vreemd_id_komt_niet_in_de_vraag(fixture_bytes):
+    get = pages(page(fixture_bytes, 0))
+    with pytest.raises(ValueError, match="UUID"):
+        fetch_bills(SINCE, known=["1) or (true"], get=get)

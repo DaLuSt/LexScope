@@ -10,6 +10,7 @@ LexScope wordt een openbare website die Nederlandse en Europese wetgeving volgt,
 
 - Koppelingen die ruwe gegevens ophalen bij de Tweede Kamer, het Staatsblad, het Basiswettenbestand en het EU-publicatiebureau.
 - Een gegevensmodel en regels die ruwe gegevens omzetten naar dossiers met tijdlijn en status.
+- Een controleketen die nieuwe gegevens pas opslaat als ze kloppen, met een wijzigingslog en behoud van de laatst goede versie.
 - Een controle die test of de vier bronnen antwoorden met de verwachte structuur.
 - Geautomatiseerde tests met echte, vastgelegde bronantwoorden.
 
@@ -29,7 +30,11 @@ python -m pip install -e ".[dev]"
 | `ruff check . && ruff format --check .` | Codestijl |
 | `pytest -m live` | Contracttests tegen de echte bronnen |
 | `python -m lexscope.monitor.reachability` | Snelle controle of de bronnen antwoorden |
-| `python -m lexscope.ingest --since 2024-12-24 --out ruw` | Ruwe gegevens ophalen naar de map `ruw` |
+| `python -m lexscope.update --data dataset` | Alles ophalen, controleren en opslaan in de map `dataset` (ongeveer tien minuten) |
+
+## Een grote afwijking nakijken
+
+De grenzen staan in [`config.toml`](config.toml). Wijkt een bron te veel af, dan blijven haar vorige gegevens staan. Verandert een groot deel van de dossiers tegelijk, dan wordt er niets opgeslagen. Klopt de afwijking na controle bij de bron toch, draai de opdracht dan eenmalig met `--accept` en de naam van de bron, of met `--accept dossiers`.
 
 ## Documentatie
 
