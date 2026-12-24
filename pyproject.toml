@@ -8,18 +8,22 @@ version = "0.1.0"
 description = "Onafhankelijke wetgevingsmonitor voor Nederland en Europa"
 license = "MIT"
 requires-python = ">=3.13"
-dependencies = ["jsonschema==4.26.0"]
+dependencies = ["jinja2==3.1.6", "jsonschema==4.26.0"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "ruff==0.17.8"]
+browser = ["axe-playwright-python==0.1.10", "playwright==1.63.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"lexscope.site" = ["static/*", "templates/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-m 'not live'"
-markers = ["live: vraagt de echte bronnen"]
+addopts = "-m 'not live and not browser'"
+markers = ["live: vraagt de echte bronnen", "browser: test de website in Chromium"]
 
 [tool.ruff]
 line-length = 100

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding.">
+<title>{% block title %}{% endblock %} – LexScope</title>
+<link rel="icon" href="static/icoon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/stijl.css">
+<script src="static/thema.js"></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><strong>LexScope</strong> <span>Wetgevingsmonitor Nederland &amp; Europa</span></a>
+    <nav aria-label="Hoofdmenu">
+      {% for href, label in (("index.html", "Dashboard"), ("over.html", "Over LexScope")) %}
+      <a href="{{ href }}"{% if href == page %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <button id="thema" type="button" hidden>Donker thema</button>
+  </div>
+</header>
+<main id="inhoud" class="wrap" tabindex="-1">
+{% block content %}{% endblock %}
+</main>
+<footer>
+  <div class="wrap">
+    <p>LexScope is een onafhankelijk informatieplatform. De getoonde informatie is gebaseerd op beschikbare openbare bronnen en vormt geen officiële publicatie of juridisch advies. Raadpleeg altijd de officiële bron voor actuele en juridisch bindende informatie.</p>
+  </div>
+</footer>
+</body>
+</html>

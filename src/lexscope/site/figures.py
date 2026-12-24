@@ -1,0 +1,176 @@
+"""De cijfers en lijsten op het dashboard. Alles is uit de dossiers te herleiden."""
+
+from collections import Counter
+from dataclasses import dataclass
+from datetime import date, timedelta
+
+from lexscope.model import DateStatus, Phase
+
+RECENT_DAYS = 30
+SOON_DAYS = 90
+YEAR_DAYS = 365
+
+NL_PHASES = (Phase.SUBMITTED, Phase.TK_PENDING, Phase.TK_ADOPTED, Phase.EK_DECIDED)
+EU_PHASES = (Phase.PROPOSED, Phase.EU_PENDING, Phase.PROVISIONAL, Phase.ADOPTED)
+ACTIVE = {*NL_PHASES, *EU_PHASES}
+IN_PARLIAMENT = {Phase.TK_PENDING, Phase.TK_ADOPTED, Phase.EU_PENDING, Phase.PROVISIONAL}
+PUBLICATION = {"gepubliceerd", "PUB_OJ"}
+
+KINDS = {
+    "wet": "Wetten",
+    "rijkswet": "Rijkswetten",
+    "amvb": "AMvB's",
+    "rijks-amvb": "Rijks-AMvB's",
+    "verordening": "Verordeningen",
+    "richtlijn": "Richtlijnen",
+}
+
+
+@dataclass(frozen=True)
+class Figure:
+    label: str
+    value: int
+    note: str
+
+
+@dataclass(frozen=True)
+class Item:
+    """Een dossier op een lijst, met wat er op welke datum gebeurt."""
+
+    record: dict
+    day: str
+    labels: list[str]
+    date_status: str = DateStatus.ESTABLISHED
+
+
+@dataclass(frozen=True)
+class KindRow:
+    origin: str
+    label: str
+    active: int
+    new: int
+    published: int
+    share: float  # Lengte van de staaf, als percentage van de grootste.
+
+
+def started(record: dict) -> str:
+    """Datum van de eerste bekende gebeurtenis."""
+    return min((event["date"] for event in record["events"] if event["date"]), default="")
+
+
+def published(record: dict) -> str:
+    return max(
+        (e["date"] for e in record["events"] if e["kind"] in PUBLICATION and e["date"]), default=""
+    )
+
+
+def key_figures(records: list[dict], today: str) -> list[Figure]:
+    since, until = _shift(today, -RECENT_DAYS), _shift(today, SOON_DAYS)
+    phases = Counter(record["status"]["phase"] for record in records)
+    return [
+        Figure(
+            "Actief",
+            sum(phases[phase] for phase in ACTIVE),
+            "nog niet in Staatsblad of Publicatieblad",
+        ),
+        Figure(
+            "Nieuw",
+            sum(since <= started(record) <= today for record in records),
+            f"begonnen in de afgelopen {RECENT_DAYS} dagen",
+        ),
+        Figure(
+            "In het parlement",
+            sum(phases[phase] for phase in IN_PARLIAMENT),
+            "bij de Tweede Kamer of bij Parlement en Raad",
+        ),
+        Figure(
+            "Recent vastgesteld",
+            sum(since <= published(record) <= today for record in records),
+            f"gepubliceerd in de afgelopen {RECENT_DAYS} dagen",
+        ),
+        Figure(
+            "Binnenkort van kracht",
+            sum(item.day <= until for item in upcoming(records, today)),
+            f"geheel of deels, binnen {SOON_DAYS} dagen",
+        ),
+        Figure(
+            "Met omzettingstermijn",
+            sum(max(r["transposition_deadlines"], default="") >= today for r in records),
+            "EU-richtlijnen met een deadline die nog komt",
+        ),
+    ]
+
+
+def recent(records: list[dict], today: str) -> list[Item]:
+    """Gebeurtenissen tot en met vandaag, nieuwste eerst, per dossier en dag samengevoegd."""
+    since = _shift(today, -RECENT_DAYS)
+    items = [
+        Item(record, day, labels)
+        for record in records
+        for day, labels in _by_day(record["events"]).items()
+        if since <= day <= today
+    ]
+    return sorted(items, key=lambda item: (_days(item.day), item.record["id"]), reverse=True)
+
+
+def upcoming(records: list[dict], today: str) -> list[Item]:
+    """De eerstvolgende ingangsdatum per dossier, vroegste eerst."""
+    items = []
+    for record in records:
+        ahead = [
+            event
+            for event in record["events"]
+            if event["kind"] == "in-werking" and event["date"] and event["date"] > today
+        ]
+        if ahead:
+            event = min(ahead, key=lambda event: event["date"])
+            rest = record["status"]["phase"] in {Phase.PARTLY_IN_FORCE, Phase.IN_FORCE}
+            label = "Een volgend deel treedt in werking" if rest else "Treedt in werking"
+            items.append(Item(record, event["date"], [label], event["date_status"]))
+    return sorted(items, key=lambda item: (item.day, item.record["id"]))
+
+
+def phases(records: list[dict]) -> list[tuple[str, list[tuple[str, int]]]]:
+    """Aantal lopende dossiers per fase, in de volgorde van de procedure."""
+    count = Counter((record["origin"], record["status"]["phase"]) for record in records)
+    return [
+        (origin, [(str(phase), count[origin, phase]) for phase in order])
+        for origin, order in (("nl", NL_PHASES), ("eu", EU_PHASES))
+    ]
+
+
+def kinds(records: list[dict], today: str) -> list[KindRow]:
+    """Vergelijking van Nederland en de EU per type regelgeving."""
+    month, year = _shift(today, -RECENT_DAYS), _shift(today, -YEAR_DAYS)
+    rows = []
+    for kind, label in KINDS.items():
+        own = [record for record in records if record["kind"] == kind]
+        rows.append(
+            (
+                "eu" if kind in {"verordening", "richtlijn"} else "nl",
+                label,
+                sum(record["status"]["phase"] in ACTIVE for record in own),
+                sum(month <= started(record) <= today for record in own),
+                sum(year <= published(record) <= today for record in own),
+            )
+        )
+    largest = max(row[-1] for row in rows) or 1
+    return [KindRow(*row, share=round(100 * row[-1] / largest, 1)) for row in rows]
+
+
+def _by_day(events: list[dict]) -> dict[str, list[str]]:
+    found: dict[str, list[str]] = {}
+    for event in events:
+        if event["date"] and event["date_status"] == DateStatus.ESTABLISHED:
+            labels = found.setdefault(event["date"], [])
+            if event["label"] not in labels:
+                labels.append(event["label"])
+    return found
+
+
+def _shift(day: str, days: int) -> str:
+    return (date.fromisoformat(day) + timedelta(days=days)).isoformat()
+
+
+def _days(day: str) -> int:
+    return date.fromisoformat(day).toordinal()

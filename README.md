@@ -2,7 +2,7 @@
 
 Wetgevingsmonitor Nederland & Europa.
 
-LexScope wordt een openbare website die Nederlandse en Europese wetgeving volgt, van het eerste voorstel tot en met de inwerkingtreding. Het project is in opbouw: er is nog geen website en er worden nog geen gegevens gepubliceerd.
+LexScope wordt een openbare website die Nederlandse en Europese wetgeving volgt, van het eerste voorstel tot en met de inwerkingtreding. Het project is in opbouw: de website staat nog niet online.
 
 > LexScope is een onafhankelijk informatieplatform. De getoonde informatie is gebaseerd op beschikbare openbare bronnen en vormt geen officiële publicatie of juridisch advies. Raadpleeg altijd de officiële bron voor actuele en juridisch bindende informatie.
 
@@ -11,6 +11,7 @@ LexScope wordt een openbare website die Nederlandse en Europese wetgeving volgt,
 - Koppelingen die ruwe gegevens ophalen bij de Tweede Kamer, het Staatsblad, het Basiswettenbestand en het EU-publicatiebureau.
 - Een gegevensmodel en regels die ruwe gegevens omzetten naar dossiers met tijdlijn en status.
 - Een controleketen die nieuwe gegevens pas opslaat als ze kloppen, met een wijzigingslog en behoud van de laatst goede versie.
+- Een dashboard en een pagina over LexScope, als statische HTML.
 - Een controle die test of de vier bronnen antwoorden met de verwachte structuur.
 - Geautomatiseerde tests met echte, vastgelegde bronantwoorden.
 
@@ -21,16 +22,19 @@ Vereist Python 3.13 of nieuwer.
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,browser]"
+playwright install chromium
 ```
 
 | Opdracht | Doel |
 |---|---|
 | `pytest` | Tests, zonder netwerk |
+| `pytest -m browser` | Browsertests, met toegankelijkheidscontrole |
 | `ruff check . && ruff format --check .` | Codestijl |
 | `pytest -m live` | Contracttests tegen de echte bronnen |
 | `python -m lexscope.monitor.reachability` | Snelle controle of de bronnen antwoorden |
 | `python -m lexscope.update --data dataset` | Alles ophalen, controleren en opslaan in de map `dataset` (ongeveer tien minuten) |
+| `python -m lexscope.site.build --data dataset --out build/site` | De website maken; open daarna `build/site/index.html` |
 
 ## Een grote afwijking nakijken
 
