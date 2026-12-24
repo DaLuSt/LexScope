@@ -72,7 +72,7 @@ Alle velden uit paragraaf 6.2 van de opdracht komen terug. De belangrijkste keuz
 | Vastgesteld | Vaststelling door de Raad of ondertekening. Goedkeuring door de Raad van een standpunt van het Parlement telt alleen als dat standpunt er is |
 | Gepubliceerd | Publicatieblad |
 | In werking | Datumcode `EV` bereikt; `MA` wordt apart getoond als toepassing |
-| Niet meer geldig | Einddatum van de geldigheid is verstreken |
+| Niet meer geldig | Laatste einddatum van de geldigheid is verstreken |
 | Ingetrokken | Vlag "withdrawn" |
 
 AMvB's beginnen bij publicatie in het Staatsblad. Hun voorfase staat niet betrouwbaar in de onderzochte bronnen.

@@ -137,8 +137,10 @@ def _add_act(dossier: Dossier, act: dict) -> None:
         event("in-werking", "Inwerkingtreding", day)
     for day in _dates(act["application"]):
         event("toepassing", "Van toepassing", day)
-    for day in _dates(act.get("end_of_validity", [])):
-        event("einde-geldigheid", "Einde van de geldigheid", day)
+    ends = act.get("end_of_validity", [])
+    for day in _dates(ends):
+        partly = " van een deel" if day < max(ends) else ""
+        event("einde-geldigheid", f"Einde van de geldigheid{partly}", day)
     dossier.transposition_deadlines = _dates(act.get("transposition_deadlines", []))
     for day in dossier.transposition_deadlines:
         event("omzettingstermijn", "Uiterste datum voor omzetting in nationaal recht", day)
@@ -156,9 +158,10 @@ def _dates(values: list[str]) -> list[str]:
 def _status(dossier: Dossier, proposal: dict, act: dict | None, today: str) -> Status:
     flags = {name: proposal.get(f"flag_{name}", []) for name in ("pending", "adopted", "withdrawn")}
     if act:
-        ended = [day for day in _dates(act.get("end_of_validity", [])) if day < today]
-        if ended:
-            return Status(Phase.EXPIRED, max(ended), CELLAR)
+        # Onderdelen kunnen eerder vervallen; pas na de laatste einddatum is de handeling ongeldig.
+        end = max(act.get("end_of_validity", []), default="")
+        if end not in {"", *NOT_A_DATE} and end < today:
+            return Status(Phase.EXPIRED, end, CELLAR)
         if found := phase_in_force(_dates(act["in_force"]), today):
             return Status(*found, CELLAR)
         return Status(Phase.PUBLISHED, act["published"][0], CELLAR)

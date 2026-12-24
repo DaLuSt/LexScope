@@ -155,3 +155,12 @@ def test_nederlandse_omzetting_alleen_bij_gemelde_richtlijn():
     assert result["eu-32026R0001"].relations == []
     (relation,) = result["eu-32026L0002"].relations
     assert (relation.kind, relation.note) == ("nederlandse-omzetting", "Staatsblad, 449")
+
+
+@pytest.mark.parametrize("last", ["2027-12-31", "9999-12-31"])
+def test_deels_vervallen_handeling_blijft_in_werking(last):
+    """Zoals 32025R0202, met een eigen einddatum per onderdeel."""
+    dossier = only([], [act(adopts=[], end_of_validity=["2026-11-30", last])])
+    assert dossier.status.phase == Phase.IN_FORCE
+    first = next(event for event in dossier.events if event.kind == "einde-geldigheid")
+    assert first.label == "Einde van de geldigheid van een deel"
