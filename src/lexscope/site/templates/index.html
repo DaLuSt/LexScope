@@ -1,12 +1,16 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import entry, search_field, search_hint with context %}
+{% from "onderdelen.html" import blocked_notice, entry, moment, search_field, search_hint with context %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
 <h1>Dashboard</h1>
-<p class="lead">{{ total }} dossiers, van voorstel tot inwerkingtreding. Bijgewerkt op <time datetime="{{ updated_iso }}">{{ updated }}</time>.</p>
+<p class="lead">{{ total }} dossiers, van voorstel tot inwerkingtreding. Bijgewerkt op {{ moment(updated) }}.</p>
+{{ blocked_notice() }}
 {% for source in failing %}
-<p class="notice"><strong>{{ source.name }}: {{ source.status }}.</strong> De gegevens van deze bron zijn{% if source.last_success %} van {{ source.last_success|datum }}{% else %} niet bijgewerkt{% endif %}.</p>
+<p class="notice"><strong>{{ source.name }}: {{ source.status }}.</strong> De gegevens van deze bron zijn {% if source.data_from %}van {{ source.data_from|tijdstip }}{% else %}niet bijgewerkt{% endif %}.</p>
 {% endfor %}
+{% if blocked or failing %}
+<p class="more"><a href="bronnen.html">Bekijk de toestand van de bronnen</a></p>
+{% endif %}
 
 <form class="search" action="dossiers.html" role="search">
   <div class="field">{{ search_field() }}</div>

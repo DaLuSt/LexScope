@@ -29,6 +29,7 @@ PAGES = (
     "dossiers.html",
     "dossiers.html?q=bestaat-niet",
     "alle-dossiers.html",
+    "bronnen.html",
     "over.html",
     "dossier/nl-36777.html",
     "dossier/nl-stb-2026-1.html",
@@ -107,6 +108,15 @@ def open_page(browser, site):
     assert errors == []
 
 
+def check_page(page):
+    """Geen toegankelijkheidsfouten en geen horizontaal schuiven."""
+    tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
+    # Zonder preload haalt axe zelf geen stylesheets op; dat blokkeert ons beveiligingsbeleid.
+    results = Axe().run(page, options={"runOnly": tags, "preload": False})
+    assert results.violations_count == 0, results.generate_report()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def found(page):
     """Het aantal gevonden dossiers volgens de pagina."""
     text = page.locator("#aantal").inner_text()
@@ -117,12 +127,7 @@ def found(page):
 @pytest.mark.parametrize("size", SIZES)
 @pytest.mark.parametrize("name", PAGES)
 def test_toegankelijk_en_passend(open_page, name, size, scheme):
-    page = open_page(name, size, scheme)
-    tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
-    # Zonder preload haalt axe zelf geen stylesheets op; dat blokkeert ons beveiligingsbeleid.
-    results = Axe().run(page, options={"runOnly": tags, "preload": False})
-    assert results.violations_count == 0, results.generate_report()
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    check_page(open_page(name, size, scheme))
 
 
 def test_themakeuze_blijft_bewaard(open_page):
@@ -324,3 +329,31 @@ def test_storing_bij_het_laden_wordt_gemeld(browser, site):
 def test_maanden_hebben_de_gebruikelijke_afkorting(open_page):
     ticks = open_page("tijdlijn.html").locator("#staven .tick").all_inner_texts()
     assert ticks == "jan feb mrt apr mei jun jul aug sep okt nov dec".split()
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+@pytest.mark.parametrize("size", SIZES)
+def test_meldingen_bij_een_geblokkeerde_run(open_page, dataset, site, tmp_path, size, scheme):
+    error = {"time": "2026-12-25T04:00:00+00:00", "kind": "storing", "message": "x" * 200}
+    for source in dataset.sources.values():
+        source["last_attempt"] = "2026-12-25T04:00:00+00:00"
+    dataset.sources["officiele-publicaties"].update(status="storing", last_error=error)
+    dataset.sources["bwb"].update(status="overgeslagen", last_error=error)
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("index.html", size, scheme)
+    assert page.get_by_text("Je ziet de vorige versie").is_visible()
+    check_page(page)
+    page.get_by_role("link", name="Bekijk de toestand van de bronnen").click()
+    assert page.get_by_text("Je ziet de vorige versie").is_visible()
+    check_page(page)
+
+
+@pytest.mark.parametrize(
+    ("moment", "silent"), [("2026-12-26T03:00Z", False), ("2026-12-26T05:00Z", True)]
+)
+def test_melding_als_de_dagelijkse_controle_stilligt(browser, site, moment, silent):
+    page = browser.new_page()
+    page.clock.set_fixed_time(moment)
+    page.goto(f"{site}/bronnen.html")
+    assert page.get_by_text("De dagelijkse controle staat stil").is_visible() == silent
+    page.close()

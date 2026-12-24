@@ -17,6 +17,14 @@
 </li>
 {% endmacro %}
 
+{% macro moment(value) %}<time datetime="{{ value.isoformat() }}">{{ value|tijdstip }}</time>{% endmacro %}
+
+{% macro blocked_notice() %}
+{% if blocked %}
+<p class="notice"><strong>De laatste controle, op {{ last_run|tijdstip }}, is niet verwerkt.</strong> Je ziet de vorige versie, van {{ updated|tijdstip }}.</p>
+{% endif %}
+{% endmacro %}
+
 {% macro search_field() %}
 <label for="q">Zoek op titel of nummer</label>
 <input id="q" name="q" type="search" autocomplete="off" aria-describedby="q-uitleg">

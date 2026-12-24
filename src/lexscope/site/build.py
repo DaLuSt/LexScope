@@ -64,6 +64,12 @@ MOMENTS = {
     *(Phase.SUBMITTED, Phase.TK_ADOPTED, Phase.EK_DECIDED, Phase.REJECTED, Phase.ENDED),
     *(Phase.ADOPTED, Phase.WITHDRAWN, Phase.PUBLISHED),
 }
+STATUS_NOTES = {
+    "in orde": "Het laatste antwoord was bruikbaar.",
+    "storing": "De bron was niet bereikbaar of gaf een onbruikbaar antwoord.",
+    "afwijking": "Het antwoord week te veel af van de vorige keer en is niet overgenomen.",
+    "overgeslagen": "Niet opgehaald, omdat een andere bron uitviel die hiervoor nodig is.",
+}
 SOURCE_NAMES = {
     TWEEDE_KAMER: "Tweede Kamer",
     STAATSBLAD: "Staatsblad",
@@ -74,21 +80,22 @@ SOURCE_NAMES = {
 
 def build(dataset: Dataset, out: Path) -> None:
     """Schrijf de hele website naar `out`. Wat daar stond, verdwijnt."""
-    moment = datetime.fromisoformat(dataset.meta["generated"]).astimezone(
-        ZoneInfo("Europe/Amsterdam")
-    )
+    moment = _local(dataset.meta["generated"])
     today = moment.date().isoformat()
     records = list(dataset.records.values())
+    sources = _sources(dataset)
+    last_run = max((source["last_attempt"] for source in sources), default=moment)
     rows = search.index(records, today, short_title, list_title)
     environment = _environment()
     environment.globals.update(
-        updated=f"{dutch_date(today)}, {moment:%H:%M} uur",
-        updated_iso=moment.isoformat(),
+        updated=moment,
+        last_run=last_run,
+        blocked=last_run > moment,
         origins=ORIGINS,
         kinds=KIND_NAMES,
         source_names=SOURCE_NAMES,
         since=dataset.meta["since"],
-        total=f"{len(records):,}".replace(",", "."),
+        total=_thousands(len(records)),
         today=today,
         is_ahead=figures.is_ahead,
     )
@@ -99,7 +106,7 @@ def build(dataset: Dataset, out: Path) -> None:
             "upcoming": figures.upcoming(records, today)[:LIST_SIZE],
             "phases": figures.phases(records),
             "comparison": figures.kinds(records, today),
-            "failing": [s for s in dataset.sources.values() if s["status"] != "in orde"],
+            "failing": [source for source in sources if source["status"] != "in orde"],
         },
         "nieuw.html": {
             "new": figures.new(records, today),
@@ -114,7 +121,8 @@ def build(dataset: Dataset, out: Path) -> None:
             "lists": [(key, f"{name}: {note}") for key, (name, note) in figures.FIGURES.items()],
         },
         "alle-dossiers.html": {"rows": rows},
-        "over.html": {"sources": dataset.sources.values(), "days": figures.RECENT_DAYS},
+        "bronnen.html": {"sources": sources},
+        "over.html": {"sources": sources, "days": figures.RECENT_DAYS},
     }
     if out.exists():
         shutil.rmtree(out)
@@ -148,6 +156,30 @@ def build(dataset: Dataset, out: Path) -> None:
     _json(out / "zoekindex.json", rows)
     _json(out / "tijdlijn.json", search.timeline(records))
     exports.write(out, dataset, moment=moment, short_title=short_title)
+
+
+def _local(moment: str) -> datetime:
+    return datetime.fromisoformat(moment).astimezone(ZoneInfo("Europe/Amsterdam"))
+
+
+def _sources(dataset: Dataset) -> list[dict]:
+    """De toestand van elke bron, met tijdstippen in Nederlandse tijd."""
+    found = []
+    for source in dataset.sources.values():
+        times = {
+            name: _local(source[name]) if source.get(name) else None
+            for name in ("last_attempt", "last_success", "last_structure_check", "data_from")
+        }
+        used = times["data_from"] or times["last_success"]
+        if used and used > _local(dataset.meta["generated"]):
+            used = None  # Uit een run die niet is opgeslagen; de echte datum is niet bekend.
+        error = source["last_error"]
+        found.append(
+            source
+            | times
+            | {"data_from": used, "error_time": _local(error["time"]) if error else None}
+        )
+    return found
 
 
 def _filters(rows: list[dict]) -> dict:
@@ -193,7 +225,9 @@ def _environment() -> Environment:
     )
     environment.filters.update(
         datum=dutch_date,
+        tijdstip=lambda moment: f"{dutch_date(moment.date().isoformat())}, {moment:%H:%M} uur",
         datums=lambda text: DAY.sub(lambda match: dutch_date(match[0]), text),
+        duizendtallen=_thousands,
         korte_titel=short_title,
         lijsttitel=list_title,
         hoofdletter=_capital,
@@ -203,8 +237,13 @@ def _environment() -> Environment:
         relation_names=RELATIONS,
         document_names=DOCUMENTS,
         moments=MOMENTS,
+        status_notes=STATUS_NOTES,
     )
     return environment
+
+
+def _thousands(value: int) -> str:
+    return f"{value:,}".replace(",", ".")
 
 
 def _capital(text: str) -> str:

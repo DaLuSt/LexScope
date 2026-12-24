@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import title, tag, certainty with context %}
+{% from "onderdelen.html" import title, tag, certainty, moment with context %}
 {% set name = record|korte_titel %}
 {% set phase = record.status.phase %}
 {% block title %}{{ name|truncate(80) }}{% endblock %}
@@ -108,6 +108,6 @@
 </section>
 </div>
 </div>
-<p class="note updated">LexScope volgt dit dossier sinds {{ record.first_fetched|datum }}. Laatste wijziging gezien op {{ record.last_changed|datum }}. Laatst bijgewerkt: {{ updated }}. Bronnen: {% for name in record.sources %}{{ source_names[name] }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+<p class="note updated">LexScope volgt dit dossier sinds {{ record.first_fetched|datum }}. Laatste wijziging gezien op {{ record.last_changed|datum }}. Laatst bijgewerkt: {{ moment(updated) }}. Bronnen: {% for name in record.sources %}{{ source_names[name] }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
 </article>
 {% endblock %}
