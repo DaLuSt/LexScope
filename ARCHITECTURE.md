@@ -30,7 +30,7 @@ EU (Cellar) ──┘                                                           
 | `validate/` | JSON-schema (`schema.py`), wetgevingslogica (`rules.py`) en afwijkingen (`anomalies.py`) |
 | `update.py` | De keten van ophalen tot opslaan, als opdracht |
 | `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
-| `site/exports.py` | RSS, JSON en CSV *(gepland, PR 8)* |
+| `site/exports.py` | RSS, JSON en CSV maken *(koppeling aan de website: gepland, PR 8)* |
 | `monitor/reachability.py` | Snelle controle of de bronnen met de verwachte structuur antwoorden |
 | `monitor/dataset.py`, `monitor/links.py` | Wekelijkse controle van de opgeslagen dataset en van links naar de bronnen |
 | `monitor/signals.py` | Signalen: wat een controle vond, en wat hersteld is |
@@ -134,6 +134,7 @@ bijwerken+bouwen  commit op `data`   GitHub Pages        draait ook na een fout
 - Ophalen kan alleen via https bij hosts op een vaste lijst, ook na een doorverwijzing. XML met een DTD wordt geweigerd.
 - Links in dossiers moeten volgens het schema naar drie bekende officiële hosts wijzen.
 - Sjablonen escapen alle tekst automatisch; JavaScript zet brontekst alleen neer als tekst.
+- Cellen in de CSV-export kunnen geen formule worden.
 - Een Content-Security-Policy staat alleen eigen scripts, stijlen en gegevens toe. Er zijn geen cookies, geen bezoekmeting en geen externe bestanden.
 - Actions staan vast op een commit. Workflows hebben alleen leesrechten, behalve de taken die opslaan of publiceren; die draaien alleen vanaf `main` en nooit voor code uit een fork.
 - `checkout` bewaart geen token, behalve in de taak die naar `data` schrijft.
@@ -141,7 +142,6 @@ bijwerken+bouwen  commit op `data`   GitHub Pages        draait ook na een fout
 
 **Gepland**
 
-- Cellen in de CSV-export kunnen geen formule worden (PR 8).
 - Foutmeldingen van bronnen staan in issues als platte tekst (PR 9).
 - CodeQL, Dependabot en controle van nieuwe afhankelijkheden (PR 9).
 
