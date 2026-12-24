@@ -17,6 +17,7 @@ LexScope is een openbare website die Nederlandse en Europese wetgeving volgt, va
 - Een RSS-feed en een CSV- en JSON-export van alle dossiers, bij elke publicatie bijgewerkt.
 - Een dagelijkse workflow die de gegevens bijwerkt, op branch `data` opslaat en de website publiceert.
 - Een wekelijkse workflow die de bronnen, de opgeslagen dataset en links naar de bronnen nakijkt.
+- Storingsissues: GitHub-issues met label `storing`, die vanzelf opengaan bij een probleem en dichtgaan bij herstel.
 - Een controle die test of de vier bronnen antwoorden met de verwachte structuur.
 - Geautomatiseerde tests met echte, vastgelegde bronantwoorden.
 

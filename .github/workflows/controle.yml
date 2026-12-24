@@ -37,3 +37,11 @@ jobs:
       - run: python -m pip install -e ".[dev,browser]"
       - run: playwright install --with-deps --only-shell chromium
       - run: pytest -m browser
+
+  afhankelijkheden:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Kijkt alleen naar afhankelijkheden die GitHub herkent, in elk geval Actions.
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1

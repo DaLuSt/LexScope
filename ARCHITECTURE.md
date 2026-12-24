@@ -34,7 +34,7 @@ EU (Cellar) ──┘                                                           
 | `monitor/reachability.py` | Snelle controle of de bronnen met de verwachte structuur antwoorden |
 | `monitor/dataset.py`, `monitor/links.py` | Wekelijkse controle van de opgeslagen dataset en van links naar de bronnen |
 | `monitor/signals.py` | Signalen: wat een controle vond, en wat hersteld is |
-| `monitor/incidents.py` | Storingsissues, op basis van de signalen *(gepland, PR 9)* |
+| `monitor/incidents.py` | Storingsissues in GitHub, op basis van de signalen |
 
 De keten draait op Python 3.13 met twee afhankelijkheden: Jinja2 en jsonschema. De website gebruikt gewone JavaScript zonder framework of bundler.
 
@@ -105,18 +105,18 @@ De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website
 
 | Workflow | Wanneer | Taak |
 |---|---|---|
-| `controle.yml` | Elk pull request en elke push naar `main` | Codestijl, tests en browsertests |
+| `controle.yml` | Elk pull request en elke push naar `main` | Codestijl, tests, browsertests en controle van nieuwe afhankelijkheden |
 | `bronnen.yml` | Handmatig, en bij wijzigingen aan de koppelingen | Bereikbaarheid en contracttests tegen de echte bronnen |
 | `dagelijks.yml` | Elke nacht en handmatig | Bijwerken, opslaan op `data`, website bouwen en publiceren |
 | `wekelijks.yml` | Zondag en handmatig | Contracttests, opgeslagen dataset en bronlinks nakijken |
-| `codeql.yml` *(gepland, PR 9)* | Pull request en wekelijks | Beveiligingsanalyse |
+| `codeql.yml` | Pull request, push naar `main` en wekelijks | Beveiligingsanalyse |
 
 ### Dagelijkse keten
 
 Bijwerken, bouwen en publiceren gebeuren in één workflow, omdat een push met `GITHUB_TOKEN` geen andere workflow start. Elke taak krijgt alleen de rechten die ze nodig heeft:
 
 ```
-verwerken ──────→ opslaan ─────────→ publiceren ───────→ storingen (gepland, PR 9)
+verwerken ──────→ opslaan ─────────→ publiceren ───────→ storingen
 contents: read    contents: write    pages, id-token     issues: write
 bijwerken+bouwen  commit op `data`   GitHub Pages        draait ook na een fout
 ```
@@ -125,25 +125,21 @@ bijwerken+bouwen  commit op `data`   GitHub Pages        draait ook na een fout
 - De website wordt pas gepubliceerd als de dataset op `data` staat. Elke versie van de site is zo te herleiden tot een commit.
 - Een nieuwe commit volgt altijd op de versie die is verwerkt. Is `data` intussen veranderd, dan mislukt de push en blijft alles zoals het was.
 - Een geblokkeerde run doorloopt dezelfde keten: `bronnen.json` komt op `data` en de site wordt opnieuw gemaakt uit de laatst goede dossiers.
+- Per probleem is er hoogstens één open issue met label `storing`. Het wordt bijgewerkt zolang het duurt en gesloten bij herstel. Ook een mislukte workflow krijgt zo'n issue.
 - Er draait één publicatie tegelijk; een lopende run wordt niet afgebroken.
 
 ## Beveiliging
-
-**Bestaand**
 
 - Ophalen kan alleen via https bij hosts op een vaste lijst, ook na een doorverwijzing. XML met een DTD wordt geweigerd.
 - Links in dossiers moeten volgens het schema naar drie bekende officiële hosts wijzen.
 - Sjablonen escapen alle tekst automatisch; JavaScript zet brontekst alleen neer als tekst.
 - Cellen in de CSV-export kunnen geen formule worden.
 - Een Content-Security-Policy staat alleen eigen scripts, stijlen en gegevens toe. Er zijn geen cookies, geen bezoekmeting en geen externe bestanden.
-- Actions staan vast op een commit. Workflows hebben alleen leesrechten, behalve de taken die opslaan of publiceren; die draaien alleen vanaf `main` en nooit voor code uit een fork.
+- Actions staan vast op een commit. Workflows hebben alleen leesrechten, behalve de taken die opslaan, publiceren of storingsissues bijwerken; die draaien alleen vanaf `main` en nooit voor code uit een fork. CodeQL mag daarnaast alleen zijn eigen meldingen schrijven.
 - `checkout` bewaart geen token, behalve in de taak die naar `data` schrijft.
 - Gegevens van buiten komen niet in een shellopdracht. Uitvoer waar brontekst in kan staan, leest GitHub niet als workflowopdracht (`.github/afgeschermd.sh`).
-
-**Gepland**
-
-- Foutmeldingen van bronnen staan in issues als platte tekst (PR 9).
-- CodeQL, Dependabot en controle van nieuwe afhankelijkheden (PR 9).
+- Foutmeldingen van bronnen staan in issues als platte tekst. Alleen issues van de eigen workflow worden bijgewerkt of gesloten.
+- CodeQL onderzoekt de code en Dependabot stelt updates voor. Bij elk pull request bekijkt een controle of nieuwe afhankelijkheden een bekend lek hebben. Die ziet alleen wat GitHub herkent, in elk geval Actions; of ze de Python-pakketten in `pyproject.toml` ziet, is niet vastgesteld.
 
 Er zijn geen geheimen nodig: alle bronnen zijn openbaar en GitHub levert per run een tijdelijk token.
 
