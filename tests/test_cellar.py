@@ -1,3 +1,4 @@
+import io
 import json
 import re
 from datetime import date
@@ -152,3 +153,22 @@ def test_echt_ontbrekende_ingangsdatum_is_geen_fout():
         return fresh(url, params)
 
     assert cellar.fetch_acts(SINCE, runs=1, get=get)[OLD]["in_force"] == []
+
+
+def test_niet_reagerende_server_wordt_herhaald_geprobeerd():
+    """Drie keer achter elkaar een time-out liet eerder de hele koppeling mislukken."""
+    timeouts = []
+
+    def open_url(request, timeout):
+        if len(timeouts) < 5:
+            timeouts.append(timeout)
+            raise TimeoutError("The read operation timed out")
+        response = io.BytesIO(b"celex")
+        response.headers = {}
+        return response
+
+    waits = []
+    body = cellar.fetch_any_server(cellar.URL, open_url=open_url, sleep=waits.append)
+    assert body == b"celex"
+    assert len(timeouts) == 5
+    assert max(waits) <= 8

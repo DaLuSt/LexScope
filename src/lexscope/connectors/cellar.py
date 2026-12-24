@@ -20,6 +20,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from functools import partial
 
 from lexscope.http import SourceError, fetch
 
@@ -107,8 +108,12 @@ VALUES ?language {{ <{AUTHORITY}/language/NLD> <{AUTHORITY}/language/ENG> }}
 
 Row = tuple[str, ...]
 
+# Soms reageert één van de servers niet. Een nieuwe poging komt vaak bij een andere uit, dus
+# korter wachten en vaker proberen helpt meer dan lang wachten.
+fetch_any_server = partial(fetch, timeout=20, attempts=8)
 
-def fetch_proposals(since: date, *, runs: int = RUNS, get=fetch) -> dict[str, dict]:
+
+def fetch_proposals(since: date, *, runs: int = RUNS, get=fetch_any_server) -> dict[str, dict]:
     """Nieuwe voorstellen sinds `since`, plus oudere die de bron als lopend markeert."""
     client = _Client(runs, get)
     items = client.items(
@@ -121,7 +126,7 @@ def fetch_proposals(since: date, *, runs: int = RUNS, get=fetch) -> dict[str, di
     return items
 
 
-def fetch_acts(since: date, *, runs: int = RUNS, get=fetch) -> dict[str, dict]:
+def fetch_acts(since: date, *, runs: int = RUNS, get=fetch_any_server) -> dict[str, dict]:
     """Verordeningen en richtlijnen die sinds `since` in het Publicatieblad staan."""
     client = _Client(runs, get)
     items = client.items(client.members(ACTS, since))
@@ -133,7 +138,7 @@ def fetch_acts(since: date, *, runs: int = RUNS, get=fetch) -> dict[str, dict]:
     return items
 
 
-def fetch_labels(codes: Iterable[str], *, runs: int = RUNS, get=fetch) -> dict[str, str]:
+def fetch_labels(codes: Iterable[str], *, runs: int = RUNS, get=fetch_any_server) -> dict[str, str]:
     """Officiële Nederlandse namen voor codes als `event/PUB_OJ` of `corporate-body/EP`."""
     wanted = sorted(set(codes))
     queries = [
@@ -147,7 +152,9 @@ def fetch_labels(codes: Iterable[str], *, runs: int = RUNS, get=fetch) -> dict[s
     return {code.removeprefix(f"{AUTHORITY}/"): label for code, label in sorted(rows)}
 
 
-def fetch_dutch_measures(directives: Iterable[str], *, runs: int = RUNS, get=fetch) -> list[dict]:
+def fetch_dutch_measures(
+    directives: Iterable[str], *, runs: int = RUNS, get=fetch_any_server
+) -> list[dict]:
     """Door Nederland gemelde omzetting van de richtlijnen met deze CELEX-nummers."""
     client = _Client(runs, get)
     columns = ("measure", "journal", "number", "date")

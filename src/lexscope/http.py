@@ -56,7 +56,7 @@ def fetch(
     error = ""
     for attempt in range(attempts):
         if attempt:
-            sleep(2**attempt)
+            sleep(min(2**attempt, 8))
         try:
             with open_url(request, timeout=timeout) as response:
                 body = response.read(max_bytes + 1)
