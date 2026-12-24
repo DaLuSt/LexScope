@@ -74,6 +74,8 @@ Alle drie de primaire bronnen zijn bereikbaar, vrij te hergebruiken en geschikt 
 - Zoeken op `overheidbwb.bekendmaking=="stb-2026-27"` geeft de geraakte regelingen.
 - Het WTI-bestand van zo'n regeling noemt per ingangsdatum het wijzigende Staatsblad, het Kamerstukdossier en het inwerkingtredingsbesluit.
 - In een steekproef van 24 wetten en AMvB's (zonder begrotingswetten) werd voor 21 een datum gevonden met het kleinste bestand per publicatie. Twee stonden niet in het BWB.
+- In een volledige run over 24 maanden hadden 415 van de 518 wetten en AMvB's (zonder publicaties met "begroting" in de titel) minstens één ingangsdatum. De overige staan niet in het BWB, of staan er zonder datum in omdat die nog niet bekend is.
+- Een volledige run leest 1.164 regelingen en duurde bijna tien minuten.
 - Gefaseerde inwerkingtreding is zichtbaar: `stb-2026-27` heeft 1 januari 2027 en 1 januari 2028.
 - Bestanden zijn meestal kleiner dan 5 MB, met uitschieters tot 59 MB. Het kleinste bestand is niet genoeg: gefaseerde inwerkingtreding kan per regeling verschillen. De koppeling leest daarom elke geraakte regeling, één keer per run.
 - Zoekresultaten zijn versies van regelingen, tot 2.247 per publicatie. Pagineren is dus nodig.
