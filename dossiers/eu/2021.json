@@ -211,5 +211,167 @@
   "first_fetched": "2026-12-25",
   "last_changed": "2026-12-25",
   "missing_checks": 0
+ },
+ {
+  "id": "eu-2021-0387-cod",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende maatregelen tegen vervoerders die mensenhandel of migrantensmokkel faciliteren of zich daarmee inlaten in verband met illegale binnenkomst op het grondgebied van de Europese Unie",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2021/0387/COD"
+   ],
+   "celex": [
+    "52021PC0753"
+   ],
+   "com": [
+    "COM(2021) 753"
+   ]
+  },
+  "subjects": [
+   "Migratie- en asielbeleid",
+   "Vervoer"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Mobiliteit en Vervoer"
+  ],
+  "institutions": [
+   "Directoraat-generaal Mobiliteit en Vervoer",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2021-12-13",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2021-11-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2021-12-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2021-12-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2022-02-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-05-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-06-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-06-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52021PC0753",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende maatregelen tegen vervoerders die mensenhandel of migrantensmokkel faciliteren of zich daarmee inlaten in verband met illegale binnenkomst op het grondgebied van de Europese Unie",
+    "kind": "Voorstel van de Commissie",
+    "date": "2021-11-23",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0753",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
  }
 ]
