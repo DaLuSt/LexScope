@@ -1,6 +1,8 @@
 # Instellingen van de verwerking. Wijzigen gaat via een pull request.
 
 # Dossiers vanaf deze datum. Oudere dossiers komen mee als ze toen nog liepen.
+# Niet vóór oktober 2023 zetten: dan ontbreken oudere EU-wetten zonder foutmelding.
+# Zie docs/onderzoek/fase-2-oudere-dossiers.md.
 since = 2024-12-24
 
 # Grenzen waarboven niet gepubliceerd wordt, als aandeel (0.02 = 2%).

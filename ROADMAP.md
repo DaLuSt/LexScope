@@ -26,7 +26,7 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | [#4 Gedelegeerde en uitvoeringsverordeningen van de EU](https://github.com/DaLuSt/LexScope/issues/4) | medium | Middel | MVP |
 | [#6 Internetconsultatie: toegestane koppeling onderzoeken](https://github.com/DaLuSt/LexScope/issues/6) | medium | Klein | MVP |
 | [#49 Geplande stemmingen in het Europees Parlement tonen](https://github.com/DaLuSt/LexScope/issues/49) | medium | Middel | #7 (onderzocht) |
-| [#8 Dossiers ouder dan 24 maanden inladen](https://github.com/DaLuSt/LexScope/issues/8) | medium | Middel | MVP |
+| [#8 Dossiers ouder dan 24 maanden inladen](https://github.com/DaLuSt/LexScope/issues/8) | medium | Middel | Enkele weken stabiele gegevens ([vooronderzoek](docs/onderzoek/fase-2-oudere-dossiers.md)) |
 | [#9 Uitgebreid zoeken, ook in documenttekst](https://github.com/DaLuSt/LexScope/issues/9) | medium | Groot | #8 |
 | [#28 Regel voor dossiers die uit de bron verdwijnen](https://github.com/DaLuSt/LexScope/issues/28) | medium | Klein | MVP |
 
@@ -43,9 +43,7 @@ Alles wat hier gepland was, is gebouwd.
 
 ## Phase 5 – Personal monitoring
 
-| Issue | Prioriteit | Omvang | Afhankelijk van |
-|---|---|---|---|
-| [#19 Infrastructuur en privacy voor e-mailmeldingen](https://github.com/DaLuSt/LexScope/issues/19) | low | Groot | #18 |
+Alles wat hier gepland was, is gebouwd of onderzocht. Het advies is om e-mailmeldingen voorlopig niet te bouwen ([onderzoek](docs/onderzoek/fase-5-e-mailmeldingen.md)).
 
 ## Phase 6 – Advanced intelligence & AI
 
@@ -57,5 +55,5 @@ Alles wat hier gepland was, is gebouwd.
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#21 Architectuur en bronnen voor andere landen](https://github.com/DaLuSt/LexScope/issues/21) | low | Groot | MVP |
+| [#88 Ierland als eerste extra land](https://github.com/DaLuSt/LexScope/issues/88) | low | Groot | #8 ([onderzoek](docs/onderzoek/fase-7-andere-landen.md)) |
 | [#86 Franse en Duitse versie van de website](https://github.com/DaLuSt/LexScope/issues/86) | low | Groot | #25 (klaar) |
