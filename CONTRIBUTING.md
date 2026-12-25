@@ -38,6 +38,7 @@ De website wordt vertaalbaar gehouden. De Nederlandse tekst is daarbij de sleute
 
 - Schrijf hele zinnen. Plak een zin niet uit stukken aan elkaar, want in een andere taal is de volgorde anders.
 - Bij een enkelvoud en een meervoud schrijf je beide zinnen uit: met `{% pluralize %}` in een sjabloon, of als paar in `texts.py`.
+- Zet de Engelse tekst erbij in `site/engels.toml`, met dezelfde invulplekken en opmaak. Een mens keurt elke vertaling goed, ook als alle controles groen zijn. Titels en andere gegevens uit een bron horen daar niet: LexScope vertaalt die niet zelf.
 - `pytest` bouwt de site ook in een namaaktaal en wijst zo een vergeten tekst aan. `python -m lexscope.site.keys` toont alle teksten met hun plek.
 
 Met een bijdrage ga je ermee akkoord dat die onder de [MIT-licentie](LICENSE) valt.
