@@ -37,6 +37,24 @@ def test_brief_over_een_ander_dossier_telt_niet(fixture_bytes):
     assert eerste_kamer.outcome(fixture_bytes(ADOPTED), 36938) is None
 
 
+def test_begroting_vraagt_ook_de_juiste_toevoeging(fixture_bytes):
+    """Een hele reeks begrotingen deelt één nummer, dus dat is niet genoeg."""
+
+    def letter(suffix):
+        found = bill(36937, "a") | {"Soort": "Begroting"}
+        found["Kamerstukdossier"][0]["Toevoeging"] = suffix
+        eerste_kamer.add_outcomes([found], [], get=lambda url, **limits: body)
+        return found["Document"][0]["Uitkomst"]
+
+    text = eerste_kamer._text(fixture_bytes(ADOPTED))
+    body = text.replace("betreffende 36 937 ", "betreffende 36 937 XV ").encode()
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(eerste_kamer, "_text", bytes.decode)
+        assert [letter(suffix) for suffix in ("XV", "XVI", "V", "X")] == [
+            *("aangenomen", None, None, None)
+        ]
+
+
 @pytest.mark.parametrize(
     "change",
     [

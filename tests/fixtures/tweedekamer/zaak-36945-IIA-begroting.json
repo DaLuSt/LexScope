@@ -1,0 +1,147 @@
+{
+ "@odata.count": 1,
+ "value": [
+  {
+   "Id": "eb32e53a-1098-4e02-9a28-72ae63e8c5d8",
+   "Nummer": "2026Z08507",
+   "Soort": "Begroting",
+   "Titel": "Jaarverslag en slotwet Staten-Generaal 2025 ",
+   "Citeertitel": null,
+   "Datum": "2026-05-20T00:00:00+02:00",
+   "Vergaderjaar": "2025-2026",
+   "Afgedaan": true,
+   "GewijzigdOp": "2026-09-25T10:08:39.387+02:00",
+   "Kamerstukdossier": [
+    {
+     "Id": "1aedce80-af6e-480b-b444-d2130f7a735e",
+     "Titel": "Jaarverslag en slotwet Staten-Generaal 2025 ",
+     "Nummer": 36945,
+     "Toevoeging": "IIA"
+    }
+   ],
+   "Document": [
+    {
+     "Id": "571120a8-12c4-4289-8eab-1867352beade",
+     "Soort": "Brief Eerste Kamer",
+     "Nummer": "2026D46196",
+     "Titel": "Jaarverslag en slotwet Staten-Generaal 2025 ",
+     "Onderwerp": "Besluit Eerste Kamer inzake Slotwet Staten-Generaal 2025 ",
+     "Datum": "2026-09-22T00:00:00+02:00",
+     "Ondernummer": -1
+    },
+    {
+     "Id": "3892fb77-a5e3-4523-93c3-5764a606ba00",
+     "Soort": "Voorstel van wet",
+     "Nummer": "2026D19100",
+     "Titel": "Jaarverslag en slotwet Staten-Generaal 2025 ",
+     "Onderwerp": "Voorstel van wet",
+     "Datum": "2026-05-20T00:00:00+02:00",
+     "Ondernummer": 3
+    },
+    {
+     "Id": "386561b7-f686-4fdc-b555-72d225aa7526",
+     "Soort": "Verslag (initiatief)wetsvoorstel (nader)",
+     "Nummer": "2026D25353",
+     "Titel": "Jaarverslag en slotwet Staten-Generaal 2025 ",
+     "Onderwerp": "Verslag (Blanco)",
+     "Datum": "2026-05-27T00:00:00+02:00",
+     "Ondernummer": 5
+    },
+    {
+     "Id": "ff2d2dde-16fe-47fc-957a-d10cb30a9b2b",
+     "Soort": "Memorie van toelichting",
+     "Nummer": "2026D19101",
+     "Titel": "Jaarverslag en slotwet Staten-Generaal 2025 ",
+     "Onderwerp": "Memorie van toelichting ",
+     "Datum": "2026-05-20T00:00:00+02:00",
+     "Ondernummer": 4
+    }
+   ],
+   "Besluit": [
+    {
+     "Id": "74990fa5-1e05-4f6d-a996-0916c42f3f32",
+     "Tekst": null,
+     "Soort": "Leveren inbreng",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "6cddbada-b4c8-4150-8234-8d4c1bda95c7",
+      "Activiteit": {
+       "Id": "bf218eb6-9137-4a52-b580-21b27a085394",
+       "Soort": "Inbreng feitelijke vragen",
+       "Nummer": "2026A04032",
+       "Datum": "2026-05-27T14:00:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "15859db5-0d84-466a-8884-2f11ebef1cc3",
+     "Tekst": null,
+     "Soort": "[Vrij tekstveld / geen Parlisproces]",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "d2a04a03-878b-4c75-af33-a2a8f6ade0b1",
+      "Activiteit": {
+       "Id": "fabb61ff-3513-4902-87c9-0e2793b0d06d",
+       "Soort": "Procedurevergadering",
+       "Nummer": "2025A04423",
+       "Datum": "2026-06-04T11:30:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "13d89037-acd9-4f3d-9ca4-525908aa4911",
+     "Tekst": null,
+     "Soort": "LVIS - rondgezonden en gepubliceerd",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "7885dacc-4b6d-45f3-9be8-b7be076b45b7",
+      "Activiteit": {
+       "Id": "9e3f81b1-c5c9-4dc2-98ed-bea66fc6e50e",
+       "Soort": "Regeling van werkzaamheden",
+       "Nummer": "2026A03859",
+       "Datum": "2026-05-21T14:10:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    },
+    {
+     "Id": "09bf54a7-97e5-49ec-a1ba-6a94a50ccae2",
+     "Tekst": null,
+     "Soort": "Stemmen - zonder stemming aannemen",
+     "Status": "Besluit",
+     "Agendapunt": {
+      "Id": "530032d2-c37e-45ce-81e7-8839a217bfa1",
+      "Activiteit": {
+       "Id": "84e4ac88-55c0-4c85-8961-e50cb8be6f7a",
+       "Soort": "Stemmingen",
+       "Nummer": "2026A05469",
+       "Datum": "2026-07-02T13:30:00+02:00",
+       "Status": "Uitgevoerd"
+      }
+     }
+    }
+   ],
+   "ZaakActor": [
+    {
+     "Id": "f964abe2-323e-46aa-a227-0db574cb9869",
+     "Afkorting": null,
+     "Functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+     "Rol": "Indiener",
+     "Commissie": null
+    },
+    {
+     "Id": "680ab905-6b65-401f-9226-802367f24d51",
+     "Afkorting": "BiZa",
+     "Functie": null,
+     "Rol": "Voortouwcommissie",
+     "Commissie": {
+      "Id": "177eb895-6307-4268-94f6-a0f80dc3e358",
+      "NaamNL": "Vaste commissie voor Binnenlandse Zaken"
+     }
+    }
+   ]
+  }
+ ]
+}

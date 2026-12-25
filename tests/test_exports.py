@@ -172,6 +172,21 @@ def test_feed_per_sector_met_minstens_een_dossier(export, dataset):
     assert quiet.findtext("title") == "LexScope: ontwikkelingen in wetgeving (ICT)"
 
 
+def test_begrotingswet_staat_in_de_bestanden_en_niet_in_de_feeds(export, dataset):
+    before = export("voor")
+    budget = dataset.records["nl-stb-2026-1"] | {"id": "nl-36800-XV", "kind": "begrotingswet"}
+    dataset.records["nl-36800-XV"] = budget
+    sectors = {key: [] for key in dataset.records} | {"nl-stb-2026-1": SECTORS}
+    sectors["nl-36800-XV"] = [*SECTORS, Assignment("ict", "ICT", ())]
+    after = export("na", sectors=sectors)
+    for name in ("rss.xml", "rss/zorg.xml"):
+        assert (after / name).read_bytes() == (before / name).read_bytes()
+    assert not (after / "rss/ict.xml").exists()
+    assert {row["type"] for row in rows(after) if row["id"] == "nl-36800-XV"} == {"begrotingswet"}
+    found = json.loads((after / "export/dossiers.json").read_text())["dossiers"]
+    assert [item["id"] for item in found if item["kind"] == "begrotingswet"] == ["nl-36800-XV"]
+
+
 def test_sectorfeed_heeft_dezelfde_berichten_als_rss(export, dataset):
     """Een bericht in twee feeds is voor een feedlezer hetzelfde bericht."""
     other = dataset.records["nl-stb-2026-2"]

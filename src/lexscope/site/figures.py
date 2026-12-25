@@ -2,10 +2,12 @@
 
 import re
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date, timedelta
 
 from lexscope.model import DateStatus, Phase
+from lexscope.normalize import BUDGET
 
 RECENT_DAYS = 30
 SOON_DAYS = 90
@@ -95,6 +97,11 @@ class KindRow:
     share: float  # Lengte van de staaf, als percentage van de grootste.
 
 
+def counted(records: Iterable[dict]) -> list[dict]:
+    """Alles behalve begrotingswetten: die tellen nergens mee en staan in geen enkele tijdlijst."""
+    return [record for record in records if record["kind"] != BUDGET]
+
+
 def started(record: dict) -> str:
     """Datum van de eerste bekende stap. Een ingangsdatum telt alleen als er niets anders is."""
     dated = [event for event in record["events"] if event["date"]]
@@ -110,6 +117,8 @@ def published(record: dict) -> str:
 
 def selections(record: dict, today: str) -> list[str]:
     """In welke kerncijfers dit dossier meetelt. Cijfer en lijst komen zo altijd overeen."""
+    if record["kind"] == BUDGET:
+        return []
     since, until = _shift(today, -RECENT_DAYS), _shift(today, SOON_DAYS)
     phase = record["status"]["phase"]
     tests = {
@@ -139,8 +148,10 @@ def next_start(record: dict, today: str) -> str:
 
 
 def effect(record: dict, today: str) -> str:
-    """Inwerkingtredingsstatus, voor het filter."""
+    """Inwerkingtredingsstatus, voor het filter. Leeg als de bronnen er niets over zeggen."""
     phase = record["status"]["phase"]
+    if _without_date(record):
+        return ""
     if phase in {Phase.IN_FORCE, Phase.PARTLY_IN_FORCE, Phase.EXPIRED}:
         return {Phase.IN_FORCE: "ja", Phase.PARTLY_IN_FORCE: "deels"}.get(phase, "verlopen")
     if phase in STOPPED:
@@ -148,12 +159,17 @@ def effect(record: dict, today: str) -> str:
     return "toekomst" if next_start(record, today) else "onbekend"
 
 
+def _without_date(record: dict) -> bool:
+    """Een begrotingswet in het Staatsblad geldt meestal al, maar geen bron geeft de datum."""
+    return record["kind"] == BUDGET and record["status"]["phase"] == Phase.PUBLISHED
+
+
 def recent(records: list[dict], today: str, days: int = RECENT_DAYS) -> list[Item]:
     """Gebeurtenissen tot en met vandaag, nieuwste eerst, per dossier en dag samengevoegd."""
     since = _shift(today, -days)
     items = [
         Item(record, day, labels)
-        for record in records
+        for record in counted(records)
         for day, labels in _by_day(record["events"]).items()
         if since <= day <= today
     ]
@@ -170,7 +186,7 @@ def new(records: list[dict], today: str) -> list[Item]:
 def upcoming(records: list[dict], today: str) -> list[Item]:
     """De eerstvolgende ingangsdatum per dossier, vroegste eerst."""
     items = []
-    for record in records:
+    for record in counted(records):
         ahead = [
             event
             for event in record["events"]
@@ -218,7 +234,7 @@ def consultations(items: list[dict], today: str) -> dict[str, list[dict]]:
 
 def phases(records: list[dict]) -> list[tuple[str, list[tuple[str, int]]]]:
     """Aantal lopende dossiers per fase, in de volgorde van de procedure."""
-    count = Counter((record["origin"], record["status"]["phase"]) for record in records)
+    count = Counter((record["origin"], record["status"]["phase"]) for record in counted(records))
     return [
         (origin, [(str(phase), count[origin, phase]) for phase in order])
         for origin, order in (("nl", NL_PHASES), ("eu", EU_PHASES))
@@ -263,6 +279,8 @@ def steps(record: dict, today: str) -> list[tuple[str, Item | None]]:
         ]
         labels = list(dict.fromkeys(e["label"] for e in same))
         found.append(("Hierna", Item(record, event["date"], labels, event["date_status"])))
+    elif _without_date(record):
+        pass  # De toelichting bij de status zegt al dat de datum niet bekend is.
     elif record["status"]["phase"] in {*ACTIVE, Phase.PUBLISHED, Phase.PARTLY_IN_FORCE}:
         found.append(("Hierna", None))
     return found

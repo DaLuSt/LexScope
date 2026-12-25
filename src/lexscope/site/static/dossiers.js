@@ -37,6 +37,7 @@ function search(row, query) {
 
 function matches(row, { q, lijst, sector, ...exact }) {
   return (
+    (exact.type || row.type !== "begrotingswet") &&
     Object.entries(exact).every(([name, value]) => row[name] === value) &&
     (!lijst || row.lijst.includes(lijst)) &&
     (!sector || (row.sector ?? ["onbekend"]).includes(sector)) &&

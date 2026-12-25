@@ -2,7 +2,8 @@
 {% block title %}Alle dossiers{% endblock %}
 {% block content %}
 <h1>Alle dossiers</h1>
-<p class="lead">{{ total }} dossiers, met de meest recente bovenaan. <a href="dossiers.html">Zoeken en filteren</a></p>
+{% set budgets = rows|selectattr("type", "equalto", "begrotingswet")|list|length %}
+<p class="lead">{{ rows|length|duizendtallen }} dossiers, met de meest recente bovenaan. {% if budgets %}Begrotingswetten: {{ budgets }}. Die tellen in de cijfers en de tijdlijn niet mee. {% endif %}<a href="dossiers.html">Zoeken en filteren</a></p>
 <p>Achter elk dossier staan de herkomst, de fase en, als die bekend is, de sector. <a href="sectoren.html">Hoe LexScope een sector bepaalt</a></p>
 <ul class="plain">
   {% for row in rows %}

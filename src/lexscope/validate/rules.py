@@ -1,6 +1,5 @@
 """Regels voor een geloofwaardige levensloop van een dossier."""
 
-import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date
@@ -154,7 +153,7 @@ def _duplicates(records: list[dict]) -> list[Problem]:
         seen["id", record.get("id", "?")].append(record.get("id", "?"))
         for kind in UNIQUE:
             for value in record.get("identifiers", {}).get(kind, []):
-                key = re.sub(r"\D.*", "", value) if kind == "kamerstuk" else value
+                key = value.partition(" ")[0]  # Zonder toevoeging bij een rijkswet: "(R2193)".
                 seen[kind, key].append(record.get("id", "?"))
     return [
         Problem(

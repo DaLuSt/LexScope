@@ -8,7 +8,7 @@
 <form id="filters" class="filters many" role="search" autocomplete="off" data-index="{{ index }}" hidden>
   <div class="wide">{{ search_field() }}{{ search_hint() }}</div>
   {{ choose("herkomst", "Herkomst", origins.items(), "Alle") }}
-  {{ choose("type", "Type", types.items(), "Alle typen") }}
+  {{ choose("type", "Type", types.items(), "Alle typen, zonder begrotingswetten") }}
   {{ choose("sector", "Sector", sector_names.items(), "Alle sectoren") }}
   {{ choose("fase", "Huidige fase", phases, "Alle fasen") }}
   {{ choose("jaar", "Jaar van eerste datum", years, "Alle jaren") }}

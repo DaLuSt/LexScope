@@ -11,6 +11,7 @@ from lexscope.http import SourceError, fetch
 URL = "https://gegevensmagazijn.tweedekamer.nl/OData/v5/Zaak"
 PAGE_SIZE = 100  # De bron staat maximaal 250 toe.
 KNOWN_BATCH = 25
+BUDGET = "Begroting"
 
 # Namen van personen worden bewust niet opgevraagd.
 FIELDS = {
@@ -43,13 +44,14 @@ def bills_filter(since: date) -> str:
     """Nieuw sinds `since`, nog open, of met een document sinds `since`."""
     moment = f"{since.isoformat()}T00:00:00Z"
     return (
-        "(Soort eq 'Wetgeving' or Soort eq 'Initiatiefwetgeving') and Verwijderd eq false and "
+        f"(Soort eq 'Wetgeving' or Soort eq 'Initiatiefwetgeving' or Soort eq '{BUDGET}') "
+        "and Verwijderd eq false and "
         f"(Datum ge {moment} or Afgedaan eq false or Document/any(d:d/Datum ge {moment}))"
     )
 
 
 def fetch_bills(since: date, *, known: Iterable[str] = (), get=fetch) -> list[dict]:
-    """Haal alle wetsvoorstellen op, met dossier, documenten, besluiten en vergaderdata.
+    """Haal alle wetsvoorstellen en begrotingen op, met stukken, besluiten en vergaderdata.
 
     `known` zijn zaken die al gevolgd worden. Zonder die lijst zou een ouder voorstel uit beeld
     raken zodra het is afgedaan.

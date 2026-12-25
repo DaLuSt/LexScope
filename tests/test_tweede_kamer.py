@@ -34,6 +34,14 @@ def test_leest_echt_antwoord(fixture_bytes):
     assert any(d["Soort"] == "Brief Eerste Kamer" for d in bill["Document"])
 
 
+def test_vraagt_ook_begrotingswetten(fixture_bytes):
+    body = fixture_bytes("tweedekamer/zaak-36945-IIA-begroting.json")
+    get = pages(json.loads(body))
+    (bill,) = fetch_bills(SINCE, get=get)
+    assert "Soort eq 'Begroting'" in get.requests[0]["$filter"]
+    assert (bill["Soort"], bill["Kamerstukdossier"][0]["Toevoeging"]) == ("Begroting", "IIA")
+
+
 def test_haalt_alle_paginas_op(fixture_bytes):
     get = pages(page(fixture_bytes, 3, "a", "b"), page(fixture_bytes, 3, "c"))
     assert [bill["Id"] for bill in fetch_bills(SINCE, get=get)] == ["a", "b", "c"]
@@ -62,7 +70,7 @@ def test_foutantwoord_is_een_fout(fixture_bytes):
 
 def test_vraagt_geen_namen_van_personen(fixture_bytes):
     assert "$select=Id,Rol,Functie,Afkorting;" in EXPAND
-    for name in ("zaak-36932-aangenomen", "zaak-36777-verworpen"):
+    for name in ("zaak-36932-aangenomen", "zaak-36777-verworpen", "zaak-36945-IIA-begroting"):
         assert b'"Naam"' not in fixture_bytes(f"tweedekamer/{name}.json")
 
 
