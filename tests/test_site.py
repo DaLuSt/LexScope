@@ -283,7 +283,7 @@ def amends(target, title="", kind="wijzigt"):
     host = "wetten.overheid.nl" if dutch else "eur-lex.europa.eu"
     source = "bwb" if dutch else "eu-cellar"
     url = f"https://{host}/{target}"
-    return {"kind": kind, "target": target, "source": source, "url": url, "note": title}
+    return {"kind": kind, "target": target, "source": source, "url": url, "note": title or target}
 
 
 def section(html, name):
@@ -327,6 +327,17 @@ def test_europese_wijziging_kan_ook_een_verbetering_zijn(tmp_path, dataset):
     assert links == ["https://eur-lex.europa.eu/32005R0396"]
 
 
+def test_redactionele_titel_blijft_herkenbaar_als_hij_wordt_ingekort(tmp_path, dataset):
+    mark = "(redactionele titel)"
+    dataset.records["nl-stb-2026-1"]["relations"] = [
+        amends("BWBR0000001", f"{'Aanpassingswet ' * 20}{mark}"),
+        amends("BWBR0014195", f"Uitvoeringswet EU-richtlijn 1999/70/EG {mark}"),
+    ]
+    text, _ = section(page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html"), "wijzigt")
+    assert f"Aanpassingswet … {mark} BWBR0000001" in text
+    assert f"Uitvoeringswet EU-richtlijn 1999/70/EG {mark} BWBR0014195" in text
+
+
 def test_veel_wijzigingen_staan_niet_allemaal_open(tmp_path, dataset):
     item = dataset.records["nl-stb-2026-1"]
     for count, more in ((5, 0), (6, 1), (55, 50)):
@@ -357,7 +368,8 @@ def test_gewijzigd_door_volgt_uit_de_andere_dossiers(tmp_path, dataset):
         return (tmp_path / f"site/dossier/{record['id']}.html").read_text()
 
     text, links = section(read(law), "gewijzigd-door")
-    assert text.startswith("Gewijzigd door ") and "(wijzigt BWBR0050710, bron:" in text
+    assert text.startswith("Publicaties die dit wijzigen ")
+    assert "Wijzigt Uitvoeringswet (BWBR0050710). Bron: Basiswettenbestand" in text
     assert links == ["../dossier/nl-stb-2026-2.html", "https://wetten.overheid.nl/BWBR0050710"]
     text, links = section(read(change), "wijzigt")
     assert "../dossier/nl-stb-2026-1.html" in links and "Dossier over BWBR0050710" in text
@@ -366,14 +378,14 @@ def test_gewijzigd_door_volgt_uit_de_andere_dossiers(tmp_path, dataset):
     assert 'id="gewijzigd-door"' not in read(change)
 
     text, links = section(read(act), "gewijzigd-door")
-    assert "(wijzigt of verbetert de tekst van 32025R0001, bron: EUR-Lex )" in text
+    assert "Wijzigt of verbetert de tekst van 32025R0001. Bron: EUR-Lex" in text
     assert "../dossier/eu-2025-0001-cod.html" in section(read(correction), "wijzigt")[1]
 
     change["relations"][0]["kind"] = "trekt-in"
     build(dataset, tmp_path / "site")
     text, _ = section(read(law), "gewijzigd-door")
-    assert text.startswith("Gewijzigd of ingetrokken door ")
-    assert "(trekt BWBR0050710 in, bron:" in text
+    assert text.startswith("Publicaties die dit wijzigen of intrekken ")
+    assert "Trekt Uitvoeringswet (BWBR0050710) in. Bron: Basiswettenbestand" in text
 
 
 def test_regeling_die_bij_twee_dossiers_hoort_krijgt_geen_link(tmp_path, dataset):

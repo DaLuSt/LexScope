@@ -62,6 +62,7 @@ RELATIONS = {
     "vastgesteld-voorstel": "Komt voort uit voorstel",
 }
 AMENDMENTS = ("wijzigt", "trekt-in")
+EDITORIAL = " (redactionele titel)"  # Een titel van het BWB zelf, zie contract 4.3.
 # De Tweede Kamer gebruikt een paar soortnamen met alle varianten erin.
 DOCUMENTS = {
     "Nota n.a.v. het (nader/tweede nader/enz.) verslag": "Nota naar aanleiding van een verslag",
@@ -176,7 +177,7 @@ def build(dataset: Dataset, out: Path) -> None:
             mentions=mentions[record["id"]],
             amends=[
                 (relation, regulations.get(relation["target"]))
-                for relation in sorted(_amendments(record), key=_amendment_title)
+                for relation in sorted(_amendments(record), key=lambda item: item["note"].lower())
             ],
             amended_by=amended_by[record["id"]],
             steps=figures.steps(record, today),
@@ -276,8 +277,13 @@ def _amendments(record: dict) -> list[dict]:
     return [relation for relation in record["relations"] if relation["kind"] in AMENDMENTS]
 
 
-def _amendment_title(relation: dict) -> str:
-    return (relation["note"] or relation["target"]).lower()
+def regulation_title(relation: dict) -> str:
+    """De titel van de andere regeling, ingekort, of leeg als de bron er geen geeft."""
+    if relation["note"] == relation["target"]:
+        return ""
+    title = relation["note"].removesuffix(EDITORIAL)
+    mark = EDITORIAL if title != relation["note"] else ""
+    return textwrap.shorten(title, TITLE_LENGTH, placeholder=" …") + mark
 
 
 def _regulations(records: list[dict]) -> dict[str, dict]:
@@ -346,6 +352,7 @@ def _environment() -> Environment:
         kort=lambda text: textwrap.shorten(text, TITLE_LENGTH, placeholder=" …"),
         korte_titel=short_title,
         lijsttitel=list_title,
+        regelingtitel=regulation_title,
         hoofdletter=_capital,
     )
     environment.globals.update(

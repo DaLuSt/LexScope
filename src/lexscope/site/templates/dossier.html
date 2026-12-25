@@ -97,7 +97,8 @@
   {% if items %}
   <p>Volgens {{ "het Basiswettenbestand" if record.origin == "nl" else "EUR-Lex" }} {{ intro }}</p>
   {% call(relation, target) few(items) %}
-  <a href="{{ relation.url }}">{{ (relation.note or relation.target)|kort }}</a>{% if relation.note %} <span class="note">{{ relation.target }}</span>{% endif %}
+  {% set name = relation|regelingtitel %}
+  <a href="{{ relation.url }}">{{ name or relation.target }}</a>{% if name %} <span class="note">{{ relation.target }}</span>{% endif %}
   {% if target and target.id != record.id %}<br><a class="small" href="{{ root }}dossier/{{ target.id }}.html">Dossier over {{ relation.target }}</a>{% endif %}
   {% endcall %}
   {% endif %}
@@ -108,9 +109,11 @@
 
 {% if amended_by %}
 <section aria-labelledby="gewijzigd-door">
-  <h2 id="gewijzigd-door">Gewijzigd {% if "trekt-in" in amended_by|map(attribute="0.kind") %}of ingetrokken {% endif %}door</h2>
+  <h2 id="gewijzigd-door">Publicaties die dit wijzigen{% if "trekt-in" in amended_by|map(attribute="0.kind") %} of intrekken{% endif %}</h2>
   {% call(relation, origin) few(amended_by) %}
-  {{ title(origin, root) }} <span class="note">({% if relation.kind == "trekt-in" %}trekt {{ relation.target }} in{% else %}wijzigt {% if record.origin == "eu" %}of verbetert de tekst van {% endif %}{{ relation.target }}{% endif %}, bron: {{ source(relation) }})</span>
+  {% set name = relation|regelingtitel if record.origin == "nl" else "" %}
+  {% set regulation = name ~ " (" ~ relation.target ~ ")" if name else relation.target %}
+  {{ title(origin, root) }}<br><span class="note">{% if relation.kind == "trekt-in" %}Trekt {{ regulation }} in{% else %}Wijzigt {% if record.origin == "eu" %}of verbetert de tekst van {% endif %}{{ regulation }}{% endif %}. Bron: {{ source(relation) }}</span>
   {% endcall %}
   {{ amendment_note() }}
 </section>
