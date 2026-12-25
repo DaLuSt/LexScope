@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from lexscope.connectors import bwb, cellar, eerste_kamer, staatsblad, tweede_kamer
+from lexscope.connectors import bwb, cellar, eerste_kamer, handelingen, staatsblad, tweede_kamer
 from lexscope.normalize import voorhang
 from lexscope.validate import rules
 
@@ -30,6 +30,16 @@ def test_brief_van_de_eerste_kamer():
     bill = {"Kamerstukdossier": [{"Nummer": 36937}], "Document": [letter]}
     eerste_kamer.add_outcomes([bill], [])
     assert letter["Uitkomst"] == "aangenomen"
+
+
+def test_handelingen_van_de_eerste_kamer():
+    bill = {
+        "Id": "zaak",
+        "Kamerstukdossier": [{"Nummer": 36704, "Toevoeging": None}],
+        "Document": [{"Uitkomst": None}],
+    }
+    handelingen.add_votes([bill], [])
+    assert [item["Uitkomst"] for item in bill["Handelingen"]] == ["verworpen"]
 
 
 def test_staatsblad_met_en_zonder_kleine_paginas():

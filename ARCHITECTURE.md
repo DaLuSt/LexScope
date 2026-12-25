@@ -72,6 +72,8 @@ Drie datums blijven gescheiden: wanneer iets gebeurde (`date`), wanneer de bron 
 
 Velden met namen van personen worden niet opgevraagd en dus ook niet in `ruw/` bewaard. Een naam kan wel voorkomen in de officiële titel van een Kamerstuk, zoals "Brief van het lid …". Van een brief van de Eerste Kamer wordt alleen de uitkomst bewaard (`Uitkomst` bij het document; `null` als die niet te lezen is), niet de brief met handtekening. Zo hoeft geen brief twee keer te worden opgehaald. Een mislukte brief houdt de bron niet tegen en komt de volgende run weer aan de beurt.
 
+Is geen brief te lezen, dan staat bij het wetsvoorstel in `ruw/` ook `Handelingen`: per stuk van de Eerste Kamer het nummer, de datum, het adres en de uitkomst (`null` als er geen vaste zin is). De tekst zelf, met namen van leden, wordt niet bewaard.
+
 De adviezen van de Raad van State staan in `ruw/` bij de Staatsbladpublicatie waar ze bij horen (`advice_documents`). Lukt het ophalen niet, dan blijven de vorige staan en gaat het Staatsblad gewoon door. Ontbreekt het veld, dan is er nog nooit gezocht.
 
 ## Als er iets misgaat

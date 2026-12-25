@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date
 
-from lexscope.connectors import bwb, cellar, eerste_kamer, staatsblad, tweede_kamer
+from lexscope.connectors import bwb, cellar, eerste_kamer, handelingen, staatsblad, tweede_kamer
 from lexscope.http import SourceError
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
 
@@ -36,6 +36,7 @@ def _run(source: str, load: Callable[[], object]) -> Outcome:
 def _load_bills(since: date, previous: list[dict]) -> list[dict]:
     bills = tweede_kamer.fetch_bills(since, known=[item["Id"] for item in previous])
     eerste_kamer.add_outcomes(bills, previous)
+    handelingen.add_votes(bills, previous)
     return bills
 
 

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<officiele-publicatie xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/OP/2020-10-12/xsd/OP.xsd">
+  <handelingen>
+    <agendapunt>
+      <nr>3</nr>
+      <item-titel>Hamerstukken</item-titel>
+      <onderwerp>
+        <al-groep>
+          <al>Hamerstukken</al>
+        </al-groep>
+        <al-groep>
+          <al>Aan de orde is de behandeling van:</al>
+          <lijst>
+            <li>
+              <li.nr>-</li.nr>
+              <al>
+                <nadruk type="vet">het wetsvoorstel Wijziging van de Luchtvaartwet BES in verband met de door ICAO vastgestelde eisen voor luchtvaartnavigatiedienstverlening (</nadruk>
+                <extref soort="document" status="actief" doc="dossier/36797">
+                  <nadruk type="vet">36797</nadruk>
+                </extref>
+                <nadruk type="vet">);</nadruk>
+              </al>
+            </li>
+            <li>
+              <li.nr>-</li.nr>
+              <al>
+                <nadruk type="vet">het wetsvoorstel Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2026 (</nadruk>
+                <extref soort="document" status="actief" doc="dossier/36800-VII">
+                  <nadruk type="vet">36800-VII</nadruk>
+                </extref>
+                <nadruk type="vet">);</nadruk>
+              </al>
+            </li>
+            <li>
+              <li.nr>-</li.nr>
+              <al>
+                <nadruk type="vet">het wetsvoorstel Wijziging van de Rijkswet goedkeuring en bekendmaking verdragen voor het aanmerken van de Verdragenbank als openbare bron van verdragsgegevens en enkele andere wijzigingen (</nadruk>
+                <extref soort="document" status="actief" doc="dossier/36838">
+                  <nadruk type="vet">36838</nadruk>
+                </extref>
+                <nadruk type="vet">-(R2212)).</nadruk>
+              </al>
+            </li>
+          </lijst>
+        </al-groep>
+        <al-groep>
+          <al>Deze wetsvoorstellen worden zonder beraadslaging en zonder stemming aanvaard.</al>
+        </al-groep>
+      </onderwerp>
+    </agendapunt>
+  </handelingen>
+</officiele-publicatie>

@@ -87,7 +87,7 @@ def _fetch_advice(since: date, get) -> list[dict]:
     query = _query("Staatscourant", since, f'dt.type=="{ADVICE_TYPE}"')
     found = []
     for record in search(URL, {"version": "2.0"}, query, get=get):
-        item = {name: _required(record, element) for name, element in ADVICE_FIELDS.items()}
+        item = {name: required(record, element) for name, element in ADVICE_FIELDS.items()}
         item |= {"numbers": texts(record, "adviesRvs")}
         found.append(item | {"dossiers": texts(record, "behandeldDossier")})
     if not found:
@@ -112,7 +112,7 @@ def _query(name: str, since: date, *more: str) -> str:
     return " AND ".join((*parts, f"dt.date>={since.isoformat()}"))
 
 
-def _required(record: ElementTree.Element, element: str) -> str:
+def required(record: ElementTree.Element, element: str) -> str:
     values = texts(record, element)
     if not values or not values[0]:
         raise SourceError(f"veld ontbreekt: {element}")
@@ -120,7 +120,7 @@ def _required(record: ElementTree.Element, element: str) -> str:
 
 
 def _read(record: ElementTree.Element) -> dict:
-    result: dict = {name: _required(record, element) for name, element in REQUIRED.items()}
+    result: dict = {name: required(record, element) for name, element in REQUIRED.items()}
     for name, element in OPTIONAL.items():
         result[name] = next(iter(texts(record, element)), None)
     for name, element in REPEATED.items():

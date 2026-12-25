@@ -12,6 +12,8 @@ Persoonsgegevens zijn niet opgevraagd: `ZaakActor` staat er zonder naam in; `Ste
 | `tweedekamer/brief-*.pdf` | Tweede Kamer OData v5, `/resource` | Brieven van de Eerste Kamer. Ingekort: alleen de tekenlijsten en de tekst tot en met de zin over de uitkomst, zonder beeld, ondertekening en metadata |
 | `overheid/staatsblad-wet-amvb.xml` | repository.overheid.nl SRU 2.0 | Twee wetten (één met drie dossiers) en één AMvB |
 | `overheid/staatscourant-adviezen.xml` | repository.overheid.nl SRU 2.0 | Vier adviezen van de Raad van State: twee met hetzelfde nummer over iets anders, en één zonder nummer. Vier van de 444 records; het totaal is daarop aangepast. Opgehaald op 25 december 2026 |
+| `overheid/handelingen-zoeken.xml` | repository.overheid.nl SRU 2.0 | Drie stukken uit de Handelingen van de Eerste Kamer. Drie van de 22 records; het totaal is daarop aangepast. Opgehaald op 25 december 2026 |
+| `overheid/h-ek-*.xml` | repository.overheid.nl | Stemmingen en hamerstukken van de Eerste Kamer. Ingekort: alleen het onderwerp en de alinea met de uitkomst, zonder metadata, sprekers en namen van leden (ook niet in de naam van een fractie). Opgehaald op 25 december 2026 |
 | `bwb/sru-stb-2026-27.xml` | zoekservice.overheid.nl, BWB | Van Staatsbladnummer naar geraakte regeling |
 | `bwb/BWBR0052660.WTI` | BWB-repository | Gestructureerde inwerkingtredingsdatum |
 | `eu/voorstel-52021PC0206.csv` | Cellar SPARQL | Eigenschappen van een Commissievoorstel |
