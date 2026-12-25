@@ -476,7 +476,8 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | Alle andere woorden van een Nederlandse bron, en foutmeldingen | – | Altijd Nederlands |
 
 - **Lijsten houden hun volgorde en lengte.** Het derde document in het Engels is dus het derde in het Nederlands.
-- **Ongewijzigd:** ID's, `kind` van een dossier, gebeurtenis of relatie, `origin`, fasen, nummers, datums en adressen. Een datum in een tekst blijft `2026-12-25`. Een sjabloon vertaalt de fase en schrijft de datum uit.
+- **Links naar EUR-Lex:** `/NL/TXT/` wordt `/EN/TXT/` bij een dossier, document, gebeurtenis en relatie, maar alleen als de bron van dat stuk een Engelse titel heeft. Alle andere adressen blijven gelijk.
+- **Ongewijzigd:** ID's, `kind` van een dossier, gebeurtenis of relatie, `origin`, fasen, nummers en datums. Een datum in een tekst blijft `2026-12-25`. Een sjabloon vertaalt de fase en schrijft de datum uit.
 - **Soort document** (`documents[].kind`) is een tekst en wordt wel vertaald.
 - **`(redactionele titel)`** achter de titel van een regeling blijft staan, want `regulation_title` herkent de tekst daaraan.
 - **Eén naam bij twee codes:** verschilt het Engels, dan blijft de naam Nederlands. Bij een stap is de code bekend.

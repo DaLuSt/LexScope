@@ -11,12 +11,14 @@ from collections import defaultdict
 from dataclasses import replace
 from functools import cache
 from pathlib import Path
+from urllib.parse import unquote
 
 from lexscope.normalize import texts
 from lexscope.site import sectors
 from lexscope.store.files import Dataset
 
 TEXTS = Path(__file__).with_name("engels.toml")
+EUR_LEX = re.compile(r"(https://eur-lex\.europa\.eu/legal-content)/NL/(TXT/\?uri=CELEX:(.+))")
 
 
 @cache
@@ -34,7 +36,8 @@ def translate(text: str) -> str:
 def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
     """De dataset om in het Engels te tonen, en alle teksten daaruit die Nederlands bleven.
 
-    Lijsten houden hun volgorde. ID's, soorten, fasen, datums en adressen blijven gelijk. Bepaal
+    Lijsten houden hun volgorde. ID's, soorten, fasen en datums blijven gelijk. Een link naar
+    EUR-Lex wijst naar de Engelse pagina als de bron van dat stuk een Engelse titel heeft. Bepaal
     de sectoren vooraf: de sectortabel kent alleen de Nederlandse onderwerpen.
     """
     raw = dataset.raw["eu-cellar"]
@@ -42,6 +45,8 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
     subjects, bodies = subject_names(dataset), _names(raw, "corporate-body")
     keywords = {rule["naam"] for rule in sectors.load().keywords.values()}
     dutch = keywords - subjects.keys()
+    items = raw["proposals"] | raw["acts"]
+    in_english = {celex for celex, item in items.items() if "ENG" in item["titles"]} | set(amended)
 
     def show(text: str, english: str | None) -> str:
         if english is None:
@@ -52,6 +57,10 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
     def own(text: str) -> str:
         return show(text, _own(text))
 
+    def link(url: str) -> str:
+        match = EUR_LEX.fullmatch(url)
+        return f"{match[1]}/EN/{match[2]}" if match and unquote(match[3]) in in_english else url
+
     def titled(item: dict, english: str | None) -> dict:
         if item["language"] == "en":  # De bron had alleen een Engelse titel.
             return item
@@ -60,7 +69,11 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
 
     def step(event: dict) -> dict:
         english = steps.get(f"event/{event['kind']}") or _own(event["label"])
-        return event | {"label": show(event["label"], english), "note": own(event["note"])}
+        return event | {
+            "label": show(event["label"], english),
+            "note": own(event["note"]),
+            "url": link(event["url"]),
+        }
 
     def relation(item: dict) -> dict:
         note, target = item["note"], item["target"]
@@ -71,7 +84,7 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
             english = translate(place) + comma + rest if place == texts.NO_JOURNAL else None
         else:  # Zonder titel staat er het nummer, of niets.
             english = amended.get(target, note if note in ("", target) else None)
-        return item | {"note": show(note, english)}
+        return item | {"note": show(note, english), "url": link(item["url"])}
 
     def localized(record: dict) -> dict:
         european = record["origin"] == "eu"
@@ -82,6 +95,7 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
             return [show(name, bodies.get(name) if european else _own(name)) for name in found]
 
         return titled(record, by_name.get(record["title"])) | {
+            "url": link(record["url"]),
             "alternative_titles": [show(t, by_name.get(t)) for t in record["alternative_titles"]],
             "subjects": [
                 show(name, subjects.get(name) if european else None) for name in record["subjects"]
@@ -92,7 +106,8 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
             "quality_notes": [own(note) for note in record["quality_notes"]],
             "events": [step(event) for event in record["events"]],
             "documents": [
-                titled(item, titles[item["id"]]) | {"kind": own(item["kind"])}
+                titled(item, titles[item["id"]])
+                | {"kind": own(item["kind"]), "url": link(item["url"])}
                 for item in record["documents"]
             ],
             "relations": [relation(item) for item in record["relations"]],

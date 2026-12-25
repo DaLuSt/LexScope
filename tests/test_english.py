@@ -79,7 +79,7 @@ def test_een_onbekende_tekst_is_een_fout():
 
 VOTE = "Stemming in de plenaire vergadering van het EP"
 EU, PENDING, LAW = "eu-2025-0001-cod", "eu-2025-0002-cod", "nl-stb-2026-1"
-FIELDS = "id origin kind identifiers url eurovoc transposition_deadlines sources quality".split()
+FIELDS = "id origin kind identifiers eurovoc transposition_deadlines sources quality".split()
 
 
 @pytest.fixture
@@ -209,12 +209,18 @@ def test_nederlands_dossier_houdt_de_woorden_van_de_bron(make):
     ]
     before["documents"][0]["kind"] = "Onbekende soort"
     before["relations"] = [
-        {"kind": "wijzigt", "target": "BWBR0000002", "note": "Regeling (redactionele titel)"},
-        {"kind": "wijzigt", "target": "BWBR0000003", "note": "BWBR0000003"},
+        {
+            "kind": "wijzigt",
+            "target": "BWBR0000002",
+            "note": "Regeling (redactionele titel)",
+            "url": "",
+        },
+        {"kind": "wijzigt", "target": "BWBR0000003", "note": "BWBR0000003", "url": ""},
         {
             "kind": "genoemd-kamerstuk",
             "target": "36800",
             "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie.",
+            "url": "",
         },
     ]
     shown, dutch = english.localize(dataset)
@@ -243,7 +249,7 @@ def test_omzetting_houdt_nummer_en_datum(make):
     dataset = make()
     notes = ["Publicatieblad niet vermeld, 186, 2026-06-10", "Staatsblad, stb-2025-449"]
     dataset.records[EU]["relations"] = [
-        {"kind": "nederlandse-omzetting", "target": "7", "note": note} for note in notes
+        {"kind": "nederlandse-omzetting", "target": "7", "note": note, "url": ""} for note in notes
     ]
     shown, dutch = english.localize(dataset)
     assert [item["note"] for item in shown.records[EU]["relations"]] == [
@@ -280,9 +286,9 @@ def test_invoer_en_vaste_waarden_veranderen_niet(make):
         assert record.keys() == shown.records[key].keys()
         assert [record[name] for name in FIELDS] == [shown.records[key][name] for name in FIELDS]
         for name, fixed in (
-            ("events", ("kind", "date", "date_status", "source", "url")),
-            ("documents", ("id", "date", "source", "url")),
-            ("relations", ("kind", "target", "source", "url")),
+            ("events", ("kind", "date", "date_status", "source")),
+            ("documents", ("id", "date", "source")),
+            ("relations", ("kind", "target", "source")),
         ):
             assert [[item[f] for f in fixed] for item in record[name]] == [
                 [item[f] for f in fixed] for item in shown.records[key][name]
@@ -293,3 +299,42 @@ def test_namen_bij_een_sector(make):
     names = english.subject_names(make())
     assert names["Btw"] == "Value added tax"
     assert names["bedrijfsvoertuig"] == "commercial vehicle"
+
+
+def test_link_naar_eur_lex_is_engels_als_dat_stuk_een_engelse_titel_heeft(make):
+    def link(language, celex):
+        return f"https://eur-lex.europa.eu/legal-content/{language}/TXT/?uri=CELEX:{celex}"
+
+    dataset = make()
+    shown, _ = english.localize(dataset)
+    record = shown.records[EU]
+    assert record["url"] == link("EN", "32026R0001")
+    assert {item["id"]: item["url"] for item in record["documents"]} == {
+        celex: link("EN", celex) for celex in ("52025PC0001", "32026R0001")
+    }
+    assert {event["url"] for event in record["events"]} <= {
+        link("EN", "52025PC0001"),
+        link("EN", "32026R0001"),
+    }
+    # Van de ene gewijzigde handeling is er een Engelse titel, van de andere niet.
+    assert {item["target"]: item["url"] for item in record["relations"]} == {
+        "32020R0001": link("EN", "32020R0001"),
+        "32020R0002": link("NL", "32020R0002"),
+    }
+    pending = shown.records[PENDING]
+    for item in (pending, *pending["documents"], *pending["events"]):
+        assert item["url"] == link("NL", "52025PC0002")
+
+
+def test_andere_adressen_blijven_gelijk(make):
+    dataset = make()
+    urls = ["https://wetten.overheid.nl/NL/TXT/", "https://eur-lex.europa.eu/oj/NL/TXT/"]
+    dataset.records[EU]["documents"][0]["url"] = urls[0]
+    dataset.records[EU]["documents"][1]["url"] = urls[1]
+    shown, _ = english.localize(dataset)
+    assert [item["url"] for item in shown.records[EU]["documents"]] == urls
+    for before, after in zip(
+        dataset.records[LAW]["events"], shown.records[LAW]["events"], strict=True
+    ):
+        assert after["url"] == before["url"]
+    assert shown.records[LAW]["url"] == dataset.records[LAW]["url"]
