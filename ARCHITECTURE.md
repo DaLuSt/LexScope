@@ -103,6 +103,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `alle-dossiers.html` | Eén lijst met alle dossiers | Volledig |
 | `dossier/{id}.html` | Eén dossier, of een verwijzing als het in een ander dossier is opgegaan | Volledig |
 | `omzetting.html` | Vastgestelde EU-richtlijnen met uiterste datum en de Nederlandse meldingen | Volledig |
+| `voorhang.html` | Voorhangzaken van de Tweede Kamer, los van de dossiers | Volledig |
 | `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |
 | `bronnen.html` | Toestand per bron | Volledig, behalve de melding dat de controle zelf stilligt |
 | `404.html` | Foutpagina voor elk onbekend adres, met links naar zoeken en het dashboard | Volledig |

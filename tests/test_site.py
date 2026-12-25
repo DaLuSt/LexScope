@@ -367,6 +367,104 @@ def test_melding_linkt_alleen_bij_jaar_nummer_en_datum(tmp_path, dataset, note, 
     check_links(tmp_path / "site")
 
 
+def letter(number, end_date, day="2026-01-01", **changes):
+    item = {
+        "id": f"2026Z{number:05}",
+        "subject": f"Ontwerp {number}",
+        "article": "Artikel 1 van de Wet (lichte voorhang)",
+        "date": day,
+        "end_date": end_date,
+        "url": f"https://www.tweedekamer.nl/kamerstukken/detail?id=2026D{number:05}&did=1",
+    }
+    return item | changes
+
+
+def voorhang(*items, **changes):
+    moment = "2026-12-24T04:00:00+00:00"
+    state = {"status": "in orde", "last_attempt": moment, "data_from": moment, "last_error": None}
+    return state | {"items": list(items)} | changes
+
+
+def main_part(html):
+    return html[html.index("<main") : html.index("</main>")]
+
+
+def test_voorhang_ordent_op_einddatum():
+    items = [
+        letter(1, "2026-12-23"),
+        letter(2, "2027-02-01"),
+        letter(3, None, "2026-02-01"),
+        letter(4, TODAY),
+        letter(5, "2025-01-01"),
+        letter(6, None, "2026-03-01"),
+    ]
+    found = figures.consultations(items, TODAY)
+    assert {name: [int(item["id"][-1]) for item in rows] for name, rows in found.items()} == {
+        "loopt": [4, 2],
+        "onbekend": [6, 3],
+        "voorbij": [1, 5],
+    }
+
+
+def test_voorhang_toont_de_zaken_met_hun_eigen_datum(tmp_path, dataset):
+    dataset.voorhang = voorhang(
+        letter(1, "2026-12-25"),
+        letter(2, None),
+        letter(3, "2026-12-24", subject="<b>Titel</b>", article="<i>Artikel</i>"),
+        data_from="2026-12-24T23:30:00+00:00",  # In Nederland al 25 december.
+    )
+    html = main_part(page(dataset, tmp_path / "site", "voorhang.html"))
+    assert "25 december 2026, 00:30 uur" in html
+    running, unknown, past = re.split(r'<h2 id="(?:onbekend|voorbij)"', html)
+    assert "Ontwerp 1" in running
+    assert "Ontwerp 2" in unknown and "De bron noemt geen einddatum." in unknown
+    assert "&lt;b&gt;Titel&lt;/b&gt;" in past and "&lt;i&gt;Artikel&lt;/i&gt;" in past
+    assert "<b>" not in html and "<i>" not in html
+    assert 'href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026D00001&amp;did=1"' in html
+    assert "dossier/" not in html
+    assert "De bron zegt niet of" in html
+    assert "Is een termijn verlengd, dan staat dat misschien niet in de bron." in html
+    assert "bijgewerkt" not in html
+    for name in ("index.html", "over.html"):
+        assert 'href="voorhang.html"' in (tmp_path / "site" / name).read_text()
+    check_links(tmp_path / "site")
+
+
+@pytest.mark.parametrize("state", [{}, {"data_from": None, "status": "storing", "items": []}])
+def test_voorhang_nog_nooit_opgehaald(tmp_path, dataset, state):
+    dataset.voorhang = voorhang(**state) if state else {}
+    html = page(dataset, tmp_path / "site", "voorhang.html")
+    assert "Deze lijst is nog niet beschikbaar." in html
+    assert "<ol" not in main_part(html)
+    linking = [
+        path.name
+        for path in (tmp_path / "site").rglob("*.html")
+        if 'voorhang.html"' in path.read_text()
+    ]
+    assert linking == []
+
+
+@pytest.mark.parametrize("status", ["storing", "afwijking"])
+def test_voorhang_na_een_mislukte_controle(tmp_path, dataset, status):
+    attempt = "2026-12-25T04:00:00+00:00"
+    error = {"time": attempt, "kind": status, "message": "<img src=x onerror=alert(1)>"}
+    state = {"status": status, "last_attempt": attempt, "last_error": error}
+    dataset.voorhang = voorhang(letter(1, "2026-12-24"), **state)
+    html = main_part(page(dataset, tmp_path / "site", "voorhang.html"))
+    assert "Op 25 december 2026, 05:00 uur lukte het bijwerken niet." in html
+    assert "Je ziet de lijst van 24 december 2026, 05:00 uur." in html
+    assert "<img" not in html
+    # De termijn wordt vergeleken met de dag van de lijst, niet met die van de poging.
+    assert html.index("Ontwerp 1") < html.index('<h2 id="voorbij"')
+
+
+def test_voorhang_zonder_lopende_termijn(tmp_path, dataset):
+    dataset.voorhang = voorhang(letter(1, "2026-01-01"))
+    html = main_part(page(dataset, tmp_path / "site", "voorhang.html"))
+    assert "Op de dag van deze lijst was er geen zaak met een einddatum die nog komt." in html
+    assert 'id="onbekend"' not in html
+
+
 def test_datum():
     assert dutch_date("2027-01-01") == "1 januari 2027"
 

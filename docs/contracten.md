@@ -250,6 +250,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |
 | `bronnen.html` | nieuw (F2) | – |
 | `omzetting.html` | bestaand; ankers `komt`, `voorbij` en `onbekend` | – |
+| `voorhang.html` | bestaand; ankers `loopt`, `onbekend` en `voorbij`. Niet in het menu; `index.html` en `over.html` linken ernaar zodra er een lijst is | – |
 | `404.html` | bestaand; niet in het menu, niet in zoekmachines | – |
 | `rss.xml`, `export/dossiers.json`, `export/dossiers.csv` | nieuw (B2, zichtbaar na K) | – |
 

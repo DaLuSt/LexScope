@@ -113,7 +113,7 @@ main.wrap { padding-block: 2rem 3rem; }
 
 table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
 caption { text-align: left; font-weight: 600; padding-bottom: 0.35rem; }
-table + table { margin-top: 1.5rem; }
+table + table, .note + table { margin-top: 1.5rem; }
 th, td { border-top: 1px solid var(--line); padding: 0.5rem 0; font-weight: 400; vertical-align: baseline; }
 th { text-align: left; }
 thead th { color: var(--soft); font-size: 0.875rem; border-top: 0; }
@@ -177,6 +177,7 @@ label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.
 .count + section { margin-top: 1.5rem; }
 .narrow { max-width: 52rem; }
 .narrow section + section, .narrow + .narrow { margin-top: 2.5rem; }
+.narrow + .notice { margin-top: 1rem; }
 .jump { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .jump, .more { margin-top: 0.75rem; }
 .jump + .narrow { margin-top: 1.5rem; }
@@ -220,7 +221,7 @@ article .columns { margin-top: 2rem; }
 .steps { margin: 0.6rem 0; }
 .steps > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 0.75rem; padding: 0.2rem 0; }
 .steps dt { color: var(--soft); }
-.when + h1, h1 + .note { margin-top: 0.4rem; }
+.when + h1, h1 + .note, .lead + .note { margin-top: 0.4rem; }
 .columns section + section { margin-top: 2.25rem; }
 .columns > section + section { margin-top: 0; }
 .columns h2 + p, .columns ul + p { margin-top: 0.5rem; }

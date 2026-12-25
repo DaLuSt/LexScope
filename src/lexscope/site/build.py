@@ -113,6 +113,7 @@ def build(dataset: Dataset, out: Path) -> None:
         today=today,
         is_ahead=figures.is_ahead,
         notified=_notified(records),
+        voorhang=bool(dataset.voorhang.get("data_from")),
     )
     choices = {"phases": list(Phase), "types": KIND_NAMES}
     pages = {
@@ -138,6 +139,7 @@ def build(dataset: Dataset, out: Path) -> None:
         },
         "alle-dossiers.html": {"rows": rows},
         "omzetting.html": {"groups": figures.transposition(records, today)},
+        "voorhang.html": _voorhang(dataset.voorhang),
         "bronnen.html": {"sources": sources},
         "over.html": {"sources": sources, "days": figures.RECENT_DAYS},
     }
@@ -205,6 +207,19 @@ def _sources(dataset: Dataset) -> list[dict]:
             | {"data_from": used, "error_time": _local(error["time"]) if error else None}
         )
     return found
+
+
+def _voorhang(state: dict) -> dict:
+    """De voorhangzaken, met de datum van de lijst zelf. Leeg als er nog nooit een lijst was."""
+    if not state.get("data_from"):
+        return {"consultations": {}}
+    fetched = _local(state["data_from"])
+    return {
+        "consultations": figures.consultations(state["items"], fetched.date().isoformat()),
+        "state": state,
+        "fetched": fetched,
+        "attempt": _local(state["last_attempt"]),
+    }
 
 
 def _owners(records: list[dict]) -> dict[str, dict]:
