@@ -54487,5 +54487,923 @@
   "date": "2026-11-20",
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-35968",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0036795",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0036795",
+   "note": "Wet hergebruik van overheidsinformatie"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-05-13T10:07:49.73+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36776",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0009950",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0009950",
+   "note": "Telecommunicatiewet"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-30T11:06:21.96+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36576",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0033862",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0033862",
+   "note": "Warmteregeling"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11T09:37:15.197+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36576",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0033940",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0033940",
+   "note": "Warmtebesluit"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11T09:37:15.197+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36576",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0044454",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0044454",
+   "note": "Besluit vaststelling modellen ex artikel 7a, vierde lid, Warmteregeling (redactionele titel)"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11T09:37:15.197+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36764",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0041503",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041503",
+   "note": "Besluit aanwijzing toezichthoudende ambtenaren Wet beveiliging netwerk- en informatiesystemen"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-06T13:20:01.92+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36764",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0041524",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041524",
+   "note": "Besluit aanwijzing toezichthouders Wet beveiliging netwerk- en informatiesystemen voor de sectoren energie, digitale infrastructuur en voor digitale diensten"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-06T13:20:01.92+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36764",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0047530",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0047530",
+   "note": "Regeling aanwijzing schakelorganisaties cybersecurity"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-06T13:20:01.92+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0044417",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0044417",
+   "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2020"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0046847",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0046847",
+   "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2021"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0049498",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0049498",
+   "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2022"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0050383",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0050383",
+   "note": "Regeling vaststelling hoogte heffing schade Tijdelijke wet Groningen 2023"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0050390",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0050390",
+   "note": "Regeling vaststelling hoogte heffing versterken Tijdelijke wet Groningen 2023 (per 1 juli)"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36938",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0008659",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0008659",
+   "note": "Wet op de huurtoeslag"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:41:51.513+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36938",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0017017",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0017017",
+   "note": "Wet kinderopvang"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:41:51.513+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36938",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0018450",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0018450",
+   "note": "Zorgverzekeringswet"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:41:51.513+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36938",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0018451",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0018451",
+   "note": "Wet op de zorgtoeslag"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:41:51.513+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36938",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0022751",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0022751",
+   "note": "Wet op het kindgebonden budget"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:41:51.513+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36814",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0002629",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002629",
+   "note": "Wet op de omzetbelasting 1968"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-30T11:12:27.66+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36643",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0003052",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003052",
+   "note": "Wet betreffende de positie van Molukkers"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:26:41.533+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36643",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0006297",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0006297",
+   "note": "Wet op de identificatieplicht"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:26:41.533+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36643",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0028570",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0028570",
+   "note": "Wetboek van Strafrecht BES"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:26:41.533+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36583",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0009709",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0009709",
+   "note": "Penitentiaire beginselenwet"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-11T16:38:12.003+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36735",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0006324",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0006324",
+   "note": "Wet op de motorrijtuigenbelasting 1994"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-15T16:54:32.673+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36647",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0037549",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037549",
+   "note": "Regeling benoeming leden en plaatsvervangende leden en goedkeuring werkwijze Algemene Commissie tot Voorkoming van Arbeidsongevallen Zeevarenden (redactionele titel)"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-02-05T10:01:41.093+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36546",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0043208",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0043208",
+   "note": "Verzamelwet VWS 2020"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-09T11:18:10.61+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36746",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0042352",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0042352",
+   "note": "Besluit nadere regels oproepovereenkomsten (redactionele titel)"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-06T12:50:39.97+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36824",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0035167",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0035167",
+   "note": "Besluit verlenging NSL (redactionele titel)"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-04-09T10:11:27.85+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36824",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0023913",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0023913",
+   "note": "Invoeringswet Wet ruimtelijke ordening"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-04-09T10:11:27.85+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36638",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0001860",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001860",
+   "note": "Faillissementswet"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-04-24T09:56:46.857+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36881",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0035303",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0035303",
+   "note": "Huisvestingswet 2014"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-01T12:47:17.84+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36881",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-01T12:47:17.84+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36881",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0052753",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0052753",
+   "note": "Wet versterking regie volkshuisvesting"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-01T12:47:17.84+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36699",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0002628",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002628",
+   "note": "Leerplichtwet 1969"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-03T13:34:31.19+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36154",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0011353",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011353",
+   "note": "Wet inkomstenbelasting 2001"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:19:55.587+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36154",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0018831",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0018831",
+   "note": "Wet verplichte beroepspensioenregeling"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:19:55.587+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36154",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:19:55.587+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36154",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0020809",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020809",
+   "note": "Pensioenwet"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:19:55.587+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36813",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0002226",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002226",
+   "note": "Successiewet 1956"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-17T10:42:12.117+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-12",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0034451",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0034451",
+   "note": "Regeling houdende bepalingen inzake uitvoering volumecorrectie nettarieven energie-intensieve industrie (redactionele titel)"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-161",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0018667",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0018667",
+   "note": "Regeling taxibestuurders 2005"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-06-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-161",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0030525",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0030525",
+   "note": "Regeling erkenning werkplaatsen boordcomputer taxi"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-06-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-347",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0036498",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0036498",
+   "note": "Openstellingsregeling experimenten decentrale duurzame elektriciteitsopwekking"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-12"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-347",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0037776",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037776",
+   "note": "Regeling schadevergoeding net op zee"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-12"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0018451",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0018451",
+   "note": "Wet op de zorgtoeslag"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-423",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0012066",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0012066",
+   "note": "Uitvoeringsbesluit inkomstenbelasting 2001"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-426",
+  "field": "relations",
+  "old": {
+   "kind": "wijzigt",
+   "target": "BWBR0033471",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0033471",
+   "note": "Dagloonbesluit werknemersverzekeringen"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-9",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0004035",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004035",
+   "note": "Regeling normen ter bepaling uitslag zeevisvaartexamens"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-94",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0008713",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0008713",
+   "note": "Beleidsregel verlichting bemanningsverblijven"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-04-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0041536",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041536",
+   "note": "Besluit aanwijzing CSIRT voor digitale diensten en vaststelling tijdstip inwerkingtreding Wet en Besluit beveiliging netwerk- en informatiesystemen (redactionele titel)"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0045163",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0045163",
+   "note": "Regeling beveiliging netwerk- en informatiesystemen IenW"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-249",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0040683",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0040683",
+   "note": "Regeling cursusfaciliteiten en studietoelage"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-268",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0020779",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020779",
+   "note": "Beleidsregel versoepeling ervaringsvereiste voor de toepassing van de IRB"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-80",
+  "field": "relations",
+  "old": {
+   "kind": "trekt-in",
+   "target": "BWBR0027937",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0027937",
+   "note": "Regeling gelijkwaardig erkende opleidingen Eisenbesluit lichaamsmateriaal 2006"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-04-14"
  }
 ]

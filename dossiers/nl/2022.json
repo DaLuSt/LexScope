@@ -1464,10 +1464,6 @@
    ],
    "bwb": [
     "BWBR0002471",
-    "BWBR0011353",
-    "BWBR0018831",
-    "BWBR0020368",
-    "BWBR0020809",
     "BWBR0044727"
    ]
   },
@@ -1717,34 +1713,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0002471",
     "note": "Wet op de loonbelasting 1964"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0011353",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0011353",
-    "note": "Wet inkomstenbelasting 2001"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0018831",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0018831",
-    "note": "Wet verplichte beroepspensioenregeling"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0020368",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0020368",
-    "note": "Wet op het financieel toezicht"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0020809",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0020809",
-    "note": "Pensioenwet"
    },
    {
     "kind": "wijzigt",

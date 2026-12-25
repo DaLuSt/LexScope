@@ -1697,7 +1697,6 @@
     "BWBR0034293",
     "BWBR0034925",
     "BWBR0036083",
-    "BWBR0036795",
     "BWBR0037521",
     "BWBR0039896",
     "BWBR0040940",
@@ -2150,13 +2149,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0036083",
     "note": "Wet opheffing bedrijfslichamen"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0036795",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0036795",
-    "note": "Wet hergebruik van overheidsinformatie"
    },
    {
     "kind": "wijzigt",

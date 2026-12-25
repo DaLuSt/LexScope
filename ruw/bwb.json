@@ -4590,7 +4590,8 @@
     ],
     "dossiers": [
      "36531"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-333",
@@ -4658,7 +4659,8 @@
     "commencement": [],
     "dossiers": [
      "36638"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-124",
@@ -4861,7 +4863,8 @@
     "commencement": [],
     "dossiers": [
      "35501"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-315",
@@ -4904,7 +4907,8 @@
     ],
     "dossiers": [
      "36638"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-363",
@@ -5177,7 +5181,8 @@
     "commencement": [],
     "dossiers": [
      "36638"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-124",
@@ -5738,7 +5743,8 @@
     "commencement": [],
     "dossiers": [
      "36812"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -5760,7 +5766,8 @@
     ],
     "dossiers": [
      "36813"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0002227": [
@@ -5817,7 +5824,8 @@
     ],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-431",
@@ -5828,7 +5836,8 @@
     ],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -6109,7 +6118,8 @@
     "commencement": [],
     "dossiers": [
      "36812"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -6119,6 +6129,16 @@
     "dossiers": [
      "36812"
     ]
+   },
+   {
+    "publication": "stb-2025-444",
+    "date": null,
+    "change": "wijziging",
+    "commencement": [],
+    "dossiers": [
+     "36812"
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -6228,7 +6248,8 @@
     ],
     "dossiers": [
      "36813"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-445",
@@ -6273,6 +6294,18 @@
     "dossiers": [
      "36154"
     ]
+   },
+   {
+    "publication": "stb-2026-172",
+    "date": "2029-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-435"
+    ],
+    "dossiers": [
+     "36154"
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-306",
@@ -6637,7 +6670,8 @@
     "commencement": [],
     "dossiers": [
      "36699"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-177",
@@ -6688,7 +6722,8 @@
     ],
     "dossiers": [
      "36814"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-431",
@@ -7117,7 +7152,8 @@
     ],
     "dossiers": [
      "36643"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0003237": [
@@ -7579,7 +7615,8 @@
     "commencement": [],
     "dossiers": [
      "36699"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-138",
@@ -7804,7 +7841,8 @@
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2026-120",
@@ -7886,7 +7924,8 @@
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2026-177",
@@ -8159,7 +8198,8 @@
     ],
     "dossiers": [
      "36643"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0003740": [
@@ -8317,6 +8357,18 @@
     "dossiers": [
      "36440"
     ]
+   },
+   {
+    "publication": "stb-2025-9",
+    "date": "2025-07-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-145"
+    ],
+    "dossiers": [
+     "36440"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0004043": [
@@ -8434,7 +8486,8 @@
     "commencement": [],
     "dossiers": [
      "36796"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-18",
@@ -8446,7 +8499,8 @@
     ],
     "dossiers": [
      "36796"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-18",
@@ -8468,7 +8522,8 @@
     ],
     "dossiers": [
      "36796"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-372",
@@ -8620,7 +8675,8 @@
     ],
     "dossiers": [
      "36796"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-18",
@@ -8642,7 +8698,8 @@
     ],
     "dossiers": [
      "36796"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-372",
@@ -8933,7 +8990,8 @@
     "commencement": [],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-431",
@@ -8942,7 +9000,8 @@
     "commencement": [],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-431",
@@ -8964,7 +9023,8 @@
     ],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-431",
@@ -8975,7 +9035,8 @@
     ],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-431",
@@ -9017,7 +9078,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-376",
@@ -9150,7 +9212,8 @@
     "commencement": [],
     "dossiers": [
      "36743"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-86",
@@ -9159,7 +9222,8 @@
     "commencement": [],
     "dossiers": [
      "36743"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-86",
@@ -9168,7 +9232,8 @@
     "commencement": [],
     "dossiers": [
      "36743"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-86",
@@ -9408,7 +9473,8 @@
     "commencement": [],
     "dossiers": [
      "36824"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-94",
@@ -9441,7 +9507,8 @@
     "commencement": [],
     "dossiers": [
      "36643"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-181",
@@ -9450,7 +9517,8 @@
     "commencement": [],
     "dossiers": [
      "36643"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-181",
@@ -9495,7 +9563,8 @@
     ],
     "dossiers": [
      "36643"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-181",
@@ -9507,7 +9576,8 @@
     ],
     "dossiers": [
      "36643"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0005251": [
@@ -9554,7 +9624,8 @@
     ],
     "dossiers": [
      "36812"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-376",
@@ -9666,7 +9737,8 @@
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2026-274",
@@ -10287,7 +10359,8 @@
     ],
     "dossiers": [
      "36776"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-349",
@@ -10567,7 +10640,8 @@
     "commencement": [],
     "dossiers": [
      "36581"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-85",
@@ -10655,7 +10729,8 @@
     ],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-431",
@@ -10666,7 +10741,8 @@
     ],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -10688,7 +10764,8 @@
     ],
     "dossiers": [
      "36812"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -10906,7 +10983,8 @@
     "commencement": [],
     "dossiers": [
      "36812"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -11155,7 +11233,8 @@
     "commencement": [],
     "dossiers": [
      "36643"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0006309": [
@@ -11177,7 +11256,8 @@
     "commencement": [],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-431",
@@ -11188,7 +11268,8 @@
     ],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -11197,7 +11278,8 @@
     "commencement": [],
     "dossiers": [
      "36812"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -11305,7 +11387,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-376",
@@ -11435,14 +11518,16 @@
     "date": null,
     "change": "nieuw",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-243",
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-243",
@@ -12213,7 +12298,8 @@
     "commencement": [],
     "dossiers": [
      "36667"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-210",
@@ -12222,7 +12308,8 @@
     "commencement": [],
     "dossiers": [
      "36667"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-210",
@@ -12288,7 +12375,8 @@
     ],
     "dossiers": [
      "36667"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-280",
@@ -12319,7 +12407,8 @@
     "commencement": [],
     "dossiers": [
      "36670"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-177",
@@ -12328,7 +12417,8 @@
     "commencement": [],
     "dossiers": [
      "36670"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-177",
@@ -12438,7 +12528,8 @@
     ],
     "dossiers": [
      "36670"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-177-n1",
@@ -12449,7 +12540,8 @@
     ],
     "dossiers": [
      "36670"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-428",
@@ -13108,7 +13200,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0008683": [
@@ -13157,6 +13250,16 @@
      "stb-2025-145"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-94",
+    "date": "2025-07-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-145"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0008763": [
@@ -13656,7 +13759,8 @@
     ],
     "dossiers": [
      "36746"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0009675": [
@@ -13718,7 +13822,8 @@
     "commencement": [],
     "dossiers": [
      "36583"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-198",
@@ -13727,7 +13832,8 @@
     "commencement": [],
     "dossiers": [
      "36583"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-198",
@@ -13738,7 +13844,8 @@
     ],
     "dossiers": [
      "36583"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-198",
@@ -13749,7 +13856,8 @@
     ],
     "dossiers": [
      "36583"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-314",
@@ -13778,7 +13886,8 @@
     "commencement": [],
     "dossiers": [
      "36378"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-12",
@@ -13787,7 +13896,8 @@
     "commencement": [],
     "dossiers": [
      "36378"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-12",
@@ -13796,7 +13906,8 @@
     "commencement": [],
     "dossiers": [
      "36378"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-12",
@@ -13805,7 +13916,8 @@
     "commencement": [],
     "dossiers": [
      "36378"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-12",
@@ -13849,7 +13961,8 @@
     ],
     "dossiers": [
      "36378"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-12",
@@ -13872,6 +13985,18 @@
     "dossiers": [
      "36378"
     ]
+   },
+   {
+    "publication": "stb-2025-12",
+    "date": "2026-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [
+     "36378"
+    ],
+    "juncto": true
    }
   ],
   "BWBR0009810": [
@@ -13972,7 +14097,8 @@
     ],
     "dossiers": [
      "36776"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-187",
@@ -14279,7 +14405,8 @@
     "commencement": [],
     "dossiers": [
      "36812"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-444",
@@ -14400,7 +14527,8 @@
     ],
     "dossiers": [
      "36154"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-326",
@@ -14477,7 +14605,8 @@
     "commencement": [],
     "dossiers": [
      "36378"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-12",
@@ -14486,7 +14615,8 @@
     "commencement": [],
     "dossiers": [
      "36378"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-12",
@@ -14495,7 +14625,8 @@
     "commencement": [],
     "dossiers": [
      "36378"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-12",
@@ -14912,7 +15043,8 @@
     "commencement": [],
     "dossiers": [
      "35501"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-315",
@@ -14921,7 +15053,8 @@
     "commencement": [],
     "dossiers": [
      "35501"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-315",
@@ -14944,6 +15077,18 @@
     "dossiers": [
      "35501"
     ]
+   },
+   {
+    "publication": "stb-2026-315",
+    "date": "2026-10-16",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-320"
+    ],
+    "dossiers": [
+     "35501"
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-315",
@@ -15227,7 +15372,8 @@
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-425",
@@ -15672,7 +15818,8 @@
      "stb-2022-446",
      "stb-2024-411"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-430",
@@ -16111,7 +16258,8 @@
     "commencement": [],
     "dossiers": [
      "36824"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-94",
@@ -16120,7 +16268,8 @@
     "commencement": [],
     "dossiers": [
      "36824"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-94",
@@ -16143,7 +16292,8 @@
     ],
     "dossiers": [
      "36824"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0014329": [
@@ -16611,7 +16761,8 @@
     "commencement": [],
     "dossiers": [
      "36796"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-18",
@@ -16623,7 +16774,8 @@
     ],
     "dossiers": [
      "36796"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-18",
@@ -16656,7 +16808,8 @@
     ],
     "dossiers": [
      "36796"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-372",
@@ -17137,7 +17290,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0017212": [
@@ -17520,7 +17674,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0018451": [
@@ -17531,7 +17686,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17540,7 +17696,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17549,7 +17706,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17558,7 +17716,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17567,7 +17726,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17576,7 +17736,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17585,7 +17746,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17594,7 +17756,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17603,7 +17766,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17612,7 +17776,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17621,7 +17786,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17630,7 +17796,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17639,7 +17806,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17648,7 +17816,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-412",
@@ -17657,7 +17826,8 @@
     "commencement": [
      "stb-2011-620"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2026-326",
@@ -17688,7 +17858,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0018472": [
@@ -17730,7 +17901,8 @@
     ],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-431",
@@ -17741,7 +17913,8 @@
     ],
     "dossiers": [
      "36735"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-441",
@@ -17805,7 +17978,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-376",
@@ -17814,7 +17988,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-376",
@@ -17857,6 +18032,16 @@
      "stb-2025-161"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-161",
+    "date": "2028-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-161"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0018692": [
@@ -17933,7 +18118,8 @@
     ],
     "dossiers": [
      "36154"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-172",
@@ -17944,7 +18130,8 @@
     ],
     "dossiers": [
      "36154"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-217",
@@ -18291,6 +18478,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-348",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0019919": [
@@ -18628,7 +18825,8 @@
     ],
     "dossiers": [
      "36154"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-172",
@@ -18639,7 +18837,8 @@
     ],
     "dossiers": [
      "36154"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-182",
@@ -19500,6 +19699,16 @@
      "stb-2026-269"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-268",
+    "date": "2026-09-22",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-269"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0020809": [
@@ -19534,7 +19743,8 @@
     ],
     "dossiers": [
      "36154"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-172",
@@ -19545,7 +19755,8 @@
     ],
     "dossiers": [
      "36154"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-217",
@@ -20179,7 +20390,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0022829": [
@@ -20302,7 +20514,8 @@
     "commencement": [
      "stb-2025-206"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-347",
@@ -20525,7 +20738,8 @@
     "commencement": [],
     "dossiers": [
      "36824"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0023925": [
@@ -21547,6 +21761,16 @@
      "stb-2026-89"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-80",
+    "date": "2026-07-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-89"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0027961": [
@@ -21947,14 +22171,16 @@
     "date": null,
     "change": "nieuw",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-282",
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2026-428",
@@ -22229,7 +22455,8 @@
     ],
     "dossiers": [
      "36643"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-294",
@@ -22914,6 +23141,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-348",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0030111": [
@@ -23124,14 +23361,16 @@
     "date": null,
     "change": "nieuw",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-282",
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    }
   ],
   "BWBR0030408": [
@@ -23165,6 +23404,16 @@
      "stb-2025-161"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-161",
+    "date": "2028-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-161"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0030605": [
@@ -23424,6 +23673,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-348",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0032149": [
@@ -23834,7 +24093,8 @@
      "stb-2022-446",
      "stb-2024-411"
     ],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    }
   ],
   "BWBR0033694": [
@@ -23949,6 +24209,18 @@
     "dossiers": [
      "36576"
     ]
+   },
+   {
+    "publication": "stb-2026-10",
+    "date": "2027-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-477"
+    ],
+    "dossiers": [
+     "36576"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0033940": [
@@ -23962,6 +24234,18 @@
     "dossiers": [
      "36576"
     ]
+   },
+   {
+    "publication": "stb-2026-10",
+    "date": "2027-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-477"
+    ],
+    "dossiers": [
+     "36576"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0033945": [
@@ -24158,6 +24442,18 @@
     "dossiers": [
      "36378"
     ]
+   },
+   {
+    "publication": "stb-2025-12",
+    "date": "2025-02-22",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-40"
+    ],
+    "dossiers": [
+     "36378"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0034471": [
@@ -24210,7 +24506,8 @@
     "commencement": [],
     "dossiers": [
      "36546"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-274",
@@ -24321,6 +24618,18 @@
     "dossiers": [
      "36824"
     ]
+   },
+   {
+    "publication": "stb-2026-94",
+    "date": "2026-06-04",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-126"
+    ],
+    "dossiers": [
+     "36824"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0035217": [
@@ -24407,7 +24716,8 @@
     "commencement": [],
     "dossiers": [
      "36881"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-156",
@@ -24489,7 +24799,8 @@
     "commencement": [],
     "dossiers": [
      "36824"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-94",
@@ -24498,7 +24809,8 @@
     "commencement": [],
     "dossiers": [
      "36824"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-94",
@@ -24911,6 +25223,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-347",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0036578": [
@@ -25136,7 +25458,8 @@
     ],
     "dossiers": [
      "35968"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0037088": [
@@ -25569,6 +25892,18 @@
     "dossiers": [
      "36647"
     ]
+   },
+   {
+    "publication": "stb-2026-39",
+    "date": "2026-07-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-124"
+    ],
+    "dossiers": [
+     "36647"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0037650": [
@@ -25615,6 +25950,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-347",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0037835": [
@@ -25746,7 +26091,8 @@
     ],
     "dossiers": [
      "36881"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-156",
@@ -25774,6 +26120,16 @@
     "dossiers": [
      "36512"
     ]
+   },
+   {
+    "publication": "stb-2026-156",
+    "date": null,
+    "change": "wijziging",
+    "commencement": [],
+    "dossiers": [
+     "36512"
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-156",
@@ -25956,7 +26312,8 @@
     "commencement": [],
     "dossiers": [
      "36938"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-376",
@@ -26080,6 +26437,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-348",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0040205": [
@@ -26285,6 +26652,16 @@
      "stb-2026-249"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-249",
+    "date": "2026-08-26",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-249"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0040728": [
@@ -26421,7 +26798,8 @@
     ],
     "dossiers": [
      "36264"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0041193": [
@@ -26808,6 +27186,14 @@
     "dossiers": []
    },
    {
+    "publication": "stb-2026-382",
+    "date": null,
+    "change": "wijziging",
+    "commencement": [],
+    "dossiers": [],
+    "juncto": true
+   },
+   {
     "publication": "stb-2026-426",
     "date": "2026-12-02",
     "change": "wijziging",
@@ -26882,14 +27268,16 @@
     "date": null,
     "change": "nieuw",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-165",
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-165",
@@ -27383,6 +27771,18 @@
     "dossiers": [
      "36764"
     ]
+   },
+   {
+    "publication": "stb-2026-187",
+    "date": "2026-08-15",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-189"
+    ],
+    "dossiers": [
+     "36764"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0041515": [
@@ -27458,6 +27858,18 @@
     "dossiers": [
      "36764"
     ]
+   },
+   {
+    "publication": "stb-2026-187",
+    "date": "2026-08-15",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-189"
+    ],
+    "dossiers": [
+     "36764"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0041536": [
@@ -27469,6 +27881,16 @@
      "stb-2026-189"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-189",
+    "date": "2026-08-15",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-189"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0041548": [
@@ -27502,6 +27924,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-348",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0041759": [
@@ -27524,6 +27956,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-348",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0041861": [
@@ -27672,6 +28114,18 @@
     "dossiers": [
      "36746"
     ]
+   },
+   {
+    "publication": "stb-2026-205",
+    "date": "2028-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-206"
+    ],
+    "dossiers": [
+     "36746"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0042394": [
@@ -27937,7 +28391,8 @@
     "commencement": [],
     "dossiers": [
      "36546"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0043247": [
@@ -27972,7 +28427,8 @@
     "commencement": [],
     "dossiers": [
      "36566"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-62",
@@ -28137,7 +28593,8 @@
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    }
   ],
   "BWBR0043655": [
@@ -28428,7 +28885,8 @@
     "commencement": [],
     "dossiers": [
      "36707"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-280",
@@ -28679,6 +29137,18 @@
     "dossiers": [
      "36566"
     ]
+   },
+   {
+    "publication": "stb-2025-62",
+    "date": "2025-07-17",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-191"
+    ],
+    "dossiers": [
+     "36566"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0044454": [
@@ -28692,6 +29162,18 @@
     "dossiers": [
      "36576"
     ]
+   },
+   {
+    "publication": "stb-2026-10",
+    "date": "2027-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-477"
+    ],
+    "dossiers": [
+     "36576"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0044586": [
@@ -28898,6 +29380,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-348",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0045039": [
@@ -28942,6 +29434,16 @@
      "stb-2026-189"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-189",
+    "date": "2026-08-15",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-189"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0045179": [
@@ -29382,6 +29884,18 @@
     "dossiers": [
      "36566"
     ]
+   },
+   {
+    "publication": "stb-2025-62",
+    "date": "2025-07-17",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-191"
+    ],
+    "dossiers": [
+     "36566"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0047082": [
@@ -29446,6 +29960,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-348",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0047436": [
@@ -29512,6 +30036,18 @@
     "dossiers": [
      "36764"
     ]
+   },
+   {
+    "publication": "stb-2026-187",
+    "date": "2026-08-15",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-189"
+    ],
+    "dossiers": [
+     "36764"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0047640": [
@@ -29589,6 +30125,16 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2025-348",
+    "date": "2026-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-348"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0047951": [
@@ -29670,7 +30216,8 @@
     ],
     "dossiers": [
      "36824"
-    ]
+    ],
+    "juncto": true
    }
   ],
   "BWBR0048050": [
@@ -29682,6 +30229,16 @@
     "dossiers": [
      "36871"
     ]
+   },
+   {
+    "publication": "stb-2026-127",
+    "date": null,
+    "change": "wijziging",
+    "commencement": [],
+    "dossiers": [
+     "36871"
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-127",
@@ -30063,7 +30620,8 @@
     "date": null,
     "change": "wijziging",
     "commencement": [],
-    "dossiers": []
+    "dossiers": [],
+    "juncto": true
    },
    {
     "publication": "stb-2025-243",
@@ -30209,6 +30767,18 @@
     "dossiers": [
      "36566"
     ]
+   },
+   {
+    "publication": "stb-2025-62",
+    "date": "2025-07-17",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-191"
+    ],
+    "dossiers": [
+     "36566"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0049670": [
@@ -30291,7 +30861,8 @@
     ],
     "dossiers": [
      "36638"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2025-151",
@@ -30340,6 +30911,18 @@
     "dossiers": [
      "36566"
     ]
+   },
+   {
+    "publication": "stb-2025-62",
+    "date": "2025-07-17",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-191"
+    ],
+    "dossiers": [
+     "36566"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0050390": [
@@ -30353,6 +30936,18 @@
     "dossiers": [
      "36566"
     ]
+   },
+   {
+    "publication": "stb-2025-62",
+    "date": "2025-07-17",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2025-191"
+    ],
+    "dossiers": [
+     "36566"
+    ],
+    "lapsed": true
    }
   ],
   "BWBR0050400": [
@@ -30748,7 +31343,8 @@
     ],
     "dossiers": [
      "36776"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-10",
@@ -33324,7 +33920,8 @@
     ],
     "dossiers": [
      "36881"
-    ]
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-155",
@@ -33579,6 +34176,16 @@
      "stb-2026-222"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-222",
+    "date": "2029-09-22",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-222"
+    ],
+    "dossiers": [],
+    "lapsed": true
    }
   ],
   "BWBR0052871": [

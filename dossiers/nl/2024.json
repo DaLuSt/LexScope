@@ -2490,7 +2490,6 @@
     "BWBR0020078",
     "BWBR0034925",
     "BWBR0035362",
-    "BWBR0043208",
     "BWBR0051641"
    ]
   },
@@ -2771,13 +2770,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0035362",
     "note": "Wet maatschappelijke ondersteuning 2015"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0043208",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0043208",
-    "note": "Verzamelwet VWS 2020"
    }
   ],
   "transposition_deadlines": [],
@@ -5324,12 +5316,7 @@
     "stb-2025-62"
    ],
    "bwb": [
-    "BWBR0043252",
-    "BWBR0044417",
-    "BWBR0046847",
-    "BWBR0049498",
-    "BWBR0050383",
-    "BWBR0050390"
+    "BWBR0043252"
    ]
   },
   "subjects": [
@@ -5573,41 +5560,6 @@
    }
   ],
   "relations": [
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0044417",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0044417",
-    "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2020"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0046847",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0046847",
-    "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2021"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0049498",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0049498",
-    "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2022"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0050383",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0050383",
-    "note": "Regeling vaststelling hoogte heffing schade Tijdelijke wet Groningen 2023"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0050390",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0050390",
-    "note": "Regeling vaststelling hoogte heffing versterken Tijdelijke wet Groningen 2023 (per 1 juli)"
-   },
    {
     "kind": "wijzigt",
     "target": "BWBR0043252",
@@ -6171,10 +6123,7 @@
     "BWBR0005645",
     "BWBR0029672",
     "BWBR0033729",
-    "BWBR0033862",
-    "BWBR0033940",
     "BWBR0037885",
-    "BWBR0044454",
     "BWBR0050714",
     "BWBR0052212"
    ]
@@ -6521,27 +6470,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0033729",
     "note": "Warmtewet"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0033862",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0033862",
-    "note": "Warmteregeling"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0033940",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0033940",
-    "note": "Warmtebesluit"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0044454",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0044454",
-    "note": "Besluit vaststelling modellen ex artikel 7a, vierde lid, Warmteregeling (redactionele titel)"
    },
    {
     "kind": "wijzigt",
@@ -7815,7 +7743,6 @@
     "stb-2025-198"
    ],
    "bwb": [
-    "BWBR0009709",
     "BWBR0051297"
    ]
   },
@@ -8028,13 +7955,6 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-198.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0009709",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0009709",
-    "note": "Penitentiaire beginselenwet"
    },
    {
     "kind": "wijzigt",
@@ -11046,7 +10966,6 @@
     "BWBR0001827",
     "BWBR0001830",
     "BWBR0001854",
-    "BWBR0001860",
     "BWBR0001886",
     "BWBR0001903",
     "BWBR0002063",
@@ -11367,13 +11286,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0001854",
     "note": "Wetboek van Strafrecht"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0001860",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0001860",
-    "note": "Faillissementswet"
    },
    {
     "kind": "wijzigt",
@@ -12465,11 +12377,8 @@
     "stb-2026-181"
    ],
    "bwb": [
-    "BWBR0003052",
     "BWBR0003738",
     "BWBR0005212",
-    "BWBR0006297",
-    "BWBR0028570",
     "BWBR0052947"
    ]
   },
@@ -12751,13 +12660,6 @@
    },
    {
     "kind": "wijzigt",
-    "target": "BWBR0003052",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0003052",
-    "note": "Wet betreffende de positie van Molukkers"
-   },
-   {
-    "kind": "wijzigt",
     "target": "BWBR0003738",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0003738",
@@ -12769,20 +12671,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0005212",
     "note": "Paspoortwet"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0006297",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0006297",
-    "note": "Wet op de identificatieplicht"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0028570",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0028570",
-    "note": "Wetboek van Strafrecht BES"
    }
   ],
   "transposition_deadlines": [],
@@ -13160,7 +13048,6 @@
    ],
    "bwb": [
     "BWBR0001876",
-    "BWBR0037549",
     "BWBR0048148"
    ]
   },
@@ -13422,13 +13309,6 @@
    }
   ],
   "relations": [
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0037549",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0037549",
-    "note": "Regeling benoeming leden en plaatsvervangende leden en goedkeuring werkwijze Algemene Commissie tot Voorkoming van Arbeidsongevallen Zeevarenden (redactionele titel)"
-   },
    {
     "kind": "wijzigt",
     "target": "BWBR0001876",
@@ -17602,7 +17482,6 @@
     "BWBR0031815",
     "BWBR0032249",
     "BWBR0033729",
-    "BWBR0034451",
     "BWBR0034520",
     "BWBR0036752",
     "BWBR0037771",
@@ -17812,13 +17691,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0031815",
     "note": "Wijzigingswet Elektriciteitswet 1998, enz. (implementatie richtlijnen en verordeningen op het gebied van elektriciteit en gas) (redactionele titel)"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0034451",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0034451",
-    "note": "Regeling houdende bepalingen inzake uitvoering volumecorrectie nettarieven energie-intensieve industrie (redactionele titel)"
    },
    {
     "kind": "trekt-in",
@@ -18376,7 +18248,6 @@
     "BWBR0001854",
     "BWBR0001947",
     "BWBR0002063",
-    "BWBR0004035",
     "BWBR0005290",
     "BWBR0007746",
     "BWBR0009124",
@@ -18449,13 +18320,6 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-9.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0004035",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0004035",
-    "note": "Regeling normen ter bepaling uitslag zeevisvaartexamens"
    },
    {
     "kind": "trekt-in",

@@ -3342,7 +3342,6 @@
     "stb-2026-138"
    ],
    "bwb": [
-    "BWBR0002628",
     "BWBR0003420",
     "BWBR0003549",
     "BWBR0005682",
@@ -3623,13 +3622,6 @@
    }
   ],
   "relations": [
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0002628",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0002628",
-    "note": "Leerplichtwet 1969"
-   },
    {
     "kind": "wijzigt",
     "target": "BWBR0003420",
@@ -7456,7 +7448,6 @@
     "BWBR0004770",
     "BWBR0005416",
     "BWBR0005645",
-    "BWBR0006324",
     "BWBR0007168",
     "BWBR0011353",
     "BWBR0011354",
@@ -7843,13 +7834,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0005645",
     "note": "Provinciewet"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0006324",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0006324",
-    "note": "Wet op de motorrijtuigenbelasting 1994"
    },
    {
     "kind": "wijzigt",
@@ -9209,7 +9193,6 @@
     "BWBR0005290",
     "BWBR0009616",
     "BWBR0017745",
-    "BWBR0042352",
     "BWBR0051018"
    ]
   },
@@ -9470,13 +9453,6 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-205.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0042352",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0042352",
-    "note": "Besluit nadere regels oproepovereenkomsten (redactionele titel)"
    },
    {
     "kind": "wijzigt",
@@ -10899,12 +10875,9 @@
     "BWBR0005537",
     "BWBR0009950",
     "BWBR0020368",
-    "BWBR0041503",
     "BWBR0041515",
-    "BWBR0041524",
     "BWBR0041548",
     "BWBR0045754",
-    "BWBR0047530",
     "BWBR0049262",
     "BWBR0050130",
     "BWBR0052872"
@@ -11153,31 +11126,10 @@
   "relations": [
    {
     "kind": "trekt-in",
-    "target": "BWBR0041503",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0041503",
-    "note": "Besluit aanwijzing toezichthoudende ambtenaren Wet beveiliging netwerk- en informatiesystemen"
-   },
-   {
-    "kind": "trekt-in",
     "target": "BWBR0041515",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0041515",
     "note": "Wet beveiliging netwerk- en informatiesystemen"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0041524",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0041524",
-    "note": "Besluit aanwijzing toezichthouders Wet beveiliging netwerk- en informatiesystemen voor de sectoren energie, digitale infrastructuur en voor digitale diensten"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0047530",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0047530",
-    "note": "Regeling aanwijzing schakelorganisaties cybersecurity"
    },
    {
     "kind": "wijzigt",
@@ -12242,7 +12194,6 @@
     "BWBR0003245",
     "BWBR0005537",
     "BWBR0007168",
-    "BWBR0009950",
     "BWBR0014168",
     "BWBR0036752",
     "BWBR0037885",
@@ -12495,13 +12446,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0007168",
     "note": "Wet belastingen op milieugrondslag"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0009950",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0009950",
-    "note": "Telecommunicatiewet"
    },
    {
     "kind": "wijzigt",
@@ -18107,7 +18051,6 @@
     "stb-2025-445"
    ],
    "bwb": [
-    "BWBR0002226",
     "BWBR0002471",
     "BWBR0002672",
     "BWBR0002740",
@@ -18428,13 +18371,6 @@
   "relations": [
    {
     "kind": "wijzigt",
-    "target": "BWBR0002226",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0002226",
-    "note": "Successiewet 1956"
-   },
-   {
-    "kind": "wijzigt",
     "target": "BWBR0002471",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0002471",
@@ -18573,7 +18509,6 @@
     "stb-2025-339"
    ],
    "bwb": [
-    "BWBR0002629",
     "BWBR0050620",
     "BWBR0051729"
    ]
@@ -18781,13 +18716,6 @@
    }
   ],
   "relations": [
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0002629",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0002629",
-    "note": "Wet op de omzetbelasting 1968"
-   },
    {
     "kind": "wijzigt",
     "target": "BWBR0050620",
@@ -20639,9 +20567,7 @@
     "BWBR0016876",
     "BWBR0019388",
     "BWBR0020027",
-    "BWBR0023913",
     "BWBR0028455",
-    "BWBR0035167",
     "BWBR0035303",
     "BWBR0037095",
     "BWBR0037162",
@@ -20895,13 +20821,6 @@
   "relations": [
    {
     "kind": "trekt-in",
-    "target": "BWBR0035167",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0035167",
-    "note": "Besluit verlenging NSL (redactionele titel)"
-   },
-   {
-    "kind": "trekt-in",
     "target": "BWBR0039169",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0039169",
@@ -21102,13 +21021,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0020027",
     "note": "Wijzigingswet Wet bevordering eigenwoningbezit (afschaffing van de correctie verzamelinkomen) (redactionele titel)"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0023913",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0023913",
-    "note": "Invoeringswet Wet ruimtelijke ordening"
    },
    {
     "kind": "wijzigt",
@@ -30667,9 +30579,7 @@
    ],
    "bwb": [
     "BWBR0009386",
-    "BWBR0011982",
-    "BWBR0018667",
-    "BWBR0030525"
+    "BWBR0011982"
    ]
   },
   "subjects": [
@@ -30756,20 +30666,6 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-161.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0018667",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0018667",
-    "note": "Regeling taxibestuurders 2005"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0030525",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0030525",
-    "note": "Regeling erkenning werkplaatsen boordcomputer taxi"
    },
    {
     "kind": "wijzigt",
@@ -37807,10 +37703,8 @@
     "BWBR0033945",
     "BWBR0035712",
     "BWBR0036385",
-    "BWBR0036498",
     "BWBR0036646",
     "BWBR0037775",
-    "BWBR0037776",
     "BWBR0037835",
     "BWBR0038456",
     "BWBR0039567",
@@ -38102,24 +37996,10 @@
    },
    {
     "kind": "trekt-in",
-    "target": "BWBR0036498",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0036498",
-    "note": "Openstellingsregeling experimenten decentrale duurzame elektriciteitsopwekking"
-   },
-   {
-    "kind": "trekt-in",
     "target": "BWBR0037775",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0037775",
     "note": "Besluit schadevergoeding net op zee"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0037776",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0037776",
-    "note": "Regeling schadevergoeding net op zee"
    },
    {
     "kind": "trekt-in",
@@ -40905,7 +40785,6 @@
     "stb-2025-412"
    ],
    "bwb": [
-    "BWBR0018451",
     "BWBR0030989"
    ]
   },
@@ -41122,13 +41001,6 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0018451",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0018451",
-    "note": "Wet op de zorgtoeslag"
    },
    {
     "kind": "wijzigt",
@@ -41794,7 +41666,6 @@
     "stb-2025-423"
    ],
    "bwb": [
-    "BWBR0012066",
     "BWBR0012094",
     "BWBR0020871",
     "BWBR0020892",
@@ -41884,13 +41755,6 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-423.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0012066",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0012066",
-    "note": "Uitvoeringsbesluit inkomstenbelasting 2001"
    },
    {
     "kind": "wijzigt",
@@ -42305,7 +42169,6 @@
    "bwb": [
     "BWBR0013267",
     "BWBR0019070",
-    "BWBR0033471",
     "BWBR0038821"
    ]
   },
@@ -42416,13 +42279,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0019070",
     "note": "Besluit Wfsv"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0033471",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0033471",
-    "note": "Dagloonbesluit werknemersverzekeringen"
    },
    {
     "kind": "wijzigt",
@@ -46063,7 +45919,6 @@
    "bwb": [
     "BWBR0001985",
     "BWBR0008498",
-    "BWBR0008713",
     "BWBR0009386",
     "BWBR0012778",
     "BWBR0023123",
@@ -46159,13 +46014,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0001985",
     "note": "Schepelingenbesluit"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0008713",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0008713",
-    "note": "Beleidsregel verlichting bemanningsverblijven"
    },
    {
     "kind": "trekt-in",

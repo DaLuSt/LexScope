@@ -685,8 +685,6 @@
     "stb-2026-155"
    ],
    "bwb": [
-    "BWBR0035303",
-    "BWBR0037885",
     "BWBR0052753"
    ]
   },
@@ -946,17 +944,10 @@
    },
    {
     "kind": "wijzigt",
-    "target": "BWBR0035303",
+    "target": "BWBR0052753",
     "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0035303",
-    "note": "Huisvestingswet 2014"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0037885",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0037885",
-    "note": "Omgevingswet"
+    "url": "https://wetten.overheid.nl/BWBR0052753",
+    "note": "Wet versterking regie volkshuisvesting"
    }
   ],
   "transposition_deadlines": [],
@@ -9641,15 +9632,10 @@
     "BWBR0007119",
     "BWBR0007168",
     "BWBR0007746",
-    "BWBR0008659",
     "BWBR0009584",
     "BWBR0011353",
     "BWBR0011354",
-    "BWBR0017017",
-    "BWBR0018450",
-    "BWBR0018451",
     "BWBR0018472",
-    "BWBR0022751",
     "BWBR0023746",
     "BWBR0038927",
     "BWBR0049148"
@@ -10007,13 +9993,6 @@
    },
    {
     "kind": "wijzigt",
-    "target": "BWBR0008659",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0008659",
-    "note": "Wet op de huurtoeslag"
-   },
-   {
-    "kind": "wijzigt",
     "target": "BWBR0009584",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0009584",
@@ -10035,38 +10014,10 @@
    },
    {
     "kind": "wijzigt",
-    "target": "BWBR0017017",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0017017",
-    "note": "Wet kinderopvang"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0018450",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0018450",
-    "note": "Zorgverzekeringswet"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0018451",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0018451",
-    "note": "Wet op de zorgtoeslag"
-   },
-   {
-    "kind": "wijzigt",
     "target": "BWBR0018472",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0018472",
     "note": "Algemene wet inkomensafhankelijke regelingen"
-   },
-   {
-    "kind": "wijzigt",
-    "target": "BWBR0022751",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0022751",
-    "note": "Wet op het kindgebonden budget"
    },
    {
     "kind": "wijzigt",
@@ -30000,9 +29951,7 @@
     "BWBR0030111",
     "BWBR0032149",
     "BWBR0041520",
-    "BWBR0041536",
     "BWBR0042843",
-    "BWBR0045163",
     "BWBR0049497",
     "BWBR0052875"
    ]
@@ -30116,20 +30065,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0041520",
     "note": "Besluit beveiliging netwerk- en informatiesystemen"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0041536",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0041536",
-    "note": "Besluit aanwijzing CSIRT voor digitale diensten en vaststelling tijdstip inwerkingtreding Wet en Besluit beveiliging netwerk- en informatiesystemen (redactionele titel)"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0045163",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0045163",
-    "note": "Regeling beveiliging netwerk- en informatiesystemen IenW"
    },
    {
     "kind": "wijzigt",
@@ -31868,7 +31803,6 @@
     "BWBR0010510",
     "BWBR0018191",
     "BWBR0032312",
-    "BWBR0040683",
     "BWBR0053053"
    ]
   },
@@ -31937,13 +31871,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0001952",
     "note": "Wet ambtenaren defensie"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0040683",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0040683",
-    "note": "Regeling cursusfaciliteiten en studietoelage"
    },
    {
     "kind": "wijzigt",
@@ -33397,7 +33324,6 @@
     "BWBR0020420",
     "BWBR0020421",
     "BWBR0020750",
-    "BWBR0020779",
     "BWBR0026204",
     "BWBR0042148",
     "BWBR0053115"
@@ -33506,13 +33432,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0020750",
     "note": "Besluit implementatie kapitaalakkoord Bazel 2"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0020779",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0020779",
-    "note": "Beleidsregel versoepeling ervaringsvereiste voor de toepassing van de IRB"
    },
    {
     "kind": "wijzigt",
@@ -44705,7 +44624,6 @@
     "BWBR0018492",
     "BWBR0020326",
     "BWBR0021255",
-    "BWBR0027937",
     "BWBR0043448",
     "BWBR0045000",
     "BWBR0052544"
@@ -44819,13 +44737,6 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0021255",
     "note": "Eisenbesluit lichaamsmateriaal 2006"
-   },
-   {
-    "kind": "trekt-in",
-    "target": "BWBR0027937",
-    "source": "bwb",
-    "url": "https://wetten.overheid.nl/BWBR0027937",
-    "note": "Regeling gelijkwaardig erkende opleidingen Eisenbesluit lichaamsmateriaal 2006"
    },
    {
     "kind": "wijzigt",
