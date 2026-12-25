@@ -3,26 +3,26 @@
   "name": "Tweede Kamer",
   "url": "https://opendata.tweedekamer.nl/",
   "content": "Wetsvoorstellen",
-  "last_success": "2026-12-25T01:13:35+00:00",
-  "last_structure_check": "2026-12-25T01:13:35+00:00",
+  "last_success": "2026-12-25T08:08:25+00:00",
+  "last_structure_check": "2026-12-25T08:08:25+00:00",
   "last_error": null,
   "failures": 0,
   "records": 427,
   "data_from": null,
-  "last_attempt": "2026-12-25T01:13:35+00:00",
+  "last_attempt": "2026-12-25T08:08:25+00:00",
   "status": "in orde"
  },
  "officiele-publicaties": {
   "name": "Officiële publicaties",
   "url": "https://www.officielebekendmakingen.nl/",
   "content": "Staatsbladpublicaties",
-  "last_success": "2026-12-25T01:13:35+00:00",
-  "last_structure_check": "2026-12-25T01:13:35+00:00",
+  "last_success": "2026-12-25T08:08:25+00:00",
+  "last_structure_check": "2026-12-25T08:08:25+00:00",
   "last_error": null,
   "failures": 0,
   "records": 974,
   "data_from": null,
-  "last_attempt": "2026-12-25T01:13:35+00:00",
+  "last_attempt": "2026-12-25T08:08:25+00:00",
   "status": "in orde"
  },
  "bwb": {
@@ -32,14 +32,14 @@
   "last_success": null,
   "last_structure_check": null,
   "last_error": {
-   "time": "2026-12-25T01:13:35+00:00",
+   "time": "2026-12-25T08:08:25+00:00",
    "kind": "storing",
    "message": "URLError: <urlopen error [Errno 101] Network is unreachable>"
   },
-  "failures": 1,
+  "failures": 2,
   "records": 0,
   "data_from": null,
-  "last_attempt": "2026-12-25T01:13:35+00:00",
+  "last_attempt": "2026-12-25T08:08:25+00:00",
   "status": "storing"
  },
  "eu-cellar": {
@@ -49,14 +49,14 @@
   "last_success": null,
   "last_structure_check": null,
   "last_error": {
-   "time": "2026-12-25T01:13:35+00:00",
+   "time": "2026-12-25T08:08:25+00:00",
    "kind": "storing",
    "message": "geen CSV-antwoord"
   },
-  "failures": 1,
+  "failures": 2,
   "records": 0,
   "data_from": null,
-  "last_attempt": "2026-12-25T01:13:35+00:00",
+  "last_attempt": "2026-12-25T08:08:25+00:00",
   "status": "storing"
  }
 }
