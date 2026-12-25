@@ -12,6 +12,7 @@ class Limits:
     increase: float
     status_changes: float
     date_changes: float
+    title_changes: float
     min_dossiers: int
     missing_checks: int
 

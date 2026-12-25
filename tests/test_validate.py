@@ -153,3 +153,21 @@ def test_bereikte_datum_is_geen_afwijking(record):
 def test_al_langer_ontbrekend_dossier_telt_niet_opnieuw(record):
     record["missing_checks"] = 1
     assert compare(record, 40, 40, lambda r: r.update(missing_checks=2)) == []
+
+
+def test_massaal_andere_titels(record):
+    def change(item):
+        item["title"] = "Fout"
+
+    message = "113 van de 1120 dossiers kregen een andere titel"
+    assert compare(record, 120, 113, change) == [message]
+    assert compare(record, 120, 112, change) == []
+
+
+def test_massaal_verdwenen_omschrijvingen(record):
+    def lose_label(item):
+        item["events"][0]["label"] = item["events"][0]["kind"]
+
+    message = "11 van de 100 dossiers van type richtlijn verloren de naam van een gebeurtenis"
+    assert compare(record, 100, 11, lose_label) == [message]
+    assert compare(record, 100, 10, lose_label) == []

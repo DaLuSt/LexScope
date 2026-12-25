@@ -34,8 +34,9 @@ def check_dossiers(
 ) -> list[str]:
     """Vergelijk dossiers die in beide versies voorkomen. `since` is de dag van de vorige versie.
 
-    Verlies van gegevens telt ook per type, want een klein type valt weg in het geheel. Fasen
-    niet: na twee weken zonder publicatie heeft één op de tien wetsvoorstellen terecht een andere.
+    Verlies van gegevens telt ook per type, want een klein type valt weg in het geheel. Fasen en
+    titels niet: na twee weken zonder publicatie heeft één op de tien wetsvoorstellen terecht een
+    andere fase, en een vastgesteld EU-voorstel krijgt de titel van de handeling.
     """
     groups: dict[str, list[tuple[dict, dict]]] = {"": []}
     for key in sorted(previous.keys() & current.keys()):
@@ -48,8 +49,17 @@ def check_dossiers(
         changed = old["status"]["phase"] != new["status"]["phase"]
         return changed and not date_reached(old, new, since, today)
 
+    def new_title(old: dict, new: dict) -> bool:
+        return old["title"] != new["title"]
+
     checks = (
         (limits.status_changes, "kregen een andere fase", new_phase),
+        (limits.title_changes, "kregen een andere titel", new_title),
+        (
+            limits.title_changes,
+            "verloren de naam van een gebeurtenis",
+            lambda old, new: _named(old) & _unnamed(new),
+        ),
         (
             limits.date_changes,
             "verloren een vaststaande datum",
@@ -69,13 +79,22 @@ def check_dossiers(
     found = []
     for limit, message, applies in checks:
         for name, pairs in groups.items():
-            if name and applies is new_phase:
+            if name and applies in (new_phase, new_title):
                 continue
             count = sum(bool(applies(old, new)) for old, new in pairs)
             if count >= limits.min_dossiers and count > limit * len(pairs):
                 found.append(f"{count} van de {len(pairs)} dossiers{name} {message}")
                 break
     return found
+
+
+def _named(record: dict) -> set[tuple[str, str | None]]:
+    return {(e["kind"], e["date"]) for e in record["events"] if e["label"] != e["kind"]}
+
+
+def _unnamed(record: dict) -> set[tuple[str, str | None]]:
+    """Gebeurtenissen waarvoor de bron geen naam gaf; dan staat er een code."""
+    return {(e["kind"], e["date"]) for e in record["events"] if e["label"] == e["kind"]}
 
 
 def _transpositions(record: dict) -> set[str]:
