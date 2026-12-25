@@ -72,7 +72,7 @@ LexScope legt nooit een relatie op basis van een gelijke titel.
 De fase wordt bij elke run opnieuw afgeleid uit de gebeurtenissen. De belangrijkste keuzes:
 
 - **Van voorstel naar wet (Nederland).** Een dossiernummer in het Staatsblad is geen bewijs dat dat voorstel wet is geworden. Noemt het Basiswettenbestand precies één dossier, dan geldt dat. Anders telt het nummer alleen als het Staatsblad er één noemt en het voorstel volgens de Tweede Kamer niet meer loopt.
-- **Besluit Eerste Kamer.** De bron meldt dát er een besluit is, niet of het voorstel is aangenomen. Dat staat er dan ook bij. Is een latere brief van de Eerste Kamer niet als besluit te herkennen, dan blijft de fase "aangenomen door de Tweede Kamer", met die onzekerheid erbij.
+- **Besluit Eerste Kamer.** De uitkomst komt uit de brief van de Eerste Kamer. Verworpen geeft de fase "verworpen". Aangenomen geeft "besluit Eerste Kamer genomen", met de uitkomst bij de gebeurtenis. Is de brief niet automatisch te lezen, dan staat dat erbij. De datum is die van de brief bij de Tweede Kamer en kan een dag na de stemming liggen. Is een latere brief ook niet aan de titel als besluit te herkennen, dan blijft de fase "aangenomen door de Tweede Kamer", met die onzekerheid erbij.
 - **Voorlopig akkoord** is geen vaststelling. Goedkeuring door de Raad telt alleen als vaststelling als het Parlement al een standpunt had.
 - **Gedeeltelijk in werking** geldt zolang een deel van de ingangsdatums nog komt of onbekend is.
 - **Niet meer geldig** volgt pas na de laatste einddatum, want onderdelen kunnen eerder vervallen.

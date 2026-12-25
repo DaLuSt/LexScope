@@ -12,7 +12,7 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 
 ## Wat onzeker is
 
-- **De uitkomst in de Eerste Kamer** staat niet in de gegevens. LexScope toont dat er een besluit is; pas bij publicatie in het Staatsblad blijkt dat het voorstel is aangenomen ([#1](https://github.com/DaLuSt/LexScope/issues/1)).
+- **De uitkomst in de Eerste Kamer** komt uit een gescande brief. Bij ongeveer een op de vijf brieven is de tekst niet automatisch te lezen. Dan toont LexScope alleen dat er een besluit of een brief is, ook als het voorstel is verworpen. Is het aangenomen, dan blijkt dat bij publicatie in het Staatsblad ([#1](https://github.com/DaLuSt/LexScope/issues/1)).
 - **Nederlandse ingangsdatums** komen uit het Basiswettenbestand. Nieuwe publicaties staan daar soms nog niet in; dan toont LexScope dat de datum onbekend is of ontbreekt.
 - **De koppeling van een wet aan haar wetsvoorstel** wacht soms op bevestiging. Tot die tijd staan het voorstel en de publicatie als twee dossiers in LexScope.
 - **Nederlandse omzetting van richtlijnen** toont alleen wat Nederland bij de EU heeft gemeld. Geen vermelding betekent niet dat er geen omzetting is.

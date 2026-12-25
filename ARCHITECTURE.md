@@ -19,7 +19,7 @@ EU (Cellar) ──┘                                                           
 | Onderdeel | Taak |
 |---|---|
 | `http.py` | Ophalen via https, alleen bij bekende hosts, met herhaling en een maximale omvang |
-| `connectors/` | Eén module per bron; `sru.py` is gedeeld. Een onverwachte structuur geeft een `SourceError` |
+| `connectors/` | Eén module per bron; `sru.py` is gedeeld en `eerste_kamer.py` leest brieven bij de voorstellen van de Tweede Kamer. Een onverwachte structuur geeft een `SourceError` |
 | `ingest.py` | Alle bronnen parallel ophalen. Een fout bij één bron raakt de andere niet; alleen het BWB wacht op het Staatsblad |
 | `model.py` | Het gegevensmodel: dossier, gebeurtenis, document, relatie, status en fasen |
 | `normalize/` | Bronvelden omzetten naar dossiers. De status volgt uit gebeurtenissen |
@@ -67,7 +67,7 @@ Elk bestand wordt eerst tijdelijk geschreven en dan hernoemd. Dat de bestanden s
 
 Drie datums blijven gescheiden: wanneer iets gebeurde (`date`), wanneer de bron het record wijzigde (`source_modified`) en wanneer LexScope het zag (`discovered`). `RULES_VERSION` maakt zichtbaar of een wijziging uit de bron komt of uit onze eigen regels.
 
-Namen van personen worden niet opgevraagd en dus ook niet in `ruw/` bewaard.
+Namen van personen worden niet opgevraagd en dus ook niet in `ruw/` bewaard. Van een brief van de Eerste Kamer wordt alleen de uitkomst bewaard (`Uitkomst` bij het document; `null` als die niet te lezen is), niet de brief met handtekening. Zo hoeft geen brief twee keer te worden opgehaald. Een mislukte brief houdt de bron niet tegen en komt de volgende run weer aan de beurt.
 
 ## Als er iets misgaat
 

@@ -61,7 +61,7 @@ def test_echt_aangenomen_voorstel(fixture_bytes):
     dossier = normalize(rows)["nl-36932"]
     assert dossier.status.phase is Phase.EK_DECIDED
     assert dossier.status.date == "2026-10-06"
-    assert dossier.status.uncertainty == "De bron vermeldt de uitkomst niet."
+    assert dossier.status.uncertainty == "De uitkomst is niet automatisch uit de brief te lezen."
     assert [(e.date, e.kind) for e in dossier.events] == [
         ("2026-04-20", "ingediend"),
         ("2026-04-20", "rvs-advies"),
@@ -211,6 +211,21 @@ def test_voorstel_zonder_documenten_houdt_een_officiele_link(bill):
 def test_gepubliceerde_wet_linkt_naar_het_staatsblad(bill):
     dossier = normalize([{**bill, "Afgedaan": True}], [law()], bwb(None))["nl-36932"]
     assert dossier.url == "https://zoek.officielebekendmakingen.nl/stb-2026-1.html"
+
+
+@pytest.mark.parametrize(
+    ("outcome", "phase"), [("aangenomen", Phase.EK_DECIDED), ("verworpen", Phase.REJECTED)]
+)
+@pytest.mark.parametrize("subject", ["Besluit Eerste Kamer inzake een wet", "Een wet"])
+def test_uitkomst_uit_de_brief_van_de_eerste_kamer(fixture_bytes, outcome, phase, subject):
+    row = json.loads(fixture_bytes("tweedekamer/zaak-36932-aangenomen.json"))["value"][0]
+    (letter,) = [d for d in row["Document"] if d["Soort"] == "Brief Eerste Kamer"]
+    letter |= {"Onderwerp": subject, "Uitkomst": outcome}
+    dossier = normalize([row])["nl-36932"]
+    assert (dossier.status.phase, dossier.status.uncertainty) == (phase, "")
+    (event,) = [e for e in dossier.events if e.kind == "ek-besluit"]
+    assert event.label == f"Besluit van de Eerste Kamer gemeld: {outcome}"
+    assert letter["Nummer"] in event.url
 
 
 @pytest.mark.parametrize(("day", "uncertain"), [("2026-07-15", True), ("2026-06-01", False)])
