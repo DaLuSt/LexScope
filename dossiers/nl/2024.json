@@ -28,7 +28,7 @@
   "subjects": [
    "Zorg en gezondheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister voor Langdurige Zorg en Sport",
    "Ministerie van Volksgezondheid, Welzijn en Sport"
@@ -307,7 +307,7 @@
   "subjects": [
    "Recht | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister voor Rechtsbescherming",
    "Ministerie van Justitie en Veiligheid"
@@ -596,7 +596,7 @@
    ]
   },
   "subjects": [],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Binnenlandse Zaken en Koninkrijksrelaties"
   ],
@@ -753,7 +753,7 @@
   "subjects": [
    "Huisvesting | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -1143,7 +1143,7 @@
   "subjects": [
    "Zorg en gezondheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister voor Medische Zorg",
    "Ministerie van Volksgezondheid, Welzijn en Sport"
@@ -1422,7 +1422,7 @@
   "subjects": [
    "Onderwijs en wetenschap | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister voor Primair en Voortgezet Onderwijs",
    "Ministerie van Onderwijs, Cultuur en Wetenschap"
@@ -1738,7 +1738,7 @@
    "Internationaal | Internationale samenwerking",
    "Zorg en gezondheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Volksgezondheid, Welzijn en Sport",
    "Ministerie van Buitenlandse Zaken"
@@ -1994,7 +1994,7 @@
   "subjects": [
    "Migratie en integratie | Integratie"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Sociale Zaken en Werkgelegenheid",
    "Ministerie van Sociale Zaken en Werkgelegenheid"
@@ -2234,7 +2234,7 @@
   "subjects": [
    "Werk | Arbeidsvoorwaarden"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Sociale Zaken en Werkgelegenheid",
    "Ministerie van Sociale Zaken en Werkgelegenheid"
@@ -2496,7 +2496,7 @@
   "subjects": [
    "Zorg en gezondheid | Jongeren"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Volksgezondheid, Welzijn en Sport",
    "Ministerie van Volksgezondheid, Welzijn en Sport"
@@ -2807,7 +2807,7 @@
    "Recht | Staatsrecht",
    "Recht | Strafrecht"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Justitie en Veiligheid",
    "Ministerie van Justitie en Veiligheid"
@@ -3131,7 +3131,7 @@
   "subjects": [
    "Bestuur | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -3420,7 +3420,7 @@
    "Openbare orde en veiligheid | Organisatie en beleid",
    "Recht | Burgerlijk recht"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -3712,7 +3712,7 @@
   "subjects": [
    "Bestuur | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -3980,7 +3980,7 @@
   "subjects": [
    "Bestuur | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -4218,7 +4218,7 @@
    ]
   },
   "subjects": [],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Onderwijs, Cultuur en Wetenschap"
   ],
@@ -4418,7 +4418,7 @@
   "subjects": [
    "Sociale zekerheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister voor Armoedebeleid, Participatie en Pensioenen",
    "Ministerie van Sociale Zaken en Werkgelegenheid"
@@ -4777,7 +4777,7 @@
   "subjects": [
    "Bestuur | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -5082,7 +5082,7 @@
    ]
   },
   "subjects": [],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Leden van de Tweede Kamer"
   ],
@@ -5312,7 +5312,7 @@
   "subjects": [
    "Huisvesting | Bouwen en verbouwen"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Economische Zaken en Klimaat",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -5590,7 +5590,7 @@
    "Bestuur | Provincies",
    "Verkeer | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Leden van de Tweede Kamer",
    "Ministerie van Infrastructuur en Waterstaat"
@@ -5838,7 +5838,7 @@
   "subjects": [
    "Recht | Staatsrecht"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -6111,7 +6111,7 @@
   "subjects": [
    "Natuur en milieu | Energie"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister voor Klimaat en Energie",
    "Ministerie van Klimaat en Groene Groei"
@@ -6543,7 +6543,7 @@
   "subjects": [
    "Werk | Arbeidsvoorwaarden"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister voor Armoedebeleid, Participatie en Pensioenen",
    "Ministerie van Sociale Zaken en Werkgelegenheid"
@@ -6847,7 +6847,7 @@
    "Bestuur | Parlement",
    "Zorg en gezondheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Volksgezondheid, Welzijn en Sport",
    "Ministerie van Volksgezondheid, Welzijn en Sport"
@@ -7156,7 +7156,7 @@
    "Recht | Bestuursrecht",
    "Recht | Staatsrecht"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Infrastructuur en Waterstaat",
    "Ministerie van Infrastructuur en Waterstaat"
@@ -7405,7 +7405,7 @@
   "subjects": [
    "Werk | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister voor Armoedebeleid, Participatie en Pensioenen",
    "Ministerie van Sociale Zaken en Werkgelegenheid"
@@ -7719,7 +7719,7 @@
   "subjects": [
    "Openbare orde en veiligheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister voor Rechtsbescherming",
    "Ministerie van Justitie en Veiligheid"
@@ -7967,7 +7967,7 @@
   "subjects": [
    "Financiën | Financieel toezicht"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Financiën",
    "Ministerie van Financiën"
@@ -8269,7 +8269,7 @@
   "subjects": [
    "Recht | Strafrecht"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Justitie en Veiligheid",
    "Ministerie van Justitie en Veiligheid"
@@ -8535,7 +8535,7 @@
    "Recht | Strafrecht",
    "Verkeer | Weg"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Justitie en Veiligheid",
    "Ministerie van Justitie en Veiligheid"
@@ -8797,7 +8797,7 @@
    ]
   },
   "subjects": [],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties"
   ],
@@ -8993,7 +8993,7 @@
    "Landbouw | Dieren",
    "Landbouw | Planten"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Economische Zaken",
    "Ministerie van Economische Zaken"
@@ -9320,7 +9320,7 @@
    ]
   },
   "subjects": [],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Leden van de Tweede Kamer"
   ],
@@ -9427,7 +9427,7 @@
   "subjects": [
    "Financiën | Belasting"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Buitenlandse Zaken",
    "Ministerie van Buitenlandse Zaken"
@@ -9648,7 +9648,7 @@
    ]
   },
   "subjects": [],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
   ],
@@ -9885,7 +9885,7 @@
   "subjects": [
    "Zorg en gezondheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Volksgezondheid, Welzijn en Sport",
    "Ministerie van Volksgezondheid, Welzijn en Sport"
@@ -10206,7 +10206,7 @@
    "Economie | Transport",
    "Verkeer | Weg"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Infrastructuur en Waterstaat",
    "Ministerie van Infrastructuur en Waterstaat"
@@ -10464,7 +10464,7 @@
    ]
   },
   "subjects": [],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Infrastructuur en Waterstaat"
   ],
@@ -10653,7 +10653,7 @@
   "subjects": [
    "Recht | Strafrecht"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Justitie en Veiligheid",
    "Ministerie van Justitie en Veiligheid"
@@ -10983,7 +10983,7 @@
   "subjects": [
    "Migratie en integratie | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Justitie en Veiligheid",
    "Ministerie van Justitie en Veiligheid"
@@ -11645,7 +11645,7 @@
    "Openbare orde en veiligheid | Organisatie en beleid",
    "Zorg en gezondheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -11955,7 +11955,7 @@
   "subjects": [
    "Internationaal | Europese zaken"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Buitenlandse Zaken",
    "Ministerie van Buitenlandse Zaken"
@@ -12194,7 +12194,7 @@
    ]
   },
   "subjects": [],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Binnenlandse Zaken en Koninkrijksrelaties"
   ],
@@ -12345,7 +12345,7 @@
   "subjects": [
    "Openbare orde en veiligheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -12660,7 +12660,7 @@
   "subjects": [
    "Openbare orde en veiligheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
@@ -12994,7 +12994,7 @@
   "subjects": [
    "Verkeer | Water"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Infrastructuur en Waterstaat",
    "Ministerie van Infrastructuur en Waterstaat"
@@ -13306,7 +13306,7 @@
   "subjects": [
    "Huisvesting | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Volkshuisvesting en Ruimtelijke Ordening",
    "Ministerie van Volkshuisvesting en Ruimtelijke Ordening"
@@ -13568,7 +13568,7 @@
    "Verkeer | Luchtvaart",
    "Verkeer | Water"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Infrastructuur en Waterstaat",
    "Ministerie van Infrastructuur en Waterstaat"
@@ -13825,7 +13825,7 @@
    ]
   },
   "subjects": [],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Infrastructuur en Waterstaat"
   ],
@@ -14051,7 +14051,7 @@
    "Internationaal | Europese zaken",
    "Recht | Strafrecht"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Justitie en Veiligheid",
    "Ministerie van Justitie en Veiligheid"
@@ -14331,7 +14331,7 @@
   "subjects": [
    "Onderwijs en wetenschap | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Onderwijs, Cultuur en Wetenschap",
    "Ministerie van Onderwijs, Cultuur en Wetenschap"
@@ -14694,7 +14694,7 @@
    "Financiën | Organisatie en beleid",
    "Recht | Burgerlijk recht"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Financiën",
    "Ministerie van Financiën"
@@ -14937,7 +14937,7 @@
    "Internationaal | Europese zaken",
    "Zorg en gezondheid | Voeding"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Volksgezondheid, Welzijn en Sport",
    "Ministerie van Volksgezondheid, Welzijn en Sport"
@@ -15202,7 +15202,7 @@
   "subjects": [
    "Onderwijs en wetenschap | Beroepsonderwijs"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Onderwijs, Cultuur en Wetenschap",
    "Ministerie van Onderwijs, Cultuur en Wetenschap"
@@ -15613,7 +15613,7 @@
   "subjects": [
    "Openbare orde en veiligheid | Politie, brandweer en hulpdiensten"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Financiën",
    "Ministerie van Financiën"
@@ -15873,7 +15873,7 @@
   "subjects": [
    "Onderwijs en wetenschap | Beroepsonderwijs"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Onderwijs, Cultuur en Wetenschap",
    "Ministerie van Onderwijs, Cultuur en Wetenschap"
@@ -16284,7 +16284,7 @@
    "Economie | Organisatie en beleid",
    "Internationaal | Europese zaken"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Economische Zaken",
    "Ministerie van Economische Zaken"
@@ -16538,7 +16538,7 @@
   "subjects": [
    "Cultuur en recreatie | Media"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "minister van Onderwijs, Cultuur en Wetenschap",
    "Ministerie van Onderwijs, Cultuur en Wetenschap"
@@ -16765,7 +16765,7 @@
    "Recht | Burgerlijk recht",
    "Sociale zekerheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "staatssecretaris van Financiën",
    "Ministerie van Financiën"
@@ -16988,7 +16988,7 @@
    "Openbare orde en veiligheid | Politie, brandweer en hulpdiensten",
    "Verkeer | Water"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Ministerie van Infrastructuur en Waterstaat"
   ],
@@ -17122,7 +17122,7 @@
    "Openbare orde en veiligheid | Organisatie en beleid",
    "Zorg en gezondheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Ministerie van Justitie en Veiligheid"
   ],
@@ -17250,7 +17250,7 @@
    "Recht | Strafrecht",
    "Verkeer | Weg"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Ministerie van Justitie en Veiligheid"
   ],
@@ -17416,7 +17416,7 @@
   "subjects": [
    "Natuur en milieu | Energie"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Ministerie van Klimaat en Groene Groei"
   ],
@@ -17802,7 +17802,7 @@
   "subjects": [
    "Natuur en milieu | Energie"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Ministerie van Klimaat en Groene Groei"
   ],
@@ -17958,7 +17958,7 @@
   "subjects": [
    "Natuur en milieu | Water"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Ministerie van Volkshuisvesting en Ruimtelijke Ordening"
   ],
@@ -18068,7 +18068,7 @@
   "subjects": [
    "Sociale zekerheid | Organisatie en beleid"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
   ],
@@ -18179,7 +18179,7 @@
   "subjects": [
    "Verkeer | Water"
   ],
-  "sectors": [],
+  "eurovoc": [],
   "responsible": [
    "Ministerie van Infrastructuur en Waterstaat"
   ],

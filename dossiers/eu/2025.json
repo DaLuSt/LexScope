@@ -25,7 +25,16 @@
    "Gemeenschappelijk douanetarief",
    "Handelspolitiek"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2771",
+   "3191",
+   "4078",
+   "4350",
+   "4385",
+   "4402",
+   "519",
+   "888"
+  ],
   "responsible": [
    "Directoraat-generaal Handel en Economische Veiligheid"
   ],
@@ -256,7 +265,17 @@
   "subjects": [
    "Gemeenschappelijk douanetarief"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2734",
+   "2771",
+   "3167",
+   "3183",
+   "3191",
+   "4078",
+   "5458",
+   "5876",
+   "764"
+  ],
   "responsible": [
    "Directoraat-generaal Handel en Economische Veiligheid"
   ],
@@ -507,7 +526,16 @@
    "Economische politiek",
    "Financiële bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1452",
+   "1459",
+   "178",
+   "189",
+   "407",
+   "4491",
+   "4646",
+   "560"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -782,7 +810,17 @@
    "Justitie en binnenlandse zaken",
    "Justitiële samenwerking in burgerlijke zaken"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1672",
+   "226",
+   "2701",
+   "3942",
+   "5283",
+   "5559",
+   "5811",
+   "616",
+   "8480"
+  ],
   "responsible": [
    "Directoraat-generaal Justitie en Consumentenzaken"
   ],
@@ -1064,7 +1102,18 @@
    "Gemeenschappelijke markt voor kernenergie",
    "Onderzoek en technologische ontwikkeling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1074",
+   "1439",
+   "3656",
+   "4042",
+   "4422",
+   "5237",
+   "5315",
+   "5344",
+   "6703",
+   "8454"
+  ],
   "responsible": [
    "Directoraat-generaal Onderzoek en Innovatie"
   ],
@@ -1277,7 +1326,18 @@
   "subjects": [
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2300",
+   "3181",
+   "3191",
+   "434786",
+   "434843",
+   "5070",
+   "5261",
+   "5650",
+   "6268",
+   "c_c9724a74"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -1779,7 +1839,17 @@
    "Economische politiek",
    "Investeringen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1000",
+   "1132",
+   "1460",
+   "2798",
+   "2805",
+   "5315",
+   "5334",
+   "616",
+   "862"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -2243,7 +2313,17 @@
    "Interne markt - Beginselen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1178",
+   "1423",
+   "2077",
+   "2359",
+   "2894",
+   "3139",
+   "5334",
+   "5585",
+   "7942"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -2495,7 +2575,18 @@
    "Interne markt - Beginselen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1178",
+   "1423",
+   "2077",
+   "2359",
+   "2894",
+   "3139",
+   "3646",
+   "5334",
+   "5585",
+   "7942"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -3208,7 +3299,21 @@
    "Externe betrekkingen",
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1474",
+   "2282",
+   "2308",
+   "249",
+   "2556",
+   "2563",
+   "2850",
+   "2879",
+   "4788",
+   "4790",
+   "544",
+   "863"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -3411,7 +3516,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "2110",
+   "2112",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -3582,7 +3700,18 @@
   "subjects": [
    "Energie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1141",
+   "1142",
+   "2836",
+   "3734",
+   "4025",
+   "5201",
+   "5283",
+   "6701",
+   "7395",
+   "c_d8d35f08"
+  ],
   "responsible": [
    "Directoraat-generaal Energie"
   ],
@@ -4010,7 +4139,17 @@
   "subjects": [
    "Inlichtingen en verificaties"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1687",
+   "1895",
+   "2327",
+   "2815",
+   "3378",
+   "4258",
+   "6030",
+   "616",
+   "c_d0e30aa9"
+  ],
   "responsible": [
    "Eurostat"
   ],
@@ -4195,7 +4334,15 @@
    "Handelsbeschermingsinstrumenten",
    "Handelspolitiek"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2247",
+   "2771",
+   "3191",
+   "4048",
+   "5946",
+   "6268",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Directoraat-generaal Handel en Economische Veiligheid"
   ],
@@ -4429,7 +4576,15 @@
    "Aanpassing van de wetgeving",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2826",
+   "3472",
+   "5463",
+   "5464",
+   "5546",
+   "8444",
+   "865"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -4661,7 +4816,18 @@
    "Vervoer",
    "Vervuiling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "142",
+   "1707",
+   "2527",
+   "3159",
+   "4261",
+   "4654",
+   "4658",
+   "5650",
+   "5754",
+   "6400"
+  ],
   "responsible": [
    "Directoraat-generaal Klimaat"
   ],
@@ -4875,7 +5041,19 @@
    "Overig",
    "Wijn"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1425",
+   "2410",
+   "2443",
+   "2483",
+   "2965",
+   "3173",
+   "4708",
+   "4714",
+   "4734",
+   "5019",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Landbouw en Plattelandsontwikkeling"
   ],
@@ -5277,7 +5455,18 @@
   "subjects": [
    "Werkgelegenheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1646",
+   "3516",
+   "5981",
+   "6061",
+   "6125",
+   "723",
+   "8549",
+   "922",
+   "c_658ff033",
+   "c_86d7db98"
+  ],
   "responsible": [
    "Directoraat-generaal Werkgelegenheid, Sociale Zaken en Inclusie"
   ],
@@ -5638,7 +5827,18 @@
   "subjects": [
    "Justitie en binnenlandse zaken"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1708",
+   "217",
+   "226",
+   "3347",
+   "4359",
+   "5181",
+   "5415",
+   "5595",
+   "616",
+   "6723"
+  ],
   "responsible": [
    "Directoraat-generaal Justitie en Consumentenzaken",
    "Europese Commissie"
@@ -5851,7 +6051,18 @@
    "Interne markt - Beginselen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2447",
+   "3220",
+   "3246",
+   "3251",
+   "4195",
+   "4491",
+   "560",
+   "c_8f89faac",
+   "c_c565cff5",
+   "c_dcf3f7c0"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -6084,7 +6295,18 @@
    "Economische, sociale en territoriale samenhang",
    "Financiële bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1056",
+   "2496",
+   "2499",
+   "2805",
+   "434786",
+   "5472",
+   "5499",
+   "5643",
+   "66711",
+   "c_86d7db98"
+  ],
   "responsible": [
    "Directoraat-generaal Regionaal Beleid en Stadsontwikkeling"
   ],
@@ -6463,7 +6685,18 @@
    "Europees Sociaal Fonds (ESF)",
    "Sociale bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1365",
+   "1488",
+   "2208",
+   "2467",
+   "2499",
+   "3346",
+   "3452",
+   "3532",
+   "4056",
+   "5561"
+  ],
   "responsible": [
    "Directoraat-generaal Werkgelegenheid, Sociale Zaken en Inclusie"
   ],
@@ -6802,7 +7035,17 @@
    "Externe betrekkingen",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2535",
+   "3531",
+   "4801",
+   "542",
+   "5463",
+   "5585",
+   "5651",
+   "6404",
+   "940"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -7053,7 +7296,15 @@
   "subjects": [
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3110",
+   "3111",
+   "4047",
+   "4359",
+   "4651",
+   "616",
+   "773"
+  ],
   "responsible": [
    "Directoraat-generaal Mobiliteit en Vervoer"
   ],
@@ -7535,7 +7786,17 @@
    "Technische belemmeringen",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3117",
+   "3159",
+   "3641",
+   "4047",
+   "4533",
+   "4651",
+   "6400",
+   "6850",
+   "c_658ff033"
+  ],
   "responsible": [
    "Directoraat-generaal Mobiliteit en Vervoer"
   ],
@@ -8039,7 +8300,17 @@
   "subjects": [
    "Migratie- en asielbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1915",
+   "2096",
+   "2300",
+   "2986",
+   "4003",
+   "5597",
+   "6541",
+   "c_f5d6dbf6",
+   "c_ff638149"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -8448,7 +8719,16 @@
    "Geneesmiddelen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1488",
+   "2317",
+   "2713",
+   "3813",
+   "3885",
+   "4025",
+   "c_4c7717f3",
+   "c_b18ab65c"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid"
   ],
@@ -9113,7 +9393,18 @@
    "Gemeenschappelijk buitenlands en veiligheidsbeleid",
    "Industriebeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1005",
+   "1490",
+   "2499",
+   "2647",
+   "3030",
+   "3452",
+   "438855",
+   "5413",
+   "5928",
+   "c_433922a6"
+  ],
   "responsible": [
    "Directoraat-generaal Defensie-industrie en Ruimtevaart"
   ],
@@ -9544,7 +9835,18 @@
    "Economische, sociale en territoriale samenhang",
    "Landbouw en visserij"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1843",
+   "2505",
+   "2709",
+   "2965",
+   "3076",
+   "4025",
+   "4128",
+   "450658",
+   "5565",
+   "976"
+  ],
   "responsible": [
    "Directoraat-generaal Landbouw en Plattelandsontwikkeling"
   ],
@@ -9726,7 +10028,21 @@
    "Externe betrekkingen",
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "1879",
+   "2110",
+   "2111",
+   "2112",
+   "2308",
+   "2437",
+   "3468",
+   "4790",
+   "5229",
+   "5255",
+   "5256",
+   "544"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -10121,7 +10437,17 @@
    "Associatie-overeenkomst",
    "Handelspolitiek"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1091",
+   "161",
+   "2734",
+   "2771",
+   "3191",
+   "4385",
+   "4690",
+   "4713",
+   "8285"
+  ],
   "responsible": [
    "Directoraat-generaal Handel en Economische Veiligheid"
   ],
@@ -10383,7 +10709,18 @@
    "Douanerechten: schorsingen",
    "Gemeenschappelijk douanetarief"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "161",
+   "2734",
+   "2758",
+   "3191",
+   "4080",
+   "4350",
+   "4381",
+   "5458",
+   "5751",
+   "5876"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -10525,7 +10862,15 @@
    "Douanerechten: nationale tariefcontingenten",
    "Gemeenschappelijk douanetarief"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "161",
+   "2713",
+   "2719",
+   "2734",
+   "2758",
+   "3191",
+   "4080"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -10677,7 +11022,16 @@
    "Gemeenschappelijk buitenlands en veiligheidsbeleid",
    "Investeringen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1365",
+   "1460",
+   "1490",
+   "1496",
+   "2499",
+   "3447",
+   "3453",
+   "6709"
+  ],
   "responsible": [
    "Directoraat-generaal Defensie-industrie en Ruimtevaart",
    "Europese Commissie"
@@ -10831,7 +11185,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "2282",
+   "2306",
+   "2308",
+   "2437",
+   "2879",
+   "313",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -11043,7 +11410,17 @@
    "Afval",
    "Veiligheid van de werknemers en van de bevolking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1158",
+   "1425",
+   "4036",
+   "5410",
+   "5451",
+   "5726",
+   "6103",
+   "6411",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -11362,7 +11739,18 @@
    "Kleine en middelgrote ondernemingen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1804",
+   "3028",
+   "3299",
+   "445",
+   "5070",
+   "535",
+   "539",
+   "5410",
+   "560",
+   "635"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -11937,7 +12325,18 @@
    "Kleine en middelgrote ondernemingen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1804",
+   "189",
+   "2602",
+   "3299",
+   "445",
+   "5070",
+   "560",
+   "635",
+   "c_406ad4cc",
+   "c_57f3c49f"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -12608,7 +13007,18 @@
   "subjects": [
    "Migratie- en asielbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1911",
+   "1915",
+   "2300",
+   "3075",
+   "3323",
+   "4003",
+   "4045",
+   "5597",
+   "6541",
+   "c_f5d6dbf6"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -13007,7 +13417,18 @@
    "Interne markt - Beginselen",
    "Technische belemmeringen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3645",
+   "3648",
+   "5070",
+   "5311",
+   "5334",
+   "5451",
+   "5726",
+   "616",
+   "6191",
+   "6767"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -13599,7 +14020,18 @@
    "Interne markt - Beginselen",
    "Technische belemmeringen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3645",
+   "3648",
+   "5070",
+   "5311",
+   "5334",
+   "5451",
+   "5726",
+   "616",
+   "6191",
+   "6767"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -14160,7 +14592,15 @@
   "subjects": [
    "Economische en Monetaire Unie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "202",
+   "4602",
+   "4608",
+   "5063",
+   "6360",
+   "665",
+   "8429"
+  ],
   "responsible": [
    "Directoraat-generaal Economische en Financiële Zaken"
   ],
@@ -14303,7 +14743,18 @@
    "Interne markt - Beginselen",
    "Vrij verkeer van goederen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1365",
+   "2499",
+   "2647",
+   "3299",
+   "3447",
+   "3452",
+   "3453",
+   "5070",
+   "619",
+   "c_804a9afe"
+  ],
   "responsible": [
    "Directoraat-generaal Defensie-industrie en Ruimtevaart"
   ],
@@ -14878,7 +15329,21 @@
    "Industriebeleid",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1052",
+   "1365",
+   "1488",
+   "20535",
+   "2499",
+   "2739",
+   "3447",
+   "3452",
+   "5581",
+   "5824",
+   "5844",
+   "6709",
+   "c_e5d85c14"
+  ],
   "responsible": [
    "Directoraat-generaal Defensie-industrie en Ruimtevaart"
   ],
@@ -15568,7 +16033,19 @@
    "Gemeenschappelijk buitenlands en veiligheidsbeleid",
    "Overheidsopdrachten van de Europese Unie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1439",
+   "1488",
+   "20",
+   "20535",
+   "2499",
+   "2647",
+   "3452",
+   "3453",
+   "44936",
+   "5237",
+   "c_4c7717f3"
+  ],
   "responsible": [
    "Directoraat-generaal Defensie-industrie en Ruimtevaart"
   ],
@@ -16280,7 +16757,19 @@
    "Energie",
    "Handelspolitiek"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1141",
+   "2312",
+   "2366",
+   "3191",
+   "3579",
+   "4025",
+   "5201",
+   "5876",
+   "6697",
+   "6700",
+   "c_d8d35f08"
+  ],
   "responsible": [
    "Directoraat-generaal Energie"
   ],
@@ -16794,7 +17283,14 @@
    "Interne markt - Beginselen",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1433",
+   "2301",
+   "2611",
+   "4409",
+   "4654",
+   "4658"
+  ],
   "responsible": [
    "Directoraat-generaal Mobiliteit en Vervoer"
   ],
@@ -17008,7 +17504,15 @@
    "Interne markt - Beginselen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2247",
+   "2897",
+   "3299",
+   "3663",
+   "3666",
+   "5498",
+   "6128"
+  ],
   "responsible": [
    "Juridische Dienst"
   ],
@@ -17198,7 +17702,14 @@
   "subjects": [
    "Economische en Monetaire Unie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1974",
+   "5063",
+   "6335",
+   "6360",
+   "665",
+   "8429"
+  ],
   "responsible": [
    "Directoraat-generaal Economische en Financiële Zaken"
   ],
@@ -17330,7 +17841,19 @@
    "Externe betrekkingen",
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1474",
+   "2282",
+   "2308",
+   "2556",
+   "2563",
+   "2850",
+   "3888",
+   "4788",
+   "544",
+   "863"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -17461,7 +17984,14 @@
    "Bepalingen betreffende de instellingen",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2739",
+   "2825",
+   "3885",
+   "5640",
+   "7984",
+   "c_e5d85c14"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -17793,7 +18323,17 @@
    "Trans-Europese netwerken",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1433",
+   "2400",
+   "2457",
+   "3428",
+   "4506",
+   "5824",
+   "5864",
+   "6850",
+   "c_c9724a74"
+  ],
   "responsible": [
    "Directoraat-generaal Mobiliteit en Vervoer"
   ],
@@ -18094,7 +18634,18 @@
   "subjects": [
    "Onderwijs, beroepsopleiding en jeugd"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1074",
+   "1528",
+   "1950",
+   "2467",
+   "4245",
+   "5315",
+   "6215",
+   "668",
+   "6920",
+   "795"
+  ],
   "responsible": [
    "Directoraat-generaal Onderwijs, Jongerenzaken, Sport en Cultuur"
   ],
@@ -18486,7 +19037,18 @@
    "Civiele bescherming",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1005",
+   "216",
+   "3057",
+   "3074",
+   "3885",
+   "5787",
+   "881",
+   "c_2f3d274d",
+   "c_5b447e3a",
+   "c_af502da0"
+  ],
   "responsible": [
    "Directoraat-generaal Europese Civiele Bescherming en Humanitaire Hulp (ECHO)"
   ],
@@ -19139,7 +19701,18 @@
    "Externe betrekkingen",
    "Financiële bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1460",
+   "3074",
+   "3489",
+   "4057",
+   "5413",
+   "5585",
+   "5787",
+   "5788",
+   "7932",
+   "862"
+  ],
   "responsible": [
    "Directoraat-generaal Internationale Partnerschappen"
   ],
@@ -19404,7 +19977,14 @@
    "Gemeenschappelijke ondernemingen",
    "Technologie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3030",
+   "448275",
+   "4488",
+   "5922",
+   "820",
+   "c_6a85e862"
+  ],
   "responsible": [
    "Directoraat-generaal Communicatienetwerken, Inhoud en Technologie"
   ],
@@ -19687,7 +20267,17 @@
    "Veiligheid van de werknemers en van de bevolking",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1280",
+   "1761",
+   "1854",
+   "3135",
+   "3730",
+   "4039",
+   "4307",
+   "5234",
+   "7135"
+  ],
   "responsible": [
    "Directoraat-generaal Werkgelegenheid, Sociale Zaken en Inclusie"
   ],
@@ -20117,7 +20707,18 @@
   "subjects": [
    "Gemeenschappelijke ordening der landbouwmarkten"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1052",
+   "1115",
+   "1284",
+   "1565",
+   "1602",
+   "2173",
+   "2965",
+   "5315",
+   "5787",
+   "7341"
+  ],
   "responsible": [
    "Directoraat-generaal Landbouw en Plattelandsontwikkeling"
   ],
@@ -20239,7 +20840,18 @@
    "Visserij en aquacultuur",
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2320",
+   "2455",
+   "3139",
+   "3531",
+   "434786",
+   "5229",
+   "5463",
+   "5585",
+   "c_8702d5f7",
+   "c_d978c1fc"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -20564,7 +21176,21 @@
    "Landbouw en visserij",
    "Structuurfondsen voor de landbouw"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1542",
+   "2443",
+   "2894",
+   "2965",
+   "3866",
+   "450652",
+   "450658",
+   "5070",
+   "5374",
+   "5575",
+   "5844",
+   "6308",
+   "8459"
+  ],
   "responsible": [
    "Directoraat-generaal Landbouw en Plattelandsontwikkeling"
   ],
@@ -21052,7 +21678,18 @@
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen",
    "Overig"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1102",
+   "2081",
+   "2173",
+   "2775",
+   "2965",
+   "3167",
+   "4025",
+   "5315",
+   "5384",
+   "873"
+  ],
   "responsible": [
    "Directoraat-generaal Landbouw en Plattelandsontwikkeling"
   ],
@@ -21385,7 +22022,15 @@
    "Economische, sociale en territoriale samenhang",
    "Regionaal beleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1056",
+   "221",
+   "431",
+   "5643",
+   "86002",
+   "976",
+   "c_2a1a9fdc"
+  ],
   "responsible": [
    "Directoraat-generaal Regionaal Beleid en Stadsontwikkeling"
   ],
@@ -21616,7 +22261,18 @@
   "subjects": [
    "Europees Sociaal Fonds (ESF)"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1074",
+   "1231",
+   "1469",
+   "1802",
+   "2281",
+   "2468",
+   "3529",
+   "4050",
+   "677",
+   "688"
+  ],
   "responsible": [
    "Directoraat-generaal Werkgelegenheid, Sociale Zaken en Inclusie"
   ],
@@ -21859,7 +22515,18 @@
    "Cohesiefonds",
    "Economische, sociale en territoriale samenhang"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1052",
+   "1542",
+   "2455",
+   "2497",
+   "310",
+   "3453",
+   "4522",
+   "5499",
+   "5856",
+   "5886"
+  ],
   "responsible": [
    "Directoraat-generaal Regionaal Beleid en Stadsontwikkeling"
   ],
@@ -22211,7 +22878,16 @@
    "Landbouw en visserij",
    "Structuurfondsen voor de landbouw"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1052",
+   "2443",
+   "2965",
+   "3079",
+   "5561",
+   "6308",
+   "6544",
+   "c_4523e1dd"
+  ],
   "responsible": [
    "Directoraat-generaal Landbouw en Plattelandsontwikkeling"
   ],
@@ -22833,7 +23509,18 @@
    "Instandhouding van de biologische rijkdommen van de zee",
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1035",
+   "1895",
+   "2320",
+   "3531",
+   "4258",
+   "4260",
+   "4790",
+   "5255",
+   "5334",
+   "6030"
+  ],
   "responsible": [
    "Eurostat"
   ],
@@ -23067,7 +23754,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "1879",
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -23228,7 +23928,19 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "1871",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "4790",
+   "5256",
+   "544",
+   "598"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -23427,7 +24139,18 @@
    "Justitie en binnenlandse zaken",
    "Ruimte van vrijheid, veiligheid en recht"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "381",
+   "5315",
+   "538",
+   "5400",
+   "5550",
+   "5622",
+   "6191",
+   "6623",
+   "6894",
+   "8480"
+  ],
   "responsible": [
    "Directoraat-generaal Justitie en Consumentenzaken"
   ],
@@ -23708,7 +24431,15 @@
   "subjects": [
    "Economische en Monetaire Unie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1092",
+   "226",
+   "5315",
+   "5648",
+   "6359",
+   "665",
+   "8434"
+  ],
   "responsible": [
    "Directoraat-generaal Economische en Financiële Zaken"
   ],
@@ -23799,7 +24530,14 @@
   "subjects": [
    "Economische en Monetaire Unie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1092",
+   "226",
+   "5315",
+   "5648",
+   "665",
+   "8434"
+  ],
   "responsible": [
    "Directoraat-generaal Economische en Financiële Zaken"
   ],
@@ -24005,7 +24743,17 @@
    "Gemeenschappelijk douanetarief",
    "Handelspolitiek"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2732",
+   "2771",
+   "313",
+   "3191",
+   "4078",
+   "4080",
+   "4350",
+   "888",
+   "932"
+  ],
   "responsible": [
    "Directoraat-generaal Handel en Economische Veiligheid"
   ],
@@ -24460,7 +25208,17 @@
    "Gemeenschappelijk douanetarief",
    "Handelspolitiek"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "161",
+   "2718",
+   "2734",
+   "2758",
+   "2771",
+   "3191",
+   "4078",
+   "4080",
+   "888"
+  ],
   "responsible": [
    "Directoraat-generaal Handel en Economische Veiligheid"
   ],
@@ -24915,7 +25673,15 @@
    "Externe betrekkingen",
    "Ontwikkelingssamenwerking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1164",
+   "1460",
+   "216",
+   "2500",
+   "5585",
+   "5866",
+   "7932"
+  ],
   "responsible": [
    "Directoraat-generaal Internationale Partnerschappen"
   ],
@@ -25213,7 +25979,17 @@
   "subjects": [
    "Gemeenschappelijke markt voor kernenergie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1460",
+   "1840",
+   "216",
+   "3133",
+   "347",
+   "3735",
+   "4042",
+   "4631",
+   "5350"
+  ],
   "responsible": [
    "Gemeenschappelijk Centrum voor onderzoek"
   ],
@@ -25314,7 +26090,18 @@
   "subjects": [
    "Gemeenschappelijke markt voor kernenergie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1158",
+   "347",
+   "3731",
+   "3735",
+   "4042",
+   "4126",
+   "5315",
+   "5350",
+   "5709",
+   "7877"
+  ],
   "responsible": [
    "Directoraat-generaal Energie"
   ],
@@ -25428,7 +26215,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1879",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "5736",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -25622,7 +26420,18 @@
    "Economische, sociale en territoriale samenhang",
    "Financiële bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1409",
+   "3774",
+   "5158",
+   "5283",
+   "5499",
+   "5561",
+   "5866",
+   "922",
+   "929",
+   "c_8a6f744c"
+  ],
   "responsible": [
    "Directoraat-generaal Regionaal Beleid en Stadsontwikkeling"
   ],
@@ -25844,7 +26653,19 @@
    "Externe betrekkingen",
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1474",
+   "205",
+   "2282",
+   "2308",
+   "2556",
+   "2850",
+   "4788",
+   "544",
+   "863",
+   "c_8702d5f7"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -25979,7 +26800,18 @@
    "Economische politiek",
    "Financiële bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2402",
+   "2504",
+   "368",
+   "3866",
+   "424",
+   "5840",
+   "6061",
+   "6151",
+   "6212",
+   "c_6cfce4be"
+  ],
   "responsible": [
    "Directoraat-generaal Economische en Financiële Zaken"
   ],
@@ -26347,7 +27179,17 @@
   "subjects": [
    "Economische en Monetaire Unie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1728",
+   "1851",
+   "368",
+   "424",
+   "4250",
+   "5555",
+   "6151",
+   "c_3e6af2e7",
+   "c_6cfce4be"
+  ],
   "responsible": [
    "Directoraat-generaal Economische en Financiële Zaken"
   ],
@@ -26705,7 +27547,15 @@
   "subjects": [
    "Betalingsbalans"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2002",
+   "441716",
+   "4644",
+   "6151",
+   "73",
+   "738",
+   "c_3e6af2e7"
+  ],
   "responsible": [
    "Directoraat-generaal Economische en Financiële Zaken"
   ],
@@ -26841,7 +27691,19 @@
    "Landbouw en visserij",
    "Samenwerking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1567",
+   "2449",
+   "2519",
+   "3489",
+   "4385",
+   "5403",
+   "5404",
+   "5407",
+   "5738",
+   "6007",
+   "613"
+  ],
   "responsible": [
    "Directoraat-generaal Handel en Economische Veiligheid"
   ],
@@ -27257,7 +28119,18 @@
    "Milieu",
    "Milieu, energie-efficiëntie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1801",
+   "3181",
+   "3190",
+   "339",
+   "4359",
+   "5451",
+   "616",
+   "6400",
+   "6756",
+   "c_b18ab65c"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -27576,7 +28449,14 @@
    "Onderzoek en technologische ontwikkeling",
    "Ruimte"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2602",
+   "3299",
+   "3998",
+   "4001",
+   "5239",
+   "c_99918a35"
+  ],
   "responsible": [
    "Directoraat-generaal Defensie-industrie en Ruimtevaart"
   ],
@@ -28121,7 +29001,15 @@
    "Douanerechten: nationale tariefcontingenten",
    "Gemeenschappelijk douanetarief"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "161",
+   "2713",
+   "2719",
+   "2734",
+   "2758",
+   "3191",
+   "4080"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -28263,7 +29151,18 @@
    "Douanerechten: schorsingen",
    "Gemeenschappelijk douanetarief"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "161",
+   "2713",
+   "2734",
+   "2758",
+   "3191",
+   "4025",
+   "4080",
+   "4350",
+   "4381",
+   "5410"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -28404,7 +29303,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -28767,7 +29677,19 @@
    "Belastingen",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1092",
+   "206",
+   "3951",
+   "4359",
+   "453",
+   "4585",
+   "5181",
+   "616",
+   "6256",
+   "6342",
+   "c_adf49204"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -29026,7 +29948,18 @@
    "Inlichtingen en verificaties",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3011",
+   "5070",
+   "5181",
+   "5441",
+   "554",
+   "616",
+   "6894",
+   "7219",
+   "c_6f7bbe63",
+   "c_8bf65f26"
+  ],
   "responsible": [
    "Directoraat-generaal Communicatienetwerken, Inhoud en Technologie"
   ],
@@ -29391,7 +30324,18 @@
    "Onderzoek en technologische ontwikkeling",
    "Technologie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1439",
+   "2359",
+   "3030",
+   "3636",
+   "3648",
+   "437655",
+   "5181",
+   "5451",
+   "5595",
+   "c_5a195ffd"
+  ],
   "responsible": [
    "Directoraat-generaal Communicatienetwerken, Inhoud en Technologie"
   ],
@@ -30035,7 +30979,18 @@
    "Informatica",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1423",
+   "2602",
+   "4502",
+   "453",
+   "5181",
+   "5334",
+   "5595",
+   "c_04ae3ba8",
+   "c_6f7bbe63",
+   "c_eaccd9f4"
+  ],
   "responsible": [
    "Directoraat-generaal Communicatienetwerken, Inhoud en Technologie"
   ],
@@ -30508,7 +31463,18 @@
    "Vrij verkeer van kapitaal",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1425",
+   "2787",
+   "3148",
+   "3151",
+   "5334",
+   "560",
+   "8469",
+   "c_406ad4cc",
+   "c_537931f1",
+   "c_dcf3f7c0"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -30770,7 +31736,17 @@
    "Sociale bepalingen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1425",
+   "2805",
+   "2897",
+   "3148",
+   "3362",
+   "4195",
+   "5283",
+   "834",
+   "c_f5ed5adb"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -31022,7 +31998,17 @@
    "Sociale bepalingen",
    "Vrij verkeer van kapitaal"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1425",
+   "2805",
+   "3148",
+   "3299",
+   "3362",
+   "4195",
+   "5156",
+   "5283",
+   "c_537931f1"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -31245,7 +32231,18 @@
    "Vrij verkeer van kapitaal",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "189",
+   "2300",
+   "3299",
+   "3942",
+   "560",
+   "8469",
+   "c_8f89faac",
+   "c_dcf3f7c0",
+   "c_e749c083",
+   "c_f007e95f"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -31568,7 +32565,18 @@
    "Vrij verkeer van kapitaal",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1459",
+   "1488",
+   "189",
+   "2897",
+   "3299",
+   "4195",
+   "560",
+   "8469",
+   "c_8f89faac",
+   "c_f007e95f"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -32071,7 +33079,18 @@
    "Vrij verkeer van kapitaal",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "189",
+   "2002",
+   "4195",
+   "4491",
+   "560",
+   "616",
+   "8469",
+   "c_8f89faac",
+   "c_96124aaf",
+   "c_f007e95f"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -32694,7 +33713,18 @@
    "Interne markt - Beginselen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1631",
+   "206",
+   "3169",
+   "3355",
+   "5451",
+   "5542",
+   "5914",
+   "616",
+   "6268",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -33006,7 +34036,17 @@
    "Handelspolitiek",
    "Industriebeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1178",
+   "1839",
+   "2947",
+   "4025",
+   "616",
+   "919",
+   "941",
+   "c_406ad4cc",
+   "c_b18ab65c"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -33397,7 +34437,15 @@
   "subjects": [
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2802",
+   "2825",
+   "3139",
+   "3879",
+   "5070",
+   "5794",
+   "918"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -33920,7 +34968,18 @@
    "Inlichtingen en verificaties",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2825",
+   "3139",
+   "3422",
+   "4359",
+   "5070",
+   "5794",
+   "616",
+   "6257",
+   "7218",
+   "c_7a168de0"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -34373,7 +35432,18 @@
    "Milieu",
    "Vervuiling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1158",
+   "1707",
+   "2247",
+   "2825",
+   "3164",
+   "5070",
+   "535",
+   "616",
+   "6257",
+   "6400"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -34810,7 +35880,17 @@
    "Interne markt - Beginselen",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2247",
+   "2300",
+   "343",
+   "5283",
+   "5410",
+   "5451",
+   "6307",
+   "720",
+   "c_a4590937"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -35392,7 +36472,19 @@
    "Afvalstoffen",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1368",
+   "1833",
+   "1837",
+   "2247",
+   "2783",
+   "343",
+   "4880",
+   "5451",
+   "6307",
+   "849",
+   "c_a4590937"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -35786,7 +36878,18 @@
    "Veiligheid van de werknemers en van de bevolking",
    "Vervuiling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1158",
+   "2320",
+   "3140",
+   "5070",
+   "535",
+   "5410",
+   "616",
+   "6257",
+   "711",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -36209,7 +37312,18 @@
    "Interne markt - Beginselen",
    "Trans-Europese netwerken"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "4025",
+   "435164",
+   "447917",
+   "5824",
+   "5861",
+   "5864",
+   "747",
+   "754",
+   "c_c9724a74",
+   "c_d8d35f08"
+  ],
   "responsible": [
    "Directoraat-generaal Energie"
   ],
@@ -36702,7 +37816,18 @@
    "Energie",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1141",
+   "1275",
+   "4293",
+   "5070",
+   "5861",
+   "747",
+   "754",
+   "c_86d7db98",
+   "c_c9724a74",
+   "c_d8d35f08"
+  ],
   "responsible": [
    "Directoraat-generaal Energie"
   ],
@@ -37146,7 +38271,18 @@
    "Technologie",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3648",
+   "3844",
+   "3885",
+   "5233",
+   "5234",
+   "5305",
+   "5426",
+   "5451",
+   "616",
+   "c_5a195ffd"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid"
   ],
@@ -37630,7 +38766,18 @@
    "Milieu",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1852",
+   "2825",
+   "2871",
+   "3140",
+   "3885",
+   "4036",
+   "5292",
+   "5740",
+   "5768",
+   "635"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid"
   ],
@@ -37964,7 +39111,18 @@
    "Onderzoek en technologische ontwikkeling",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1415",
+   "1439",
+   "1590",
+   "2735",
+   "2836",
+   "2923",
+   "3299",
+   "3797",
+   "3885",
+   "45"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid"
   ],
@@ -38330,7 +39488,13 @@
    "Interne markt - Beginselen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2081",
+   "2739",
+   "5181",
+   "5451",
+   "c_39cda9ba"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid"
   ],
@@ -38630,7 +39794,17 @@
    "Levensmiddelen",
    "Veevoeder"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1224",
+   "1445",
+   "2357",
+   "2830",
+   "4490",
+   "5070",
+   "6569",
+   "711",
+   "c_681e6d24"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid"
   ],
@@ -39003,7 +40177,20 @@
    "Levensmiddelen",
    "Veevoeder"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1224",
+   "1442",
+   "1445",
+   "2985",
+   "3469",
+   "5070",
+   "5451",
+   "5768",
+   "6052",
+   "6112",
+   "6569",
+   "c_39cda9ba"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid"
   ],
@@ -39457,7 +40644,18 @@
    "Landbouw en visserij",
    "Levensmiddelen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1309",
+   "2300",
+   "2836",
+   "3648",
+   "5462",
+   "568",
+   "5696",
+   "6569",
+   "6790",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Landbouw en Plattelandsontwikkeling"
   ],
@@ -39709,7 +40907,17 @@
    "Industrie",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "08133",
+   "1052",
+   "1707",
+   "2481",
+   "3617",
+   "5650",
+   "5794",
+   "6400",
+   "835"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -39990,7 +41198,18 @@
   "subjects": [
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "08133",
+   "2300",
+   "3191",
+   "434880",
+   "434966",
+   "5261",
+   "5618",
+   "5650",
+   "6268",
+   "6400"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -40383,7 +41602,18 @@
    "Vervoer",
    "Vervuiling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "142",
+   "1707",
+   "3159",
+   "4654",
+   "5235",
+   "5650",
+   "5754",
+   "893",
+   "c_b3e9d826",
+   "c_c9724a74"
+  ],
   "responsible": [
    "Directoraat-generaal Klimaat"
   ],
@@ -40776,7 +42006,18 @@
    "Vervoer",
    "Vervuiling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1178",
+   "1707",
+   "2233",
+   "3159",
+   "4656",
+   "5235",
+   "5650",
+   "6850",
+   "835",
+   "c_c9724a74"
+  ],
   "responsible": [
    "Directoraat-generaal Klimaat"
   ],
@@ -41078,7 +42319,18 @@
    "Technische belemmeringen",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1252",
+   "1361",
+   "3646",
+   "4347",
+   "4654",
+   "5234",
+   "5235",
+   "5410",
+   "6850",
+   "c_c9724a74"
+  ],
   "responsible": [
    "Directoraat-generaal Klimaat"
   ],
@@ -41624,7 +42876,18 @@
    "Vervoer",
    "Vervuiling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1361",
+   "1707",
+   "3090",
+   "3159",
+   "434966",
+   "4658",
+   "5650",
+   "5782",
+   "5794",
+   "6400"
+  ],
   "responsible": [
    "Directoraat-generaal Klimaat"
   ],
@@ -41844,7 +43107,17 @@
    "Technische belemmeringen",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1252",
+   "3143",
+   "3648",
+   "4047",
+   "4654",
+   "4656",
+   "5235",
+   "848",
+   "c_b3e9d826"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -42370,7 +43643,18 @@
    "Justitie en binnenlandse zaken",
    "Rechten van de mens"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2832",
+   "3919",
+   "4727",
+   "5181",
+   "5581",
+   "5595",
+   "6132",
+   "6139",
+   "6553",
+   "c_324b44f1"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -42843,7 +44127,17 @@
   "subjects": [
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1707",
+   "434786",
+   "434938",
+   "535",
+   "5482",
+   "5650",
+   "5794",
+   "6400",
+   "c_c9724a74"
+  ],
   "responsible": [
    "Directoraat-generaal Klimaat"
   ],
@@ -43277,7 +44571,18 @@
    "Interne markt - Beginselen",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2739",
+   "2825",
+   "2862",
+   "3885",
+   "4308",
+   "4673",
+   "6004",
+   "6043",
+   "720",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -43539,7 +44844,19 @@
    "Interne markt - Beginselen",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1425",
+   "2739",
+   "2744",
+   "4036",
+   "4308",
+   "5070",
+   "5451",
+   "6004",
+   "720",
+   "764",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -44050,7 +45367,18 @@
   "subjects": [
    "Migratie- en asielbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1005",
+   "1462",
+   "185",
+   "3075",
+   "3489",
+   "5540",
+   "5597",
+   "5649",
+   "6541",
+   "862"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -44341,7 +45669,15 @@
   "subjects": [
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "185",
+   "5405",
+   "5649",
+   "5796",
+   "6222",
+   "6541",
+   "862"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -44562,7 +45898,18 @@
   "subjects": [
    "Ruimte van vrijheid, veiligheid en recht"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1708",
+   "3027",
+   "3453",
+   "4452",
+   "5560",
+   "5634",
+   "616",
+   "6222",
+   "862",
+   "c_57f3c49f"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -44793,7 +46140,15 @@
   "subjects": [
    "Onderzoek en technologische ontwikkeling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1439",
+   "223",
+   "3656",
+   "5237",
+   "5315",
+   "6297",
+   "8454"
+  ],
   "responsible": [
    "Directoraat-generaal Onderzoek en Innovatie"
   ],
@@ -45564,7 +46919,15 @@
   "subjects": [
    "Begroting"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1164",
+   "189",
+   "394",
+   "438855",
+   "5315",
+   "5576",
+   "763"
+  ],
   "responsible": [
    "Directoraat-generaal Begroting"
   ],
@@ -45856,7 +47219,18 @@
    "Burgerschap van de Unie",
    "Cultuur"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1366",
+   "2278",
+   "283",
+   "4097",
+   "5315",
+   "538",
+   "6563",
+   "688",
+   "8423",
+   "8428"
+  ],
   "responsible": [
    "Directoraat-generaal Communicatienetwerken, Inhoud en Technologie"
   ],
@@ -46198,7 +47572,16 @@
    "Industrie",
    "Onderzoek en technologische ontwikkeling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1052",
+   "1439",
+   "2499",
+   "3616",
+   "3671",
+   "45",
+   "5237",
+   "5315"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -47050,7 +48433,14 @@
    "Begroting",
    "Financiële bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1164",
+   "2698",
+   "5158",
+   "5576",
+   "5787",
+   "763"
+  ],
   "responsible": [
    "Directoraat-generaal Begroting"
   ],
@@ -47293,7 +48683,13 @@
    "Accijnzen",
    "Tabak"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1015",
+   "1234",
+   "1395",
+   "4373",
+   "4374"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -47466,7 +48862,13 @@
    "Accijnzen",
    "Tabak"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1015",
+   "1234",
+   "1395",
+   "4373",
+   "4374"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -47628,7 +49030,15 @@
    "Douane-unie",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2836",
+   "3299",
+   "4347",
+   "4600",
+   "502",
+   "5315",
+   "5545"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf"
   ],
@@ -47930,7 +49340,18 @@
    "Gemeenschappelijke markt voor kernenergie",
    "Onderzoek en technologische ontwikkeling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1074",
+   "1439",
+   "3656",
+   "4042",
+   "4422",
+   "5237",
+   "5315",
+   "5344",
+   "6703",
+   "8454"
+  ],
   "responsible": [
    "Directoraat-generaal Onderzoek en Innovatie"
   ],
@@ -48056,7 +49477,16 @@
    "Staal",
    "Staalindustrie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1417",
+   "161",
+   "1795",
+   "2300",
+   "2713",
+   "3191",
+   "45",
+   "6268"
+  ],
   "responsible": [
    "Directoraat-generaal Handel en Economische Veiligheid"
   ],
@@ -48505,7 +49935,16 @@
    "Interne markt - Beginselen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1459",
+   "2495",
+   "3246",
+   "4491",
+   "4855",
+   "560",
+   "c_8f89faac",
+   "c_dcf3f7c0"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -48827,7 +50266,17 @@
    "Interne markt - Beginselen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1459",
+   "1488",
+   "2495",
+   "34",
+   "4491",
+   "4738",
+   "560",
+   "c_8f89faac",
+   "c_dcf3f7c0"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
   ],
@@ -49118,7 +50567,18 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1161",
+   "1433",
+   "226",
+   "2499",
+   "2628",
+   "2647",
+   "3181",
+   "4514",
+   "5864",
+   "c_5b447e3a"
+  ],
   "responsible": [
    "Directoraat-generaal Defensie-industrie en Ruimtevaart"
   ],
@@ -49643,7 +51103,22 @@
    "Begroting",
    "Financiële bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1164",
+   "2698",
+   "4250",
+   "438855",
+   "441716",
+   "5158",
+   "5787",
+   "5840",
+   "5946",
+   "763",
+   "862",
+   "922",
+   "c_4d5b6dbd",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Secretariaat-generaal"
   ],
@@ -49844,7 +51319,17 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "4250",
+   "499",
+   "5876",
+   "5946",
+   "738",
+   "862",
+   "c_1c478aa5",
+   "c_c3185a19",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Secretariaat-generaal van de Raad"
   ],
@@ -49986,7 +51471,18 @@
    "EU-maatregelen uit solidariteit met Oekraïne",
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "20535",
+   "2933",
+   "441716",
+   "5876",
+   "5946",
+   "862",
+   "899",
+   "922",
+   "c_4d5b6dbd",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Secretariaat-generaal"
   ],
@@ -50147,7 +51643,18 @@
   "subjects": [
    "Economische politiek"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1439",
+   "22808",
+   "2359",
+   "3181",
+   "3299",
+   "45",
+   "5205",
+   "554",
+   "6191",
+   "6755"
+  ],
   "responsible": [
    "Directoraat-generaal Justitie en Consumentenzaken"
   ],
@@ -50600,7 +52107,12 @@
    "Justitiële samenwerking in strafzaken",
    "Ruimte van vrijheid, veiligheid en recht"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1708",
+   "226",
+   "5640",
+   "6723"
+  ],
   "responsible": [
    "Directoraat-generaal Rechten van de burger, Justitie en Institutionele Zaken"
   ],
@@ -50807,7 +52319,16 @@
    "Belasting over de toegevoegde waarde",
    "Belastingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "170",
+   "2292",
+   "3193",
+   "4585",
+   "6191",
+   "6767",
+   "6894",
+   "935"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -50919,7 +52440,19 @@
    "Belasting over de toegevoegde waarde",
    "Belastingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1095",
+   "1234",
+   "2292",
+   "2602",
+   "3193",
+   "4585",
+   "6089",
+   "616",
+   "619",
+   "6894",
+   "c_1e7f033d"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -51141,7 +52674,18 @@
    "Aanpassing van de wetgeving",
    "Belastingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1092",
+   "1095",
+   "1234",
+   "206",
+   "5070",
+   "561",
+   "616",
+   "619",
+   "6342",
+   "828"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -51315,7 +52859,18 @@
    "Doorzichtigheid in de financiële betrekkingen tussen lidstaten en openbare bedrijven",
    "Mededinging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1377",
+   "2588",
+   "3219",
+   "5154",
+   "5334",
+   "5936",
+   "616",
+   "6257",
+   "878",
+   "889"
+  ],
   "responsible": [
    "Directoraat-generaal Concurrentie",
    "Europese Commissie"
@@ -51411,7 +52966,18 @@
    "Belasting over de toegevoegde waarde",
    "Belastingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1078",
+   "170",
+   "2300",
+   "3181",
+   "3191",
+   "3193",
+   "4359",
+   "4585",
+   "6029",
+   "6089"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -51534,7 +53100,16 @@
    "Burgerschap van de Unie",
    "Hoofddoelstellingen en taken van de verdragen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2243",
+   "3460",
+   "3526",
+   "4368",
+   "5283",
+   "548",
+   "697",
+   "717"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -51656,7 +53231,18 @@
    "Afval",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1368",
+   "1418",
+   "1709",
+   "2611",
+   "2825",
+   "2947",
+   "3299",
+   "c_1138d9d2",
+   "c_a4590937",
+   "c_fa0acac6"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -51770,7 +53356,16 @@
    "Aanpassing van de wetgeving",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1633",
+   "2326",
+   "2932",
+   "3645",
+   "4047",
+   "5181",
+   "5595",
+   "c_8ce6dcec"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -51913,7 +53508,17 @@
    "Aanpassing van de wetgeving",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2325",
+   "2457",
+   "3878",
+   "4047",
+   "5283",
+   "616",
+   "730",
+   "7944",
+   "8480"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -52037,7 +53642,15 @@
   "subjects": [
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "134",
+   "1483",
+   "2534",
+   "2842",
+   "3140",
+   "3536",
+   "371"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -52144,7 +53757,15 @@
    "Aanpassing van de wetgeving",
    "Sociale bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1193",
+   "1424",
+   "157",
+   "557",
+   "5588",
+   "6084",
+   "828"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -52281,7 +53902,16 @@
    "Chemische stoffen en hetgeen daarmee verband houdt",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1833",
+   "2739",
+   "4308",
+   "5640",
+   "7130",
+   "7984",
+   "849",
+   "c_e5d85c14"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -52394,7 +54024,17 @@
    "Onderzoek en technologische ontwikkeling",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2040",
+   "3435",
+   "3645",
+   "3648",
+   "4359",
+   "5864",
+   "5889",
+   "616",
+   "c_c10e7d2a"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -52509,7 +54149,18 @@
    "Consumentenbescherming",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "164",
+   "2300",
+   "2602",
+   "2836",
+   "3193",
+   "435469",
+   "6089",
+   "6173",
+   "c_6f7bbe63",
+   "c_d6e5f3ab"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -52657,7 +54308,16 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "2357",
+   "2723",
+   "2735",
+   "2737",
+   "2836",
+   "3469",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -52753,7 +54413,17 @@
    "Interne markt - Beginselen",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "13",
+   "134",
+   "1642",
+   "1644",
+   "2826",
+   "2827",
+   "3584",
+   "3641",
+   "865"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu",
    "Europese Commissie"
@@ -52850,7 +54520,14 @@
    "Levensmiddelen",
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2658",
+   "2735",
+   "2836",
+   "5451",
+   "6569",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -52947,7 +54624,15 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "2357",
+   "2723",
+   "2735",
+   "2836",
+   "3469",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -53054,7 +54739,16 @@
    "Levensmiddelen",
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2658",
+   "2735",
+   "2836",
+   "3618",
+   "3730",
+   "5451",
+   "6569",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -53151,7 +54845,16 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "2357",
+   "2723",
+   "2735",
+   "2737",
+   "2836",
+   "3469",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -53258,7 +54961,16 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "2357",
+   "2723",
+   "2735",
+   "2737",
+   "2836",
+   "3469",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -53362,7 +55074,16 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3074",
+   "3483",
+   "3870",
+   "4452",
+   "c_1c478aa5",
+   "c_c3185a19"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -53454,7 +55175,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1879",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "5736",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -53568,7 +55300,18 @@
    "Technische belemmeringen",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1252",
+   "1361",
+   "1439",
+   "3090",
+   "3159",
+   "4197",
+   "4658",
+   "5235",
+   "6043",
+   "6400"
+  ],
   "responsible": [
    "Directoraat-generaal Klimaat",
    "Europese Commissie"
@@ -53701,7 +55444,18 @@
    "Informatica",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "226",
+   "2828",
+   "3011",
+   "3370",
+   "3885",
+   "5181",
+   "5595",
+   "5921",
+   "616",
+   "c_31da5694"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -53850,7 +55604,16 @@
    "Consumentenbescherming",
    "Levensmiddelen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "1425",
+   "1442",
+   "192",
+   "2753",
+   "5451",
+   "6569",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -53938,7 +55701,18 @@
    "Interne markt - Beginselen",
    "Levensmiddelen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1837",
+   "2735",
+   "2746",
+   "2947",
+   "3730",
+   "4036",
+   "5233",
+   "5451",
+   "5819",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -54049,7 +55823,17 @@
    "Levensmiddelen",
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "1442",
+   "2133",
+   "2836",
+   "4733",
+   "5451",
+   "6569",
+   "6789",
+   "c_60d786af"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -54143,7 +55927,19 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2026",
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "5283",
+   "544",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -54239,7 +56035,19 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1037",
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -54331,7 +56139,20 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "5458",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_c3185a19",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -54423,7 +56244,19 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "581",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -54515,7 +56348,18 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3483",
+   "3493",
+   "3584",
+   "3870",
+   "581",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -54607,7 +56451,18 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3483",
+   "3493",
+   "3584",
+   "3870",
+   "581",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -54699,7 +56554,18 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1911",
+   "2933",
+   "3074",
+   "3400",
+   "3483",
+   "3870",
+   "4250",
+   "4354",
+   "c_1c478aa5",
+   "c_c3185a19"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -54791,7 +56657,18 @@
   "subjects": [
    "Inlichtingen en verificaties"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1895",
+   "2066",
+   "3537",
+   "4258",
+   "4262",
+   "4266",
+   "5905",
+   "5992",
+   "616",
+   "825"
+  ],
   "responsible": [
    "Europese Commissie",
    "Eurostat"
@@ -54969,7 +56846,17 @@
    "Belastingen",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1092",
+   "206",
+   "3951",
+   "4359",
+   "4585",
+   "616",
+   "619",
+   "6342",
+   "c_8bf65f26"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -55119,7 +57006,18 @@
    "Economische politiek",
    "Ontwikkelingssamenwerking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1460",
+   "1463",
+   "1488",
+   "202",
+   "310",
+   "4057",
+   "5382",
+   "5840",
+   "5858",
+   "922"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -55216,7 +57114,16 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "2357",
+   "2723",
+   "2735",
+   "2737",
+   "2836",
+   "3469",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -55310,7 +57217,14 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1228",
+   "3483",
+   "3870",
+   "5753",
+   "7",
+   "c_1c478aa5"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -55402,7 +57316,14 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3483",
+   "3870",
+   "5349",
+   "5753",
+   "7",
+   "c_1c478aa5"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -55494,7 +57415,13 @@
   "subjects": [
    "Veevoeder"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1224",
+   "2081",
+   "2753",
+   "5451",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Vertaling",
    "Europese Commissie"
@@ -55592,7 +57519,16 @@
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "2735",
+   "2836",
+   "3299",
+   "3885",
+   "6052",
+   "6569",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -55690,7 +57626,17 @@
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "1442",
+   "2836",
+   "3795",
+   "3885",
+   "5740",
+   "6569",
+   "683",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -55794,7 +57740,18 @@
    "Milieu",
    "Veiligheid van de werknemers en van de bevolking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1274",
+   "2081",
+   "2745",
+   "2825",
+   "3",
+   "3730",
+   "4036",
+   "4308",
+   "5396",
+   "5451"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf",
    "Europese Commissie"
@@ -55892,7 +57849,16 @@
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1240",
+   "1284",
+   "2735",
+   "2836",
+   "5346",
+   "5451",
+   "6052",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -56013,7 +57979,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "863"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -56109,7 +58086,19 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605",
+   "863"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -56205,7 +58194,17 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1639",
+   "2337",
+   "2338",
+   "3483",
+   "3506",
+   "3870",
+   "4496",
+   "c_1c478aa5",
+   "c_c3185a19"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -56299,7 +58298,15 @@
    "Cosmetica, speelgoed",
    "Technische belemmeringen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1425",
+   "192",
+   "2739",
+   "2744",
+   "3730",
+   "4036",
+   "4308"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf",
    "Europese Commissie"
@@ -56403,7 +58410,18 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -56496,7 +58514,18 @@
    "Inlichtingen en verificaties",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1354",
+   "1804",
+   "1806",
+   "189",
+   "2836",
+   "5334",
+   "560",
+   "616",
+   "6334",
+   "c_96124aaf"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -56608,7 +58637,18 @@
    "Economische, sociale en territoriale samenhang",
    "Regionaal beleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "206",
+   "221",
+   "226",
+   "2516",
+   "3064",
+   "3491",
+   "431",
+   "462",
+   "5283",
+   "5499"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -56702,7 +58742,19 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "581",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -56794,7 +58846,18 @@
   "subjects": [
    "Inlichtingen en verificaties"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1737",
+   "1895",
+   "2454",
+   "3537",
+   "3843",
+   "4258",
+   "4262",
+   "6030",
+   "616",
+   "813"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -56898,7 +58961,20 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2013",
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "581",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -56991,7 +59067,11 @@
    "Gemeenschappelijke markt voor kernenergie",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2247",
+   "4042",
+   "5344"
+  ],
   "responsible": [
    "Directoraat-generaal Energie",
    "Europese Commissie"
@@ -57099,7 +59179,14 @@
    "Vrij verkeer van kapitaal",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1459",
+   "4372",
+   "5270",
+   "55",
+   "560",
+   "c_6dcd8600"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie",
    "Europese Commissie"
@@ -57206,7 +59293,16 @@
    "Milieu",
    "Veiligheid van de werknemers en van de bevolking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2081",
+   "2739",
+   "3730",
+   "3817",
+   "4036",
+   "4211",
+   "4308",
+   "5451"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf",
    "Europese Commissie"
@@ -57300,7 +59396,15 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3870",
+   "4354",
+   "c_1c478aa5",
+   "c_c3185a19"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -57392,7 +59496,18 @@
   "subjects": [
    "Veterinaire wetgeving"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "192",
+   "2735",
+   "2737",
+   "2785",
+   "3730",
+   "5426",
+   "6004",
+   "6569",
+   "c_7951978e"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -57488,7 +59603,15 @@
    "Handelspolitiek",
    "Overig"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "11",
+   "1644",
+   "2381",
+   "2488",
+   "3584",
+   "5542",
+   "5770"
+  ],
   "responsible": [
    "Dienst Instrumenten buitenlands beleid",
    "Europese Commissie"
@@ -57585,7 +59708,14 @@
    "Levensmiddelen",
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2658",
+   "2735",
+   "2836",
+   "5451",
+   "6569",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -57683,7 +59813,18 @@
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1240",
+   "1284",
+   "1442",
+   "2735",
+   "2836",
+   "3885",
+   "4733",
+   "5288",
+   "6052",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -57780,7 +59921,15 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "2357",
+   "2723",
+   "2735",
+   "2836",
+   "3469",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -57887,7 +60036,15 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "2357",
+   "2723",
+   "2735",
+   "2836",
+   "3469",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -57981,7 +60138,17 @@
   "subjects": [
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1633",
+   "2239",
+   "3526",
+   "3645",
+   "3906",
+   "4004",
+   "488",
+   "5181",
+   "5595"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -58076,7 +60243,16 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "2357",
+   "2711",
+   "2723",
+   "2735",
+   "2836",
+   "3469",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -58172,7 +60348,14 @@
    "Vrij verkeer van kapitaal",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1459",
+   "4372",
+   "5270",
+   "55",
+   "560",
+   "c_6dcd8600"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie",
    "Europese Commissie"
@@ -58279,7 +60462,16 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "2357",
+   "2723",
+   "2735",
+   "2737",
+   "2836",
+   "3469",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -58373,7 +60565,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1504",
+   "1872",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -58471,7 +60674,13 @@
    "Vrij verkeer van kapitaal",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1459",
+   "4372",
+   "55",
+   "560",
+   "c_6dcd8600"
+  ],
   "responsible": [
    "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie",
    "Europese Commissie"
@@ -58579,7 +60788,16 @@
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "2121",
+   "2735",
+   "2836",
+   "4743",
+   "5451",
+   "6039",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -58674,7 +60892,13 @@
    "Oversight",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3248",
+   "3251",
+   "560",
+   "c_c565cff5",
+   "c_e749c083"
+  ],
   "responsible": [
    "Europese Centrale Bank"
   ],
@@ -58759,7 +60983,18 @@
    "Interne markt - Beginselen",
    "Veterinaire wetgeving"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1158",
+   "1224",
+   "1445",
+   "192",
+   "3191",
+   "3730",
+   "5451",
+   "5676",
+   "5728",
+   "5877"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -58853,7 +61088,14 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3870",
+   "5858",
+   "c_1c478aa5"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -58945,7 +61187,19 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "5458",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -59037,7 +61291,19 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "581",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -59131,7 +61397,18 @@
    "Microprudentiële taken",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1804",
+   "2447",
+   "3246",
+   "4347",
+   "4855",
+   "525",
+   "5283",
+   "5519",
+   "560",
+   "c_c565cff5"
+  ],
   "responsible": [
    "Europese Centrale Bank"
   ],
@@ -59223,7 +61500,17 @@
   "subjects": [
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2300",
+   "4003",
+   "4359",
+   "4488",
+   "5405",
+   "5540",
+   "5581",
+   "5649",
+   "7410"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -59327,7 +61614,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1182",
+   "1879",
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -59426,7 +61726,15 @@
    "Milieu",
    "Veiligheid van de werknemers en van de bevolking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2081",
+   "2739",
+   "3135",
+   "3730",
+   "4307",
+   "4347",
+   "7135"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf",
    "Europese Commissie"
@@ -59530,7 +61838,21 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1504",
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "3774",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605",
+   "611"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -59626,7 +61948,19 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2563",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -59722,7 +62056,18 @@
   "subjects": [
    "Levensmiddelen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1442",
+   "192",
+   "1961",
+   "2078",
+   "2435",
+   "2531",
+   "2836",
+   "313",
+   "4084",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -59816,7 +62161,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "3774",
+   "4790",
+   "5256",
+   "5283",
+   "544",
+   "611"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -59914,7 +62270,18 @@
    "Rapportage",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1423",
+   "189",
+   "2447",
+   "3246",
+   "3251",
+   "4347",
+   "5235",
+   "5334",
+   "560",
+   "616"
+  ],
   "responsible": [
    "Europese Centrale Bank"
   ],
@@ -60016,7 +62383,15 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1501",
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "c_1c478aa5"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -60111,7 +62486,16 @@
    "Milieu",
    "Veiligheid van de werknemers en van de bevolking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1706",
+   "2081",
+   "26754",
+   "3730",
+   "4036",
+   "4827",
+   "5451",
+   "7984"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf",
    "Europese Commissie"
@@ -60207,7 +62591,18 @@
    "Interne markt - Beginselen",
    "Milieu, energie-efficiëntie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "142",
+   "2081",
+   "3704",
+   "5451",
+   "5696",
+   "642",
+   "6700",
+   "6776",
+   "c_18802d13",
+   "c_5a195ffd"
+  ],
   "responsible": [
    "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf",
    "Europese Commissie"
@@ -60312,7 +62707,16 @@
    "Interne markt - Beginselen",
    "Veterinaire wetgeving"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1445",
+   "1565",
+   "192",
+   "3156",
+   "3191",
+   "3730",
+   "4224",
+   "5877"
+  ],
   "responsible": [
    "Directoraat-generaal Vertaling",
    "Europese Commissie"
@@ -60406,7 +62810,19 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "581",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -60498,7 +62914,18 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3870",
+   "581",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -60590,7 +63017,19 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3584",
+   "3870",
+   "5458",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -60684,7 +63123,18 @@
    "Milieu",
    "Milieu, energie-efficiëntie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "142",
+   "1833",
+   "2715",
+   "3645",
+   "3860",
+   "5451",
+   "5726",
+   "642",
+   "c_18802d13",
+   "c_87617344"
+  ],
   "responsible": [
    "Directoraat-generaal Energie",
    "Europese Commissie"
@@ -60794,7 +63244,17 @@
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1240",
+   "1284",
+   "1442",
+   "2735",
+   "2753",
+   "2836",
+   "6052",
+   "6569",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -60892,7 +63352,17 @@
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "1442",
+   "2749",
+   "2836",
+   "463",
+   "5055",
+   "6569",
+   "893",
+   "93"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -60987,7 +63457,16 @@
    "Economische politiek",
    "Financiële bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1452",
+   "1459",
+   "178",
+   "189",
+   "407",
+   "4491",
+   "4646",
+   "560"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -61091,7 +63570,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "201",
+   "216",
+   "2300",
+   "2308",
+   "2437",
+   "2556",
+   "5229",
+   "544",
+   "c_8702d5f7"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -61196,7 +63686,15 @@
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen",
    "Volksgezondheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "1425",
+   "2735",
+   "5451",
+   "6569",
+   "6789",
+   "741"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -61309,7 +63807,18 @@
    "Financiële bepalingen",
    "Inlichtingen en verificaties"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1005",
+   "1452",
+   "1804",
+   "189",
+   "2805",
+   "5315",
+   "5334",
+   "5769",
+   "616",
+   "c_eaccd9f4"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -61454,7 +63963,17 @@
    "Interne markt - Beginselen",
    "Veterinaire wetgeving"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1158",
+   "1262",
+   "1269",
+   "3156",
+   "3191",
+   "3885",
+   "4141",
+   "4224",
+   "5877"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -61559,7 +64078,17 @@
    "Consumentenbescherming",
    "Levensmiddelen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1425",
+   "1442",
+   "1757",
+   "192",
+   "2735",
+   "2738",
+   "3730",
+   "5451",
+   "893"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -61646,7 +64175,17 @@
    "Consumentenbescherming",
    "Levensmiddelen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "1425",
+   "1442",
+   "192",
+   "5451",
+   "6569",
+   "6789",
+   "893",
+   "c_74b0823c"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -61735,7 +64274,16 @@
    "Levensmiddelen",
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "1442",
+   "2710",
+   "2836",
+   "4062",
+   "5035",
+   "6569",
+   "6789"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -61838,7 +64386,17 @@
    "Levensmiddelen",
    "Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1284",
+   "1442",
+   "1736",
+   "2836",
+   "5451",
+   "6569",
+   "6789",
+   "893",
+   "c_60d786af"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -61933,7 +64491,17 @@
    "Interne markt - Beginselen",
    "Levensmiddelen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1837",
+   "192",
+   "2735",
+   "3730",
+   "5055",
+   "5451",
+   "6569",
+   "988",
+   "c_ee706406"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -62040,7 +64608,18 @@
    "Milieu",
    "Milieu, energie-efficiëntie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "142",
+   "1425",
+   "1833",
+   "2247",
+   "3861",
+   "5451",
+   "642",
+   "6700",
+   "849",
+   "c_18802d13"
+  ],
   "responsible": [
    "Directoraat-generaal Energie",
    "Europese Commissie"
@@ -62142,7 +64721,16 @@
    "Consumentenbescherming",
    "Levensmiddelen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1590",
+   "1837",
+   "2735",
+   "2746",
+   "2836",
+   "2947",
+   "5819",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -62236,7 +64824,21 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1504",
+   "2110",
+   "2282",
+   "2308",
+   "2879",
+   "313",
+   "3774",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605",
+   "611"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -62333,7 +64935,16 @@
    "Fytosanitaire wetgeving",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1895",
+   "191",
+   "2825",
+   "2985",
+   "3730",
+   "5334",
+   "5451",
+   "867"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -62427,7 +65038,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1776",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -62523,7 +65145,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1879",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -62619,7 +65252,19 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1875",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "5283",
+   "544",
+   "605",
+   "c_1c2d26cf"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -62716,7 +65361,17 @@
    "Milieu",
    "Vervuiling"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "177",
+   "1837",
+   "2611",
+   "3139",
+   "3629",
+   "4509",
+   "c_2b70515a",
+   "c_b18ab65c",
+   "c_e5d85c14"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -62840,7 +65495,13 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "3483",
+   "3870",
+   "4452",
+   "c_1c478aa5"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -62934,7 +65595,17 @@
    "Harmonisatie van wetgeving",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2535",
+   "2611",
+   "3163",
+   "5640",
+   "5889",
+   "6191",
+   "6850",
+   "730",
+   "7936"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -63028,7 +65699,13 @@
   "subjects": [
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2300",
+   "4003",
+   "5405",
+   "5649",
+   "5796"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -63129,7 +65806,15 @@
   "subjects": [
    "Bepalingen betreffende de instellingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1005",
+   "1011",
+   "1051",
+   "1618",
+   "1619",
+   "2255",
+   "5910"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -63224,7 +65909,18 @@
    "Chemische stoffen en hetgeen daarmee verband houdt",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2081",
+   "2739",
+   "2825",
+   "3885",
+   "4036",
+   "4359",
+   "4821",
+   "5334",
+   "616",
+   "c_e5d85c14"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -63320,7 +66016,18 @@
    "Milieu",
    "Samenwerking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2739",
+   "5310",
+   "5426",
+   "5427",
+   "5548",
+   "616",
+   "7126",
+   "7130",
+   "7984",
+   "c_e5d85c14"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -63443,7 +66150,18 @@
    "Inlichtingen en verificaties",
    "Sociale bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1690",
+   "1864",
+   "1895",
+   "2907",
+   "2908",
+   "4258",
+   "4259",
+   "6030",
+   "616",
+   "965"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -63557,7 +66275,18 @@
    "Levensmiddelen",
    "Pesticiden, biociden"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1270",
+   "1442",
+   "2357",
+   "2723",
+   "2735",
+   "2737",
+   "2836",
+   "3469",
+   "3730",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -63653,7 +66382,18 @@
    "Milieu",
    "Milieu, energie-efficiëntie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "142",
+   "1425",
+   "1833",
+   "2247",
+   "5235",
+   "5451",
+   "6012",
+   "642",
+   "6700",
+   "c_18802d13"
+  ],
   "responsible": [
    "Directoraat-generaal Energie",
    "Europese Commissie"
@@ -63749,7 +66489,17 @@
    "Cosmetica, speelgoed",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1391",
+   "1631",
+   "3646",
+   "4036",
+   "5234",
+   "5235",
+   "5451",
+   "5726",
+   "758"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -63865,7 +66615,17 @@
    "Inlichtingen en verificaties",
    "Ruimte van vrijheid, veiligheid en recht"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2247",
+   "2828",
+   "3011",
+   "3028",
+   "453",
+   "5181",
+   "5334",
+   "5550",
+   "5595"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -63971,7 +66731,17 @@
    "Milieu",
    "Veiligheid van de werknemers en van de bevolking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1894",
+   "2081",
+   "2739",
+   "2797",
+   "3135",
+   "3667",
+   "3730",
+   "4036",
+   "5383"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu",
    "Europese Commissie"
@@ -64065,7 +66835,19 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "2338",
+   "3483",
+   "3870",
+   "5458",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_c3185a19",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -64158,7 +66940,17 @@
    "Justitie en binnenlandse zaken",
    "Ruimte van vrijheid, veiligheid en recht"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1708",
+   "1915",
+   "3320",
+   "5551",
+   "5560",
+   "5630",
+   "5640",
+   "5933",
+   "616"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -64259,7 +67051,19 @@
   "subjects": [
    "Gemeenschappelijk buitenlands en veiligheidsbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2337",
+   "3483",
+   "3584",
+   "3870",
+   "4827",
+   "581",
+   "5876",
+   "5946",
+   "6930",
+   "c_1c478aa5",
+   "c_e78f03db"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -64352,7 +67156,20 @@
    "Gemeenschappelijk buitenlands en veiligheidsbeleid",
    "Industriebeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1488",
+   "218",
+   "2499",
+   "2647",
+   "3447",
+   "3451",
+   "3453",
+   "3617",
+   "5053",
+   "5315",
+   "5946",
+   "6709"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -64449,7 +67266,17 @@
    "Industrie",
    "Overige"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2773",
+   "2817",
+   "4025",
+   "5542",
+   "837",
+   "885",
+   "986",
+   "c_5b447e3a",
+   "c_814bb9e4"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -64550,7 +67377,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1519",
+   "1879",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -64646,7 +67484,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "863"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -64742,7 +67591,19 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605",
+   "863"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -64839,7 +67700,18 @@
    "Interne markt - Beginselen",
    "Veterinaire wetgeving"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1158",
+   "1445",
+   "1504",
+   "192",
+   "2737",
+   "344",
+   "3645",
+   "3774",
+   "4224",
+   "5950"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -64945,7 +67817,15 @@
    "Inlichtingen en verificaties",
    "Statistieken"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "4258",
+   "4263",
+   "5455",
+   "5883",
+   "6030",
+   "616",
+   "92"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],

@@ -21,7 +21,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1220",
+   "133",
+   "1871",
+   "1877",
+   "2308",
+   "2879",
+   "3001",
+   "4788",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],

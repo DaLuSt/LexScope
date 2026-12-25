@@ -23,7 +23,12 @@
    "Energie",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1241",
+   "3299",
+   "3648",
+   "5283"
+  ],
   "responsible": [
    "Directoraat-generaal Mobiliteit en Vervoer"
   ],
@@ -289,7 +294,16 @@
    "Justitie en binnenlandse zaken",
    "Migratie- en asielbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1911",
+   "1915",
+   "2300",
+   "3323",
+   "4003",
+   "4004",
+   "5597",
+   "6541"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],

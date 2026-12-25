@@ -21,7 +21,18 @@
   "subjects": [
    "Justitie en binnenlandse zaken"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1708",
+   "2823",
+   "3878",
+   "3916",
+   "3919",
+   "4727",
+   "6132",
+   "6553",
+   "6727",
+   "758"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -743,7 +754,18 @@
    "Begroting",
    "Financiële bepalingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1052",
+   "2476",
+   "2516",
+   "3346",
+   "3885",
+   "5315",
+   "5787",
+   "5866",
+   "763",
+   "830"
+  ],
   "responsible": [
    "Directoraat-generaal Begroting"
   ],
@@ -877,7 +899,18 @@
    "Onderwijs, beroepsopleiding en jeugd",
    "Werkgelegenheid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1528",
+   "1529",
+   "1802",
+   "2454",
+   "3280",
+   "3529",
+   "3534",
+   "4700",
+   "5978",
+   "82"
+  ],
   "responsible": [
    "Directoraat-generaal Werkgelegenheid, Sociale Zaken en Inclusie"
   ],
@@ -1289,7 +1322,18 @@
    "Inlichtingen en verificaties",
    "Landbouw en visserij"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2443",
+   "3083",
+   "4257",
+   "4258",
+   "4266",
+   "4369",
+   "4502",
+   "5334",
+   "5498",
+   "6030"
+  ],
   "responsible": [
    "Juridische Dienst"
   ],
@@ -1400,7 +1444,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "1871",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "544",
+   "598"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -1492,7 +1547,16 @@
    "Informatica",
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3526",
+   "3645",
+   "3906",
+   "488",
+   "5181",
+   "5235",
+   "5595",
+   "c_d6e5f3ab"
+  ],
   "responsible": [
    "Directoraat-generaal Justitie en Consumentenzaken"
   ],
@@ -1584,7 +1648,18 @@
    "Informatica",
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "3526",
+   "4003",
+   "4359",
+   "5540",
+   "5595",
+   "5649",
+   "5956",
+   "616",
+   "6894",
+   "c_8ce6dcec"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -1909,7 +1984,18 @@
   "subjects": [
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "226",
+   "3110",
+   "3862",
+   "4047",
+   "4359",
+   "5181",
+   "5595",
+   "616",
+   "7944",
+   "c_71b063b1"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -2024,7 +2110,12 @@
    "Economische en Monetaire Unie",
    "Inlichtingen en verificaties"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1895",
+   "2241",
+   "4258",
+   "6030"
+  ],
   "responsible": [
    "Europese Commissie",
    "Eurostat"
@@ -2129,7 +2220,17 @@
    "Consumentenbescherming",
    "Levensmiddelen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1837",
+   "192",
+   "2735",
+   "2746",
+   "3135",
+   "3730",
+   "3817",
+   "5451",
+   "6569"
+  ],
   "responsible": [
    "Directoraat-generaal Gezondheid en Voedselveiligheid",
    "Europese Commissie"
@@ -2224,7 +2325,17 @@
    "Douanerechten: schorsingen",
    "Gemeenschappelijk douanetarief"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "161",
+   "2713",
+   "2734",
+   "2758",
+   "3191",
+   "4080",
+   "4350",
+   "4381",
+   "5751"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -2333,7 +2444,15 @@
   "subjects": [
    "Consumentenbescherming"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2602",
+   "2836",
+   "435469",
+   "6089",
+   "6173",
+   "6775",
+   "c_6f7bbe63"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -2441,7 +2560,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "863"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -2547,7 +2677,19 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2563",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -2653,7 +2795,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1875",
+   "2084",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "544",
+   "611",
+   "c_1c2d26cf"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -2759,7 +2914,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1182",
+   "1879",
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -2856,7 +3024,18 @@
    "Interne markt - Beginselen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1247",
+   "2906",
+   "34",
+   "4203",
+   "4313",
+   "549",
+   "6174",
+   "835",
+   "c_8f89faac",
+   "c_dcf3f7c0"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -3048,7 +3227,18 @@
    "Interne markt - Beginselen",
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2906",
+   "34",
+   "3942",
+   "4855",
+   "532",
+   "549",
+   "6133",
+   "c_406ad4cc",
+   "c_8f89faac",
+   "c_dcf3f7c0"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -3186,7 +3376,18 @@
   "subjects": [
    "Vrijheid van vestiging"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1301",
+   "206",
+   "2359",
+   "3011",
+   "3299",
+   "453",
+   "554",
+   "5684",
+   "6191",
+   "c_658ff033"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -3339,7 +3540,17 @@
   "subjects": [
    "Belastingen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1328",
+   "1489",
+   "170",
+   "365",
+   "4646",
+   "561",
+   "6029",
+   "6342",
+   "c_6f7bbe63"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -3454,7 +3665,14 @@
   "subjects": [
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "4003",
+   "4005",
+   "4648",
+   "5405",
+   "5649",
+   "5796"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -3557,7 +3775,18 @@
    "Ruimte van vrijheid, veiligheid en recht",
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1633",
+   "1915",
+   "4505",
+   "4511",
+   "5181",
+   "5334",
+   "5540",
+   "5595",
+   "5649",
+   "616"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -3677,7 +3906,18 @@
    "Ruimte van vrijheid, veiligheid en recht",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1708",
+   "2828",
+   "4452",
+   "4502",
+   "4505",
+   "5181",
+   "5560",
+   "5595",
+   "5956",
+   "6030"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -3789,7 +4029,17 @@
    "Interne markt - Beginselen",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1252",
+   "1718",
+   "3438",
+   "3645",
+   "4047",
+   "4347",
+   "5235",
+   "5451",
+   "5726"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -3900,7 +4150,15 @@
   "subjects": [
    "Telecommunicatie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1641",
+   "2602",
+   "3027",
+   "5188",
+   "5888",
+   "c_04ae3ba8",
+   "c_406ad4cc"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -4003,7 +4261,18 @@
    "Ruimte van vrijheid, veiligheid en recht",
    "Telecommunicatie"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1708",
+   "3027",
+   "3453",
+   "5188",
+   "6030",
+   "616",
+   "c_04ae3ba8",
+   "c_57f3c49f",
+   "c_6f7bbe63",
+   "c_af502da0"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -4107,7 +4376,18 @@
    "Interne markt - Beginselen",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2825",
+   "2947",
+   "343",
+   "5451",
+   "718",
+   "720",
+   "893",
+   "c_1138d9d2",
+   "c_a4590937",
+   "c_b46c2b62"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -4236,7 +4516,18 @@
    "Interne markt - Beginselen",
    "Veiligheid van de werknemers en van de bevolking"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1642",
+   "1644",
+   "1708",
+   "201",
+   "2850",
+   "3169",
+   "3434",
+   "3614",
+   "5753",
+   "7"
+  ],
   "responsible": [
    "Europees Parlement",
    "Raad van de Europese Unie"
@@ -4350,7 +4641,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1875",
+   "2084",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "544",
+   "611",
+   "c_1c2d26cf"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -4456,7 +4760,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "863"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -4562,7 +4877,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1875",
+   "2084",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "544",
+   "611",
+   "c_1c2d26cf"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -4668,7 +4996,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1875",
+   "2084",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "544",
+   "611",
+   "c_1c2d26cf"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -4774,7 +5115,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "1875",
+   "2084",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "544",
+   "611",
+   "c_1c2d26cf"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -4880,7 +5234,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1504",
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "3774",
+   "4788",
+   "5256",
+   "544",
+   "605",
+   "611"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -4976,7 +5343,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1085",
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -5072,7 +5450,21 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1504",
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "3774",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605",
+   "611"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -5168,7 +5560,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "863"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -5264,7 +5667,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "4839",
+   "5256",
+   "544",
+   "598"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -5360,7 +5774,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "4839",
+   "5256",
+   "544",
+   "598"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -5456,7 +5881,18 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4790",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Raad van de Europese Unie"
   ],
@@ -5715,7 +6151,20 @@
   "subjects": [
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1182",
+   "1879",
+   "2110",
+   "2282",
+   "2308",
+   "2437",
+   "2879",
+   "4788",
+   "5256",
+   "544",
+   "598",
+   "605"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij",
    "Europese Commissie"
@@ -5822,7 +6271,14 @@
    "Groepsvrijstellingsverordeningen",
    "Steunmaatregelen van de lidstaten"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2709",
+   "2965",
+   "5541",
+   "745",
+   "835",
+   "889"
+  ],
   "responsible": [
    "Directoraat-generaal Concurrentie",
    "Europese Commissie"

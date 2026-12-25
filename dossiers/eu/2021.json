@@ -23,7 +23,12 @@
    "Energie",
    "Interne markt - Beginselen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "2504",
+   "3741",
+   "5839",
+   "747"
+  ],
   "responsible": [
    "Directoraat-generaal Belastingen en Douane-unie"
   ],
@@ -235,7 +240,18 @@
    "Migratie- en asielbeleid",
    "Vervoer"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1915",
+   "4003",
+   "4511",
+   "5540",
+   "5560",
+   "5649",
+   "5933",
+   "6709",
+   "818",
+   "c_1c478aa5"
+  ],
   "responsible": [
    "Directoraat-generaal Mobiliteit en Vervoer"
   ],

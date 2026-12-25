@@ -23,7 +23,18 @@
    "Bescherming van gegevens",
    "Inlichtingen en verificaties"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1451",
+   "2163",
+   "5181",
+   "5344",
+   "5399",
+   "5548",
+   "5769",
+   "616",
+   "92",
+   "c_04ae3ba8"
+  ],
   "responsible": [
    "Directoraat-generaal Personele Middelen en Veiligheid"
   ],
@@ -215,7 +226,14 @@
    "Afval",
    "Milieu"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1707",
+   "2825",
+   "3133",
+   "343",
+   "718",
+   "c_1138d9d2"
+  ],
   "responsible": [
    "Directoraat-generaal Milieu"
   ],
@@ -578,7 +596,16 @@
    "Migratie- en asielbeleid",
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1462",
+   "1633",
+   "2300",
+   "4003",
+   "4004",
+   "4005",
+   "4274",
+   "6541"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -809,7 +836,14 @@
   "subjects": [
    "Vrij verkeer van personen"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1560",
+   "2866",
+   "4003",
+   "5405",
+   "5649",
+   "5796"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -960,7 +994,18 @@
   "subjects": [
    "Justitie en binnenlandse zaken"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1708",
+   "2828",
+   "3919",
+   "4727",
+   "5181",
+   "5550",
+   "6088",
+   "6132",
+   "6553",
+   "758"
+  ],
   "responsible": [
    "Directoraat-generaal Migratie en Binnenlandse Zaken"
   ],
@@ -1522,7 +1567,17 @@
    "Externe betrekkingen",
    "Visserijbeleid"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "133",
+   "2111",
+   "2308",
+   "2437",
+   "2556",
+   "3463",
+   "4790",
+   "5229",
+   "544"
+  ],
   "responsible": [
    "Directoraat-generaal Maritieme Zaken en Visserij"
   ],
@@ -1683,7 +1738,16 @@
   "subjects": [
    "Justitie en binnenlandse zaken"
   ],
-  "sectors": [],
+  "eurovoc": [
+   "1538",
+   "2239",
+   "226",
+   "3919",
+   "42",
+   "5283",
+   "540",
+   "8480"
+  ],
   "responsible": [
    "Directoraat-generaal Justitie en Consumentenzaken"
   ],
