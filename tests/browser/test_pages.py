@@ -7,6 +7,7 @@ import csv
 import gzip
 import hashlib
 import io
+import json
 import re
 import threading
 from functools import partial
@@ -625,6 +626,32 @@ def test_export_mist_nooit_stil_een_dossier(browser, site, tmp_path):
     assert "nl-36777" in {row["id"] for row in table(exported(page)[1])}
     # Eerst een verse zoekindex, dan pas de pagina. Anders komt de oude weer uit de cache.
     assert [url.rpartition("/")[2] for url in fresh[:2]] == ["zoekindex.json", "dossiers.html"]
+    page.close()
+
+
+def test_export_met_een_oude_zoekindex_geeft_geen_bestand(browser, site, tmp_path):
+    """De pagina en het bestand zijn nieuw, maar er is gefilterd op een fase van gisteren."""
+    path = tmp_path / "www/LexScope/zoekindex.json"
+    current = path.read_text()
+    rows = json.loads(current)
+    row = next(row for row in rows if row["id"] == "nl-36777")
+    phase, row["fase"] = row["fase"], "aangenomen door de Eerste Kamer"
+    assert row["fase"] != phase
+    path.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+    page = browser.new_page()
+    downloads = []
+    page.on("download", lambda download: downloads.append(download))
+    page.goto(f"{site}/dossiers.html?fase=aangenomen+door+de+Eerste+Kamer")
+    assert "nl-36777" in shown(page)
+    exporter(page).click()
+    notice = page.locator("#export-melding")
+    expect(notice).to_contain_text("Er is geen bestand gemaakt.")
+    assert downloads == []
+    path.write_text(current)
+    notice.get_by_role("button", name="Laad de pagina opnieuw").click()
+    expect(notice).to_be_empty()
+    expect(page.locator("#aantal")).not_to_be_empty()
+    assert "nl-36777" not in shown(page)
     page.close()
 
 

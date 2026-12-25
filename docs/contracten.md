@@ -142,7 +142,7 @@ UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`
 
 - De regels zijn ongewijzigd overgenomen, in de getoonde volgorde. Kolommen, BOM, regeleinden en de regel voor formules volgen dus vanzelf uit `exports.py`. Achteraan komt één kolom: `peildatum`, de dag van `moment`.
 - Regels worden gescheiden met oog voor aanhalingstekens. De eerste kolom blijft `id`.
-- `build()` zet de SHA-256 van `dossiers.csv` in `dossiers.html`. Komt die niet overeen, of ontbreekt een dossier uit de selectie, dan horen pagina en bestand bij verschillende publicaties. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
+- `build()` zet de SHA-256 van `dossiers.csv` en die van `zoekindex.json` in `dossiers.html`. Komt er één niet overeen, of ontbreekt een dossier uit de selectie, dan horen pagina, zoekindex en bestand niet bij dezelfde publicatie. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
 
 ### 3.5 Licentie en bronvermelding
 

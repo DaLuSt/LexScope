@@ -44,7 +44,8 @@ function matches(row, { q, lijst, ...exact }) {
 }
 
 try {
-  const rows = await load("zoekindex.json");
+  const index = await load("zoekindex.json", "text");
+  const rows = JSON.parse(index);
   for (const row of rows) {
     row.codes = row.nummers.map(compact);
     row.text = plain([row.titel, ...(row.ook ?? []), ...row.nummers].join(" "));
@@ -61,7 +62,7 @@ try {
     }
     const total = found.length === 1 ? "1 dossier" : `${found.length.toLocaleString("nl")} dossiers`;
     count.textContent = found.length ? total : "Geen dossiers gevonden. Pas je zoekvraag of filters aan.";
-    offer(found, total);
+    offer(found, total, index);
     const render = (row) => {
       const last = row.laatst ? `Meest recent: ${dutchDate(row.laatst)}` : "Nog geen datum bereikt";
       return entry(row, last, `${form.querySelector(`#type [value="${row.type}"]`).text}, ${row.fase}`);

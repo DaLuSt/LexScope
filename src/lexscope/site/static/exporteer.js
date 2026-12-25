@@ -10,26 +10,32 @@ const RECORD = /(?:[^"\r\n]|"[^"]*")+/g;
 let selection;
 let busy = false;
 
-/** Bied de getoonde dossiers aan. `total` is het aantal in woorden. */
-export function offer(rows, total) {
-  selection = { ids: rows.map((row) => row.id), total };
+/** Bied de getoonde dossiers aan, gekozen met `index`. `total` is het aantal in woorden. */
+export function offer(rows, total, index) {
+  selection = { ids: rows.map((row) => row.id), total, index };
   button.hidden = !rows.length;
   button.textContent = `Download ${total} (CSV)`;
   if (!busy) notice.replaceChildren();
 }
 
-/** Het bestand, of niets als het bij een andere publicatie hoort dan deze pagina. */
-async function create(ids) {
+async function hash(bytes) {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/** Het bestand, of niets als de pagina, de zoekindex en het bestand niet bij elkaar horen. */
+async function create(ids, index) {
   const options = { cache: "no-cache", signal: AbortSignal.timeout(30_000) };
   const response = await fetch("export/dossiers.csv", options);
   if (!response.ok) throw new Error(`dossiers.csv: ${response.status}`);
   const bytes = await response.arrayBuffer();
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-  const hash = [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  const { dataset } = button;
+  if ((await hash(bytes)) !== dataset.export) return null;
+  if ((await hash(new TextEncoder().encode(index))) !== dataset.index) return null;
   const [header, ...records] = new TextDecoder().decode(bytes).match(RECORD);
   const lines = new Map(records.map((record) => [record.slice(0, record.indexOf(";")), record]));
-  if (hash !== button.dataset.hash || !ids.every((id) => lines.has(id))) return null;
-  const { peildatum } = button.dataset;
+  if (!ids.every((id) => lines.has(id))) return null;
+  const { peildatum } = dataset;
   const text = [`${header};peildatum`, ...ids.map((id) => `${lines.get(id)};${peildatum}`)];
   // De BOM en de regeleinden zijn die van dossiers.csv.
   return new Blob(["\ufeff", ...text.map((line) => `${line}\r\n`)], { type: "text/csv;charset=utf-8" });
@@ -52,9 +58,9 @@ button.addEventListener("click", async () => {
   busy = true;
   button.setAttribute("aria-disabled", "true"); // Met `disabled` raakt de knop de focus kwijt.
   notice.textContent = "Het bestand wordt gemaakt …";
-  const { ids, total } = selection;
+  const { ids, total, index } = selection;
   try {
-    const file = await create(ids);
+    const file = await create(ids, index);
     if (file) {
       save(file);
       notice.textContent = `Het bestand bevat ${total}, met de gegevens van ${dutchDate(button.dataset.peildatum)}.`;

@@ -152,9 +152,12 @@ def build(dataset: Dataset, out: Path) -> None:
     (out / "dossier").mkdir()
     (out / "regeling").mkdir()
     exports.write(out, dataset, moment=moment, short_title=short_title)
-    # Hieraan ziet de browser of het bestand bij deze pagina hoort.
-    table = (out / "export/dossiers.csv").read_bytes()
-    pages["dossiers.html"]["export_hash"] = hashlib.sha256(table).hexdigest()
+    _json(out / "zoekindex.json", rows)
+    # Hieraan ziet de browser of deze bestanden bij de pagina horen.
+    pages["dossiers.html"]["hashes"] = {
+        name: hashlib.sha256((out / path).read_bytes()).hexdigest()
+        for name, path in (("export", "export/dossiers.csv"), ("index", "zoekindex.json"))
+    }
 
     def write(path: str, template: str, root: str | None = None, **context) -> None:
         if root is None:
@@ -204,7 +207,6 @@ def build(dataset: Dataset, out: Path) -> None:
     for old, new in dataset.meta["replaced"].items():
         if new in dataset.records and old not in dataset.records:
             write(f"dossier/{old}.html", "verplaatst.html", target=dataset.records[new])
-    _json(out / "zoekindex.json", rows)
     _json(out / "tijdlijn.json", search.timeline(records))
 
 
