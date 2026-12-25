@@ -1,0 +1,83 @@
+import gzip
+import os
+from pathlib import Path
+
+import pytest
+
+from lexscope import config
+from lexscope.site import size
+from lexscope.site.build import build
+from lexscope.store import files
+from tests.test_update import run
+
+ROOT = Path(__file__).parent.parent
+LIMITS = {"other": 1, "dossier": 2}
+
+
+@pytest.fixture
+def site(tmp_path):
+    """Een kleine website. Willekeurige tekst wordt door comprimeren niet kleiner."""
+    style = '<link rel="stylesheet" href="../static/a.css">'
+    contents = {
+        "index.html": '<link rel="stylesheet" href="static/a.css">',
+        "zoek.html": '<script type="module" src="static/zoek.js"></script>',
+        "404.html": '<link rel="stylesheet" href="/LexScope/static/a.css">',
+        "dossier/nl-1.html": style,
+        "dossier/nl-2.html": style + os.urandom(300).hex(),
+        "static/a.css": "a",
+        "static/zoek.js": 'import { load } from "./deel.js"; await load("index.json");',
+        "static/deel.js": "",
+        "index.json": os.urandom(1000).hex(),
+        "export/dossiers.csv": os.urandom(9000).hex(),
+    }
+    for name, text in contents.items():
+        path = tmp_path / "site" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+    return tmp_path / "site"
+
+
+def test_telt_alles_wat_de_pagina_ophaalt(site):
+    assert size.fetched(site, "zoek.html") == {
+        *("zoek.html", "static/zoek.js", "static/deel.js", "index.json")
+    }
+    for name in ("index.html", "404.html", "dossier/nl-1.html"):
+        assert size.fetched(site, name) == {name, "static/a.css"}
+    packed = sum(
+        len(gzip.compress((site / name).read_bytes(), mtime=0))
+        for name in ("index.html", "static/a.css")
+    )
+    assert size.measure(site)["index.html"] == packed
+
+
+def test_waarschuwt_alleen_boven_de_grens(site):
+    lines = size.report(site, LIMITS)
+    (warning,) = [line for line in lines if line.startswith("::")]
+    assert warning.startswith("::warning ") and "zoek.html haalt 1," in warning
+    assert "grens van 1 kB" in warning
+    assert not [line for line in size.report(site, {**LIMITS, "zoek": 2}) if "::" in line]
+
+
+def test_noemt_alleen_het_grootste_dossier(site):
+    lines = [line for line in size.report(site, LIMITS) if "dossier" in line]
+    assert len(lines) == 1 and "dossier/nl-2.html" in lines[0] and "2 pagina's" in lines[0]
+    warnings = [line for line in size.report(site, {**LIMITS, "dossier": 0}) if "::" in line]
+    assert ["dossier/nl-2.html" in line for line in warnings] == [False, True]
+
+
+def test_overschrijding_houdt_de_publicatie_niet_tegen(site, tmp_path, monkeypatch, capsys):
+    settings = tmp_path / "config.toml"
+    text = (ROOT / "config.toml").read_text().partition("[page_size]")[0]
+    settings.write_text(f"{text}[page_size]\nother = 1\ndossier = 2\n")
+    monkeypatch.setattr("sys.argv", ["size", "--site", str(site), "--config", str(settings)])
+    assert size.main() is None
+    assert "::warning" in capsys.readouterr().out
+
+
+def test_elke_grens_hoort_bij_een_pagina(tmp_path, raw):
+    run(tmp_path / "data", raw)
+    build(files.read(tmp_path / "data"), tmp_path / "site")
+    limits = config.load(ROOT / "config.toml").page_size
+    pages = {path.stem for path in (tmp_path / "site").glob("*.html")}
+    assert set(limits) - pages == {"other", "dossier"}
+    assert not [line for line in size.report(tmp_path / "site", limits) if "::" in line]

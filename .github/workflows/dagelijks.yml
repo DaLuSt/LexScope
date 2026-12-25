@@ -94,6 +94,11 @@ jobs:
       - name: Website maken
         if: steps.site.outputs.site == 'true'
         run: bash .github/afgeschermd.sh python -m lexscope.site.build --data dataset --out build/site
+      # Niet afgeschermd, want GitHub moet de waarschuwing lezen. Er staat geen tekst van bronnen in.
+      - name: Omvang van de pagina's meten
+        if: steps.site.outputs.site == 'true'
+        continue-on-error: true # Een meting houdt de publicatie nooit tegen
+        run: python -m lexscope.site.size --site build/site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: steps.site.outputs.site == 'true'
         with:

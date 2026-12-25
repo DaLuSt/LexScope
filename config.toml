@@ -14,3 +14,14 @@ min_dossiers = 5       # onder dit aantal dossiers is een verschil geen afwijkin
 
 # Zo vaak achter elkaar mag een dossier ontbreken voordat er een melding komt.
 missing_checks = 3
+
+# Zoveel kB mag een bezoeker per pagina ophalen, gecomprimeerd en met alles erbij. Daarboven volgt
+# een waarschuwing in de dagelijkse run; de publicatie gaat door. Achter elke grens staat de omvang
+# op 25 december 2026, met 1.312 dossiers. De zoekindex groeit ongeveer 0,1 kB per dossier.
+[page_size]
+dossiers = 250       # 162
+tijdlijn = 280       # 181
+alle-dossiers = 90   # 56
+voorhang = 40        # 24
+dossier = 15         # 7, het grootste dossier
+other = 20           # 11, de grootste van de overige pagina's

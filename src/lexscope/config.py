@@ -21,8 +21,9 @@ class Limits:
 class Config:
     since: date
     limits: Limits
+    page_size: dict[str, int]  # In kB, per soort pagina
 
 
 def load(path: Path) -> Config:
     data = tomllib.loads(path.read_text("utf-8"))
-    return Config(since=data["since"], limits=Limits(**data["limits"]))
+    return Config(since=data["since"], limits=Limits(**data["limits"]), page_size=data["page_size"])

@@ -3,7 +3,10 @@
 Een lokale webserver biedt de site aan onder /LexScope/, net als GitHub Pages.
 """
 
+import csv
 import gzip
+import hashlib
+import io
 import re
 import threading
 from functools import partial
@@ -12,7 +15,8 @@ from pathlib import Path
 
 import pytest
 
-from lexscope.site.build import build
+from lexscope.site import size
+from lexscope.site.build import build, dutch_date
 from lexscope.store import files
 from lexscope.validate import schema
 from tests.test_update import run
@@ -277,7 +281,7 @@ def test_focus_huidige_pagina_en_resultaat_zijn_waarneembaar(open_page):
     assert current.inner_text() == "Dossiers"
     others = {item.evaluate(border) for item in menu.locator("a:not([aria-current])").all()}
     assert current.evaluate(border) not in others
-    expect(page.get_by_role("status")).to_contain_text("dossiers")
+    expect(page.get_by_role("status").first).to_contain_text("dossiers")
     expect(open_page("tijdlijn.html").get_by_role("status")).to_contain_text("datums")
 
     page.keyboard.press("Tab")
@@ -307,6 +311,16 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
     if name in ("dossiers.html", "tijdlijn.html"):
         assert "/zoekindex.json" in sizes
     assert sum(sizes.values()) <= BUDGET[name] * 1000, sizes
+
+
+@pytest.mark.parametrize("name", [name for name in PAGES if "?" not in name])
+def test_meting_van_de_omvang_telt_wat_de_browser_ophaalt(browser, site, tmp_path, name):
+    page = browser.new_page()
+    loaded = set()
+    page.on("response", lambda response: loaded.add(response.url.removeprefix(f"{site}/")))
+    page.goto(f"{site}/{name}", wait_until="networkidle")
+    page.close()
+    assert loaded == size.fetched(tmp_path / "www/LexScope", name)
 
 
 def test_themakeuze_blijft_bewaard(open_page):
@@ -374,6 +388,205 @@ def test_toetsenbord(open_page):
     assert page.evaluate("document.activeElement.textContent") == "Naar de inhoud"
     page.keyboard.press("Enter")
     assert page.evaluate("document.activeElement.id") == "inhoud"
+
+
+EXPORT = "www/LexScope/export/dossiers.csv"
+
+
+def exporter(page):
+    return page.get_by_role("button", name=re.compile("^Download"))
+
+
+def exported(page):
+    """Druk op de knop met het toetsenbord en lees het bestand."""
+    exporter(page).focus()
+    with page.expect_download() as download:
+        page.keyboard.press("Enter")
+    return download.value.suggested_filename, Path(download.value.path()).read_bytes()
+
+
+def table(content):
+    text = io.StringIO(content.decode("utf-8-sig"), newline="")
+    return list(csv.DictReader(text, delimiter=";"))
+
+
+def shown(page):
+    """De dossiers in de lijst, van boven naar beneden, nadat alles is uitgeklapt."""
+    more = page.locator("#resultaten > button")
+    while more.is_visible():
+        more.click()
+    links = page.locator("#resultaten h3 a")
+    return links.evaluate_all("all => all.map(a => a.pathname.match(/([^/]+)[.]html$/)[1])")
+
+
+@pytest.mark.parametrize("query", ["", "?herkomst=eu", "?q=lang", "?type=amvb"])
+def test_export_bevat_precies_de_getoonde_selectie(open_page, dataset, tmp_path, query):
+    decree = dataset.records["nl-stb-2026-1"]
+    for number in range(60):  # Meer dan er op één scherm passen.
+        name = f"nl-stb-2027-{number}"
+        dataset.records[name] = {**decree, "id": name}
+    decree.update(title='=HYPERLINK("x";"Klik")', alternative_titles=[])
+    dataset.records["nl-36777"].update(title="Lang; " * 50, alternative_titles=[])
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page(f"dossiers.html{query}")
+    page.clock.set_fixed_time("2031-01-01")  # De klok van de bezoeker telt niet mee.
+    total = found(page)
+    amount = "1 dossier" if total == 1 else f"{total} dossiers"
+    expect(exporter(page)).to_have_text(f"Download {amount} (CSV)")
+    name, content = exported(page)
+    rows = table(content)
+    assert [row["id"] for row in rows] == shown(page) and len(rows) == total > 0
+
+    # Elke regel is gelijk aan die in de volledige export, met de peildatum erachter.
+    day = dataset.meta["generated"][:10]
+    assert name == f"lexscope-selectie-{day}.csv"
+    header, *lines = (tmp_path / EXPORT).read_bytes().split(b"\r\n")[:-1]
+    original = {line.partition(b";")[0].decode(): line for line in lines}
+    expected = [header + b";peildatum"]
+    expected += [original[row["id"]] + f";{day}".encode() for row in rows]
+    assert content == b"\r\n".join(expected) + b"\r\n"
+    expect(page.locator("#export-melding")).to_have_text(
+        f"Het bestand bevat {amount}, met de gegevens van {dutch_date(day)}."
+    )
+
+
+def replace_export(site, content):
+    """Zet een ander bestand klaar, alsof het bij deze pagina hoort."""
+    old = hashlib.sha256((site / "export/dossiers.csv").read_bytes()).hexdigest()
+    (site / "export/dossiers.csv").write_bytes(content)
+    html = (site / "dossiers.html").read_text()
+    assert old in html
+    (site / "dossiers.html").write_text(html.replace(old, hashlib.sha256(content).hexdigest()))
+
+
+def test_export_houdt_regels_met_lastige_tekens_heel(open_page, tmp_path):
+    rows = table((tmp_path / EXPORT).read_bytes())
+    rows[0]["titel"] = 'Een ";" en een\r\nnl-36777;"regel";\n\n;"'
+    rows[1]["titel"] = '"'
+    text = io.StringIO(newline="")
+    writer = csv.DictWriter(text, rows[0], delimiter=";", lineterminator="\r\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    replace_export(tmp_path / "www/LexScope", text.getvalue().encode("utf-8-sig"))
+    page = open_page("dossiers.html")
+    result = table(exported(page)[1])
+    day = page.locator("#exporteer").get_attribute("data-peildatum")
+    by_id = {row["id"]: {**row, "peildatum": day} for row in rows}
+    assert result == [by_id[name] for name in shown(page)] and len(result) == len(rows)
+
+
+def test_export_volgt_de_filters(open_page):
+    page = open_page("dossiers.html", "mobiel", "dark")
+    notice = page.locator("#export-melding")
+    page.get_by_label("Herkomst").select_option("eu")
+    expect(exporter(page)).to_have_text(f"Download {found(page)} dossiers (CSV)")
+    page.get_by_label("Zoek op titel").fill("COM(2025) 2")
+    expect(exporter(page)).to_have_text("Download 1 dossier (CSV)")
+    assert [row["id"] for row in table(exported(page)[1])] == ["eu-2025-0002-cod"]
+    expect(notice).to_contain_text("bevat 1 dossier,")
+    check_page(page)
+    # De melding hoort bij de vorige selectie en verdwijnt dus.
+    page.get_by_label("Zoek op titel").fill("bestaat-niet")
+    expect(page.locator("#exporteer")).to_be_hidden()
+    expect(notice).to_be_empty()
+
+
+def test_export_begint_niet_twee_keer_en_houdt_de_focus(open_page):
+    page = open_page("dossiers.html", "mobiel")
+    waiting, downloads = [], []
+    page.route("**/dossiers.csv", lambda route: waiting.append(route))
+    page.on("download", lambda download: downloads.append(download))
+    button, notice = exporter(page), page.get_by_role("status").last
+    top = "item => item.getBoundingClientRect().top + scrollY"
+    place, label = button.evaluate(top), button.inner_text()
+    button.focus()
+    page.keyboard.press("Enter")
+    expect(notice).to_have_text("Het bestand wordt gemaakt …")
+    page.keyboard.press("Enter")
+    button.click(force=True)  # Playwright wacht anders tot de knop weer mag.
+    expect(button).to_have_attribute("aria-disabled", "true")
+    check_page(page)
+    # Een andere selectie tijdens het laden verandert het bestand niet.
+    page.get_by_label("Herkomst").select_option("eu")
+    expect(button).not_to_have_text(label)
+    button.focus()
+    assert len(waiting) == 1
+    waiting[0].continue_()
+    expect(notice).to_contain_text(f"bevat {label.removeprefix('Download ').partition(' (')[0]},")
+    expect(button).to_be_focused()
+    expect(button).not_to_have_attribute("aria-disabled", "true")
+    assert (button.evaluate(top), len(downloads)) == (place, 1)
+
+
+@pytest.fixture
+def lone_page(browser, site):
+    """Een pagina waarop een mislukte aanvraag geen fout in de test is."""
+    page = browser.new_page()
+    page.goto(f"{site}/dossiers.html?herkomst=eu")
+    expect(exporter(page)).to_be_visible()
+    page.on("download", lambda download: pytest.fail("er kwam toch een bestand"))
+    yield page
+    page.close()
+
+
+def test_export_meldt_een_storing_en_kan_opnieuw(browser, site):
+    page = browser.new_page()
+    page.goto(f"{site}/dossiers.html")
+    page.route("**/dossiers.csv", lambda route: route.abort())
+    exporter(page).focus()
+    page.keyboard.press("Enter")
+    notice = page.locator("#export-melding")
+    expect(notice).to_have_text("Het bestand kon niet worden gemaakt. Probeer het opnieuw.")
+    expect(exporter(page)).to_be_focused()
+    check_page(page)
+    page.unroute("**/dossiers.csv")
+    assert len(table(exported(page)[1])) == found(page)
+    page.close()
+
+
+def test_export_uit_een_andere_publicatie_geeft_geen_bestand(lone_page, tmp_path):
+    """De pagina is ouder of nieuwer dan het bestand, dus de peildatum zou niet kloppen."""
+    path = tmp_path / EXPORT
+    original = path.read_bytes()
+    path.write_bytes(original.replace(b"nl-36777", b"nl-36778"))
+    exporter(lone_page).click()
+    notice = lone_page.locator("#export-melding")
+    expect(notice).to_contain_text("Er is geen bestand gemaakt.")
+    check_page(lone_page)
+    path.write_bytes(original)
+    notice.get_by_role("button", name="Laad de pagina opnieuw").click()
+    expect(notice).to_be_empty()
+    # Het filter blijft staan.
+    expect(lone_page.get_by_label("Herkomst")).to_have_value("eu")
+
+
+def test_export_mist_nooit_stil_een_dossier(browser, site, tmp_path):
+    """De zoekindex komt uit de cache en noemt een dossier dat het bestand niet heeft."""
+    path = tmp_path / "www/LexScope/zoekindex.json"
+    current = path.read_text()
+    path.write_text(current.replace('"nl-36777"', '"nl-99999"'))
+    page = browser.new_page()
+    downloads, fresh = [], []
+    page.on("download", lambda download: downloads.append(download))
+    page.goto(f"{site}/dossiers.html")
+    exporter(page).click()
+    notice = page.locator("#export-melding")
+    expect(notice).to_contain_text("Er is geen bestand gemaakt.")
+    assert downloads == []
+    path.write_text(current)
+    page.on("request", lambda request: fresh.append(request.url))
+    notice.get_by_role("button", name="Laad de pagina opnieuw").click()
+    expect(notice).to_be_empty()
+    assert "nl-36777" in {row["id"] for row in table(exported(page)[1])}
+    # Eerst een verse zoekindex, dan pas de pagina. Anders komt de oude weer uit de cache.
+    assert [url.rpartition("/")[2] for url in fresh[:2]] == ["zoekindex.json", "dossiers.html"]
+    page.close()
+
+
+def test_export_ontbreekt_zonder_javascript(open_page):
+    page = open_page("dossiers.html", java_script_enabled=False)
+    assert not page.locator("#exporteer").is_visible()
+    assert not page.get_by_role("button").count()
 
 
 def test_elk_cijfer_op_het_dashboard_klopt_met_de_lijst(open_page):

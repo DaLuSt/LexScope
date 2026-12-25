@@ -1,3 +1,4 @@
+import { offer } from "./exporteer.js";
 import { dutchDate, entry, failed, filters, load, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
 
 const form = document.getElementById("filters");
@@ -60,6 +61,7 @@ try {
     }
     const total = found.length === 1 ? "1 dossier" : `${found.length.toLocaleString("nl")} dossiers`;
     count.textContent = found.length ? total : "Geen dossiers gevonden. Pas je zoekvraag of filters aan.";
+    offer(found, total);
     const render = (row) => {
       const last = row.laatst ? `Meest recent: ${dutchDate(row.laatst)}` : "Nog geen datum bereikt";
       return entry(row, last, `${form.querySelector(`#type [value="${row.type}"]`).text}, ${row.fase}`);
