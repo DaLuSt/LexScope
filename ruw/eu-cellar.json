@@ -66721,58 +66721,6 @@
    ],
    "application": []
   },
-  "32026R2817": {
-   "celex": "32026R2817",
-   "authors": [
-    "CONSIL",
-    "EP"
-   ],
-   "document_date": [
-    "2026-12-16"
-   ],
-   "end_of_validity": [
-    "9999-12-31"
-   ],
-   "eurovoc": [
-    "http://eurovoc.europa.eu/1425",
-    "http://eurovoc.europa.eu/2143",
-    "http://eurovoc.europa.eu/2817",
-    "http://eurovoc.europa.eu/3173",
-    "http://eurovoc.europa.eu/3461",
-    "http://eurovoc.europa.eu/5573",
-    "http://eurovoc.europa.eu/893"
-   ],
-   "identifiers": [
-    "celex:32026R2817",
-    "eli:reg/2026/2817/oj",
-    "immc:PE 63 2026 REV 1",
-    "oj:L_202602817"
-   ],
-   "published": [
-    "2026-12-23"
-   ],
-   "subjects": [
-    "EXT",
-    "PROP"
-   ],
-   "type": [
-    "REG"
-   ],
-   "titles": {
-    "ENG": "Regulation (EU) 2026/2817 of the European Parliament and of the Council of 16 December 2026 amending Regulation (EU) 2019/1753 as regards amendments to the Common Regulations under the Lisbon Agreement for the Protection of Appellations of Origin and their International Registration and the Geneva Act of the Lisbon Agreement on Appellations of Origin and Geographical Indications",
-    "NLD": "Verordening (EU) 2026/2817 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van Verordening (EU) 2019/1753 wat betreft de wijzigingen van de gemeenschappelijke regels van de Overeenkomst van Lissabon tot bescherming van oorsprongsbenamingen en de internationale inschrijving ervan en de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen"
-   },
-   "adopts": [
-    "52026PC0069"
-   ],
-   "amends": [
-    "32019R1753"
-   ],
-   "in_force": [
-    "2026-12-24"
-   ],
-   "application": []
-  },
   "32026R2822": {
    "celex": "32026R2822",
    "authors": [
@@ -67032,59 +66980,6 @@
    ],
    "in_force": [
     "2026-12-18"
-   ],
-   "application": []
-  },
-  "32026R2859": {
-   "celex": "32026R2859",
-   "authors": [
-    "CONSIL",
-    "EP"
-   ],
-   "document_date": [
-    "2026-12-18"
-   ],
-   "end_of_validity": [
-    "9999-12-31"
-   ],
-   "eurovoc": [
-    "http://eurovoc.europa.eu/2247",
-    "http://eurovoc.europa.eu/2300",
-    "http://eurovoc.europa.eu/343",
-    "http://eurovoc.europa.eu/5283",
-    "http://eurovoc.europa.eu/5451",
-    "http://eurovoc.europa.eu/6307",
-    "http://eurovoc.europa.eu/720",
-    "http://eurovoc.europa.eu/c_a4590937"
-   ],
-   "identifiers": [
-    "celex:32026R2859",
-    "eli:reg/2026/2859/oj",
-    "immc:PE 74 2026 REV 1",
-    "oj:L_202602859"
-   ],
-   "published": [
-    "2026-12-23"
-   ],
-   "subjects": [
-    "DECH",
-    "ENV",
-    "IWAS",
-    "MARI"
-   ],
-   "type": [
-    "REG"
-   ],
-   "titles": {
-    "ENG": "Regulation (EU) 2026/2859 of the European Parliament and of the Council of 18 December 2026 suspending the application of the rules on the appointment of an authorised representative for the extended producer responsibility for packaging and packaging waste under Regulation (EU) 2025/40 (Text with EEA relevance)",
-    "NLD": "Verordening (EU) 2026/2859 van het Europees Parlement en de Raad van 18 december 2026 tot opschorting van de toepassing van de regels inzake de aanstelling van een gemachtigd vertegenwoordiger voor de uitgebreide producentenverantwoordelijkheid voor verpakkingen en verpakkingsafval uit hoofde van Verordening (EU) 2025/40 (Voor de EER relevante tekst)"
-   },
-   "adopts": [
-    "52025PC0982"
-   ],
-   "amends": [],
-   "in_force": [
-    "2026-12-26"
    ],
    "application": []
   }
@@ -67532,7 +67427,6 @@
   "32019R1020": "Verordening (EU) 2019/1020 van het Europees Parlement en de Raad van 20 juni 2019 betreffende markttoezicht en conformiteit van producten en tot wijziging van Richtlijn 2004/42/EG en de Verordeningen (EG) nr. 765/2008 en (EU) nr. 305/2011 (Voor de EER relevante tekst.)",
   "32019R1021": "Verordening (EU) 2019/1021 van het Europees Parlement en de Raad van 20 juni 2019 betreffende persistente organische verontreinigende stoffen (herschikking) (Voor de EER relevante tekst.)",
   "32019R1242": "Verordening (EU) 2019/1242 van het Europees Parlement en de Raad van 20 juni 2019 tot vaststelling van CO2-emissienormen voor nieuwe zware bedrijfsvoertuigen en tot wijziging van Verordeningen (EG) nr. 595/2009 en (EU) 2018/956 van het Europees Parlement en de Raad en Richtlijn 96/53/EG van de Raad (Voor de EER relevante tekst)",
-  "32019R1753": "Verordening (EU) 2019/1753 van het Europees Parlement en de Raad van 23 oktober 2019 inzake de maatregelen van de Unie ingevolge haar toetreding tot de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen",
   "32020L1828": "Richtlijn (EU) 2020/1828 van het Europees Parlement en de Raad van 25 november 2020 betreffende representatieve vorderingen ter bescherming van de collectieve belangen van consumenten en tot intrekking van Richtlijn 2009/22/EG (Voor de EER relevante tekst)",
   "32020R0354": "Verordening (EU) 2020/354 van de Commissie van 4 maart 2020 tot vaststelling van een lijst van bestemmingen voor diervoeders met bijzonder voedingsdoel en tot intrekking van Richtlijn 2008/38/EG (Voor de EER relevante tekst)",
   "32020R2093": "Verordening (EU, Euratom) 2020/2093 van de Raad van 17 december 2020 tot bepaling van het meerjarig financieel kader voor de jaren 2021-2027",

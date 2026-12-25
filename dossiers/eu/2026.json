@@ -1717,19 +1717,16 @@
   "id": "eu-2026-0044-cod",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Verordening (EU) 2026/2817 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van Verordening (EU) 2019/1753 wat betreft de wijzigingen van de gemeenschappelijke regels van de Overeenkomst van Lissabon tot bescherming van oorsprongsbenamingen en de internationale inschrijving ervan en de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2817",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2019/1753 wat betreft de door de Algemene Vergadering van de Unie van Lissabon op 14 juli 2025 aangenomen wijzigingen in de gemeenschappelijke regels van de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0069",
   "language": "nl",
-  "alternative_titles": [
-   "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2019/1753 wat betreft de door de Algemene Vergadering van de Unie van Lissabon op 14 juli 2025 aangenomen wijzigingen in de gemeenschappelijke regels van de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen"
-  ],
+  "alternative_titles": [],
   "identifiers": {
    "procedure": [
     "2026/0044/COD"
    ],
    "celex": [
-    "52026PC0069",
-    "32026R2817"
+    "52026PC0069"
    ],
    "com": [
     "COM(2026) 69"
@@ -1756,10 +1753,10 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "in werking",
-   "date": "2026-12-24",
+   "phase": "vastgesteld",
+   "date": "2026-12-16",
    "source": "eu-cellar",
-   "uncertainty": ""
+   "uncertainty": "Publicatie nog niet gevonden."
   },
   "events": [
    {
@@ -2011,36 +2008,6 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0069",
     "note": "",
     "discovered": "2026-12-25"
-   },
-   {
-    "kind": "vastgesteld",
-    "label": "Datum van de handeling",
-    "date": "2026-12-16",
-    "date_status": "vastgesteld",
-    "source": "eu-cellar",
-    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2817",
-    "note": "",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "gepubliceerd",
-    "label": "Gepubliceerd in het Publicatieblad",
-    "date": "2026-12-23",
-    "date_status": "vastgesteld",
-    "source": "eu-cellar",
-    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2817",
-    "note": "",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2026-12-24",
-    "date_status": "vastgesteld",
-    "source": "eu-cellar",
-    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2817",
-    "note": "",
-    "discovered": "2026-12-25"
    }
   ],
   "documents": [
@@ -2052,26 +2019,9 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0069",
     "language": "nl"
-   },
-   {
-    "id": "32026R2817",
-    "title": "Verordening (EU) 2026/2817 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van Verordening (EU) 2019/1753 wat betreft de wijzigingen van de gemeenschappelijke regels van de Overeenkomst van Lissabon tot bescherming van oorsprongsbenamingen en de internationale inschrijving ervan en de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen",
-    "kind": "Vastgestelde verordening",
-    "date": "2026-12-23",
-    "source": "eu-cellar",
-    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2817",
-    "language": "nl"
    }
   ],
-  "relations": [
-   {
-    "kind": "wijzigt",
-    "target": "32019R1753",
-    "source": "eu-cellar",
-    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32019R1753",
-    "note": "Verordening (EU) 2019/1753 van het Europees Parlement en de Raad van 23 oktober 2019 inzake de maatregelen van de Unie ingevolge haar toetreding tot de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen"
-   }
-  ],
+  "relations": [],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"

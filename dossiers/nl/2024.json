@@ -9694,6 +9694,1020 @@
   "missing_checks": 0
  },
  {
+  "id": "nl-36600-VII",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2025",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-163.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "36600-VII"
+   ],
+   "zaak": [
+    "2024Z12750"
+   ],
+   "staatsblad": [
+    "stb-2025-163"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+   "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
+  ],
+  "institutions": [
+   "Vaste commissie voor Binnenlandse Zaken"
+  ],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-06-19",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2024-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31112&did=2024D31112",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2024-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33477&did=2024D33477",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2024-10-09",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A05294",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2024-10-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A06966",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2024-11-11",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A05376",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2024-11-18",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A06753",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2024-12-02",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08382",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Aangenomen door de Tweede Kamer",
+    "date": "2024-12-12",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08980",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2025-04-15",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-163.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-163)",
+    "date": "2025-06-19",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-163.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2024D33785",
+    "title": "Nader rapport",
+    "kind": "Nader rapport",
+    "date": "2024-09-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33785&did=2024D33785",
+    "language": "nl"
+   },
+   {
+    "id": "2024D31112",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31112&did=2024D31112",
+    "language": "nl"
+   },
+   {
+    "id": "2024D31113",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31113&did=2024D31113",
+    "language": "nl"
+   },
+   {
+    "id": "2024D33477",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33477&did=2024D33477",
+    "language": "nl"
+   },
+   {
+    "id": "2024D34704",
+    "title": "36600-VII Verslag houdende een lijst van vragen inzake Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2025",
+    "kind": "Lijst van vragen",
+    "date": "2024-09-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D34704&did=2024D34704",
+    "language": "nl"
+   },
+   {
+    "id": "2024D36129",
+    "title": "Verslag houdende een lijst van vragen en antwoorden",
+    "kind": "Verslag houdende een lijst van vragen en antwoorden",
+    "date": "2024-10-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D36129&did=2024D36129",
+    "language": "nl"
+   },
+   {
+    "id": "2024D37099",
+    "title": "Verslag houdende een lijst van vragen over 36600-VII Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2025, 36600-XIII Vaststelling van de begrotingsstaten van het Ministerie van Economische Zaken (XIII) voor het jaar 2025 en 36600-VI Vaststelling van de begrotingsstaten van het Ministerie van Justitie en Veiligheid (VI) voor het jaar 2025 voor zover het onderwerpen betreft die zien op digitalisering",
+    "kind": "Lijst van vragen",
+    "date": "2024-10-07",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D37099&did=2024D37099",
+    "language": "nl"
+   },
+   {
+    "id": "2024D42958",
+    "title": "Verslag houdende een lijst van vragen en antwoorden",
+    "kind": "Verslag houdende een lijst van vragen en antwoorden",
+    "date": "2024-11-11",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D42958&did=2024D42958",
+    "language": "nl"
+   },
+   {
+    "id": "2024D43097",
+    "title": "Verslag houdende een lijst van een vraag (nr. 115) en antwoord",
+    "kind": "Verslag houdende een lijst van vragen en antwoorden",
+    "date": "2024-11-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D43097&did=2024D43097",
+    "language": "nl"
+   },
+   {
+    "id": "2024D48897",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 11 november 2024, over de begrotingen BZK, JenV en EZ voor zover het onderwerpen betreft die zien op digitalisering.",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2024-12-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D48897&did=2024D48897",
+    "language": "nl"
+   },
+   {
+    "id": "2024D50024",
+    "title": "36600-VII, eindtekst",
+    "kind": "Eindtekst",
+    "date": "2024-12-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D50024&did=2024D50024",
+    "language": "nl"
+   },
+   {
+    "id": "2024D50158",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 18 november 2024, over Herstel Groningen (de tweede termijn zal op een later moment aanvangen)",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2024-12-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D50158&did=2024D50158",
+    "language": "nl"
+   },
+   {
+    "id": "2025D00452",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 2 december 2024, over Herstel Groningen (tweede termijn)",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2025-01-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D00452&did=2025D00452",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2025-163",
+    "title": "Wet van 15 april 2025 tot vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2025",
+    "kind": "Staatsblad",
+    "date": "2025-06-19",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-163.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-04-16T09:38:22.147+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-36600-VIII",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2025",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-159.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "36600-VIII"
+   ],
+   "zaak": [
+    "2024Z12749"
+   ],
+   "staatsblad": [
+    "stb-2025-159"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "minister van Onderwijs, Cultuur en Wetenschap",
+   "Ministerie van Onderwijs, Cultuur en Wetenschap"
+  ],
+  "institutions": [
+   "Vaste commissie voor Onderwijs, Cultuur en Wetenschap"
+  ],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-06-17",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2024-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31110&did=2024D31110",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2024-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33480&did=2024D33480",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2024-11-11",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A05247",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2024-11-18",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A05438",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2024-11-26",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A05308",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2024-11-28",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08553",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2024-12-02",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A05387",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Aangenomen door de Tweede Kamer",
+    "date": "2024-12-12",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08980",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2025-04-09",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-159.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-159)",
+    "date": "2025-06-17",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-159.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2024D33789",
+    "title": "Nader rapport",
+    "kind": "Nader rapport",
+    "date": "2024-09-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33789&did=2024D33789",
+    "language": "nl"
+   },
+   {
+    "id": "2024D31110",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31110&did=2024D31110",
+    "language": "nl"
+   },
+   {
+    "id": "2024D31111",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31111&did=2024D31111",
+    "language": "nl"
+   },
+   {
+    "id": "2024D33480",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33480&did=2024D33480",
+    "language": "nl"
+   },
+   {
+    "id": "2024D35227",
+    "title": "Aan minister - tijdstip ontvangst nota van wijzing OCW-begroting 2025",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2024-09-26",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D35227&did=2024D35227",
+    "language": "nl"
+   },
+   {
+    "id": "2024D39294",
+    "title": "Verslag houdende een lijst van vragen inzake vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2025 (Kamerstuk 36600-VIII)",
+    "kind": "Lijst van vragen",
+    "date": "2024-10-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D39294&did=2024D39294",
+    "language": "nl"
+   },
+   {
+    "id": "2024D40557",
+    "title": "36600 VIII Nota van wijziging inzake Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2025",
+    "kind": "Nota van wijziging",
+    "date": "2024-10-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D40557&did=2024D40557",
+    "language": "nl"
+   },
+   {
+    "id": "2024D43004",
+    "title": "Verslag houdende een lijst van vragen en antwoorden",
+    "kind": "Verslag houdende een lijst van vragen en antwoorden",
+    "date": "2024-11-08",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D43004&did=2024D43004",
+    "language": "nl"
+   },
+   {
+    "id": "2024D42057",
+    "title": "36600-VIII, bijgewerkt t/m nr. 55 (Tweede NvW d.d. 20 november 2024)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2024-11-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D42057&did=2024D42057",
+    "language": "nl"
+   },
+   {
+    "id": "2024D45161",
+    "title": "Tweede nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2024-11-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D45161&did=2024D45161",
+    "language": "nl"
+   },
+   {
+    "id": "2024D48624",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 11 november 2024, over Cultuur",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2024-12-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D48624&did=2024D48624",
+    "language": "nl"
+   },
+   {
+    "id": "2024D49752",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 18 november 2024, over Emancipatie",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2024-12-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D49752&did=2024D49752",
+    "language": "nl"
+   },
+   {
+    "id": "2025D01348",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 2 december 2025, over Media",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2025-01-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D01348&did=2025D01348",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2025-159",
+    "title": "Wet van 9 april 2025 tot vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2025",
+    "kind": "Staatsblad",
+    "date": "2025-06-17",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-159.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-10-16T11:54:53.19+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-36600-XV",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Vaststelling van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2025",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-49.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "36600-XV"
+   ],
+   "zaak": [
+    "2024Z12743"
+   ],
+   "staatsblad": [
+    "stb-2025-49"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "minister van Sociale Zaken en Werkgelegenheid",
+   "Ministerie van Sociale Zaken en Werkgelegenheid"
+  ],
+  "institutions": [
+   "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
+  ],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-03-05",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2024-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31092&did=2024D31092",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2024-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33494&did=2024D33494",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2024-11-25",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A07706",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2024-11-27",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A05307",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2024-11-28",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08555",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Aangenomen door de Tweede Kamer",
+    "date": "2024-12-12",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08980",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2025-02-19",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-49.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-49)",
+    "date": "2025-03-05",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-49.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2024D31092",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31092&did=2024D31092",
+    "language": "nl"
+   },
+   {
+    "id": "2024D31095",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31095&did=2024D31095",
+    "language": "nl"
+   },
+   {
+    "id": "2024D33494",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33494&did=2024D33494",
+    "language": "nl"
+   },
+   {
+    "id": "2024D33598",
+    "title": "Nader rapport",
+    "kind": "Nader rapport",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33598&did=2024D33598",
+    "language": "nl"
+   },
+   {
+    "id": "2024D37633",
+    "title": "Verslag houdende een lijst van vragen inzake vaststelling van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2025 (Kamerstuk 36600-XV)",
+    "kind": "Lijst van vragen",
+    "date": "2024-10-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D37633&did=2024D37633",
+    "language": "nl"
+   },
+   {
+    "id": "2024D42418",
+    "title": "Verslag houdende een lijst van vragen en antwoorden",
+    "kind": "Verslag houdende een lijst van vragen en antwoorden",
+    "date": "2024-11-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D42418&did=2024D42418",
+    "language": "nl"
+   },
+   {
+    "id": "2025D02241",
+    "title": "36600-XV, eindtekst",
+    "kind": "Eindtekst",
+    "date": "2024-12-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D02241&did=2025D02241",
+    "language": "nl"
+   },
+   {
+    "id": "2025D00275",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 25 november 2024, over Integratie en maatschappelijke samenhang",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2025-01-08",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D00275&did=2025D00275",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2025-49",
+    "title": "Wet van 19 februari 2025 tot vaststelling van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2025",
+    "kind": "Staatsblad",
+    "date": "2025-03-05",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-49.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-02-20T10:13:39.5+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-36600-XVI",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Vaststelling van de begrotingsstaten van het Ministerie van Volksgezondheid, Welzijn en Sport (XVI) voor het jaar 2025",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-116.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "36600-XVI"
+   ],
+   "zaak": [
+    "2024Z12741"
+   ],
+   "staatsblad": [
+    "stb-2025-116"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "minister van Volksgezondheid, Welzijn en Sport",
+   "Ministerie van Volksgezondheid, Welzijn en Sport"
+  ],
+  "institutions": [
+   "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
+  ],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-05-02",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2024-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31090&did=2024D31090",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2024-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33498&did=2024D33498",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2024-10-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A06093",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2024-10-23",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A05799",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2024-10-24",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A07359",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2024-12-02",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A06108",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Aangenomen door de Tweede Kamer",
+    "date": "2024-12-12",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08980",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2025-04-09",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-116.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-116)",
+    "date": "2025-05-02",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-116.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2024D31090",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31090&did=2024D31090",
+    "language": "nl"
+   },
+   {
+    "id": "2024D31091",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D31091&did=2024D31091",
+    "language": "nl"
+   },
+   {
+    "id": "2024D33498",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33498&did=2024D33498",
+    "language": "nl"
+   },
+   {
+    "id": "2024D33595",
+    "title": "Nader rapport",
+    "kind": "Nader rapport",
+    "date": "2024-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D33595&did=2024D33595",
+    "language": "nl"
+   },
+   {
+    "id": "2024D35460",
+    "title": "36600-XVI Verslag houdende een lijst van vragen inzake Vaststelling van de begrotingsstaten van het Ministerie van Volksgezondheid, Welzijn en Sport (XVI) voor het jaar 2025",
+    "kind": "Lijst van vragen",
+    "date": "2024-09-26",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D35460&did=2024D35460",
+    "language": "nl"
+   },
+   {
+    "id": "2024D39027",
+    "title": "Verslag houdende een lijst van vragen en antwoorden",
+    "kind": "Verslag houdende een lijst van vragen en antwoorden",
+    "date": "2024-10-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D39027&did=2024D39027",
+    "language": "nl"
+   },
+   {
+    "id": "2024D39859",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2024-10-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D39859&did=2024D39859",
+    "language": "nl"
+   },
+   {
+    "id": "2024D40126",
+    "title": "36600-XVI, bijgewerkt t/m nr. 33 (NvW d.d. 21 oktober 2024)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2024-10-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D40126&did=2024D40126",
+    "language": "nl"
+   },
+   {
+    "id": "2024D44950",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 17 oktober 2024, over Begrotingsonderzoek VWS",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2024-11-19",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D44950&did=2024D44950",
+    "language": "nl"
+   },
+   {
+    "id": "2025D00708",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 2 december 2024, over Begrotingsonderdeel Sport en Bewegen",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2025-01-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D00708&did=2025D00708",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2025-116",
+    "title": "Wet van 9 april 2025 tot vaststelling van de begrotingsstaten van het Ministerie van Volksgezondheid, Welzijn en Sport (XVI) voor het jaar 2025",
+    "kind": "Staatsblad",
+    "date": "2025-05-02",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-116.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-04-10T10:10:18.537+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
   "id": "nl-36618",
   "origin": "nl",
   "kind": "wet",
@@ -10238,6 +11252,153 @@
    "tweede-kamer"
   ],
   "source_modified": "2026-07-01T12:34:57.987+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-36625-XV",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wijziging van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2024 (wijziging samenhangende met Najaarsnota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-33.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "36625-XV"
+   ],
+   "zaak": [
+    "2024Z18730"
+   ],
+   "staatsblad": [
+    "stb-2025-33"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "minister van Sociale Zaken en Werkgelegenheid",
+   "Ministerie van Sociale Zaken en Werkgelegenheid"
+  ],
+  "institutions": [
+   "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
+  ],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-02-10",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2024-11-29",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D44692&did=2024D44692",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Zonder stemming aangenomen door de Tweede Kamer",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A09267",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2025-01-29",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-33.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-33)",
+    "date": "2025-02-10",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-33.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2024D44692",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2024-11-29",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D44692&did=2024D44692",
+    "language": "nl"
+   },
+   {
+    "id": "2024D44693",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2024-11-29",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D44693&did=2024D44693",
+    "language": "nl"
+   },
+   {
+    "id": "2024D48022",
+    "title": "36625-XV Verslag houdende een lijst van vragen inzake Wijziging van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2024 (wijziging samenhangende met Najaarsnota)",
+    "kind": "Lijst van vragen",
+    "date": "2024-12-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D48022&did=2024D48022",
+    "language": "nl"
+   },
+   {
+    "id": "2024D48711",
+    "title": "Verslag houdende een lijst van vragen en antwoorden",
+    "kind": "Verslag houdende een lijst van vragen en antwoorden",
+    "date": "2024-12-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D48711&did=2024D48711",
+    "language": "nl"
+   },
+   {
+    "id": "2025D04173",
+    "title": "Reactie op verzoek commissie over uitsplitsing vraag 20 en 21 uit Verslag houdende een lijst van vragen en  antwoorden (Kamerstuk 36625-XV, nr. 3)",
+    "kind": "Brief regering",
+    "date": "2025-02-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D04173&did=2025D04173",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2025-33",
+    "title": "Wet van 29 januari 2025 tot wijziging van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2024 (wijziging samenhangende met de Najaarsnota)",
+    "kind": "Staatsblad",
+    "date": "2025-02-10",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-33.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-11-18T17:08:04.527+01:00",
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
@@ -17435,6 +18596,166 @@
   "missing_checks": 0
  },
  {
+  "id": "nl-stb-2025-10",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het Ministerie van Buitenlandse Zaken (V) voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-10.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-10"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Buitenlandse Zaken"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-01-23",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-10.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-10)",
+    "date": "2025-01-23",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-10.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-10",
+    "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het Ministerie van Buitenlandse Zaken (V) voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+    "kind": "Staatsblad",
+    "date": "2025-01-23",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-10.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36613-V",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-10.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-01-23",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-11",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van Buitenlandse Handel en Ontwikkelingssamenwerking (XVII) voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-11.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-11"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Buitenlandse Zaken"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-01-23",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-11.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-11)",
+    "date": "2025-01-23",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-11.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-11",
+    "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van Buitenlandse Handel en Ontwikkelingssamenwerking (XVII) voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+    "kind": "Staatsblad",
+    "date": "2025-01-23",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-11.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36613-XVII",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-11.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-01-23",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
   "id": "nl-stb-2025-12",
   "origin": "nl",
   "kind": "wet",
@@ -17860,6 +19181,326 @@
   "missing_checks": 0
  },
  {
+  "id": "nl-stb-2025-126",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 17 juli 2024 tot wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2024 (wijziging samenhangende met de Voorjaarsnota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-126.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-126"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-05-14",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-07-17",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-126.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-126)",
+    "date": "2025-05-14",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-126.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-126",
+    "title": "Wet van 17 juli 2024 tot wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2024 (wijziging samenhangende met de Voorjaarsnota)",
+    "kind": "Staatsblad",
+    "date": "2025-05-14",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-126.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36550-XII",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-126.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-05-14",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-127",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 17 juli 2024 tot wijziging van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2024 (wijziging samenhangende met de Voorjaarsnota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-127.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-127"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-05-14",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-07-17",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-127.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-127)",
+    "date": "2025-05-14",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-127.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-127",
+    "title": "Wet van 17 juli 2024 tot wijziging van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2024 (wijziging samenhangende met de Voorjaarsnota)",
+    "kind": "Staatsblad",
+    "date": "2025-05-14",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-127.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36550-A",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-127.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-05-14",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-128",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 10 april 2024 tot vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2024",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-128.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-128"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-05-14",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-04-10",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-128.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-128)",
+    "date": "2025-05-14",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-128.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-128",
+    "title": "Wet van 10 april 2024 tot vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2024",
+    "kind": "Staatsblad",
+    "date": "2025-05-14",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-128.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36410-XII",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-128.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-05-14",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-129",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 13 maart 2024 tot vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2024",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-129.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-129"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-05-14",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-03-13",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-129.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-129)",
+    "date": "2025-05-14",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-129.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-129",
+    "title": "Wet van 13 maart 2024 tot vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2024",
+    "kind": "Staatsblad",
+    "date": "2025-05-14",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-129.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36410-A",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-129.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-05-14",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
   "id": "nl-stb-2025-17",
   "origin": "nl",
   "kind": "wet",
@@ -18013,6 +19654,638 @@
    "officiele-publicaties"
   ],
   "source_modified": "2025-01-29",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-2",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het gemeentefonds voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-2.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-2"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-01-07",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-2.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-2)",
+    "date": "2025-01-07",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-2.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-2",
+    "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het gemeentefonds voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+    "kind": "Staatsblad",
+    "date": "2025-01-07",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-2.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36613-B",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-2.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-01-07",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-20",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2024 (wĳziging samenhangende met Miljoenennota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-20.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-20"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Onderwijs, Cultuur en Wetenschap"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-02-03",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-20.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-20)",
+    "date": "2025-02-03",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-20.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-20",
+    "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2024 (wĳziging samenhangende met Miljoenennota)",
+    "kind": "Staatsblad",
+    "date": "2025-02-03",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-20.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36613-VIII",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-20.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-02-03",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-290",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 30 september 2024, houdende jaarverslag en slotwet van het Deltafonds (J) voor het jaar 2023",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-290.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-290"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-10-22",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-09-30",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-290.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-290)",
+    "date": "2025-10-22",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-290.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-290",
+    "title": "Wet van 30 september 2024, houdende jaarverslag en slotwet van het Deltafonds (J) voor het jaar 2023",
+    "kind": "Staatsblad",
+    "date": "2025-10-22",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-290.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36500-J",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-290.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-10-22",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-296",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 6 november 2024, houdende wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-296.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-296"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-10-23",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-296.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-296)",
+    "date": "2025-10-23",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-296.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-296",
+    "title": "Wet van 6 november 2024, houdende wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+    "kind": "Staatsblad",
+    "date": "2025-10-23",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-296.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36613-XII",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-296.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-10-23",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-3",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het provinciefonds voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-3.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-3"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-01-07",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-3.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-3)",
+    "date": "2025-01-07",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-3.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-3",
+    "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het provinciefonds voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+    "kind": "Staatsblad",
+    "date": "2025-01-07",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-3.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-01-07",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-324",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 17 juli 2024 tot wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2024 (wijziging samenhangende met de Voorjaarsnota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-324.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-324"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-11-05",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-07-17",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-324.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-324)",
+    "date": "2025-11-05",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-324.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-324",
+    "title": "Wet van 17 juli 2024 tot wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2024 (wijziging samenhangende met de Voorjaarsnota)",
+    "kind": "Staatsblad",
+    "date": "2025-11-05",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-324.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36550-J",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-324.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-11-05",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-327",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-327.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-327"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-11-06",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-327.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-327)",
+    "date": "2025-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-327.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-327",
+    "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+    "kind": "Staatsblad",
+    "date": "2025-11-06",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-327.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36613-A",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-327.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-11-06",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-stb-2025-328",
+  "origin": "nl",
+  "kind": "begrotingswet",
+  "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-328.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-328"
+   ]
+  },
+  "subjects": [
+   "Financiën | Begroting"
+  ],
+  "eurovoc": [],
+  "responsible": [
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2025-11-06",
+   "source": "officiele-publicaties",
+   "uncertainty": "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+  },
+  "events": [
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-328.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-328)",
+    "date": "2025-11-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-328.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-328",
+    "title": "Wet van 6 november 2024 tot wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2024 (wijziging samenhangende met Miljoenennota)",
+    "kind": "Staatsblad",
+    "date": "2025-11-06",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-328.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36613-J",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-328.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-11-06",
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
