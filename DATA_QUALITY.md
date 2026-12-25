@@ -1,0 +1,68 @@
+# Datakwaliteit
+
+Nieuwe gegevens vervangen de oude pas als alle controles slagen. Anders blijven de laatst goede dossiers staan.
+
+## 1. Per bron
+
+| Controle | Bij een probleem |
+|---|---|
+| De bron antwoordt en het antwoord heeft de verwachte structuur | Status `storing` |
+| Er zijn records | Status `afwijking` |
+| Hoogstens 2% van de bekende records ontbreekt | Status `afwijking` |
+| Er zijn hoogstens 15% records bijgekomen | Status `afwijking` |
+
+In al deze gevallen gebruikt LexScope de vorige gegevens van die bron en gaan de andere bronnen door.
+
+## 2. Per dossier
+
+Elk dossier moet voldoen aan het JSON-schema en aan deze regels. Eén fout houdt de nieuwe gegevens tegen:
+
+- Een datum bestaat echt en past bij haar status: een verwachte datum ligt niet in het verleden, een vastgestelde gebeurtenis niet in de toekomst. Uitzondering zijn officieel gepubliceerde ingangs-, toepassings-, eind- en omzettingsdatums.
+- "In werking" vereist een bereikte ingangsdatum en een publicatie.
+- "Vastgesteld" en "voorlopig akkoord" vereisen een gebeurtenis die dat onderbouwt.
+- Nederlandse omzetting hoort alleen bij een richtlijn.
+- ID's, Kamerstuk-, zaak-, Staatsblad- en CELEX-nummers komen maar bij één dossier voor.
+- Links wijzen naar een van de drie bekende officiële websites.
+
+Een ongebruikelijke volgorde, zoals publicatie vóór ondertekening, geeft alleen een opmerking: dat komt in de bron echt voor. Een dossier dat al uit de bron is verdwenen, houdt de publicatie nooit tegen.
+
+## 3. Het geheel
+
+De nieuwe gegevens worden ook tegengehouden als in één keer:
+
+| Verschil met de vorige versie | Grens | Geteld |
+|---|---|---|
+| Andere fase | 10% | Over alle dossiers |
+| Andere titel | 10% | Over alle dossiers |
+| Gebeurtenis verliest haar naam | 10% | Ook per type regelgeving |
+| Vaststaande datum gewijzigd of verdwenen | 5% | Ook per type regelgeving |
+| Nederlandse omzetting verdwenen | 5% | Ook per type regelgeving |
+| Dossier ontbreekt ineens in de bron | 2% | Ook per type regelgeving |
+
+Verschillen bij minder dan vijf dossiers tellen niet. Een fase die verandert doordat een bekende datum is bereikt, telt ook niet mee. Anders zou elke 1 januari de publicatie blokkeren.
+
+## 4. Wat er dan gebeurt
+
+LexScope zoekt eerst de oorzaak. Lukt het met de vorige gegevens van precies één bron wel, dan gelden die gegevens, krijgt die bron de status `afwijking` en gaan de andere bronnen door. Is er niet één bron aan te wijzen, dan wordt er niets opgeslagen.
+
+De grenzen staan in [`config.toml`](config.toml). Hoe je een terechte afwijking doorlaat, staat in [OPERATIONS.md](OPERATIONS.md#een-grote-afwijking-accepteren).
+
+## Tegenstrijdige bronnen
+
+Spreekt een bron zichzelf tegen, dan krijgt het dossier de kwaliteit `tegenstrijdig` met uitleg, en kiest LexScope de voorzichtigste status. Weet LexScope iets niet, dan staat dat er in woorden bij.
+
+## Verdwenen dossiers
+
+Een dossier dat niet meer in de bron voorkomt, blijft staan. Na drie keer ontbreken volgt een melding.
+
+## Steekproef
+
+Op 24 december 2026 zijn per primaire bron tien willekeurige dossiers met de officiële bron vergeleken.
+
+| Bron | Vergeleken | Uitkomst |
+|---|---|---|
+| Tweede Kamer | 10 | Nummers en datums kloppen. Eén titel verschilt van het oorspronkelijke stuk, omdat het voorstel van indiener wisselde |
+| Officiële publicaties | 7 | Titel, nummer, publicatie- en ingangsdatum kloppen. Drie pagina's waren niet op te halen (HTTP 403) |
+| EU | 10 | Datums en termijnen kloppen met de officiële notice van dezelfde uitgever |
+
+De steekproef bracht een fout aan het licht: links naar de Tweede Kamer die niet bestonden. Die is hersteld.

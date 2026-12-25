@@ -1,0 +1,28 @@
+# Bekende beperkingen
+
+LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de officiële bron.
+
+## Wat ontbreekt
+
+- **Begrotingswetten.** Bewust niet opgenomen ([#5](https://github.com/DaLuSt/LexScope/issues/5)).
+- **Gedelegeerde en uitvoeringsverordeningen van de EU** ([#4](https://github.com/DaLuSt/LexScope/issues/4)).
+- **De voorfase van AMvB's.** Een AMvB verschijnt pas als ze in het Staatsblad staat ([#2](https://github.com/DaLuSt/LexScope/issues/2)).
+- **Dossiers van vóór 24 december 2024,** behalve als ze toen nog liepen of daarna een document kregen ([#8](https://github.com/DaLuSt/LexScope/issues/8)).
+- **Gemeenten, provincies, waterschappen, ministeriële regelingen en rechtspraak.**
+
+## Wat onzeker is
+
+- **De uitkomst in de Eerste Kamer** staat niet in de gegevens. LexScope toont dat er een besluit is; pas bij publicatie in het Staatsblad blijkt dat het voorstel is aangenomen ([#1](https://github.com/DaLuSt/LexScope/issues/1)).
+- **Nederlandse ingangsdatums** komen uit het Basiswettenbestand. Nieuwe publicaties staan daar soms nog niet in; dan toont LexScope dat de datum onbekend is of ontbreekt.
+- **De koppeling van een wet aan haar wetsvoorstel** wacht soms op bevestiging. Tot die tijd staan het voorstel en de publicatie als twee dossiers in LexScope.
+- **Nederlandse omzetting van richtlijnen** toont alleen wat Nederland bij de EU heeft gemeld. Geen vermelding betekent niet dat er geen omzetting is.
+- **Tegenstrijdige EU-gegevens** komen voor. Zulke dossiers zijn gemarkeerd.
+- **Titels:** ontbreekt een Nederlandse EU-titel, dan staat de Engelse er met die vermelding.
+
+## Techniek
+
+- De gegevens zijn van de laatste geslaagde run, meestal van afgelopen nacht. "Vandaag" is op de website de dag van die run.
+- Geplande workflows van GitHub starten soms later of een keer niet.
+- Gaat een dossier op in een ander, dan verschijnen recente gebeurtenissen eenmalig opnieuw in de RSS-feed.
+- De wekelijkse linkcontrole volgt `robots.txt` en slaat pagina's over die dat vragen. EUR-Lex gaf scripts tijdens het onderzoek een leeg antwoord; die links zijn dan niet automatisch te controleren.
+- De browsertests gebruiken Chromium. Andere browsers en schermlezers zijn niet automatisch getest.

@@ -1,0 +1,90 @@
+# Gegevensmodel
+
+De centrale eenheid is het **dossier**: één wetgevingstraject met zijn gebeurtenissen, documenten en relaties. Het model staat in [`model.py`](src/lexscope/model.py); het schema waaraan elk opgeslagen dossier moet voldoen in [`validate/schema.py`](src/lexscope/validate/schema.py).
+
+## Dossier
+
+| Veld | Betekenis |
+|---|---|
+| `id` | Vast intern ID, zie hieronder |
+| `origin` | `nl` of `eu` |
+| `kind` | `wet`, `rijkswet`, `amvb`, `rijks-amvb`, `verordening` of `richtlijn` |
+| `title`, `language`, `alternative_titles` | Titel, de taal daarvan (`nl` of `en`) en andere titels |
+| `url` | Belangrijkste officiële bronlink |
+| `identifiers` | Officiële nummers: `kamerstuk`, `zaak`, `staatsblad`, `bwb`, `procedure`, `com`, `celex` |
+| `subjects`, `sectors` | Onderwerpen volgens de bron; sectoren zijn voorbereid en in de MVP leeg |
+| `responsible`, `institutions` | Verantwoordelijke instantie en betrokken instellingen |
+| `status` | Fase, datum, bron en eventuele onzekerheid |
+| `events`, `documents`, `relations` | Zie hieronder |
+| `transposition_deadlines` | Omzettingstermijnen van een richtlijn |
+| `sources`, `source_modified` | Gebruikte bronnen en de laatste wijziging volgens de bron |
+| `quality`, `quality_notes` | `in orde` of `tegenstrijdig`, met uitleg |
+| `first_fetched`, `last_changed` | Eerste keer gezien en laatste wijziging in LexScope |
+| `missing_checks` | Hoe vaak op rij het dossier in de bron ontbrak |
+
+**ID's** zijn afgeleid van officiële nummers en vormen het adres van de dossierpagina:
+
+| Vorm | Wanneer |
+|---|---|
+| `nl-36932` | Wetsvoorstel, op Kamerstuknummer |
+| `nl-stb-2026-338` | Staatsbladpublicatie zonder bevestigd wetsvoorstel |
+| `eu-2021-0106-cod` | EU-voorstel, op procedurenummer |
+| `eu-32025R0130` | EU-handeling zonder voorstel in de gegevens, op CELEX-nummer |
+| `eu-52025PC0002` | Voorstel dat nog geen procedurenummer heeft; wordt later vervangen |
+
+Hebben meer EU-voorstellen dezelfde procedure, dan vormen ze samen één dossier. Het meest recente voorstel bepaalt dan de status.
+
+Gaat een dossier op in een ander, of krijgt een wetsvoorstel een nieuw nummer, dan staat het oude ID met zijn vervanger in `meta.json`. Het oude adres verwijst dan door.
+
+## Gebeurtenis
+
+| Veld | Betekenis |
+|---|---|
+| `kind`, `label` | Soort en omschrijving. EU-soorten en hun Nederlandse naam komen uit de bron |
+| `date` | Wanneer het officieel gebeurde of gebeurt |
+| `date_status` | `vastgesteld`, `verwacht` of `onbekend` |
+| `source`, `url`, `note` | Bron, bronlink en toelichting |
+| `discovered` | Wanneer LexScope de gebeurtenis voor het eerst zag |
+
+Een toekomstige ingangsdatum die officieel is gepubliceerd, is `vastgesteld`. Een geplande vergadering is `verwacht`.
+
+Een **document** heeft een nummer, titel, soort, datum, taal, bron en link. Een **relatie** wijst naar iets buiten het dossier en komt altijd uit een officiële bron:
+
+| Relatie | Betekenis |
+|---|---|
+| `nederlandse-omzetting` | Door Nederland gemelde omzetting van een richtlijn |
+| `genoemd-kamerstuk` | Kamerstuk dat bij een publicatie wordt genoemd. Geen bewijs van een inhoudelijke relatie |
+| `vastgesteld-voorstel` | Voorstel dat met deze EU-handeling is vastgesteld |
+
+LexScope legt nooit een relatie op basis van een gelijke titel.
+
+## Fasen
+
+| Nederland | Europese Unie | Beide |
+|---|---|---|
+| ingediend | voorstel | gepubliceerd |
+| in behandeling bij de Tweede Kamer | in behandeling bij Parlement en Raad | gedeeltelijk in werking |
+| aangenomen door de Tweede Kamer | voorlopig akkoord | in werking |
+| besluit Eerste Kamer genomen | vastgesteld | niet meer geldig |
+| verworpen | ingetrokken | |
+| beëindigd, reden onbekend | | |
+
+De fase wordt bij elke run opnieuw afgeleid uit de gebeurtenissen. De belangrijkste keuzes:
+
+- **Van voorstel naar wet (Nederland).** Een dossiernummer in het Staatsblad is geen bewijs dat dat voorstel wet is geworden. Noemt het Basiswettenbestand precies één dossier, dan geldt dat. Anders telt het nummer alleen als het Staatsblad er één noemt en het voorstel volgens de Tweede Kamer niet meer loopt.
+- **Besluit Eerste Kamer.** De bron meldt dát er een besluit is, niet of het voorstel is aangenomen. Dat staat er dan ook bij. Is een latere brief van de Eerste Kamer niet als besluit te herkennen, dan blijft de fase "aangenomen door de Tweede Kamer", met die onzekerheid erbij.
+- **Voorlopig akkoord** is geen vaststelling. Goedkeuring door de Raad telt alleen als vaststelling als het Parlement al een standpunt had.
+- **Gedeeltelijk in werking** geldt zolang een deel van de ingangsdatums nog komt of onbekend is.
+- **Niet meer geldig** volgt pas na de laatste einddatum, want onderdelen kunnen eerder vervallen.
+
+## Historie
+
+`wijzigingen/JJJJ-MM.json` bevat elke waargenomen wijziging: datum van ontdekking, dossier, veld, oude en nieuwe waarde, officiële datum, bron en oorzaak.
+
+| Oorzaak | Betekenis |
+|---|---|
+| `bron` | De officiële bron gaf iets anders |
+| `normalisatie` | Onze eigen regels veranderden (`RULES_VERSION` in [`normalize`](src/lexscope/normalize/__init__.py)) |
+| `kalender` | Een al bekende datum werd bereikt |
+
+Hoe de bestanden zijn verdeeld, staat in de [architectuur](ARCHITECTURE.md#opslag).

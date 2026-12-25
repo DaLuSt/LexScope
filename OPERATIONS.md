@@ -1,0 +1,56 @@
+# Beheer
+
+LexScope draait zonder server. Alles gebeurt in GitHub Actions; de website staat op GitHub Pages.
+
+## Eenmalig instellen
+
+| Waar op GitHub | Instelling | Waarom |
+|---|---|---|
+| Settings → Pages | Source: **GitHub Actions** | Zonder deze instelling mislukt de publicatie |
+| Settings → Branches of Rules | `main`: pull request verplicht, met de controles `tests` en `browser` | Beschermt de code |
+| Settings → Rules | Branch `data`: verbied force-push en verwijderen. Laat `github-actions[bot]` wel pushen | Daar staat de historie |
+| Settings → Security | Dependabot alerts en security updates, secret scanning en push protection: aan | Beveiliging |
+| Settings → Security | Private vulnerability reporting: aan | Zo kan iemand een lek besloten melden |
+| Settings → Security → Code scanning | "Default setup": **uit** | Botst met `codeql.yml` |
+
+Maak de controle `bronnen` niet verplicht: een storing bij een bron zou dan ook andere wijzigingen tegenhouden. Er zijn geen secrets nodig.
+
+Start daarna onder Actions de workflow **Dagelijks** één keer met de hand. De allereerste run heeft alle vier de bronnen nodig; valt er een uit, start hem dan later opnieuw.
+
+## Wat er vanzelf gebeurt
+
+| Workflow | Wanneer (UTC) | Wat |
+|---|---|---|
+| Dagelijks | Elke nacht, 03:23 | Bronnen ophalen, controleren, opslaan op `data`, website publiceren, storingsissues bijwerken |
+| Wekelijks | Zondag, 06:41 | Contracttests tegen de bronnen, opgeslagen dataset en bronlinks nakijken |
+| CodeQL | Elk pull request, `main` en woensdag | Beveiligingsanalyse |
+| Controle | Elk pull request en `main` | Tests, browsertests en nieuwe afhankelijkheden |
+
+GitHub kan geplande runs later starten. In een openbare repository zet GitHub ze na 60 dagen zonder activiteit uit; je krijgt daar bericht van en kunt ze onder Actions weer aanzetten. De pagina "Bronnen" waarschuwt als de laatste run langer dan 48 uur geleden is.
+
+## Wat je zelf in de gaten houdt
+
+- **Issues met het label `storing`.** Er is hoogstens één open issue per bron en soort probleem. Ze sluiten vanzelf bij herstel.
+- **Pull requests van Dependabot.** Merge ze als de controles groen zijn.
+
+## Een grote afwijking accepteren
+
+Een issue "Afwijkende gegevens van bron" of "Nieuwe gegevens zijn niet opgeslagen" betekent dat een controle heeft ingegrepen.
+
+1. Lees de reden in het issue en vergelijk die met de officiële bron.
+2. Klopt de afwijking, start dan **Dagelijks** met de hand en kies bij `accepteer` de bron. Vink ook `accepteer_dossiers` aan als de melding over aantallen dossiers gaat; na het accepteren van een bron is dat vaak nodig.
+3. Klopt ze niet, doe dan niets. De vorige gegevens blijven staan tot de bron is hersteld.
+
+Accepteren geldt voor één run. Een ongeldig dossier is niet te accepteren; daar is een aanpassing van de code voor nodig.
+
+## Publicatie
+
+Elke versie van de website hoort bij één commit op `data`. De website wordt pas gepubliceerd als die commit is opgeslagen. Een wijziging aan de code komt online bij de volgende dagelijkse run, of direct als je die met de hand start.
+
+Zelf een eerdere versie bouwen:
+
+```bash
+git fetch origin data
+mkdir dataset && git archive <commit op data> | tar -x -C dataset
+python -m lexscope.site.build --data dataset --out build/site
+```

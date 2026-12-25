@@ -4,8 +4,6 @@ LexScope haalt één keer per dag wetgevingsgegevens op bij vier officiële bron
 
 De keuzes zijn onderbouwd in het [bronnenonderzoek](docs/onderzoek/fase-1-bronnenonderzoek.md) en het [goedgekeurde architectuurvoorstel](docs/onderzoek/fase-2-architectuurvoorstel.md). De afspraken tussen de onderdelen staan in [docs/contracten.md](docs/contracten.md).
 
-**Leeswijzer:** wat met *(gepland, PR n)* is gemarkeerd, bestaat nog niet. PR-nummers verwijzen naar de [roadmap](ROADMAP.md).
-
 ## Overzicht
 
 ```
@@ -97,7 +95,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `alle-dossiers.html` | Eén lijst met alle dossiers | Volledig |
 | `dossier/{id}.html` | Eén dossier, of een verwijzing als het in een ander dossier is opgegaan | Volledig |
 | `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |
-| `bronnen.html` | Toestand per bron *(gepland, PR 9)* | Volledig, behalve de melding dat de controle zelf stilligt |
+| `bronnen.html` | Toestand per bron | Volledig, behalve de melding dat de controle zelf stilligt |
 
 De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen. Het adres is `https://dalust.github.io/LexScope/`.
 
