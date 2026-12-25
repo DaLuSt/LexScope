@@ -30,8 +30,8 @@ EU (Cellar) ──┘                                                           
 | `update.py` | De keten van ophalen tot opslaan, als opdracht |
 | `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
 | `site/texts.py`, `site/keys.py` | De vaste teksten buiten de sjablonen, en een lijst van alle vaste teksten met hun plek |
-| `site/english.py`, `site/engels.toml` | De goedgekeurde Engelse teksten, en de dossiers zoals een Engelse website ze toont |
-| `site/exports.py` | RSS, JSON en CSV. `write_feeds` maakt de Engelse feeds, maar `build.py` roept dat nog niet aan |
+| `site/english.py`, `site/engels.toml` | De goedgekeurde Engelse teksten, en de dossiers zoals de Engelse pagina's ze tonen |
+| `site/exports.py` | RSS, JSON en CSV. `write_feeds` maakt de Engelse feeds |
 | `site/sectors.py`, `site/sectoren.toml` | Sectoren afleiden uit officiële onderwerpen, met een vaste tabel |
 | `site/size.py` | Meten hoeveel een bezoeker per pagina ophaalt, met een waarschuwing boven de grens in `config.toml` |
 | `monitor/reachability.py` | Snelle controle of de bronnen met de verwachte structuur antwoorden |
@@ -124,7 +124,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 
 De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op, en `export/dossiers.csv` als iemand op Dossiers een selectie downloadt. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen, en `404.html` krijgt links met het basispad. Het adres staat op één plek: `site/address.py`.
 
-Elke vaste tekst op de pagina's gaat bij het bouwen langs één functie, `translate`. Die geeft nu de Nederlandse tekst zelf terug. De scripts krijgen hun teksten uit `static/teksten-*.js`, één per pagina en één gedeeld. Die maakt de build. Gegevens uit de bronnen en de vaste zinnen in de dossiers gaan er niet langs. RSS en de exports ook niet.
+Elke pagina is er twee keer: in het Nederlands, en in het Engels onder `en/` met dezelfde bestandsnaam. Alleen `404.html` en `export/` staan er één keer. Elke vaste tekst op de pagina's gaat bij het bouwen langs één functie, `translate`. In het Nederlands geeft die de tekst zelf terug, in het Engels de goedgekeurde vertaling. De scripts krijgen hun teksten uit `static/teksten-*.js`, één per pagina en één gedeeld. Die maakt de build. Gegevens uit de bronnen en de vaste zinnen in de dossiers gaan er niet langs; daarvoor zorgt `english.localize`. De exports zijn alleen Nederlands.
 
 ## Workflows
 

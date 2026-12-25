@@ -23,7 +23,7 @@
       {{ row(_("Structuur laatst goed"), source.last_structure_check, _("Nog niet")) }}
       <div><dt>{{ _("Aantal records") }}</dt> <dd>{{ source.records|duizendtallen }}</dd></div>
       {% if source.last_error %}
-      <div><dt>{{ _("Laatste storing") if source.status == "in orde" else _("Fout") }}</dt> <dd>{{ moment(source.error_time) }}: {{ source.last_error.message }}</dd></div>
+      <div><dt>{{ _("Laatste storing") if source.status == "in orde" else _("Fout") }}</dt> <dd>{{ moment(source.error_time) }}: {{ source.last_error.message|bron }}</dd></div>
       {% endif %}
     </dl>
   </section>

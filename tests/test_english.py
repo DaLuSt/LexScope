@@ -202,10 +202,11 @@ def test_nederlands_dossier_houdt_de_woorden_van_de_bron(make):
     dataset = make()
     before = dataset.records[LAW]
     before |= {"subjects": ["Btw"], "responsible": ["Ministerie", "Leden van de Tweede Kamer"]}
-    before["status"]["uncertainty"] = "Het BWB noemt meer dan één dossier: 36800, 36801."
+    before["status"]["uncertainty"] = "De ingangsdatum is nog niet bekend."
     before["quality_notes"] = [
         "De bron meldt op 2026-02-01 goedkeuring door de Raad van een standpunt van het Parlement, "
-        "maar dat standpunt ontbreekt. Dit telt niet als vaststelling."
+        "maar dat standpunt ontbreekt. Dit telt niet als vaststelling.",
+        "Het BWB noemt meer dan één dossier: 36800, 36801.",
     ]
     before["documents"][0]["kind"] = "Onbekende soort"
     before["relations"] = [
@@ -228,7 +229,8 @@ def test_nederlands_dossier_houdt_de_woorden_van_de_bron(make):
     assert (record["title"], record["language"]) == (before["title"], "nl")
     assert record["subjects"] == ["Btw"]
     assert record["responsible"] == ["Ministerie", "Members of the House of Representatives"]
-    assert record["status"]["uncertainty"] == (
+    assert record["status"]["uncertainty"] == "The start date is not yet known."
+    assert record["quality_notes"][1] == (
         "The Basiswettenbestand mentions more than one dossier: 36800, 36801."
     )
     assert record["status"]["phase"] == before["status"]["phase"]
@@ -305,7 +307,15 @@ def test_link_naar_eur_lex_is_engels_als_dat_stuk_een_engelse_titel_heeft(make):
     def link(language, celex):
         return f"https://eur-lex.europa.eu/legal-content/{language}/TXT/?uri=CELEX:{celex}"
 
-    dataset = make()
+    corrected = "32020R0003R(01)"
+    handling = act(
+        titles={"NLD": "Verordening", "ENG": "Regulation"},
+        amends=["32020R0001", "32020R0002", corrected],
+    )
+    dataset = make(
+        acts={"32026R0001": handling},
+        amended_en={"32020R0001": "Regulation of then", corrected: "Corrigendum"},
+    )
     shown, _ = english.localize(dataset)
     record = shown.records[EU]
     assert record["url"] == link("EN", "32026R0001")
@@ -316,10 +326,11 @@ def test_link_naar_eur_lex_is_engels_als_dat_stuk_een_engelse_titel_heeft(make):
         link("EN", "52025PC0001"),
         link("EN", "32026R0001"),
     }
-    # Van de ene gewijzigde handeling is er een Engelse titel, van de andere niet.
+    # Van twee gewijzigde handelingen is er een Engelse titel, van de derde niet.
     assert {item["target"]: item["url"] for item in record["relations"]} == {
         "32020R0001": link("EN", "32020R0001"),
         "32020R0002": link("NL", "32020R0002"),
+        "32020R0003R(01)": link("EN", "32020R0003R%2801%29"),
     }
     pending = shown.records[PENDING]
     for item in (pending, *pending["documents"], *pending["events"]):
@@ -338,3 +349,148 @@ def test_andere_adressen_blijven_gelijk(make):
     ):
         assert after["url"] == before["url"]
     assert shown.records[LAW]["url"] == dataset.records[LAW]["url"]
+
+
+def test_goedgekeurde_teksten_die_makkelijk_verwisselen():
+    """Een mens keurde deze goed. Wie ze wijzigt, moet dat bewust doen."""
+    expected = {
+        site_texts.MONTHS: "January February March April May June July August September October "
+        "November December",
+        "besluit Eerste Kamer genomen": "Senate decision taken, outcome not known",
+        "aangenomen door de Eerste Kamer": "passed by the Senate",
+        "verworpen": "rejected",
+        record_texts.HOUSE_ADOPTED: "Passed by the House of Representatives",
+        record_texts.HOUSE_REJECTED: "Rejected by the House of Representatives",
+        record_texts.SENATE_REPORTED: "Senate decision reported",
+        record_texts.SENATE_REPORTED_ADOPTED: "Senate decision reported: passed",
+        record_texts.SENATE_REPORTED_REJECTED: "Senate decision reported: rejected",
+        record_texts.SENATE_ADOPTED: "Senate decision: passed",
+        record_texts.SENATE_REJECTED: "Senate decision: rejected",
+    }
+    assert {dutch: english.translate(dutch) for dutch in expected} == expected
+
+
+def test_elke_eigen_tekst_hoort_bij_een_veld():
+    """Anders blijft een nieuwe tekst Nederlands op de Engelse website."""
+    own = {value for name, value in vars(record_texts).items() if name.isupper()}
+    apart = {record_texts.UNOFFICIAL_TITLE, record_texts.NO_JOURNAL}
+    assert frozenset().union(*english.OWN.values()) == own - apart
+
+
+def test_leidend_stuk_volgt_uit_het_adres(make):
+    """Twee handelingen met dezelfde Nederlandse titel. De datum zegt niet welke leidend is."""
+    first = act(
+        titles={"NLD": "Verordening", "ENG": "First"},
+        adopts=["52025PC0003"],
+        published=["2026-01-10"],
+    )
+    later = proposal(celex="52025PC0003", document_date=["2025-06-01"])
+    dataset = make(
+        proposals={"52025PC0001": proposal(), "52025PC0003": later},
+        acts={
+            "32026R0001": first,
+            "32026R0002": first
+            | {
+                "celex": "32026R0002",
+                "titles": {"NLD": "Verordening", "ENG": "Second"},
+                "adopts": ["52025PC0001"],
+                "published": ["2026-01-12"],
+            },
+        },
+    )
+    assert dataset.records[EU]["url"].endswith("32026R0001")
+    record = english.localize(dataset)[0].records[EU]
+    assert record["title"] == "First"
+    titles = {item["id"]: item["title"] for item in record["documents"]}
+    assert (titles["32026R0001"], titles["32026R0002"]) == ("First", "Second")
+    # Heeft het leidende stuk geen Engelse titel, dan telt die van het andere niet.
+    del dataset.raw["eu-cellar"]["acts"]["32026R0001"]["titles"]["ENG"]
+    record = english.localize(dataset)[0].records[EU]
+    assert (record["title"], record["language"]) == ("Verordening", "nl")
+
+
+def test_woord_van_een_bron_blijft_ook_als_het_op_een_vaste_tekst_lijkt(make):
+    dataset = make()
+    law = dataset.records[LAW]
+    names = ["Nieuw", "Nederland", "Leden van de Tweede Kamer"]
+    law["institutions"] = names
+    law["responsible"] = ["Nieuw", "Inwerkingtreding", "Onbekend"]
+    law["quality_notes"] = ["Dossier Zorg loopt volgens de Tweede Kamer nog."]
+    law["events"] = [
+        law["events"][0] | {"label": label, "note": note}
+        for label, note in (
+            ("Eindtekst", "Ondertekend"),
+            ("Van toepassing", "Betreft gevangenen"),
+            ("Ondertekend", "Betreft BWBR0000001, BWBR0000002"),
+            ("Ondertekend.", "NB Betreft BWBR0000001"),
+        )
+    ]
+    kinds = ["Betreft gevangenen", "Ondertekend", "Nieuw", "Staatsblad", "Voorstel van wet"]
+    law["documents"] = [law["documents"][0] | {"kind": kind} for kind in kinds]
+    shown, dutch = english.localize(dataset)
+    record = shown.records[LAW]
+    assert record["institutions"] == names
+    assert record["responsible"] == ["Nieuw", "Inwerkingtreding", "Unknown"]
+    assert record["quality_notes"] == law["quality_notes"]
+    assert [(event["label"], event["note"]) for event in record["events"]] == [
+        ("Eindtekst", "Ondertekend"),
+        ("Van toepassing", "Betreft gevangenen"),
+        ("Signed", "Concerns BWBR0000001, BWBR0000002"),
+        ("Ondertekend.", "NB Betreft BWBR0000001"),
+    ]
+    assert [item["kind"] for item in record["documents"]] == [
+        *kinds[:3],
+        english.translate("Staatsblad"),
+        "Bill",
+    ]
+    assert {"Nieuw", "Betreft gevangenen", "Van toepassing", "Ondertekend."} <= dutch
+
+
+def test_eu_stap_van_de_bron_krijgt_geen_vaste_tekst(make):
+    dataset = make()
+    step = dataset.records[EU]["events"][0]
+    dataset.raw["eu-cellar"]["labels"]["event/XX_byEP"] = "Inwerkingtreding"
+    dataset.records[EU]["events"] = [
+        step | {"kind": "XX_byEP", "label": "Inwerkingtreding"},
+        step | {"kind": "YY_byEP", "label": "Inwerkingtreding"},  # Ook de Nederlandse naam is weg.
+        step | {"kind": "in-werking", "label": "Inwerkingtreding"},
+        step | {"kind": "stap", "label": "Ondertekend"},
+    ]
+    shown, dutch = english.localize(dataset)
+    labels = [event["label"] for event in shown.records[EU]["events"]]
+    assert labels == ["Inwerkingtreding"] * 2 + ["Entry into force", "Ondertekend"]
+    assert "Inwerkingtreding" in dutch
+
+
+@pytest.mark.parametrize("empty", ["", "  "])
+def test_leeg_engels_telt_als_ontbrekend(make, empty):
+    dataset = make()
+    eu = dataset.raw["eu-cellar"]
+    eu["acts"]["32026R0001"]["titles"]["ENG"] = empty
+    eu["amended_en"]["32020R0001"] = empty
+    eu["labels_en"] = dict.fromkeys(eu["labels_en"], empty)
+    shown, dutch = english.localize(dataset)
+    record, before = shown.records[EU], dataset.records[EU]
+    assert (record["title"], record["language"]) == ("Verordening", "nl")
+    assert record["url"] == before["url"]
+    for name in ("subjects", "responsible", "institutions", "relations"):
+        assert record[name] == before[name]
+    assert VOTE in [event["label"] for event in record["events"]]
+    assert {"Verordening", "Verordening van toen", VOTE, "Btw", "bedrijfsvoertuig"} <= dutch
+
+
+def test_namen_komen_uit_hun_eigen_lijst(make):
+    """Dezelfde naam kan een onderwerp, een instelling en een trefwoord zijn."""
+    dataset = make()
+    eu = dataset.raw["eu-cellar"]
+    name = "bedrijfsvoertuig"
+    eu["labels"] |= {"subject-matter/X": name, "corporate-body/X": name}
+    eu["labels_en"] |= {"subject-matter/X": "as subject", "corporate-body/X": "as body"}
+    dataset.records[EU] |= {"subjects": [name], "responsible": [name], "institutions": [name]}
+    dataset.records[LAW] |= {"subjects": [name], "responsible": [name], "institutions": [name]}
+    shown, _ = english.localize(dataset)
+    record = shown.records[EU]
+    assert record["subjects"] == ["as subject"]
+    assert record["responsible"] == record["institutions"] == ["as body"]
+    for field in ("subjects", "responsible", "institutions"):
+        assert shown.records[LAW][field] == [name]

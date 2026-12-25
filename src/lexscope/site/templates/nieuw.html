@@ -1,10 +1,11 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import entry, moment with context %}
+{% from "onderdelen.html" import in_dutch, entry, moment with context %}
 {% block title %}{{ _("Nieuw") }}{% endblock %}
 {% block content %}
 <h1>{{ _("Nieuw") }}</h1>
 <p class="lead">{% trans bijgewerkt=moment(updated) %}Bijgewerkt op {{ bijgewerkt }}.{% endtrans %}</p>
-<p class="jump"><a href="#ontwikkelingen">{% trans aantal=recent|length %}Ontwikkelingen, {{ aantal }}{% endtrans %}</a> <a href="#dossiers">{% trans aantal=new|length %}Nieuwe dossiers, {{ aantal }}{% endtrans %}</a></p>
+{{ in_dutch() }}
+<p class="jump"><a href="#ontwikkelingen">{% trans aantal=recent|length|duizendtallen %}Ontwikkelingen, {{ aantal }}{% endtrans %}</a> <a href="#dossiers">{% trans aantal=new|length|duizendtallen %}Nieuwe dossiers, {{ aantal }}{% endtrans %}</a></p>
 <div class="narrow">
   <section aria-labelledby="ontwikkelingen">
     <h2 id="ontwikkelingen">{% trans dagen=days %}Ontwikkelingen in de afgelopen {{ dagen }} dagen{% endtrans %}</h2>

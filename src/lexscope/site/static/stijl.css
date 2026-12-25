@@ -65,7 +65,7 @@ h2 { font-size: 1.35rem; line-height: 1.3; }
 .brand { color: var(--ink); text-decoration: none; margin-right: auto; }
 .brand strong { font-size: 1.4rem; }
 .brand span { color: var(--soft); font-size: 0.875rem; margin-left: 0.4rem; }
-nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1rem; width: 100%; }
 nav a { color: var(--ink); text-decoration: none; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
 nav a:hover { border-color: var(--line); }
 nav a[aria-current] { border-color: var(--accent); }
@@ -119,6 +119,7 @@ th { text-align: left; }
 thead th { color: var(--soft); font-size: 0.875rem; border-top: 0; }
 td, thead th:not(:first-child) { text-align: right; padding-left: 0.75rem; }
 td { font-variant-numeric: tabular-nums; }
+section > table th { overflow-wrap: anywhere; }
 .scroll { overflow-x: auto; }
 table + .note, .scroll + .note { margin-top: 0.6rem; }
 
@@ -143,9 +144,6 @@ footer p { max-width: 48rem; }
 
 @media (max-width: 52rem) {
   .columns { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-}
-@media (max-width: 75rem) {
-  .brand { width: 100%; }
 }
 @media (max-width: 30rem) {
   .brand span { display: block; margin-left: 0; }
@@ -264,6 +262,7 @@ article .columns { margin-top: 2rem; }
 }
 
 @media (max-width: 40rem) {
+  .brand { width: 100%; }
   .columns-chart { gap: 1px; }
   .columns-chart[data-per="dag"] > :not(:nth-child(5n)) .tick { visibility: hidden; }
   .filters:not([hidden]) { grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); }

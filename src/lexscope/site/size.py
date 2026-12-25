@@ -51,19 +51,23 @@ def measure(site: Path) -> dict[str, int]:
 
 
 def report(site: Path, limits: dict[str, int]) -> list[str]:
-    """Eén regel per pagina, en voor elke map met pagina's alleen de grootste."""
+    """Eén regel per pagina, en voor elke map met pagina's alleen de grootste.
+
+    Een Engelse pagina heeft dezelfde grens als de Nederlandse.
+    """
     sizes = measure(site)
     folders = defaultdict(list)
     rows = []
     for page in sizes:
-        folder = page.rpartition("/")[0]
-        if folder:
-            folders[folder].append(page)
+        folder, _, name = page.rpartition("/")
+        if folder in ("", "en"):
+            rows.append((page, Path(name).stem, page))
         else:
-            rows.append((page, Path(page).stem, page))
+            folders[folder].append(page)
     for folder, pages in folders.items():
         largest = max(pages, key=sizes.__getitem__)
-        rows.append((largest, folder, f"{largest}, de grootste van {len(pages)} pagina's,"))
+        label = f"{largest}, de grootste van {len(pages)} pagina's,"
+        rows.append((largest, folder.removeprefix("en/"), label))
     lines, warnings = [], []
     for page, kind, label in rows:
         limit = limits.get(kind, limits["other"])

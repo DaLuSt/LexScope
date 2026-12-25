@@ -2,17 +2,18 @@
 
 import re
 from collections import defaultdict
+from dataclasses import replace
 from html.parser import HTMLParser
 
 import pytest
 
 from lexscope.site import sectors, texts
-from lexscope.site.build import HERE, build
+from lexscope.site.build import DUTCH, HERE, build
 from lexscope.site.keys import collect
 from lexscope.store import files
 from tests.test_update import run
 
-KEEP = re.compile(r"(<[^>]*>|&\w+;|%\(\w+\)s)")
+KEEP = re.compile(r"(<[^>]*>|&\w+;|%\(\w+\)s|\{\w+\})")
 READABLE = {"alt", "aria-label", "content", "data-donker", "data-licht", "placeholder", "title"}
 # Een los stuk tekst: wat overblijft tussen vertaalde woorden, leestekens en samenvoegingen.
 BETWEEN = re.compile(r"×+| · | \(|[,:;(]\s| – | …|\s\|\s")
@@ -22,6 +23,9 @@ def pseudo(text):
     """Een namaaktaal zonder letters. Opmaak en invulplekken blijven staan."""
     parts = KEEP.split(text)
     return "".join(part if i % 2 else re.sub(r"\w", "×", part) for i, part in enumerate(parts))
+
+
+PSEUDO = (replace(DUTCH, translate=pseudo),)
 
 
 class Reader(HTMLParser):
@@ -85,7 +89,7 @@ def dataset(tmp_path, raw):
 
 
 def test_geen_vaste_tekst_vergeten(tmp_path, dataset):
-    build(dataset, tmp_path / "site", pseudo)
+    build(dataset, tmp_path / "site", PSEUDO)
     pages = sorted((tmp_path / "site").rglob("*.html"))
     left = {page.name: forgotten(page.read_text("utf-8"), data_of(dataset)) for page in pages}
     assert {name: pieces for name, pieces in left.items() if pieces} == {}

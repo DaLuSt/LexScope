@@ -10,17 +10,20 @@ import re
 import shutil
 import textwrap
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup, escape
 
 from lexscope.model import Phase
 from lexscope.normalize import BUDGET, LAPSES
-from lexscope.site import exports, figures, search, texts
+from lexscope.normalize.texts import UNOFFICIAL_TITLE
+from lexscope.site import english, exports, figures, search, texts
 from lexscope.site import sectors as sector_table
 from lexscope.site.address import SITE_URL
 from lexscope.site.regulations import AMENDMENTS, GROUNDS, shared
@@ -41,7 +44,7 @@ DAY = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 WORD = re.compile(r"\w+")
 # Een melding die zelf jaar, nummer en datum noemt, zoals "Staatsblad, 2025, 449, 2025-12-23".
 NOTIFIED = re.compile(r"Staatsblad, (?:stb-)?(\d{4})(?:, |-)(\d+), (\d{4}-\d{2}-\d{2})")
-EDITORIAL = " (redactionele titel)"  # Een titel van het BWB zelf, zie contract 4.3.
+EDITORIAL = UNOFFICIAL_TITLE.removeprefix("{title}")
 # Woorden die een documenttitel niet anders maken dan de soort en de titel van het dossier.
 FILLER = {
     *"aan bij d de dd den der door een en het houdende in inzake met naar nr of om op".split(),
@@ -56,33 +59,83 @@ MOMENTS = {
 }
 
 
-def build(dataset: Dataset, out: Path, translate: Translate = str) -> None:
+@dataclass(frozen=True)
+class Language:
+    """Een taal van de website. `translate` geeft bij elke vaste tekst wat er op de pagina komt."""
+
+    code: str
+    name: str  # In de taal zelf
+    folder: str
+    thousands: str
+    translate: Translate
+
+
+DUTCH = Language("nl", "Nederlands", "", ".", str)
+ENGLISH = Language("en", "English", "en/", ",", english.translate)
+LANGUAGES = (DUTCH, ENGLISH)
+
+
+def build(dataset: Dataset, out: Path, languages: tuple[Language, ...] = LANGUAGES) -> None:
     """Schrijf de hele website naar `out`. Wat daar stond, verdwijnt.
 
-    `translate` krijgt elke vaste tekst en geeft wat er op de pagina komt. Gegevens uit de bronnen
-    gaan er niet doorheen, en RSS en de exports blijven Nederlands.
+    De exports staan er één keer, in het Nederlands.
     """
+    table = sector_table.load()
+    # De tabel kent alleen de Nederlandse onderwerpen. Daarom gaat dit aan de vertaling vooraf.
+    sectors = {key: table.assign(record) for key, record in dataset.records.items()}
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    moment = _local(dataset.meta["generated"])
+    exports.write(out, dataset, moment=moment, short_title=short_title, sectors=sectors)
+    for language in languages:
+        _write(dataset, out, language, languages, table, sectors)
+
+
+def _write(
+    original: Dataset,
+    site: Path,
+    language: Language,
+    languages: tuple[Language, ...],
+    table: sector_table.Table,
+    sectors: dict[str, list[sector_table.Assignment]],
+) -> None:
+    """Schrijf alle pagina's in één taal, met de gegevens en scripts die daarbij horen."""
+    home = "../" * language.folder.count("/")
+
+    def translate(text: str) -> str:
+        # De exports staan er één keer, buiten de map van een andere taal.
+        return language.translate(text).replace('href="export/', f'href="{home}export/')
+
+    dataset, dutch, subjects = original, frozenset(), {}
+    if language.code == "en":
+        dataset, dutch = english.localize(original)
+        subjects = english.subject_names(original)
+    out = site / language.folder
     moment = _local(dataset.meta["generated"])
     today = moment.date().isoformat()
     records = list(dataset.records.values())
     sources = _sources(dataset)
     last_run = max((source["last_attempt"] for source in sources), default=moment)
-    table = sector_table.load()
-    sectors = {record["id"]: table.assign(record) for record in records}
-    division = sector_table.overview(figures.counted(records), table)
-    rows = search.index(records, today, short_title, list_title, sectors)
-    engine = environment(translate)
+    division = sector_table.overview(
+        figures.counted(original.records.values()), table, lambda name: subjects.get(name, name)
+    )
+    rows = search.index(records, today, short_title, list_title, sectors, language.code)
+    engine = environment(replace(language, translate=translate), dutch, subjects)
     kinds = translated(texts.KINDS, translate)
     sector_names = translated(table.names, translate)
     lists = figures.names(translate)
     engine.globals.update(
+        language=language,
+        languages=languages,
+        site_url=SITE_URL,
         updated=moment,
         last_run=last_run,
         blocked=last_run > moment,
         kinds=kinds,
         sector_names=sector_names,
         since=dataset.meta["since"],
-        total=_thousands(len(figures.counted(records))),
+        total=_thousands(len(figures.counted(records)), language),
         today=today,
         is_ahead=figures.is_ahead,
         notified=_notified(records),
@@ -137,30 +190,41 @@ def build(dataset: Dataset, out: Path, translate: Translate = str) -> None:
         "bronnen.html": {"sources": sources},
         "over.html": {"sources": sources, "days": figures.RECENT_DAYS},
     }
-    if out.exists():
-        shutil.rmtree(out)
     engine.globals["version"] = _static(out / "static", translate)
     (out / "dossier").mkdir()
     (out / "regeling").mkdir()
-    exports.write(out, dataset, moment=moment, short_title=short_title, sectors=sectors)
+    if language.code == "en":
+        exports.write_feeds(
+            out,
+            records,
+            moment=moment,
+            short_title=short_title,
+            sectors=sectors,
+            translate=translate,
+        )
     index = _json(out / "zoekindex.json", rows)
-    timeline = _json(out / "tijdlijn.json", search.timeline(records))
+    timeline = _json(out / "tijdlijn.json", search.timeline(records, dutch))
     # Hieraan ziet de browser of het bestand bij deze pagina hoort.
-    export = _mark((out / "export/dossiers.csv").read_bytes())
+    export = _mark((site / "export/dossiers.csv").read_bytes())
     pages["dossiers.html"] |= {"index": index, "export": export}
     for name in ("tijdlijn.html", "mijn.html"):
         pages[name] |= {"index": index, "timeline": timeline}
 
-    def write(path: str, template: str, root: str | None = None, **context) -> None:
-        if root is None:
-            root = "../" * path.count("/")
-        html = engine.get_template(template).render(page=path, root=root, **context)
+    others = [other for other in languages if other != language]
+
+    def write(path: str, template: str, **context) -> None:
+        root = "../" * path.count("/")
+        context = {"page": path, "root": root, "home": home, "others": others} | context
+        html = engine.get_template(template).render(**context)
         (out / path).write_text(html, "utf-8")
 
     for name, context in pages.items():
         write(name, name, **context)
-    # GitHub Pages toont deze pagina op elk onbekend adres, dus relatieve links kloppen daar niet.
-    write("404.html", "404.html", root=urlsplit(SITE_URL).path)
+    if language == languages[0]:
+        # GitHub Pages toont deze pagina op elk onbekend adres, ook onder `en/`. Relatieve links
+        # kloppen daar niet, en de tekst staat er in elke taal.
+        root = urlsplit(SITE_URL).path
+        write("404.html", "404.html", root=root, others=[], translations=others)
     owners = _owners(records)
     mentions = _mentions(records, owners)
     regulations = _regulations(records)
@@ -193,10 +257,7 @@ def build(dataset: Dataset, out: Path, translate: Translate = str) -> None:
             shared=pooled,
             steps=figures.steps(record, today, translate),
             sectors=sectors[record["id"]],
-            documents=[
-                (document, document_title(record, document))
-                for document in _newest_first(record["documents"])
-            ],
+            documents=_documents(original.records[record["id"]], record),
         )
     for old, new in dataset.meta["replaced"].items():
         if new in dataset.records and old not in dataset.records:
@@ -291,13 +352,15 @@ def _outgoing(record: dict, regulations: dict[str, dict], kinds: tuple[str, ...]
     ]
 
 
-def regulation_title(relation: dict) -> str:
-    """De titel van de andere regeling, ingekort, of leeg als de bron er geen geeft."""
+def regulation_title(relation: dict) -> tuple[str, bool]:
+    """De titel van de andere regeling, ingekort, en of het BWB die zelf bedacht (contract 4.3).
+
+    De titel is leeg als de bron er geen geeft.
+    """
     if relation["note"] == relation["target"]:
-        return ""
+        return "", False
     title = relation["note"].removesuffix(EDITORIAL)
-    mark = EDITORIAL if title != relation["note"] else ""
-    return textwrap.shorten(title, TITLE_LENGTH, placeholder=" …") + mark
+    return textwrap.shorten(title, TITLE_LENGTH, placeholder=" …"), title != relation["note"]
 
 
 def _regulations(records: list[dict]) -> dict[str, dict]:
@@ -340,6 +403,17 @@ def document_title(record: dict, document: dict) -> str:
     return title if len(words - _words(" ".join(known))) * 4 >= max(1, len(words)) else ""
 
 
+def _documents(original: dict, record: dict) -> list[tuple[dict, str]]:
+    """De documenten met hun titel. De brontekst bepaalt of die iets toevoegt, in elke taal."""
+    pairs = zip(original["documents"], record["documents"], strict=True)
+    shown = {
+        document["id"]: _clean(document["title"])
+        for source, document in pairs
+        if document_title(original, source)
+    }
+    return [(item, shown.get(item["id"], "")) for item in _newest_first(record["documents"])]
+
+
 def _words(text: str) -> set[str]:
     return set(WORD.findall(text.lower())) - FILLER
 
@@ -374,8 +448,17 @@ def _static(folder: Path, translate: Translate) -> str:
     return mark
 
 
-def environment(translate: Translate = str) -> Environment:
-    """In een sjabloon gaat een tekst via `_("…")` of `{% trans %}` langs `translate`."""
+def environment(
+    language: Language = DUTCH,
+    dutch: frozenset[str] = frozenset(),
+    subjects: Mapping[str, str] | None = None,
+) -> Environment:
+    """In een sjabloon gaat een tekst via `_("…")` of `{% trans %}` langs `translate`.
+
+    `dutch` zijn de teksten uit de gegevens die op een pagina in een andere taal Nederlands bleven.
+    `subjects` geeft bij een Nederlands onderwerp de naam in die taal.
+    """
+    translate = language.translate
 
     def plural(one: str, many: str, count: int) -> str:
         return translate(one if count == 1 else many)
@@ -386,7 +469,23 @@ def environment(translate: Translate = str) -> Environment:
     def moment(value: datetime) -> str:
         return written % {"dag": day(value.date().isoformat()), "tijd": f"{value:%H:%M}"}
 
+    def marked(text: str, source: str = "") -> str:
+        """Tekst uit een bron, voor een schermlezer met de taal erbij als die afwijkt."""
+        if (source or text) not in dutch:
+            return text
+        return Markup('<span lang="nl">{}</span>').format(text)
+
+    def regulation(relation: dict, plain: bool = False) -> str:
+        title, unofficial = regulation_title(relation)
+        title = title if plain else marked(title, relation["note"])
+        return title + (editorial if unofficial else "")
+
+    def subject(name: str) -> str:
+        name = (subjects or {}).get(name, name)
+        return marked(subject_name(name), name)
+
     months, written = translate(texts.MONTHS).split(), translate(texts.MOMENT)
+    editorial = translate(UNOFFICIAL_TITLE).removeprefix("{title}")
     engine = Environment(
         extensions=["jinja2.ext.i18n"],
         loader=FileSystemLoader(HERE / "templates"),
@@ -400,14 +499,16 @@ def environment(translate: Translate = str) -> Environment:
         datum=day,
         tijdstip=moment,
         datums=lambda text: DAY.sub(lambda match: day(match[0]), text),
-        duizendtallen=_thousands,
+        duizendtallen=lambda value: _thousands(value, language),
         kort=lambda text: textwrap.shorten(text, TITLE_LENGTH, placeholder=" …"),
         korte_titel=short_title,
         lijsttitel=list_title,
-        regelingtitel=regulation_title,
+        regelingtitel=regulation,
         hoofdletter=_capital,
-        onderwerp=subject_name,
-        waaruit=lambda reasons: origin_of(reasons, translate),
+        bron=marked,
+        leesbaar=subject_name,
+        onderwerp=subject,
+        waaruit=lambda reasons: origin_of(reasons, translate, subject),
     )
     engine.globals.update(
         moments=MOMENTS,
@@ -416,7 +517,11 @@ def environment(translate: Translate = str) -> Environment:
         phase_names=translated(texts.PHASES, translate),
         identifier_names=translated(texts.IDENTIFIERS, translate),
         relation_names=translated(texts.RELATIONS, translate),
-        document_names=translated(texts.DOCUMENTS, translate),
+        document_names={
+            name: translate(short)
+            for kind, short in texts.DOCUMENTS.items()
+            for name in (kind, translate(kind))
+        },
         source_names=translated(texts.SOURCES, translate),
         statuses=translated(texts.STATUSES, translate),
         status_notes=translated(texts.STATUS_NOTES, translate),
@@ -429,19 +534,24 @@ def subject_name(subject: str) -> str:
     return subject.replace(sector_table.DIVIDER, ": ")
 
 
-def origin_of(reasons: tuple[sector_table.Reason, ...], translate: Translate = str) -> str:
+def origin_of(
+    reasons: tuple[sector_table.Reason, ...], translate: Translate, named: Callable[[str], str]
+) -> Markup:
     """In woorden uit welke officiële onderwerpen een sector volgt."""
-    *others, last = [
-        translate(texts.SECTOR_REASONS[reason.kind]) % {"naam": subject_name(reason.name)}
+    found = [
+        escape(translate(texts.SECTOR_REASONS[reason.kind])) % {"naam": named(reason.name)}
         for reason in reasons
     ]
+    # Twee Nederlandse onderwerpen kunnen in het Engels hetzelfde heten, zoals "Waste".
+    *others, last = dict.fromkeys(found)
     if not others:
         return last
-    return translate(texts.LIST_END) % {"eerdere": ", ".join(others), "laatste": last}
+    end = escape(translate(texts.LIST_END))
+    return end % {"eerdere": Markup(", ").join(others), "laatste": last}
 
 
-def _thousands(value: int) -> str:
-    return f"{value:,}".replace(",", ".")
+def _thousands(value: int, language: Language) -> str:
+    return f"{value:,}".replace(",", language.thousands)
 
 
 def _capital(text: str) -> str:

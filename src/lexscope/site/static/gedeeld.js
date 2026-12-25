@@ -52,7 +52,7 @@ export function datesOf(rows, timeline, today) {
   return timeline.gebeurtenissen.map(([day, dossier, name, expected]) => ({
     day,
     row: byId.get(timeline.dossiers[dossier]),
-    name: timeline.namen[name],
+    name: timeline.nederlands?.includes(name) ? make("span", { lang: "nl" }, timeline.namen[name]) : timeline.namen[name],
     expected: Boolean(expected),
     ahead: day > today || (day === today && Boolean(expected)),
   }));
