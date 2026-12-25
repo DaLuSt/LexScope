@@ -984,6 +984,18 @@ def test_melding_over_begrotingswetten_volgt_de_filters(open_page, with_budgets,
     assert note.replace("\n", " ").strip() == (f"{text} gevonden. {SHOW_BUDGETS}" if text else "")
 
 
+@pytest.mark.parametrize("reading", READING)
+def test_melding_over_begrotingswetten_past(browser, with_budgets, site, reading):
+    width, style = READING[reading]
+    page = browser.new_page(viewport={"width": width, "height": 800}, bypass_csp=True)
+    page.goto(f"{site}/dossiers.html?q=36800")
+    page.add_style_tag(content=style)
+    expect(page.get_by_role("button", name=SHOW_BUDGETS)).to_be_visible()
+    assert page.evaluate(OVERFLOWING) == []
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
 def test_melding_over_begrotingswetten_naast_andere_treffers(open_page, with_budgets):
     page = open_page("dossiers.html?q=nl")
     page.get_by_role("searchbox").fill("e")

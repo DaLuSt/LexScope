@@ -189,6 +189,7 @@ input[type="file"]::file-selector-button { display: block; margin: 0 0 0.3rem; }
 .filters.many { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .filters .wide { grid-column: 1 / -1; }
 .filters button { min-height: 2.6rem; }
+#begrotingen { overflow-wrap: anywhere; }
 .count { font-weight: 600; margin-top: 1rem; }
 .count + section, .count + .narrow { margin-top: 1.5rem; }
 .found { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
