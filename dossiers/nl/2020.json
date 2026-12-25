@@ -1538,7 +1538,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-10-13",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -2904,10 +2904,10 @@
    "Vaste commissie voor Justitie en Veiligheid"
   ],
   "status": {
-   "phase": "besluit Eerste Kamer genomen",
+   "phase": "verworpen",
    "date": "2026-03-24",
    "source": "tweede-kamer",
-   "uncertainty": "De bron vermeldt de uitkomst niet."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -2982,7 +2982,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: verworpen",
     "date": "2026-03-24",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",

@@ -2604,7 +2604,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-07-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -3244,7 +3244,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-06-02",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -3522,6 +3522,16 @@
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
     "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08156",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
+    "date": "2026-11-24",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D61237&did=2026D61237",
     "note": "",
     "discovered": "2026-12-25"
    },
@@ -3970,7 +3980,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-10-27",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -4504,7 +4514,7 @@
    "phase": "aangenomen door de Tweede Kamer",
    "date": "2025-07-03",
    "source": "tweede-kamer",
-   "uncertainty": "De Eerste Kamer stuurde daarna een brief over dit voorstel. De bron vermeldt niet of dat haar besluit is."
+   "uncertainty": "De Eerste Kamer stuurde daarna een brief over dit voorstel. Het is niet automatisch te lezen of dat haar besluit is."
   },
   "events": [
    {
@@ -5751,7 +5761,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-05-19",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -6549,7 +6559,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-07-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -7062,7 +7072,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2025-12-02",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -7687,7 +7697,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-03-31",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -7974,7 +7984,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-09-22",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -8284,7 +8294,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-09-29",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -8557,7 +8567,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-07-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -8859,7 +8869,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-12-15",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -9912,7 +9922,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-02-05",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -10182,7 +10192,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-07-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -10461,7 +10471,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-07-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -10728,7 +10738,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-03-31",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -11870,7 +11880,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2025-12-09",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -12316,7 +12326,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-03-19",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -12568,7 +12578,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-03-31",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -12834,7 +12844,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-06-16",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -13375,7 +13385,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-10-27",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -13951,7 +13961,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-09-29",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -14437,7 +14447,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-04-09",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -14698,7 +14708,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-01-27",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -15891,7 +15901,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-09-22",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -16199,7 +16209,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2025-12-16",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -16668,7 +16678,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2025-12-16",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -17247,7 +17257,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2025-12-16",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -17533,7 +17543,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2025-12-16",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -17832,7 +17842,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2025-12-16",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -18113,7 +18123,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2025-12-16",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -18400,7 +18410,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2025-12-16",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -18633,7 +18643,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-03-10",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -18924,7 +18934,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-04-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -19783,7 +19793,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-03-19",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -20403,7 +20413,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-07-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -21053,7 +21063,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-09-22",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -21254,7 +21264,7 @@
    "phase": "besluit Eerste Kamer genomen",
    "date": "2026-07-06",
    "source": "tweede-kamer",
-   "uncertainty": "De bron vermeldt de uitkomst niet."
+   "uncertainty": "De uitkomst is niet automatisch uit de brief te lezen."
   },
   "events": [
    {
@@ -21535,7 +21545,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-09-22",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -21822,7 +21832,7 @@
    "phase": "besluit Eerste Kamer genomen",
    "date": "2026-04-22",
    "source": "tweede-kamer",
-   "uncertainty": "De bron vermeldt de uitkomst niet."
+   "uncertainty": "De uitkomst is niet automatisch uit de brief te lezen."
   },
   "events": [
    {
@@ -22570,7 +22580,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-04-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -22817,7 +22827,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-07-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -23478,7 +23488,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-07-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -23729,7 +23739,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-07-07",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -24428,7 +24438,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-05-26",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -24652,10 +24662,10 @@
    "Vaste commissie voor Klimaat en Groene Groei"
   ],
   "status": {
-   "phase": "besluit Eerste Kamer genomen",
+   "phase": "aangenomen door de Eerste Kamer",
    "date": "2026-12-08",
    "source": "tweede-kamer",
-   "uncertainty": "De bron vermeldt de uitkomst niet."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -24710,7 +24720,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-12-08",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -24913,7 +24923,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-05-26",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",

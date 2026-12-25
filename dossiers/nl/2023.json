@@ -2969,10 +2969,10 @@
    "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
   ],
   "status": {
-   "phase": "besluit Eerste Kamer genomen",
+   "phase": "aangenomen door de Eerste Kamer",
    "date": "2026-11-10",
    "source": "tweede-kamer",
-   "uncertainty": "De bron vermeldt de uitkomst niet."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -3037,7 +3037,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-11-10",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
@@ -4306,7 +4306,7 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
+    "label": "Besluit van de Eerste Kamer gemeld: aangenomen",
     "date": "2026-09-29",
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
