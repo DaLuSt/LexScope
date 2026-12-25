@@ -15,11 +15,27 @@ RECORD_IDS: dict[str, Callable[[object], set[str]]] = {
 }
 
 
+# Bij een gewoon antwoord heeft elk voorstel deze velden. Zonder procedurenummer zou een dossier een
+# ander adres krijgen, en zonder status een verkeerde fase.
+PROPOSAL_FIELDS = ("procedure", "flag_pending", "flag_adopted", "flag_withdrawn")
+
+
+def check_complete(source: str, data: object, limits: Limits) -> str:
+    """Is het antwoord op zichzelf bruikbaar? Geeft een uitleg, of leeg als het klopt."""
+    if not RECORD_IDS[source](data):
+        return "geen records ontvangen"
+    if source != CELLAR:
+        return ""
+    proposals = data["proposals"].values()
+    bare = sum(not all(item.get(field) for field in PROPOSAL_FIELDS) for item in proposals)
+    if bare < limits.min_dossiers or bare <= limits.decrease * len(proposals):
+        return ""
+    return f"{bare} van de {len(proposals)} voorstellen missen hun procedurenummer of status"
+
+
 def check_source(source: str, previous: object, current: object, limits: Limits) -> str:
     """Vergelijk een bron met de vorige keer. Geeft een uitleg, of leeg als het klopt."""
     old, new = RECORD_IDS[source](previous), RECORD_IDS[source](current)
-    if not new:
-        return "geen records ontvangen"
     if not old:
         return ""
     if (lost := len(old - new)) > limits.decrease * len(old):

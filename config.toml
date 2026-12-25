@@ -5,7 +5,7 @@ since = 2024-12-24
 
 # Grenzen waarboven niet gepubliceerd wordt, als aandeel (0.02 = 2%).
 [limits]
-decrease = 0.02        # minder records bij een bron, of verdwenen records of dossiers
+decrease = 0.02        # verdwenen records of dossiers, of EU-voorstellen zonder verplicht veld
 increase = 0.15        # meer records bij een bron
 status_changes = 0.10  # dossiers met een andere fase
 date_changes = 0.05    # dossiers waarvan een vaststaande datum of Nederlandse omzetting verdwijnt

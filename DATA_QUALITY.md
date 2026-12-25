@@ -8,6 +8,7 @@ Nieuwe gegevens vervangen de oude pas als alle controles slagen. Anders blijven 
 |---|---|
 | De bron antwoordt en het antwoord heeft de verwachte structuur | Status `storing` |
 | Er zijn records | Status `afwijking` |
+| Hoogstens 2% van de EU-voorstellen mist het procedurenummer of de status | Status `afwijking` |
 | Hoogstens 2% van de bekende records ontbreekt | Status `afwijking` |
 | Er zijn hoogstens 15% records bijgekomen | Status `afwijking` |
 

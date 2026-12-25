@@ -201,10 +201,9 @@ def _accept_sources(
         failure = "overgeslagen" if outcome.skipped else "storing"
         status, reason = (failure, outcome.error) if outcome.error else ("in orde", "")
         if not reason:
-            if name in old.raw and name not in accept:
+            reason = anomalies.check_complete(name, outcome.data, limits)
+            if not reason and name in old.raw and name not in accept:
                 reason = anomalies.check_source(name, old.raw[name], outcome.data, limits)
-            elif not anomalies.RECORD_IDS[name](outcome.data):
-                reason = "geen records ontvangen"
             status = "afwijking" if reason else "in orde"
         sources[name] = _state(name, old.sources.get(name, {}), now, status, reason)
         if not outcome.error:
