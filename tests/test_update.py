@@ -2,6 +2,7 @@
 
 import copy
 import json
+from collections import Counter, defaultdict
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -575,14 +576,51 @@ def test_massaal_andere_relaties_houden_alleen_die_bron_tegen(tmp_path, raw, cha
     assert files.read(tmp_path).raw["bwb"] == raw["bwb"]
 
 
-def test_andere_relaties_door_nieuwe_regels_houden_niets_tegen(tmp_path, raw):
+def relations(root):
+    records = files.read(root).records.values()
+    return Counter(r["kind"] for record in records for r in record["relations"])
+
+
+def test_andere_relaties_door_nieuwe_regels_houden_niets_tegen(tmp_path, raw, monkeypatch):
     own_regulations(raw)
     run(tmp_path, raw)
+    before = relations(tmp_path)
     previous_rules(tmp_path)
-    run(tmp_path, raw, days=1, failing=["bwb"])
+    monkeypatch.setattr(
+        "lexscope.normalize.netherlands._grounds_by_publication", lambda bwb: defaultdict(list)
+    )
+    run(tmp_path, raw, days=1)
+    assert {state["status"] for state in files.read(tmp_path).sources.values()} == {"in orde"}
+    assert before["grondslag"] and not relations(tmp_path)["grondslag"]
+    assert {c["cause"] for c in changes(tmp_path) if c["field"] == "relations"} == {"normalisatie"}
+
+
+@pytest.mark.parametrize("recovers", [False, True], ids=["eerste run", "bij herstel"])
+def test_verlies_in_de_bron_valt_ook_op_bij_nieuwe_regels(tmp_path, raw, recovers):
+    own_regulations(raw)
+    run(tmp_path, raw)
+    before = relations(tmp_path)
+    previous_rules(tmp_path)
+    if recovers:
+        run(tmp_path, raw, days=1, failing=["bwb"])
     raw["bwb"].pop("grounds")
-    run(tmp_path, raw, days=2)
-    assert files.read(tmp_path).sources["bwb"]["status"] == "in orde"
+    assert run(tmp_path, raw, days=2).published
+    after = files.read(tmp_path)
+    assert relations(tmp_path) == before
+    assert {name for name, s in after.sources.items() if s["status"] != "in orde"} == {"bwb"}
+    assert "verloren een relatie grondslag" in after.sources["bwb"]["last_error"]["message"]
+
+
+def test_verval_dat_weer_een_intrekking_lijkt_geeft_een_opmerking(tmp_path, raw):
+    """De bron noemt "van rechtswege" in een losse opmerking, en die kan wegvallen."""
+    (template,) = raw["bwb"]["changes"]["BWBR0000001"][:1]
+    repeal = {**template, "change": "intrekking-regeling", "lapsed": True}
+    raw["bwb"]["changes"]["BWBR0000009"] = [repeal]
+    lines = run(tmp_path, raw).lines + run(tmp_path, raw, days=1).lines
+    assert not [line for line in lines if "van rechtswege" in line]
+    repeal.pop("lapsed")
+    (line,) = [x for x in run(tmp_path, raw, days=2).lines if "van rechtswege" in x]
+    assert line.startswith("let op: nl-stb-2026-1: BWBR0000009")
 
 
 def test_wijziging_door_eigen_regels_is_herkenbaar(tmp_path, raw):

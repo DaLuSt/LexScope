@@ -4,7 +4,7 @@ from collections import Counter
 from collections.abc import Callable, Collection
 
 from lexscope.config import Limits
-from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
+from lexscope.normalize import BWB, CELLAR, LAPSES, STAATSBLAD, TWEEDE_KAMER, VOORHANG
 from lexscope.store.history import date_reached, fixed_dates
 
 # Zo herkennen we losse records in de ruwe gegevens van elke bron.
@@ -57,7 +57,9 @@ def check_dossiers(
 ) -> list[str]:
     """Vergelijk dossiers die in beide versies voorkomen. `since` is de dag van de vorige versie.
 
-    `new_rules` noemt de bronnen waarvan de vorige gegevens onder andere regels zijn verwerkt.
+    `new_rules` noemt de bronnen waarvan de vorige gegevens onder andere regels zijn opgehaald. Hun
+    relaties in `previous` horen dan al volgens de nieuwe regels te zijn. Alleen nieuwe relaties
+    tellen bij hen niet: die kunnen komen uit iets wat we voorheen niet ophaalden.
 
     Verlies van gegevens telt ook per type, want een klein type valt weg in het geheel. Fasen en
     titels niet: na twee weken zonder publicatie heeft één op de tien wetsvoorstellen terecht een
@@ -149,9 +151,25 @@ def _check_relations(
             (limits.title_changes, "verloren de naam bij een relatie", unnamed),
         )
         for (source, kind), count in sorted(counter.items())
-        if source not in new_rules
+        if not (counter is gained and source in new_rules)
         and count >= limits.min_dossiers
         and count > limit * known[source, kind]
+    ]
+
+
+def lapse_notes(previous: dict[str, dict], current: dict[str, dict]) -> list[str]:
+    """Regelingen die eerst vanzelf vervielen en nu door de publicatie ingetrokken lijken.
+
+    De bron zegt dat verschil alleen in een opmerking. Valt die weg, dan klopt "trekt in" niet.
+    """
+
+    def targets(record: dict, kind: str) -> set[str]:
+        return {r["target"] for r in record["relations"] if r["kind"] == kind}
+
+    return [
+        f"{key}: {target} verviel eerst van rechtswege en heet nu ingetrokken; kijk dit na"
+        for key in sorted(previous.keys() & current.keys())
+        for target in sorted(targets(previous[key], LAPSES) & targets(current[key], "trekt-in"))
     ]
 
 
