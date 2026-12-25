@@ -30,7 +30,6 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | [#8 Dossiers ouder dan 24 maanden inladen](https://github.com/DaLuSt/LexScope/issues/8) | medium | Middel | MVP |
 | [#9 Uitgebreid zoeken, ook in documenttekst](https://github.com/DaLuSt/LexScope/issues/9) | medium | Groot | #8 |
 | [#28 Regel voor dossiers die uit de bron verdwijnen](https://github.com/DaLuSt/LexScope/issues/28) | medium | Klein | MVP |
-| [#68 Geen verouderde gegevens in de lijst en de tijdlijn kort na een publicatie](https://github.com/DaLuSt/LexScope/issues/68) | medium | Klein | MVP |
 
 ## Phase 3 – Sector intelligence
 
