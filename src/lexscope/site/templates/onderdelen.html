@@ -55,6 +55,10 @@ Bij {{ sector_unknown.nl|duizendtallen }} van de {{ sector_totals.nl|duizendtall
 Geen {{ {"nl": "Nederlandse", "eu": "Europese"}[origin] }} dossiers: LexScope vond daarbij {{ {"nl": "in het Staatsblad geen onderwerp", "eu": "in EUR-Lex geen onderwerp of trefwoord"}[origin] }} dat bij deze sector past. Dat betekent niet dat er niets speelt.
 {%- endmacro %}
 
+{% macro unknown_sector() %}
+<p data-sectoren="onbekend" hidden><strong>Dossiers zonder bekende sector kunnen wel een sector raken.</strong> De bron gaf geen onderwerp, of een onderwerp dat bij geen sector past.</p>
+{%- endmacro %}
+
 {# Voor een filterwaarde in de URL die niet bestaat. #}
 {% macro unknown_notice() %}<p id="onbekend" class="notice" role="alert" hidden></p>{% endmacro %}
 

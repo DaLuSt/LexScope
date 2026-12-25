@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import unknown_notice, choose, search_field, search_hint, without_sector, empty_sector with context %}
+{% from "onderdelen.html" import unknown_notice, choose, search_field, search_hint, without_sector, empty_sector, unknown_sector with context %}
 {% block title %}Dossiers{% endblock %}
 {% block head %}<script type="module" src="static/dossiers.js?v={{ version }}"></script>{% endblock %}
 {% block content %}
@@ -17,6 +17,7 @@
   <button type="reset">Wis filters</button>
 </form>
 {{ unknown_notice() }}
+<p class="note">Wil je een keuze bewaren? Dat kan bij <a href="mijn.html">Mijn overzicht</a>.</p>
 {# dossiers.js toont wat bij de gekozen sector en herkomst hoort. Een schermlezer leest alleen wat
    erbij komt; zonder `aria-atomic` begint hij elke keer opnieuw. #}
 <div id="sector-uitleg" class="narrow" role="status" aria-atomic="false">
@@ -26,7 +27,7 @@
     {% for origin, other in (("nl", "eu"), ("eu", "nl")) %}
     <p data-sectoren="{{ sectors|rejectattr("counts." ~ origin)|map(attribute="key")|join(" ") }}" data-niet-bij="{{ other }}" hidden>{{ empty_sector(origin) }}</p>
     {% endfor %}
-    <p data-sectoren="onbekend" hidden><strong>Deze dossiers kunnen wel een sector raken.</strong> De bron gaf geen onderwerp, of een onderwerp dat bij geen sector past.</p>
+    {{ unknown_sector() }}
     <p><a href="sectoren.html">Hoe LexScope een sector bepaalt</a></p>
   </div>
 </div>

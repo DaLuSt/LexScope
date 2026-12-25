@@ -365,6 +365,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |
 | `bronnen.html` | nieuw (F2) | – |
 | `omzetting.html` | bestaand; ankers `komt`, `voorbij` en `onbekend` | – |
+| `mijn.html` | bestaand; geen parameters, want de keuze komt nooit in een adres. Niet in het menu; `index.html`, `dossiers.html` en `over.html` linken ernaar | – |
 | `sectoren.html` | bestaand; per sector een anker met de sleutel, en `zonder-sector`. Niet in het menu; `over.html`, `dossiers.html` en elke dossierpagina linken ernaar | – |
 | `voorhang.html` | bestaand; ankers `loopt`, `onbekend` en `voorbij`. Niet in het menu; `index.html` en `over.html` linken ernaar zodra er een lijst is | – |
 | `404.html` | bestaand; niet in het menu, niet in zoekmachines | – |
@@ -404,6 +405,17 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - De tekst noemt geen periode: LexScope volgt ook dossiers van vóór `meta["since"]` die toen nog liepen.
 - `onbekend` is een waarde van het filter en mag dus geen sleutel in `sectoren.toml` zijn.
 - Alleen sectoren met een feed krijgen een feedlink ([3.2](#32-rss)). Dat zo'n feed niet volledig is, staat één keer op de pagina.
+
+### 5.4 Mijn overzicht (`mijn.html`)
+
+- De bezoeker kiest sectoren, herkomst en type. De pagina toont daarbij de datums van de afgelopen 30 dagen, de komende datums en de dossiers van kerncijfer `actief`. Alles komt uit `zoekindex.json` en `tijdlijn.json`; er is geen score en geen oordeel.
+- Binnen een groep hoeft één waarde te passen. Tussen groepen moet alles passen, en een groep zonder keuze telt niet mee.
+- **De keuze blijft in de browser**, in `localStorage` onder `lexscope-overzicht`. Ze staat nooit in een adres, een verwijzer of een aanvraag. De vakjes staan daarom niet in een `form` en hebben geen `name`. De pagina haalt altijd dezelfde bestanden op, ook zonder keuze.
+- **Vorm**, ook van het gedownloade bestand: `{"sector": ["energie"], "herkomst": ["nl"], "type": ["wet"]}`. Een lege groep ontbreekt.
+- **Een bestand en de opslag zijn onbetrouwbaar.** Alleen waarden die op de pagina te kiezen zijn, tellen. De pagina noemt hoeveel er zijn weggelaten, maar toont ze niet. Een bestand boven 10.000 bytes of zonder bekende waarde verandert niets.
+- Werkt de opslag niet, dan zegt de pagina dat en werkt ze zonder bewaren.
+- Bij een sector staat dat het overzicht niet volledig is, net als bij het filter op `dossiers.html`.
+- Onderwerpen zijn niet te kiezen. Nederland en de EU gebruiken elk een eigen lijst, zodat je hetzelfde onderwerp twee keer zou moeten zoeken. De sectoren brengen die lijsten al samen.
 
 ## 6. Opdrachten en afsluitcodes
 

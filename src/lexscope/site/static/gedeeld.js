@@ -30,6 +30,40 @@ export function entry(row, when, what, ...badges) {
   );
 }
 
+/** Een dossier met de meest recente datum. */
+export function dossierEntry(row, type) {
+  const last = row.laatst ? `Meest recent: ${dutchDate(row.laatst)}` : "Nog geen datum bereikt";
+  return entry(row, last, `${type}, ${row.fase}`);
+}
+
+/** De datums uit tijdlijn.json, van oud naar nieuw, met het dossier erbij. */
+export function datesOf(rows, timeline, today) {
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  return timeline.gebeurtenissen.map(([day, dossier, name, expected]) => ({
+    day,
+    row: byId.get(timeline.dossiers[dossier]),
+    name: timeline.namen[name],
+    expected: Boolean(expected),
+    ahead: day > today || (day === today && Boolean(expected)),
+  }));
+}
+
+export function dateEntry({ day, row, name, expected, ahead }) {
+  const badge = ahead || expected
+    ? [make("span", { class: expected ? "expected" : "fixed" }, expected ? "verwachte datum" : "vastgestelde datum")]
+    : [];
+  return entry(row, make("time", { datetime: day }, dutchDate(day)), name, ...badge);
+}
+
+/** Zeg bij een sector dat de lijst niet volledig is, en waarom een herkomst ontbreekt. */
+export function explain(sectors = [], origins = []) {
+  for (const note of document.querySelectorAll("#sector-uitleg [data-sectoren]")) {
+    const { sectoren, nietBij } = note.dataset;
+    const fits = sectoren.split(" ").some((key) => sectors.includes(key));
+    note.toggleAttribute("hidden", !fits || (origins.length === 1 && origins[0] === nietBij));
+  }
+}
+
 /** Toon een lange lijst in stukken. Het eerste stuk kan groter zijn. */
 export function showList(section, items, size, render, start = size) {
   const list = section.querySelector("ol");

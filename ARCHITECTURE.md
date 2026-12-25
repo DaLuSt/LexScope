@@ -110,6 +110,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `dossier/{id}.html` | Eén dossier, of een verwijzing als het in een ander dossier is opgegaan | Volledig |
 | `regeling/{nummer}.html` | De dossiers die één regeling wijzigen, intrekken of als grondslag noemen, op ingangsdatum. Alleen bij twee of meer dossiers | Volledig |
 | `omzetting.html` | Vastgestelde EU-richtlijnen met uiterste datum en de Nederlandse meldingen | Volledig |
+| `mijn.html` | Recente ontwikkelingen, komende datums en lopende voorstellen bij een eigen keuze, die in de browser blijft | Uitleg |
 | `sectoren.html` | Hoe LexScope een sector bepaalt, en per sector de aantallen, onderwerpen en feed | Volledig |
 | `voorhang.html` | Voorhangzaken van de Tweede Kamer, los van de dossiers | Volledig |
 | `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |

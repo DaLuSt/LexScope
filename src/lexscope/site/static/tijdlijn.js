@@ -1,4 +1,4 @@
-import { dutchDate, entry, failed, filters, load, make, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
+import { dateEntry, datesOf, dutchDate, failed, filters, load, make, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
 
 const form = document.getElementById("filters");
 const chart = document.getElementById("grafiek");
@@ -54,14 +54,7 @@ function drawBar(slot, { nl, eu }, highest, zoom) {
 
 try {
   const [index, timeline] = await Promise.all([load(form.dataset.index), load(form.dataset.tijdlijn)]);
-  const byId = new Map(index.map((row) => [row.id, row]));
-  const events = timeline.gebeurtenissen.map(([day, dossier, name, expected]) => ({
-    day,
-    row: byId.get(timeline.dossiers[dossier]),
-    name: timeline.namen[name],
-    expected: Boolean(expected),
-    ahead: day > today || (day === today && Boolean(expected)),
-  }));
+  const events = datesOf(index, timeline, today);
   const known = [today, ...events.map(({ day }) => day)].sort();
   const first = Number(known[0].slice(0, 4));
   const last = Number(known.at(-1).slice(0, 4));
@@ -79,13 +72,6 @@ try {
     form.elements.jaar.value = period.slice(0, 4);
     if (wanted && wanted !== "alles" && !valid) unknown.push(["Periode", wanted]);
     showUnknown(unknown);
-  };
-
-  const render = ({ day, row, name, expected, ahead }) => {
-    const badge = ahead || expected
-      ? [make("span", { class: expected ? "expected" : "fixed" }, expected ? "verwachte datum" : "vastgestelde datum")]
-      : [];
-    return entry(row, make("time", { datetime: day }, dutchDate(day)), name, ...badge);
   };
 
   const draw = () => {
@@ -120,7 +106,7 @@ try {
     for (const [id, items, size] of [["toekomst", ahead, 10], ["verleden", past, 50]]) {
       const section = document.getElementById(id);
       section.hidden = !items.length;
-      showList(section, items, size, render);
+      showList(section, items, size, dateEntry);
     }
   };
 

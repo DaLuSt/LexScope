@@ -1,10 +1,9 @@
 import { offer } from "./exporteer.js";
-import { dutchDate, entry, failed, filters, load, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
+import { dossierEntry, explain, failed, filters, load, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
 
 const form = document.getElementById("filters");
 const count = document.getElementById("aantal");
 const results = document.getElementById("resultaten");
-const sectorNotes = document.querySelectorAll("#sector-uitleg [data-sectoren]");
 
 const plain = (text) =>
   text.replace(/[‘’ʼ´`]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
@@ -45,15 +44,6 @@ function matches(row, { q, lijst, sector, ...exact }) {
   );
 }
 
-/** Zeg bij een sector dat de lijst niet volledig is, en waarom een herkomst ontbreekt. */
-function explain({ sector, herkomst }) {
-  for (const note of sectorNotes) {
-    const { dataset } = note;
-    const fits = dataset.sectoren.split(" ").includes(sector);
-    note.toggleAttribute("hidden", !fits || Boolean(herkomst && dataset.nietBij === herkomst));
-  }
-}
-
 try {
   const index = await load(form.dataset.index, "text");
   const rows = JSON.parse(index);
@@ -65,7 +55,7 @@ try {
   const show = (start) => {
     const wanted = filters(form);
     const found = rows.filter((row) => matches(row, wanted));
-    explain(wanted);
+    explain([wanted.sector], wanted.herkomst && [wanted.herkomst]);
     if (wanted.q) {
       // Wie "stb-2026-3" zoekt, ziet die eerst en stb-2026-30 daarna.
       const number = wantedNumber(wanted.q);
@@ -75,10 +65,7 @@ try {
     const total = found.length === 1 ? "1 dossier" : `${found.length.toLocaleString("nl")} dossiers`;
     count.textContent = found.length ? total : "Geen dossiers gevonden. Pas je zoekvraag of filters aan.";
     offer(found, total, index);
-    const render = (row) => {
-      const last = row.laatst ? `Meest recent: ${dutchDate(row.laatst)}` : "Nog geen datum bereikt";
-      return entry(row, last, `${form.querySelector(`#type [value="${row.type}"]`).text}, ${row.fase}`);
-    };
+    const render = (row) => dossierEntry(row, form.querySelector(`#type [value="${row.type}"]`).text);
     showList(results, found, 50, render, start);
   };
   /** Wie terugkomt van een dossier, ziet evenveel rijen op dezelfde plek. */
