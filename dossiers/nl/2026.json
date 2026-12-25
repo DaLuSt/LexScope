@@ -30067,6 +30067,22 @@
     "note": "Besluit beveiliging netwerk- en informatiesystemen"
    },
    {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0041536",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0041536",
+    "note": "Besluit aanwijzing CSIRT voor digitale diensten en vaststelling tijdstip inwerkingtreding Wet en Besluit beveiliging netwerk- en informatiesystemen (redactionele titel)",
+    "date": "2026-08-15"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0045163",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0045163",
+    "note": "Regeling beveiliging netwerk- en informatiesystemen IenW",
+    "date": "2026-08-15"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0030111",
     "source": "bwb",
@@ -31863,6 +31879,14 @@
     "note": "Wet ambtenaren defensie"
    },
    {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0040683",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0040683",
+    "note": "Regeling cursusfaciliteiten en studietoelage",
+    "date": "2026-08-26"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0003482",
     "source": "bwb",
@@ -33422,6 +33446,14 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0020750",
     "note": "Besluit implementatie kapitaalakkoord Bazel 2"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0020779",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020779",
+    "note": "Beleidsregel versoepeling ervaringsvereiste voor de toepassing van de IRB",
+    "date": "2026-09-22"
    },
    {
     "kind": "wijzigt",
@@ -44717,6 +44749,14 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0021255",
     "note": "Eisenbesluit lichaamsmateriaal 2006"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0027937",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0027937",
+    "note": "Regeling gelijkwaardig erkende opleidingen Eisenbesluit lichaamsmateriaal 2006",
+    "date": "2026-07-01"
    },
    {
     "kind": "wijzigt",

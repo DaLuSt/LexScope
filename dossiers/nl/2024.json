@@ -5541,6 +5541,46 @@
   ],
   "relations": [
    {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0044417",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0044417",
+    "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2020",
+    "date": "2025-07-17"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0046847",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0046847",
+    "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2021",
+    "date": "2025-07-17"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0049498",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0049498",
+    "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2022",
+    "date": "2025-07-17"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0050383",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0050383",
+    "note": "Regeling vaststelling hoogte heffing schade Tijdelijke wet Groningen 2023",
+    "date": "2025-07-17"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0050390",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0050390",
+    "note": "Regeling vaststelling hoogte heffing versterken Tijdelijke wet Groningen 2023 (per 1 juli)",
+    "date": "2025-07-17"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0043252",
     "source": "bwb",
@@ -6450,6 +6490,30 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0033729",
     "note": "Warmtewet"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0033862",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0033862",
+    "note": "Warmteregeling",
+    "date": "2027-01-01"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0033940",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0033940",
+    "note": "Warmtebesluit",
+    "date": "2027-01-01"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0044454",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0044454",
+    "note": "Besluit vaststelling modellen ex artikel 7a, vierde lid, Warmteregeling (redactionele titel)",
+    "date": "2027-01-01"
    },
    {
     "kind": "wijzigt",
@@ -13250,6 +13314,14 @@
   ],
   "relations": [
    {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0037549",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037549",
+    "note": "Regeling benoeming leden en plaatsvervangende leden en goedkeuring werkwijze Algemene Commissie tot Voorkoming van Arbeidsongevallen Zeevarenden (redactionele titel)",
+    "date": "2026-07-01"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0001876",
     "source": "bwb",
@@ -17641,6 +17713,14 @@
     "note": "Wijzigingswet Gaswet (beperken vraag naar laagcalorisch gas van grote afnemers) (redactionele titel)"
    },
    {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0034451",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0034451",
+    "note": "Regeling houdende bepalingen inzake uitvoering volumecorrectie nettarieven energie-intensieve industrie (redactionele titel)",
+    "date": "2025-02-22"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0001903",
     "source": "bwb",
@@ -18247,6 +18327,14 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0009124",
     "note": "Wet zeevarenden"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0004035",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004035",
+    "note": "Regeling normen ter bepaling uitslag zeevisvaartexamens",
+    "date": "2025-07-01"
    },
    {
     "kind": "wijzigt",

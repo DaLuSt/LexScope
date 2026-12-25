@@ -56265,5 +56265,473 @@
   "date": "2026-10-01",
   "source": "bwb",
   "source_modified": "2026-09-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36576",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0033862",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0033862",
+   "note": "Warmteregeling",
+   "date": "2027-01-01"
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-11T09:37:15.197+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36576",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0033940",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0033940",
+   "note": "Warmtebesluit",
+   "date": "2027-01-01"
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-11T09:37:15.197+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36576",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0044454",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0044454",
+   "note": "Besluit vaststelling modellen ex artikel 7a, vierde lid, Warmteregeling (redactionele titel)",
+   "date": "2027-01-01"
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-11T09:37:15.197+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36764",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0041503",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041503",
+   "note": "Besluit aanwijzing toezichthoudende ambtenaren Wet beveiliging netwerk- en informatiesystemen",
+   "date": "2026-08-15"
+  },
+  "cause": "normalisatie",
+  "date": "2026-08-15",
+  "source": "bwb",
+  "source_modified": "2026-08-06T13:20:01.92+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36764",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0041524",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041524",
+   "note": "Besluit aanwijzing toezichthouders Wet beveiliging netwerk- en informatiesystemen voor de sectoren energie, digitale infrastructuur en voor digitale diensten",
+   "date": "2026-08-15"
+  },
+  "cause": "normalisatie",
+  "date": "2026-08-15",
+  "source": "bwb",
+  "source_modified": "2026-08-06T13:20:01.92+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36764",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0047530",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0047530",
+   "note": "Regeling aanwijzing schakelorganisaties cybersecurity",
+   "date": "2026-08-15"
+  },
+  "cause": "normalisatie",
+  "date": "2026-08-15",
+  "source": "bwb",
+  "source_modified": "2026-08-06T13:20:01.92+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0044417",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0044417",
+   "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2020",
+   "date": "2025-07-17"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-17",
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0046847",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0046847",
+   "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2021",
+   "date": "2025-07-17"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-17",
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0049498",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0049498",
+   "note": "Regeling vaststelling hoogte heffing Tijdelijke wet Groningen 2022",
+   "date": "2025-07-17"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-17",
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0050383",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0050383",
+   "note": "Regeling vaststelling hoogte heffing schade Tijdelijke wet Groningen 2023",
+   "date": "2025-07-17"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-17",
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0050390",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0050390",
+   "note": "Regeling vaststelling hoogte heffing versterken Tijdelijke wet Groningen 2023 (per 1 juli)",
+   "date": "2025-07-17"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-17",
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36647",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0037549",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037549",
+   "note": "Regeling benoeming leden en plaatsvervangende leden en goedkeuring werkwijze Algemene Commissie tot Voorkoming van Arbeidsongevallen Zeevarenden (redactionele titel)",
+   "date": "2026-07-01"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-01",
+  "source": "bwb",
+  "source_modified": "2026-02-05T10:01:41.093+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36746",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0042352",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0042352",
+   "note": "Besluit nadere regels oproepovereenkomsten (redactionele titel)",
+   "date": "2028-01-01"
+  },
+  "cause": "normalisatie",
+  "date": "2028-01-01",
+  "source": "bwb",
+  "source_modified": "2026-08-06T12:50:39.97+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36824",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0035167",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0035167",
+   "note": "Besluit verlenging NSL (redactionele titel)",
+   "date": "2026-06-04"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-04",
+  "source": "bwb",
+  "source_modified": "2026-04-09T10:11:27.85+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-12",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0034451",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0034451",
+   "note": "Regeling houdende bepalingen inzake uitvoering volumecorrectie nettarieven energie-intensieve industrie (redactionele titel)",
+   "date": "2025-02-22"
+  },
+  "cause": "normalisatie",
+  "date": "2025-02-22",
+  "source": "bwb",
+  "source_modified": "2025-01-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-161",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0018667",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0018667",
+   "note": "Regeling taxibestuurders 2005",
+   "date": "2028-01-01"
+  },
+  "cause": "normalisatie",
+  "date": "2028-01-01",
+  "source": "bwb",
+  "source_modified": "2025-06-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-161",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0030525",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0030525",
+   "note": "Regeling erkenning werkplaatsen boordcomputer taxi",
+   "date": "2028-01-01"
+  },
+  "cause": "normalisatie",
+  "date": "2028-01-01",
+  "source": "bwb",
+  "source_modified": "2025-06-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-347",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0036498",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0036498",
+   "note": "Openstellingsregeling experimenten decentrale duurzame elektriciteitsopwekking",
+   "date": "2026-01-01"
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-01",
+  "source": "bwb",
+  "source_modified": "2025-11-12"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-347",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0037776",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037776",
+   "note": "Regeling schadevergoeding net op zee",
+   "date": "2026-01-01"
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-01",
+  "source": "bwb",
+  "source_modified": "2025-11-12"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-9",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0004035",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004035",
+   "note": "Regeling normen ter bepaling uitslag zeevisvaartexamens",
+   "date": "2025-07-01"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-01",
+  "source": "bwb",
+  "source_modified": "2025-01-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-94",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0008713",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0008713",
+   "note": "Beleidsregel verlichting bemanningsverblijven",
+   "date": "2025-07-01"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-01",
+  "source": "bwb",
+  "source_modified": "2025-04-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0041536",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041536",
+   "note": "Besluit aanwijzing CSIRT voor digitale diensten en vaststelling tijdstip inwerkingtreding Wet en Besluit beveiliging netwerk- en informatiesystemen (redactionele titel)",
+   "date": "2026-08-15"
+  },
+  "cause": "normalisatie",
+  "date": "2026-08-15",
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0045163",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0045163",
+   "note": "Regeling beveiliging netwerk- en informatiesystemen IenW",
+   "date": "2026-08-15"
+  },
+  "cause": "normalisatie",
+  "date": "2026-08-15",
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-249",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0040683",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0040683",
+   "note": "Regeling cursusfaciliteiten en studietoelage",
+   "date": "2026-08-26"
+  },
+  "cause": "normalisatie",
+  "date": "2026-08-26",
+  "source": "bwb",
+  "source_modified": "2026-08-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-268",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0020779",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020779",
+   "note": "Beleidsregel versoepeling ervaringsvereiste voor de toepassing van de IRB",
+   "date": "2026-09-22"
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-22",
+  "source": "bwb",
+  "source_modified": "2026-09-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-80",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "vervalt-van-rechtswege",
+   "target": "BWBR0027937",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0027937",
+   "note": "Regeling gelijkwaardig erkende opleidingen Eisenbesluit lichaamsmateriaal 2006",
+   "date": "2026-07-01"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-01",
+  "source": "bwb",
+  "source_modified": "2026-04-14"
  }
 ]

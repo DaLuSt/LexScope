@@ -9425,6 +9425,14 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0042352",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0042352",
+    "note": "Besluit nadere regels oproepovereenkomsten (redactionele titel)",
+    "date": "2028-01-01"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0002565",
     "source": "bwb",
@@ -11100,6 +11108,30 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0041515",
     "note": "Wet beveiliging netwerk- en informatiesystemen"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0041503",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0041503",
+    "note": "Besluit aanwijzing toezichthoudende ambtenaren Wet beveiliging netwerk- en informatiesystemen",
+    "date": "2026-08-15"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0041524",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0041524",
+    "note": "Besluit aanwijzing toezichthouders Wet beveiliging netwerk- en informatiesystemen voor de sectoren energie, digitale infrastructuur en voor digitale diensten",
+    "date": "2026-08-15"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0047530",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0047530",
+    "note": "Regeling aanwijzing schakelorganisaties cybersecurity",
+    "date": "2026-08-15"
    },
    {
     "kind": "wijzigt",
@@ -20802,6 +20834,14 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0045019",
     "note": "Wijzigingswet Burgerlijk Wetboek Boek 7, enz. (tijdelijke huurkorting) (redactionele titel)"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0035167",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0035167",
+    "note": "Besluit verlenging NSL (redactionele titel)",
+    "date": "2026-06-04"
    },
    {
     "kind": "wijzigt",
@@ -30638,6 +30678,22 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0018667",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0018667",
+    "note": "Regeling taxibestuurders 2005",
+    "date": "2028-01-01"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0030525",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0030525",
+    "note": "Regeling erkenning werkplaatsen boordcomputer taxi",
+    "date": "2028-01-01"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0009386",
     "source": "bwb",
@@ -37985,6 +38041,22 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0044086",
     "note": "Wijzigingsbesluit Besluit factuur, verbruiks- en indicatief kostenoverzicht energie (enkele aanpassingen betreffende de implementatie van richtlijn 2012/27/EU betreffende energie-efficiëntie) (redactionele titel)"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0036498",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0036498",
+    "note": "Openstellingsregeling experimenten decentrale duurzame elektriciteitsopwekking",
+    "date": "2026-01-01"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0037776",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037776",
+    "note": "Regeling schadevergoeding net op zee",
+    "date": "2026-01-01"
    },
    {
     "kind": "wijzigt",
@@ -45811,6 +45883,14 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0012778",
     "note": "Besluit zeevarenden"
+   },
+   {
+    "kind": "vervalt-van-rechtswege",
+    "target": "BWBR0008713",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0008713",
+    "note": "Beleidsregel verlichting bemanningsverblijven",
+    "date": "2025-07-01"
    },
    {
     "kind": "wijzigt",
