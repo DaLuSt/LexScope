@@ -85,6 +85,17 @@ def check_dossiers(
             "verloren de naam van een gebeurtenis",
             lambda old, new: _named(old) & _unnamed(new),
         ),
+        # Hieruit volgen de sectoren.
+        (
+            limits.title_changes,
+            "verloren een onderwerp",
+            lambda old, new: set(old["subjects"]) - set(new["subjects"]),
+        ),
+        (
+            limits.title_changes,
+            "verloren een trefwoord",
+            lambda old, new: set(old["eurovoc"]) - set(new["eurovoc"]),
+        ),
         (
             limits.date_changes,
             "verloren een vaststaande datum",

@@ -6,6 +6,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
+from dataclasses import asdict
 from datetime import date, datetime, time, timedelta
 from email.utils import format_datetime
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 from lexscope.model import DateStatus
 from lexscope.site import figures
 from lexscope.site.address import SITE_URL
+from lexscope.site.sectors import Assignment
 from lexscope.store.files import Dataset
 
 # Hieraan herkent een RSS-lezer een bericht. Verandert nooit, ook niet als de website verhuist.
@@ -55,14 +57,15 @@ def write(
     *,
     moment: datetime,
     short_title: Callable[[dict], str],
+    sectors: dict[str, list[Assignment]],
     base_url: str = SITE_URL,
 ) -> None:
     """Schrijf `rss.xml` en de map `export`. `moment` is het moment van de dataset."""
     records = sorted(dataset.records.values(), key=lambda record: record["id"])
     (out / "export").mkdir()
     _rss(out / "rss.xml", records, moment, short_title, base_url)
-    _json(out / "export/dossiers.json", records, dataset.meta, base_url)
-    _csv(out / "export/dossiers.csv", records, moment, short_title, base_url)
+    _json(out / "export/dossiers.json", records, dataset.meta, sectors, base_url)
+    _csv(out / "export/dossiers.csv", records, moment, short_title, sectors, base_url)
 
 
 def _page(record: dict, base_url: str) -> str:
@@ -143,7 +146,13 @@ def _description(record: dict, label: str) -> str:
     return f"<p>{'<br>'.join(lines)}</p><p>{link}</p>"
 
 
-def _json(path: Path, records: list[dict], meta: dict, base_url: str) -> None:
+def _json(
+    path: Path,
+    records: list[dict],
+    meta: dict,
+    sectors: dict[str, list[Assignment]],
+    base_url: str,
+) -> None:
     data = {
         "name": "LexScope",
         "homepage": base_url,
@@ -153,8 +162,11 @@ def _json(path: Path, records: list[dict], meta: dict, base_url: str) -> None:
         "disclaimer": DISCLAIMER,
         "licences": LICENCE_DETAILS,
         "dossiers": [
-            {key: value for key, value in record.items() if key != "sectors"}
-            | {"page": _page(record, base_url)}
+            record
+            | {
+                "sectors": [asdict(item) for item in sectors[record["id"]]],
+                "page": _page(record, base_url),
+            }
             for record in records
         ],
     }
@@ -166,6 +178,7 @@ def _csv(
     records: list[dict],
     moment: datetime,
     short_title: Callable[[dict], str],
+    sectors: dict[str, list[Assignment]],
     base_url: str,
 ) -> None:
     """Met `;` en een BOM, zodat Excel met Nederlandse instellingen het bestand goed opent."""
@@ -192,6 +205,7 @@ def _csv(
             "bron": record["url"],
             "lexscope": _page(record, base_url),
             "licentie": LICENCES[record["origin"]],
+            "sector": [item.name for item in sectors[record["id"]]],
         }
         for record in records
     ]

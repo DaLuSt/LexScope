@@ -114,7 +114,7 @@ Compact, `ensure_ascii=False`:
 ```
 
 - `generated` en `since` komen uit `dataset.meta`. `licences` heeft een regel voor `nl` en een voor `eu`.
-- Elk dossier bevat alle velden van het opgeslagen dossier volgens `validate/schema.py`, plus `page` met het volledige adres op LexScope. Alleen `sectors` valt weg, want dat veld is in de MVP altijd leeg.
+- Elk dossier bevat alle velden van het opgeslagen dossier volgens `validate/schema.py`, plus `page` met het volledige adres op LexScope. Daarbij komt `sectors`: per sector `key`, `name` en `reasons` (zie [4.5](#45-sectoren)).
 - Volgorde: op ID.
 
 ### 3.4 CSV
@@ -134,6 +134,7 @@ UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`
 | `laatste_wijziging` | `last_changed` |
 | `bron`, `lexscope` | `url`, volledig adres van de dossierpagina |
 | `licentie` | `CC0 1.0` bij `nl`, `CC BY 4.0, © Europese Unie` bij `eu` |
+| `sector` | Namen van de sectoren, zie [4.5](#45-sectoren). Achteraan, zodat bestaande kolommen op hun plek blijven |
 
 - Meerdere waarden in één cel worden gescheiden door ` | `. Onbekend is een lege cel. Datums zijn `JJJJ-MM-DD`.
 - **Formules:** voeg in elke cel eerst witruimte samen tot één spatie. Begint de cel dan met `=`, `+`, `-`, `@` of de brede varianten `＝`, `＋`, `－`, `＠`, zet er dan een `'` voor. Dit geldt voor elke kolom, ook als de bron nu geen zulke waarden heeft.
@@ -302,6 +303,17 @@ De relatie `grondslag` noemt een regeling waarop een AMvB rust ("Gelet op …"):
 - **Stand bij de invoering.** Het gaat om de eerste versie. Latere wijzigingen van de grondslag staan er niet bij. Wijzigde een andere publicatie de regeling op diezelfde dag, dan vervalt de relatie.
 - **Naast 4.3:** dezelfde regeling kan bij één dossier zowel `grondslag` als `wijzigt` zijn. De volgorde is dezelfde: op `kind`, dan op `target`.
 - `target` staat niet in `identifiers["bwb"]`, tenzij de publicatie die regeling ook wijzigt of intrekt.
+
+### 4.5 Sectoren
+
+`site/sectors.py` leidt sectoren af bij het bouwen. Ze staan niet in de dataset.
+
+- `load()` leest de tabel. `Table.assign(record)` geeft een lijst `Assignment` met `key`, `name` en `reasons`, in de volgorde van de tabel.
+- Een `Reason` heeft een `kind` (`onderwerp` of `trefwoord`) en een `name`, letterlijk zoals de bron die geeft. In het Staatsblad staat ` | ` tussen hoofdonderwerp en onderwerp.
+- **Een sector is een interpretatie.** Toon er altijd bij waaruit hij volgt.
+- **Een lege lijst betekent "nog geen sector bekend"**, en nooit dat het dossier geen sector raakt. Van de Nederlandse dossiers heeft meer dan de helft er geen, vooral lopende voorstellen.
+- `overview(records, table)` geeft per sector `counts` en `reasons` per herkomst, en daarnaast `totals`, `without` (dossiers zonder sector) en `unmatched` (onderwerpen zonder sector).
+- `zoekindex.json` heeft per dossier `sector` met de sleutels, en laat het veld weg als er geen sector bekend is.
 
 ## 5. Adressen en links
 

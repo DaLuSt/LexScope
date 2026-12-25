@@ -180,6 +180,8 @@ def compare_relations(amount, affected, change, *, relations=None, new_rules=())
         "title": "Titel",
         "status": {"phase": "gepubliceerd"},
         "events": [],
+        "subjects": [],
+        "eurovoc": [],
         "identifiers": {"celex": ["32026L0001"]},
         "relations": [relation()] if relations is None else relations,
         "missing_checks": 0,
@@ -227,6 +229,8 @@ def test_kleine_soort_relatie_valt_niet_weg_in_het_geheel():
             "title": "Titel",
             "status": {"phase": "gepubliceerd"},
             "events": [],
+            "subjects": [],
+            "eurovoc": [],
             "identifiers": {},
             "relations": items,
             "missing_checks": 0,
@@ -286,3 +290,19 @@ def test_massaal_verdwenen_omschrijvingen(record):
     message = "11 van de 100 dossiers van type richtlijn verloren de naam van een gebeurtenis"
     assert compare(record, 100, 11, lose_label) == [message]
     assert compare(record, 100, 10, lose_label) == []
+
+
+@pytest.mark.parametrize(
+    ("field", "message"),
+    [("subjects", "verloren een onderwerp"), ("eurovoc", "verloren een trefwoord")],
+)
+def test_massaal_verdwenen_onderwerpen(record, field, message):
+    record[field] = ["a", "b"]
+
+    def lose(item):
+        item[field] = ["a"]
+
+    assert compare(record, 100, 11, lose) == [
+        f"11 van de 100 dossiers van type richtlijn {message}"
+    ]
+    assert compare(record, 100, 10, lose) == []

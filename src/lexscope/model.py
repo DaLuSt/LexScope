@@ -89,7 +89,7 @@ class Dossier:
     alternative_titles: list[str] = field(default_factory=list)
     identifiers: dict[str, list[str]] = field(default_factory=dict)
     subjects: list[str] = field(default_factory=list)
-    sectors: list[str] = field(default_factory=list)  # Bewust leeg in de MVP.
+    eurovoc: list[str] = field(default_factory=list)  # Codes van trefwoorden, alleen bij de EU.
     responsible: list[str] = field(default_factory=list)
     institutions: list[str] = field(default_factory=list)
     status: Status | None = None

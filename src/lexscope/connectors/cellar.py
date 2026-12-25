@@ -70,6 +70,7 @@ WORK_FACTS = {
     "work_created_by_agent": "authors",
     "resource_legal_service_responsible": "service",
     "resource_legal_is_about_subject-matter": "subjects",
+    "work_is_about_concept_eurovoc": "eurovoc",
     "official-journal-act_date_publication": "published",
     "directive_date_transposition": "transposition_deadlines",
     "resource_legal_date_end-of-validity": "end_of_validity",

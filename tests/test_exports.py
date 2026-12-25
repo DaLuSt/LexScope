@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from lexscope.site import exports
+from lexscope.site.sectors import Assignment, Reason
 from lexscope.store import files
 from tests.test_update import run
 
@@ -18,8 +19,13 @@ NOW = datetime(2026, 12, 24, 5, tzinfo=ZoneInfo("Europe/Amsterdam"))
 COLUMNS = (
     "id herkomst type titel taal korte_titel fase fase_sinds fase_toelichting kwaliteit begonnen "
     "gepubliceerd volgende_ingangsdatum omzettingstermijnen kamerstuk zaak staatsblad bwb "
-    "procedure com celex verantwoordelijk laatste_wijziging bron lexscope licentie"
+    "procedure com celex verantwoordelijk laatste_wijziging bron lexscope licentie sector"
 ).split()
+
+SECTORS = [
+    Assignment("zorg", "Zorg", (Reason("onderwerp", "Zorg | Ziekte"),)),
+    Assignment("arbeid", "Arbeid", (Reason("onderwerp", "Werk"),)),
+]
 
 
 @pytest.fixture
@@ -50,7 +56,12 @@ def export(tmp_path, dataset):
     def make(name="site", **options):
         out = tmp_path / name
         out.mkdir()
-        options = {"moment": NOW, "short_title": lambda record: record["title"]} | options
+        sectors = {key: [] for key in dataset.records} | {"nl-stb-2026-1": SECTORS}
+        options = {
+            "moment": NOW,
+            "short_title": lambda record: record["title"],
+            "sectors": sectors,
+        } | options
         exports.write(out, dataset, **options)
         return out
 
@@ -147,7 +158,13 @@ def test_json(export, dataset):
     assert [item["id"] for item in data["dossiers"]] == sorted(dataset.records)
     for item in data["dossiers"]:
         assert item.pop("page") == f"https://dalust.github.io/LexScope/dossier/{item['id']}.html"
-        assert item | {"sectors": []} == dataset.records[item["id"]]
+        found = item.pop("sectors")
+        assert item == dataset.records[item["id"]]
+        if item["id"] == "nl-stb-2026-1":
+            reasons = [{"kind": "onderwerp", "name": "Zorg | Ziekte"}]
+            assert found[0] == {"key": "zorg", "name": "Zorg", "reasons": reasons}
+        else:
+            assert found == []
 
 
 def test_csv(export, dataset):

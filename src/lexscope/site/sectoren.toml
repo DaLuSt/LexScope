@@ -1,0 +1,140 @@
+# Welk officieel onderwerp bij welke sector hoort. Uitleg: docs/onderzoek/fase-3-sectorindeling.md
+#
+# Een wijziging vraagt een pull request en de goedkeuring van een mens. Neem alleen onderwerpen op
+# die een officiële bron zelf geeft, en nooit woorden uit een titel.
+
+# De sectoren, in de volgorde waarin de site ze toont. De code links staat in adressen.
+[sectoren]
+overheid = "Overheid en publieke dienstverlening"
+mobiliteit = "Mobiliteit en transport"
+automotive = "Automotive en voertuigindustrie"
+zorg = "Zorg en gezondheidszorg"
+financieel = "Financiële dienstverlening"
+energie = "Energie en nutsvoorzieningen"
+onderwijs = "Onderwijs en wetenschap"
+landbouw = "Landbouw en voedselvoorziening"
+industrie = "Industrie en maakindustrie"
+bouw = "Bouw en infrastructuur"
+handel = "Handel en retail"
+telecom = "Telecom en digitale infrastructuur"
+ict = "ICT en software"
+cyber = "Cybersecurity"
+milieu = "Milieu en duurzaamheid"
+arbeid = "Arbeid en sociale zekerheid"
+burgers = "Consumenten en burgerrechten"
+logistiek = "Internationale handel en logistiek"
+
+# Onderwerp in het Staatsblad. Een hoofdonderwerp geldt ook voor alles wat eronder valt, tenzij de
+# combinatie "hoofdonderwerp | onderwerp" zelf in de tabel staat.
+[nl]
+"Bestuur" = ["overheid"]
+"Economie | Handel" = ["handel"]
+"Economie | ICT" = ["ict"]
+"Economie | Transport" = ["mobiliteit"]
+"Financiën | Financieel toezicht" = ["financieel"]
+"Huisvesting | Bouwen en verbouwen" = ["bouw"]
+"Landbouw" = ["landbouw"]
+"Natuur en milieu" = ["milieu"]
+"Natuur en milieu | Energie" = ["energie"]
+"Natuur en milieu | Water" = ["milieu"]
+"Onderwijs en wetenschap" = ["onderwijs"]
+"Openbare orde en veiligheid | Politie, brandweer en hulpdiensten" = ["overheid"]
+"Recht | Bestuursrecht" = ["overheid"]
+"Recht | Staatsrecht" = ["overheid"]
+"Ruimte en infrastructuur" = ["bouw"]
+"Sociale zekerheid" = ["arbeid"]
+"Verkeer" = ["mobiliteit"]
+"Werk" = ["arbeid"]
+"Zorg en gezondheid" = ["zorg"]
+"Zorg en gezondheid | Voeding" = ["landbouw"]
+
+# Onderwerp in EUR-Lex.
+[eu]
+"Afval" = ["milieu"]
+"Afvalstoffen" = ["milieu"]
+"Algemene douaneaspecten" = ["logistiek"]
+"Algemene handelsaspecten" = ["logistiek"]
+"Bankentoezicht" = ["financieel"]
+"Bescherming van gegevens" = ["burgers"]
+"Bosbouw" = ["landbouw"]
+"Bouwproducten, machines, kabelbanen, persoonlijke beschermingsmiddelen" = ["industrie", "bouw"]
+"Brandstoffen" = ["energie"]
+"Burgerschap van de Unie" = ["burgers"]
+"Chemische stoffen en hetgeen daarmee verband houdt" = ["industrie"]
+"Communautair kwekersrecht" = ["landbouw"]
+"Consumentenbescherming" = ["burgers"]
+"Cosmetica, speelgoed" = ["industrie", "handel"]
+"Dierenwelzijn" = ["landbouw"]
+"Douane-unie" = ["logistiek"]
+"Douanerechten: communautaire tariefcontingenten" = ["logistiek"]
+"Douanerechten: nationale tariefcontingenten" = ["logistiek"]
+"Douanerechten: schorsingen" = ["logistiek"]
+"Dumping" = ["logistiek"]
+"Eieren en pluimvee" = ["landbouw"]
+"Energie" = ["energie"]
+"Fytosanitaire wetgeving" = ["landbouw"]
+"GGO's" = ["landbouw"]
+"Gemeenschappelijk douanetarief" = ["logistiek"]
+"Gemeenschappelijke markt voor kernenergie" = ["energie"]
+"Gemeenschappelijke ordening der landbouwmarkten" = ["landbouw"]
+"Geneesmiddelen" = ["zorg"]
+"Handelsbeschermingsinstrumenten" = ["logistiek"]
+"Handelspolitiek" = ["logistiek"]
+"Industrie" = ["industrie"]
+"Industriebeleid" = ["industrie"]
+"Informatica" = ["ict"]
+"Instandhouding van de biologische rijkdommen van de zee" = ["landbouw", "milieu"]
+"Landbouw en visserij" = ["landbouw"]
+"Landbouwstructuren" = ["landbouw"]
+"Levensmiddelen" = ["landbouw"]
+"Levensmiddelen – ingrediënten, sporen, residuen, handelsnormen" = ["landbouw"]
+"Medische hulpmiddelen" = ["zorg"]
+"Meetinstrumenten" = ["industrie"]
+"Microprudentiële taken" = ["financieel"]
+"Milieu" = ["milieu"]
+"Milieu, energie-efficiëntie" = ["milieu", "energie"]
+"Motorvoertuigen, met inbegrip van landbouw- en bosbouwtrekkers" = ["automotive"]
+"Officiële controles, veterinaire controles" = ["landbouw"]
+"Onderwijs, beroepsopleiding en jeugd" = ["onderwijs"]
+"Onderzoek en onderwijs" = ["onderwijs"]
+"Onderzoek en technologische ontwikkeling" = ["onderwijs"]
+"Overheidsopdrachten van de Europese Unie" = ["overheid"]
+"Pesticiden, biociden" = ["landbouw"]
+"Preferentiële stelsels" = ["logistiek"]
+"Rechten van de mens" = ["burgers"]
+"Sociale bepalingen" = ["arbeid"]
+"Sociale zekerheid van migrerende werknemers" = ["arbeid"]
+"Staal" = ["industrie"]
+"Staalindustrie" = ["industrie"]
+"Structuurfondsen voor de landbouw" = ["landbouw"]
+"Teeltmateriaal" = ["landbouw"]
+"Telecommunicatie" = ["telecom"]
+"Veevoeder" = ["landbouw"]
+"Verordeningen inzake bilaterale vrijwaring" = ["logistiek"]
+"Vervoer" = ["mobiliteit"]
+"Vervuiling" = ["milieu"]
+"Veterinaire wetgeving" = ["landbouw"]
+"Visserij en aquacultuur" = ["landbouw"]
+"Visserijbeleid" = ["landbouw"]
+"Volksgezondheid" = ["zorg"]
+"Vrij verkeer van werknemers" = ["arbeid"]
+"Wereldhandelsorganisatie" = ["logistiek"]
+"Werkgelegenheid" = ["arbeid"]
+"Wijn" = ["landbouw"]
+"Zaai- en plantgoed" = ["landbouw"]
+
+# Trefwoorden van EuroVoc, alleen waar de onderwerpen van EUR-Lex te grof zijn. Links de officiële code:
+# http://eurovoc.europa.eu/{code}
+[eurovoc]
+"4658" = { naam = "bedrijfsvoertuig", sectoren = ["automotive"] }
+"4656" = { naam = "elektrisch voertuig", sectoren = ["automotive"] }
+"c_b3e9d826" = { naam = "licht voertuig", sectoren = ["automotive"] }
+"4654" = { naam = "motorvoertuig", sectoren = ["automotive"] }
+"6774" = { naam = "telecommunicatiebeleid", sectoren = ["telecom"] }
+"3860" = { naam = "telecommunicatiemateriaal", sectoren = ["telecom"] }
+"6139" = { naam = "telecommunicatieregelgeving", sectoren = ["telecom"] }
+"5188" = { naam = "informatietechnologie", sectoren = ["ict"] }
+"3030" = { naam = "kunstmatige intelligentie", sectoren = ["ict"] }
+"3027" = { naam = "computercriminaliteit", sectoren = ["cyber"] }
+"17280" = { naam = "cyberveerkracht", sectoren = ["cyber"] }
+"c_04ae3ba8" = { naam = "informatiebeveiliging", sectoren = ["cyber"] }

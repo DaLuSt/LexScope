@@ -92,6 +92,8 @@ def _start(identifier: str, item: dict, labels: dict[str, str]) -> Dossier:
 def _add_document(dossier: Dossier, item: dict, kind: str, day: str) -> None:
     title, language = _title(item)
     dossier.identifiers.setdefault("celex", []).append(item["celex"])
+    keywords = {uri.rpartition("/")[2] for uri in item.get("eurovoc", [])}
+    dossier.eurovoc = sorted({*dossier.eurovoc, *keywords})
     for identifier in item.get("identifiers", []):
         if match := re.fullmatch(r"comnat:COM_(\d{4})_0*(\d+)_FIN", identifier):
             dossier.identifiers.setdefault("com", []).append(f"COM({match[1]}) {match[2]}")

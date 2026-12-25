@@ -29,6 +29,7 @@ EU (Cellar) ──┘                                                           
 | `update.py` | De keten van ophalen tot opslaan, als opdracht |
 | `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
 | `site/exports.py` | RSS, JSON en CSV |
+| `site/sectors.py`, `site/sectoren.toml` | Sectoren afleiden uit officiële onderwerpen, met een vaste tabel |
 | `site/size.py` | Meten hoeveel een bezoeker per pagina ophaalt, met een waarschuwing boven de grens in `config.toml` |
 | `monitor/reachability.py` | Snelle controle of de bronnen met de verwachte structuur antwoorden |
 | `monitor/dataset.py`, `monitor/links.py` | Wekelijkse controle van de opgeslagen dataset en van links naar de bronnen |

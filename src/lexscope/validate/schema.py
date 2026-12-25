@@ -47,7 +47,7 @@ DOSSIER = _object(
         "minProperties": 1,
     },
     subjects=TEXTS,
-    sectors=TEXTS,
+    eurovoc=TEXTS,
     responsible=TEXTS,
     institutions=TEXTS,
     status=_object(

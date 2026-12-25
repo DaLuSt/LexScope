@@ -12,7 +12,17 @@
   "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"eli:dir/2024/3237/oj\"",
   "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"oj:L_202403237\"",
   "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#directive_date_transposition\",2027-07-20",
-  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#official-journal-act_date_publication\",2024-12-30"
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#official-journal-act_date_publication\",2024-12-30",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/226\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/4047\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/4359\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/5181\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/5595\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/616\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/3110\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/3862\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/7944\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/c_71b063b1\""
  ],
  "act ?celex ?language ?title": [
   "\"celex\",\"language\",\"title\"",
@@ -40,7 +50,15 @@
   "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_has_resource-type\",\"http://publications.europa.eu/resource/authority/resource-type/PROP_REG\"",
   "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"celex:52025PC0027\"",
   "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"comnat:COM_2025_0027_FIN\"",
-  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"immc:COM(2025)27 final\""
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_id_document\",\"immc:COM(2025)27 final\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/2771\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/3191\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/4078\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/4350\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/4385\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/519\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/888\"",
+  "\"52025PC0027\",\"http://publications.europa.eu/ontology/cdm#work_is_about_concept_eurovoc\",\"http://eurovoc.europa.eu/4402\""
  ],
  "proposal ?celex ?language ?title": [
   "\"celex\",\"language\",\"title\"",

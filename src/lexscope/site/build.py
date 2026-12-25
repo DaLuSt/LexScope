@@ -21,6 +21,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from lexscope.model import Phase
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
 from lexscope.site import exports, figures, search
+from lexscope.site import sectors as sector_table
 from lexscope.site.address import SITE_URL
 from lexscope.site.regulations import AMENDMENTS, GROUNDS, shared
 from lexscope.site.size import IMPORTED
@@ -103,7 +104,9 @@ def build(dataset: Dataset, out: Path) -> None:
     records = list(dataset.records.values())
     sources = _sources(dataset)
     last_run = max((source["last_attempt"] for source in sources), default=moment)
-    rows = search.index(records, today, short_title, list_title)
+    table = sector_table.load()
+    sectors = {record["id"]: table.assign(record) for record in records}
+    rows = search.index(records, today, short_title, list_title, sectors)
     environment = _environment()
     environment.globals.update(
         updated=moment,
@@ -152,7 +155,7 @@ def build(dataset: Dataset, out: Path) -> None:
     environment.globals["version"] = _static(out / "static")
     (out / "dossier").mkdir()
     (out / "regeling").mkdir()
-    exports.write(out, dataset, moment=moment, short_title=short_title)
+    exports.write(out, dataset, moment=moment, short_title=short_title, sectors=sectors)
     index = _json(out / "zoekindex.json", rows)
     timeline = _json(out / "tijdlijn.json", search.timeline(records))
     # Hieraan ziet de browser of het bestand bij deze pagina hoort.

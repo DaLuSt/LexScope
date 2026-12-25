@@ -35,7 +35,6 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#11 Configureerbare sectorindeling, inclusief toets aan bestaande standaarden](https://github.com/DaLuSt/LexScope/issues/11) | high | Groot | MVP |
 | [#12 Sectorgerichte impactanalyse met bronpassages](https://github.com/DaLuSt/LexScope/issues/12) | medium | Groot | #11 |
 | [#13 Impactdashboard per sector](https://github.com/DaLuSt/LexScope/issues/13) | medium | Middel | #11, #12 |
 

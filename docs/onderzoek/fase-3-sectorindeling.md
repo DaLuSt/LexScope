@@ -1,6 +1,6 @@
 # Sectorindeling
 
-Voorstel voor issue [#11](https://github.com/DaLuSt/LexScope/issues/11), gemaakt op 25 december 2026 met de dataset van die dag (1.312 dossiers). **Nog niet goedgekeurd en nog niet gebouwd.** Een wijziging in classificatieregels vraagt goedkeuring van een mens.
+Voorstel voor issue [#11](https://github.com/DaLuSt/LexScope/issues/11), gemaakt op 25 december 2026 met de dataset van die dag (1.312 dossiers). De eigenaar keurde het op dezelfde dag goed. De tabel staat in [`sectoren.toml`](../../src/lexscope/site/sectoren.toml). Een latere wijziging vraagt opnieuw goedkeuring van een mens.
 
 ## Voorstel
 
@@ -54,12 +54,11 @@ Leid een sector alleen af uit een onderwerp dat de officiële bron zelf aan het 
 - **SBI, de bedrijfsindeling van het CBS.** Geen van onze bronnen geeft een SBI-code. We zouden die zelf moeten toekennen.
 - **De TaxonomieBeleidsagenda.** De onderwerpen in het Staatsblad lijken daaruit te komen. Dat is niet nagegaan.
 - **EuroVoc voor alle sectoren.** Van de 670 EU-documenten hebben er 665 trefwoorden, samen 1.344 verschillende. Zo'n tabel is niet meer door een mens na te lezen.
+- **Subsector en type organisatie.** Geen bron geeft die. Het onderwerp van de bron staat wel bij elk dossier.
 
-## Te beslissen
+## Besloten
 
-1. Is deze aanpak goed?
-2. Kloppen de tabellen? Let op keuzes als voedsel bij Landbouw en gegevensbescherming bij Consumenten en burgerrechten.
-3. Moeten sectoren die voor Nederland leeg blijven toch zichtbaar zijn, met uitleg?
+De eigenaar keurde deze aanpak en de tabellen goed. Sectoren die voor Nederland leeg blijven, zijn zichtbaar met uitleg. Twee keuzes om te onthouden: voedsel valt onder Landbouw, en gegevensbescherming onder Consumenten en burgerrechten.
 
 ## Tabel: Nederland
 
