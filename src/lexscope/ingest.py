@@ -39,6 +39,12 @@ def _load_bills(since: date, previous: list[dict]) -> list[dict]:
     return bills
 
 
+def _load_publications(since: date, previous: list[dict]) -> list[dict]:
+    publications = staatsblad.fetch_publications(since)
+    staatsblad.add_advice(publications, previous, since)
+    return publications
+
+
 def _load_eu(since: date, known: list[str]) -> dict:
     proposals = cellar.fetch_proposals(since, known=known)
     acts = cellar.fetch_acts(since)
@@ -66,13 +72,14 @@ def _run_bwb(publications: Outcome) -> Outcome:
 def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
     """Haal alles op. `previous` zijn de vorige ruwe gegevens; die dossiers blijven gevolgd."""
     bills = previous.get(TWEEDE_KAMER, [])
+    decrees = previous.get(STAATSBLAD, [])
     proposals = list(previous.get(CELLAR, {}).get("proposals", {}))
     with ThreadPoolExecutor() as pool:
         futures = [
             pool.submit(_run, TWEEDE_KAMER, lambda: _load_bills(since, bills)),
             pool.submit(_run, CELLAR, lambda: _load_eu(since, proposals)),
         ]
-        publications = _run(STAATSBLAD, lambda: staatsblad.fetch_publications(since))
+        publications = _run(STAATSBLAD, lambda: _load_publications(since, decrees))
         regulations = _run_bwb(publications)
         outcomes = [*(future.result() for future in futures), publications, regulations]
     return {outcome.source: outcome for outcome in outcomes}

@@ -22,7 +22,7 @@ De basis is 280 AMvB's en rijks-AMvB's in het Staatsblad, zonder 7 losse bijlage
 | Voorhang, op KetenID in de pdf van het ontwerp | minstens 40 (14%) | 1 fout op 41, alle gelezen | 2, plus 1 pdf per nieuwe brief | Idem, maar vraagt een andere pdf-lezer |
 | Voorhang als eigen lijst, zonder koppeling | niet van toepassing | geen koppeling, dus geen koppelfout | ongeveer 2 | Ziet welke ontwerpen bij de Kamer liggen en tot wanneer |
 | Voorpublicatie in de Staatscourant, op KetenID in de titel | 4 (1%) | 0 op 4 | 1 | Vrijwel niets |
-| Advies Raad van State, op adviesnummer | 201 (72%) | 0 op 30, willekeurig gekozen uit 202 | 1 | Link naar het advies en het nader rapport, achteraf |
+| Advies Raad van State, op adviesnummer | 201 (72%) | 2 op 202, alle gelezen | 1 | Link naar het advies en het nader rapport, achteraf |
 
 ## Voorhang in de Tweede Kamer
 
@@ -71,7 +71,7 @@ Een ontwerpbesluit is een bijlage bij de brief. Het KetenID (`WGK…`) staat vaa
 
 - Het type "advies Raad van State" is wel een betrouwbare selectie: 444 publicaties, waarvan 443 met een adviesnummer. Dat past in één aanvraag.
 - 279 van de 280 AMvB's noemen een adviesnummer, zoals `W06.25.00358/III`. Bij 201 staat het advies in de Staatscourant, samen 202 koppelingen. Geen nummer hoort bij twee AMvB's.
-- Een willekeurige steekproef van 30 koppelingen is op titel gelezen: 30 goed.
+- Een willekeurige steekproef van 30 koppelingen was helemaal goed. Bij het bouwen zijn alle 202 op titel gelezen: 200 goed, 2 fout. Bij `stb-2025-311` en `stb-2025-388` droeg een advies over iets anders hun nummer. In beide gevallen noemen de twee publicaties geen enkel gezamenlijk Kamerstukdossier, en bij de goede koppelingen komt dat niet voor.
 - **Het advies komt meestal te laat voor een voorfase.** 191 van de 202 verschenen na het Staatsblad, 3 op dezelfde dag en 8 eerder. De mediaan is 7 dagen erna.
 
 ## Aanbeveling

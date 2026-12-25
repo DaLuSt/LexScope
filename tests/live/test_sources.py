@@ -30,6 +30,12 @@ def test_staatsblad_met_en_zonder_kleine_paginas():
     assert {p["id"] for p in paged} == {p["id"] for p in publications}
 
 
+def test_adviezen_van_de_raad_van_state():
+    decree = {"id": "stb-2025-388", "advice": ["W13.25.00174/III"], "dossiers": ["29515;397"]}
+    staatsblad.add_advice([decree], [], date(2025, 12, 1))
+    assert [item["id"] for item in decree["advice_documents"]] == ["stcrt-2025-41036"]
+
+
 def test_eu_voorstellen_en_handelingen():
     assert all(p["events"] for p in cellar.fetch_proposals(SINCE, runs=3).values())
     acts = cellar.fetch_acts(SINCE, runs=3)

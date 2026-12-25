@@ -22,6 +22,7 @@ Elk dossier moet voldoen aan het JSON-schema en aan deze regels. Eén fout houdt
 - "In werking" vereist een bereikte ingangsdatum en een publicatie.
 - "Vastgesteld" en "voorlopig akkoord" vereisen een gebeurtenis die dat onderbouwt.
 - Nederlandse omzetting hoort alleen bij een richtlijn.
+- Een advies uit de Staatscourant hoort alleen bij een AMvB en heeft een Staatscourantnummer.
 - ID's, Kamerstuk-, zaak-, Staatsblad- en CELEX-nummers komen maar bij één dossier voor.
 - Links wijzen naar een van de drie bekende officiële websites.
 

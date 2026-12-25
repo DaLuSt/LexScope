@@ -14,6 +14,7 @@ def sources(monkeypatch):
     monkeypatch.setattr(
         ingest.staatsblad, "fetch_publications", lambda since: [{"id": "stb-2026-1"}]
     )
+    monkeypatch.setattr(ingest.staatsblad, "add_advice", lambda items, previous, since: None)
     monkeypatch.setattr(ingest.cellar, "fetch_proposals", lambda since, known: {})
     monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since: {})
     monkeypatch.setattr(ingest.bwb, "fetch_all", lambda ids: {"ids": list(ids)})
@@ -66,6 +67,17 @@ def test_gelezen_brief_van_de_eerste_kamer_blijft_bewaard(sources):
     previous = {"Id": "a", "Document": [{**letter, "Uitkomst": "verworpen"}]}
     result = outcomes({"tweede-kamer": [previous]})
     assert result["tweede-kamer"].data == [previous]
+
+
+def test_adviezen_gaan_uit_van_de_vorige_publicaties(sources):
+    def add_advice(items, previous, since):
+        items[0]["advice_documents"] = previous
+
+    sources.setattr(ingest.staatsblad, "add_advice", add_advice)
+    (item,) = outcomes()["officiele-publicaties"].data
+    assert item["advice_documents"] == []
+    (item,) = outcomes({"officiele-publicaties": [{"id": "oud"}]})["officiele-publicaties"].data
+    assert item["advice_documents"] == [{"id": "oud"}]
 
 
 def test_bekende_dossiers_blijven_gevolgd(sources):

@@ -39,6 +39,8 @@ PROPOSALS = (
     "Voorstel van wet (tweede lezing)",
 )
 ADVICE = "Advies Afdeling advisering Raad van State"
+# Het advies bij een AMvB. De datum is die van de Staatscourant, niet die van het advies.
+GAZETTE_ADVICE = "Advies Raad van State (Staatscourant)"
 # Werkt voor elke soort vergadering, ook plenair.
 MEETING = "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id="
 SENATE_LETTER = "Brief Eerste Kamer"
@@ -80,6 +82,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
         elif item["type"] in DECREES and not _is_appendix(item["id"]):
             dossier = _published(item, DECREES[item["type"]])
             dossiers.append(dossier)
+            _add_advice(dossier, item)
         else:
             continue
         _add_publication(dossier, item, changes[item["id"]], corrections[item["id"]])
@@ -304,6 +307,21 @@ def _add_publication(
                 STAATSBLAD,
                 item["url"],
                 "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie.",
+            )
+        )
+
+
+def _add_advice(dossier: Dossier, item: dict) -> None:
+    """Alleen als document: van het advies zelf is geen datum bekend, dus ook geen gebeurtenis."""
+    for advice in item.get("advice_documents", []):
+        dossier.documents.append(
+            Document(
+                id=advice["id"],
+                title=advice["title"],
+                kind=GAZETTE_ADVICE,
+                date=advice["published"],
+                source=STAATSBLAD,
+                url=advice["url"],
             )
         )
 

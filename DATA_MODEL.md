@@ -48,7 +48,7 @@ Gaat een dossier op in een ander, of krijgt een wetsvoorstel een nieuw nummer, d
 
 Een toekomstige ingangsdatum die officieel is gepubliceerd, is `vastgesteld`. Een geplande vergadering is `verwacht`.
 
-Een **document** heeft een nummer, titel, soort, datum, taal, bron en link. Een **relatie** wijst naar iets buiten het dossier en komt altijd uit een officiële bron:
+Een **document** heeft een nummer, titel, soort, datum, taal, bron en link. Bij een AMvB is het advies van de Raad van State ook een document, met de datum waarop het in de Staatscourant verscheen. Dat is vaak na het Staatsblad en is niet de datum van het advies zelf. Daarom is het geen gebeurtenis en telt het niet mee in status, tijdlijn of cijfers. Een **relatie** wijst naar iets buiten het dossier en komt altijd uit een officiële bron:
 
 | Relatie | Betekenis |
 |---|---|

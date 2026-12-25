@@ -7,6 +7,7 @@ from datetime import date
 
 from lexscope.model import DateStatus, Phase
 from lexscope.normalize.europe import ADOPTION, COUNCIL_APPROVES, PROVISIONAL
+from lexscope.normalize.netherlands import DECREES, GAZETTE_ADVICE
 from lexscope.validate import schema
 
 UNIQUE = ("staatsblad", "zaak", "celex", "kamerstuk")
@@ -77,6 +78,15 @@ def _logic(record: dict, today: str) -> list[str]:
     for relation in record["relations"]:
         if relation["kind"] == "nederlandse-omzetting" and record["kind"] != "richtlijn":
             found.append("Nederlandse omzetting bij iets anders dan een richtlijn")
+    for document in record["documents"]:
+        if document["kind"] != GAZETTE_ADVICE:
+            continue
+        if record["kind"] not in DECREES.values():
+            found.append("advies uit de Staatscourant bij iets anders dan een AMvB")
+        if not document["id"].startswith("stcrt-"):
+            found.append(
+                f"advies uit de Staatscourant zonder Staatscourantnummer: {document['id']}"
+            )
     if not record["id"].startswith(record["origin"]):
         found.append("herkomst past niet bij het ID")
     return found
