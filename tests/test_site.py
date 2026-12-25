@@ -1,6 +1,6 @@
 import json
 import re
-from html import unescape
+from html import escape, unescape
 from urllib.parse import unquote, urlsplit
 
 import pytest
@@ -59,6 +59,32 @@ def test_kerncijfers():
         "Binnenkort van kracht": 1,
         "Met omzettingstermijn": 1,
     }
+
+
+@pytest.mark.parametrize(
+    ("phase", "expected"),
+    [
+        ("ingediend", {"actief", "parlement"}),
+        ("in behandeling bij de Tweede Kamer", {"actief", "parlement"}),
+        ("aangenomen door de Tweede Kamer", {"actief", "parlement"}),
+        ("besluit Eerste Kamer genomen", {"actief"}),
+        ("voorstel", {"actief"}),
+        ("in behandeling bij Parlement en Raad", {"actief", "parlement"}),
+        ("voorlopig akkoord", {"actief", "parlement"}),
+        ("vastgesteld", {"actief"}),
+        ("gepubliceerd", set()),
+        ("verworpen", set()),
+    ],
+)
+def test_kerncijfers_per_fase(phase, expected):
+    assert set(figures.selections(record(phase=phase), TODAY)) == expected
+
+
+def test_vergelijking_telt_publicaties_over_twaalf_maanden():
+    days = ("2025-12-01", "2026-01-15", "2026-12-01")
+    records = [record(events=[("gepubliceerd", day, FIXED)]) for day in days]
+    row = figures.kinds(records, TODAY)[0]
+    assert (row.label, row.new, row.published) == ("Wetten", 1, 2)
 
 
 def test_begin_volgt_uit_de_procedure_en_niet_uit_een_ingangsdatum():
@@ -253,6 +279,51 @@ def test_richtlijn_toont_omzetting_in_nederland(tmp_path, dataset):
 
 def test_datum():
     assert dutch_date("2027-01-01") == "1 januari 2027"
+
+
+def test_elke_pagina_heeft_beveiligingsbeleid_en_voorbehoud(tmp_path, dataset):
+    build(dataset, tmp_path / "site")
+    paths = [
+        path for path in (tmp_path / "site").rglob("*.html") if "refresh" not in path.read_text()
+    ]
+    assert len(paths) > 30
+    for path in paths:
+        html = path.read_text()
+        policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', html)[1]
+        rules = dict(rule.strip().split(" ", 1) for rule in policy.split(";"))
+        assert rules["default-src"] == "'none'", path
+        assert rules["script-src"] == rules["style-src"] == "'self'", path
+        assert "geen officiële publicatie of juridisch advies" in html, path
+
+
+def test_dossier_meldt_twijfel_en_linkt_naar_de_officiele_bron(tmp_path, dataset):
+    bill = dataset.records["nl-36777"]
+    bill["status"]["uncertainty"] = "De bron vermeldt de uitkomst niet."
+    bill.update(quality="tegenstrijdig", quality_notes=["Twee uitkomsten."], missing_checks=1)
+    html = page(dataset, tmp_path / "site", "dossier/nl-36777.html")
+    assert "<p>De bron vermeldt de uitkomst niet.</p>" in html
+    assert "De bron spreekt zichzelf tegen." in html
+    assert "<p>Twee uitkomsten.</p>" in html
+    assert "Dit dossier ontbrak bij de laatste controle in de bron." in html
+    assert f'<a href="{escape(bill["url"])}">Bekijk bij de officiële bron</a>' in html
+    documents = html[html.index('<h2 id="documenten">') :]
+    links = re.findall(r'<li><a href="([^"]+)">.*?, (\S+)</span>', documents)
+    assert len(links) > 1
+    assert {(number, unescape(url)) for url, number in links} == {
+        (document["id"], document["url"]) for document in bill["documents"]
+    }
+
+
+@pytest.mark.parametrize("name", ["index.html", "dossier/nl-36777.html"])
+def test_verwachte_datum_heet_zo_in_vaste_lijsten(tmp_path, dataset, name):
+    for item in dataset.records.values():
+        item["events"] = [
+            {**item["events"][0], "kind": "in-werking", "date": day, "date_status": status}
+            for day, status in (("2026-12-28", EXPECTED), ("2026-12-29", FIXED))
+        ]
+    html = page(dataset, tmp_path / "site", name)
+    assert re.search(r"28 december 2026</time>[^\n]*verwachte datum", html)
+    assert not re.search(r"28 december 2026</time>[^\n]*vastgestelde datum", html)
 
 
 def test_externe_tekst_wordt_niet_uitgevoerd(tmp_path, dataset):

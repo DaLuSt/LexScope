@@ -82,6 +82,8 @@
       {% endfor %}
     </div>
     <p class="legend" aria-hidden="true"><span class="key nl"></span> Nederland <span class="key eu"></span> Europese Unie</p>
+    {# Bij sterk vergrote tekst past de tabel niet. Dan schuift alleen de tabel. #}
+    <div class="scroll" role="region" aria-label="Tabel per type" tabindex="0">
     <table>
       <caption class="visually-hidden">Dossiers per type regelgeving</caption>
       <thead><tr><th scope="col">Type</th><th scope="col">Actief</th><th scope="col">Nieuw, 30 dagen</th><th scope="col">Gepubli&shy;ceerd, 12 maanden</th></tr></thead>
@@ -91,6 +93,7 @@
         {% endfor %}
       </tbody>
     </table>
+    </div>
     <p class="note">AMvB's staan pas vanaf hun publicatie in de bronnen en tellen daarom niet mee als actief.</p>
   </section>
 </div>
