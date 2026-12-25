@@ -4,6 +4,7 @@ from collections import Counter
 from collections.abc import Callable, Collection
 
 from lexscope.config import Limits
+from lexscope.connectors.cellar import PROPOSAL_FIELDS
 from lexscope.normalize import BWB, CELLAR, LAPSES, STAATSBLAD, TWEEDE_KAMER, VOORHANG
 from lexscope.store.history import date_reached, fixed_dates
 
@@ -19,11 +20,6 @@ RECORD_IDS: dict[str, Callable[[object], set[str]]] = {
     VOORHANG: lambda data: {item["id"] for item in data},
     BWB: lambda data: {key for key, regulations in data["regulations"].items() if regulations},
 }
-
-
-# Bij een gewoon antwoord heeft elk voorstel deze velden. Zonder procedurenummer zou een dossier een
-# ander adres krijgen, en zonder status een verkeerde fase.
-PROPOSAL_FIELDS = ("procedure", "flag_pending", "flag_adopted", "flag_withdrawn")
 
 
 def check_complete(source: str, data: object, limits: Limits) -> str:

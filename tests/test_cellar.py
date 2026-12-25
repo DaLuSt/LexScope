@@ -194,6 +194,23 @@ def test_bekende_gebeurtenis_wordt_nagevraagd(fixture_bytes):
     assert len(asked) == 2
 
 
+def test_procedure_en_status_worden_opnieuw_gevraagd(fixture_bytes):
+    """Ook bij een nieuw voorstel: zonder deze kenmerken wordt de hele bron geweigerd."""
+    full = replay(json.loads(fixture_bytes("eu/koppeling.json")), "proposal", "52025PC0027")
+    asked = []
+
+    def get(url, params):
+        body = full(url, params)
+        if "?dossier ?name ?value" not in params["query"]:
+            return body
+        asked.append(params)
+        return body if len(asked) > 1 else body.splitlines()[0]
+
+    proposals = cellar.fetch_proposals(SINCE, runs=1, get=get)
+    assert proposals == cellar.fetch_proposals(SINCE, runs=1, get=full)
+    assert len(asked) == 2
+
+
 def test_echt_verdwenen_gegevens_worden_overgenomen():
     known = known_acts()
     known[OLD]["adopts"] = ["52025PC0001", "52025PC0009"]

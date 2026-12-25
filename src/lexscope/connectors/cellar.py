@@ -83,6 +83,9 @@ DOSSIER_FACTS = {
     "dossier_not-adopted-proposal": "flag_not_adopted",
     "dossier_withdrawn-proposal": "flag_withdrawn",
 }
+# Bij een gewoon antwoord heeft elk voorstel deze velden. Zonder procedurenummer zou een dossier een
+# ander adres krijgen, en zonder status een verkeerde fase.
+PROPOSAL_FIELDS = ("procedure", "flag_pending", "flag_adopted", "flag_withdrawn")
 FACT_NAMES = WORK_FACTS | DOSSIER_FACTS
 DATE_KINDS = {"EV": "in_force", "MA": "application"}
 
@@ -160,7 +163,9 @@ def fetch_proposals(
         | client.members(PENDING_PROPOSALS, since)
         | client.existing(known)
     )
-    client.add_facts(items, "?w cdm:work_part_of_dossier ?dossier . ?dossier", DOSSIER_FACTS)
+    client.complete(
+        items, client.add_dossier_facts, lambda item: all(item.get(f) for f in PROPOSAL_FIELDS)
+    )
     for item in items.values():
         item["events"] = []
     client.complete(
@@ -299,6 +304,9 @@ class _Client:
             found[celex, FACT_NAMES[name.rpartition("#")[2]]].add(_code(value))
         for (celex, name), values in sorted(found.items()):
             items[celex][name] = sorted(values)
+
+    def add_dossier_facts(self, items: dict[str, dict]) -> None:
+        self.add_facts(items, "?w cdm:work_part_of_dossier ?dossier . ?dossier", DOSSIER_FACTS)
 
     def add_events(self, items: dict[str, dict]) -> None:
         for celex, event, day, kind in self.details(items, ("event", "date", "kind"), EVENTS):
