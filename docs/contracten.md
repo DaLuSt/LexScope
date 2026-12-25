@@ -505,6 +505,7 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 - **Voor zoekmachines** noemt elke pagina beide adressen. Nederlands is de standaard (`x-default`).
 - **Dezelfde filters geven dezelfde dossiers.** Filterwaarden, volgorde en nummers zijn in beide zoekindexen gelijk. Alleen de titels en de taal ervan verschillen: een EU-dossier is te vinden op de Engelse titel, een Nederlands dossier op de Nederlandse.
 - **Wat Nederlands blijft, heet zo.** Bij titels volgt `lang` uit `language`. Voor andere tekst uit de gegevens zet het filter `bron` `lang="nl"` om wat in de tweede waarde van `localize` staat. Sjablonen die tekst uit een bron tonen, gebruiken dat filter dus altijd. In `tijdlijn.json` staan zulke namen onder `nederlands`. Pagina's met Nederlandse titels zeggen in één zin dat die oorspronkelijk zijn.
+- **Uitleg alleen op Engelse pagina's:** dat titels uit Nederlandse bronnen, de downloads en de foutmeldingen Nederlands zijn, en in welke taal je een titel zoekt.
 - **`404.html`** is er één keer, omdat GitHub Pages die voor elk onbekend adres gebruikt. De tekst en de links staan er in beide talen. De pagina heeft daarom geen taalkeuze.
 - **Omvang:** een Engelse pagina heeft in `config.toml` dezelfde grens als de Nederlandse.
 - **Een ontbrekende vertaling stopt de build**, ook van de Nederlandse pagina's. De vorige website blijft dan staan.
