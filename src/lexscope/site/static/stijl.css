@@ -98,7 +98,7 @@ main.wrap { padding-block: 2rem 3rem; }
 .entries > li { border-top: 1px solid var(--line); padding: 0.8rem 0; }
 .entries ul { padding-left: 1.25rem; }
 .entries h3 { font-size: 1rem; font-weight: 600; line-height: 1.5; }
-.entries h3 a, .entries li { overflow-wrap: anywhere; }
+.entries li { overflow-wrap: anywhere; }
 .entries li.ahead { border-left: 4px solid var(--line); padding-left: 0.8rem; }
 .when, .what { color: var(--soft); font-size: 0.875rem; }
 .tag {
@@ -176,8 +176,7 @@ input[type="checkbox"] { width: 1.1rem; height: 1.1rem; min-height: 0; margin: 0
 input[type="file"] { font-size: 0.875rem; padding: 0.4rem; }
 input[type="file"]::file-selector-button { display: block; margin: 0 0 0.3rem; }
 #keuze details button { margin-top: 0.6rem; }
-.search { max-width: 42rem; margin-top: 1.5rem; }
-.search { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 0.5rem; align-items: end; }
+.search { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 0.5rem; align-items: end; max-width: 42rem; margin-top: 1.5rem; }
 .search .note, .wide .note { grid-column: 1 / -1; margin-top: 0.25rem; }
 .search button { min-height: 2.6rem; background: var(--accent); color: var(--surface); border-color: var(--accent); font-size: 1rem; }
 .filters:not([hidden]) {
@@ -191,8 +190,7 @@ input[type="file"]::file-selector-button { display: block; margin: 0 0 0.3rem; }
 .count { font-weight: 600; margin-top: 1rem; }
 .count + section, .count + .narrow { margin-top: 1.5rem; }
 .found { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
-.found .note { margin-top: 0.5rem; }
-#exporteer[hidden] + .note { display: none; }
+.found [hidden] + p { display: none; }
 .found + .note:not(:empty) { margin-bottom: 1rem; }
 [aria-disabled="true"] { cursor: progress; }
 .narrow { max-width: 52rem; }
@@ -208,7 +206,7 @@ input[type="file"]::file-selector-button { display: block; margin: 0 0 0.3rem; }
 .period { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .period + .note { margin-top: 0.4rem; }
 .period h2:focus { outline: none; }
-/* Jaren en maanden zijn knoppen en dus minstens 24 pixels breed. Past dat niet, dan schuift de grafiek. */
+/* Knoppen, dus minstens 24px breed. Past dat niet, dan schuift de grafiek. */
 .columns-chart { display: flex; align-items: stretch; gap: 2px; height: 14rem; margin: 0.75rem 0 1.5rem; overflow-x: auto; }
 .columns-chart > * {
   position: relative; flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
