@@ -16,7 +16,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from lexscope.model import Phase
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
-from lexscope.site import figures, search
+from lexscope.site import exports, figures, search
 from lexscope.store import files
 from lexscope.store.files import Dataset
 
@@ -114,7 +114,7 @@ def build(dataset: Dataset, out: Path) -> None:
             "lists": [(key, f"{name}: {note}") for key, (name, note) in figures.FIGURES.items()],
         },
         "alle-dossiers.html": {"rows": rows},
-        "over.html": {"sources": dataset.sources.values()},
+        "over.html": {"sources": dataset.sources.values(), "days": figures.RECENT_DAYS},
     }
     if out.exists():
         shutil.rmtree(out)
@@ -147,6 +147,7 @@ def build(dataset: Dataset, out: Path) -> None:
             write(f"dossier/{old}.html", "verplaatst.html", target=dataset.records[new])
     _json(out / "zoekindex.json", rows)
     _json(out / "tijdlijn.json", search.timeline(records))
+    exports.write(out, dataset, moment=moment, short_title=short_title)
 
 
 def _filters(rows: list[dict]) -> dict:
