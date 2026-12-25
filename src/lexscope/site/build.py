@@ -4,6 +4,7 @@ Gebruik: python -m lexscope.site.build --data dataset --out build/site
 """
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -149,6 +150,10 @@ def build(dataset: Dataset, out: Path) -> None:
         shutil.rmtree(out)
     shutil.copytree(HERE / "static", out / "static")
     (out / "dossier").mkdir()
+    exports.write(out, dataset, moment=moment, short_title=short_title)
+    # Hieraan ziet de browser of het bestand bij deze pagina hoort.
+    table = (out / "export/dossiers.csv").read_bytes()
+    pages["dossiers.html"]["export_hash"] = hashlib.sha256(table).hexdigest()
 
     def write(path: str, template: str, root: str | None = None, **context) -> None:
         if root is None:
@@ -191,7 +196,6 @@ def build(dataset: Dataset, out: Path) -> None:
             write(f"dossier/{old}.html", "verplaatst.html", target=dataset.records[new])
     _json(out / "zoekindex.json", rows)
     _json(out / "tijdlijn.json", search.timeline(records))
-    exports.write(out, dataset, moment=moment, short_title=short_title)
 
 
 def _local(moment: str) -> datetime:

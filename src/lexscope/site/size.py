@@ -14,7 +14,7 @@ from urllib.parse import urljoin
 from lexscope import config
 from lexscope.site.address import SITE_URL
 
-# De browser haalt niets anders op dan dit; een browsertest vergelijkt dat.
+# Bij het openen haalt de browser niets anders op dan dit; een browsertest vergelijkt dat.
 IN_HTML = re.compile(r'<(?:script|link rel="stylesheet")[^>]* (?:src|href)="([^"]+)"')
 IMPORTED = re.compile(r'\bfrom "([^"]+)"')
 LOADED = re.compile(r'\bload\("([^"]+)"\)')

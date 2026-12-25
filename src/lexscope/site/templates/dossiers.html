@@ -20,8 +20,9 @@
   <h2 id="gevonden" class="visually-hidden">Gevonden dossiers</h2>
   <div class="found">
     <p id="aantal" class="count" role="status"></p>
-    <button id="exporteer" type="button" data-peildatum="{{ today }}" hidden></button>
+    <button id="exporteer" type="button" data-peildatum="{{ today }}" data-hash="{{ export_hash }}" hidden></button>
   </div>
+  <p id="export-melding" class="note" role="status"></p>
   <ol class="entries"></ol>
   <button type="button" hidden>Toon meer</button>
 </section>

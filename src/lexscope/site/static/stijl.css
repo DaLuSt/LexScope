@@ -176,6 +176,8 @@ label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.
 .count { font-weight: 600; margin-top: 1rem; }
 .count + section { margin-top: 1.5rem; }
 .found { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.found + .note:not(:empty) { margin-bottom: 1rem; }
+[aria-disabled="true"] { cursor: progress; }
 .narrow { max-width: 52rem; }
 .narrow section + section, .narrow + .narrow { margin-top: 2.5rem; }
 .narrow + .notice { margin-top: 1rem; }
