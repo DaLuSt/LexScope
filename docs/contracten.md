@@ -328,7 +328,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 
 - `build()` maakt het kenmerk van een gegevensbestand uit zijn inhoud. De bestanden in `static/` delen er één, dat ook in elke `import` komt. Een nieuw script laadt dus geen oude module uit de browser.
 - De adressen zonder kenmerk blijven werken. `rss.xml`, `export/` en `dossier/{id}.html` krijgen er geen.
-- **Grens:** GitHub Pages bewaart bestanden zelf ook, en leek op 25 december 2026 niet naar het deel achter `?` te kijken. Een nieuw adres kan dus kort de oude inhoud geven. De controle bij [Selectie downloaden](#34-csv) blijft daarom nodig.
+- **Grens:** GitHub Pages bewaart bestanden zelf ook, en leek op 25 december 2026 niet naar het deel achter `?` te kijken. Een nieuw adres kan dus kort de oude inhoud geven. Bij de ene publicatie die op één plek is gemeten, werd die kopie meteen ververst. De controle bij [Selectie downloaden](#34-csv) blijft daarom nodig.
 
 ### 5.1 Omzetting (`omzetting.html`)
 
