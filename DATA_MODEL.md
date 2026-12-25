@@ -46,7 +46,7 @@ Een dossier is in het Nederlands. Alleen een titel kan Engels zijn; dan staat da
 - **Van LexScope:** eigen stappen, onzekerheden, opmerkingen en toelichtingen. Ze staan allemaal in `normalize/texts.py`, soms met een invulplek zoals `{number}`.
 - **Fasen,** uit `model.py`.
 
-De Engelse namen en titels van de EU-bron staan niet in het dossier, maar in `ruw/eu-cellar.json` ([ARCHITECTURE.md](ARCHITECTURE.md#opslag)).
+De Engelse namen en titels van de EU-bron staan niet in het dossier, maar in `ruw/eu-cellar.json` ([ARCHITECTURE.md](ARCHITECTURE.md#opslag)). Pas bij het maken van de website zet `site/english.py` ze op hun plek, samen met de Engelse versie van de teksten van LexScope. Woorden van een Nederlandse bron blijven Nederlands. De dataset en de bestanden in `export/` veranderen daar niet door.
 
 ## Begrotingswetten
 

@@ -12,7 +12,7 @@ Dit document legt vast wat Backend en Frontend van elkaar mogen verwachten, zoda
 | `src/lexscope/site/templates/**`, `site/static/**`, `site/build.py`, `site/figures.py`, `site/search.py`, `site/texts.py`, `site/keys.py` | Frontend |
 | `tests/test_site.py`, `tests/test_texts.py`, `tests/browser/**` | Frontend |
 | `src/lexscope/{update,config,ingest,http,xmltools}.py`, `store/`, `monitor/`, `validate/`, `connectors/`, `normalize/` | Backend |
-| `src/lexscope/site/exports.py`, `tests/test_exports.py` | Backend |
+| `src/lexscope/site/exports.py`, `site/english.py`, `tests/test_exports.py`, `tests/test_english.py` | Backend |
 | Overige `tests/test_*.py`, `tests/live/**`, `tests/fixtures/**` | Backend |
 | `.github/**`, `pyproject.toml`, `config.toml`, `README.md` | Backend |
 | `ARCHITECTURE.md` | Backend, alleen om *(gepland)* weg te halen zodra iets bestaat |
@@ -439,9 +439,33 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - **Een invulplek is overal `%(naam)s`**, ook in de scripts. Een vertaling houdt dezelfde invulplekken en opmaak.
 - `build(dataset, out, translate)` stuurt elke vaste tekst door `translate`, behalve die van RSS en de exports. Zonder `translate` is de site Nederlands.
 - Filterwaarden, ID's en `zoekindex.json` gaan niet door `translate`. Links met filters blijven dus in elke taal gelijk.
-- **Wat van Backend komt, hoort hier niet bij:** namen van gebeurtenissen, toelichtingen bij een status, naam en inhoud van een bron, en foutmeldingen.
+- **Wat van Backend komt, hoort hier niet bij:** namen van gebeurtenissen, toelichtingen bij een status, naam en inhoud van een bron, en foutmeldingen. Zie [5.6](#56-engelse-gegevens).
 - `static/teksten-*.js` staat niet in de repository. De build maakt één bestand per deel van `BROWSER` in `texts.py`: `gedeeld` en één per pagina.
 - `python -m lexscope.site.keys` geeft een CSV met `sleutel`, `plek` en `invulplekken`. Dat is de lijst voor een vertaling.
+
+### 5.6 Engelse gegevens
+
+`english.localize(dataset)` geeft een nieuwe `Dataset` om te tonen, en alle teksten daaruit die Nederlands bleven. De invoer verandert niet.
+
+| Gegeven | Engels uit | Anders |
+|---|---|---|
+| Titels van EU-dossiers en EU-documenten | `titles["ENG"]` van het voorstel of de handeling | Nederlands, met `language` `nl` |
+| Titel van een gewijzigde EU-handeling (`note` bij een relatie) | `amended_en` | Nederlands, of het nummer |
+| EU-stappen, instellingen en onderwerpen | `labels_en` | Nederlands |
+| Teksten van LexScope, soorten documenten, naam en inhoud van een bron | `engels.toml` | Nederlands |
+| Alle andere woorden van een Nederlandse bron, en foutmeldingen | – | Altijd Nederlands |
+
+- **Lijsten houden hun volgorde en lengte.** Het derde document in het Engels is dus het derde in het Nederlands.
+- **Ongewijzigd:** ID's, `kind` van een dossier, gebeurtenis of relatie, `origin`, fasen, nummers, datums en adressen. Een datum in een tekst blijft `2026-12-25`. Een sjabloon vertaalt de fase en schrijft de datum uit.
+- **Soort document** (`documents[].kind`) is een tekst en wordt wel vertaald.
+- **`(redactionele titel)`** achter de titel van een regeling blijft staan, want `regulation_title` herkent de tekst daaraan.
+- **Eén naam bij twee codes:** verschilt het Engels, dan blijft de naam Nederlands. Bij een stap is de code bekend.
+- **De tweede waarde** bevat hele teksten, zoals ze in de dataset staan. Kort een pagina een tekst in, kijk dan eerst of hij erin staat. Ook trefwoorden uit de sectortabel zonder Engelse naam staan erin.
+
+Bepaal op de Nederlandse dossiers, niet op de Engelse:
+
+- **sectoren** (`table.assign` en `sectors.overview`). `english.subject_names(dataset)` geeft daarna het Engels bij de naam van een onderwerp of trefwoord.
+- **of een documenttitel iets toevoegt** (`document_title`). Die vergelijkt de titel met de Nederlandse soort.
 
 ## 6. Opdrachten en afsluitcodes
 
