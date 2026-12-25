@@ -303,8 +303,9 @@ def test_geen_verval_van_rechtswege(changes):
     assert "vervalt-van-rechtswege" not in [r.kind for r in dossier.relations]
 
 
-def test_verval_op_meer_dan_een_dag_krijgt_geen_datum():
-    changes = lapsing(LAPSED, {**LAPSED, "date": "2029-01-01"})
+@pytest.mark.parametrize("other", [LAPSED, REPEALED], ids=["met melding", "zonder melding"])
+def test_verval_op_meer_dan_een_dag_krijgt_geen_datum(other):
+    changes = lapsing(LAPSED, {**other, "date": "2029-01-01"})
     (dossier,) = normalize([], [law(dossiers=[])], changes).values()
     assert [(r.kind, r.date) for r in dossier.relations] == [
         ("vervalt-van-rechtswege", None),

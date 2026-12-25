@@ -100,6 +100,20 @@ def test_storing_en_herstel(tmp_path, raw):
     assert state["last_success"].startswith("2026-12-26")
 
 
+def test_onmogelijke_vervaldag_houdt_alleen_het_bwb_tegen(tmp_path, raw):
+    run(tmp_path, raw)
+    before = files.read(tmp_path).records
+    changes_by_regulation = raw["bwb"]["changes"]
+    template = next(iter(changes_by_regulation.values()))[0]
+    lapse = {"change": "intrekking-regeling", "date": "2027-02-30", "lapsed": True}
+    changes_by_regulation["BWBR0099999"] = [{**template, "regulation": "BWBR0099999", **lapse}]
+    assert run(tmp_path, raw, days=1).published
+    after = files.read(tmp_path)
+    assert after.records == before
+    assert {name for name, s in after.sources.items() if s["status"] != "in orde"} == {"bwb"}
+    assert "ongeldige datum" in after.sources["bwb"]["last_error"]["message"]
+
+
 @pytest.mark.parametrize(
     ("size", "message"), [(0, "geen records"), (20, "10 van de 30 bekende records ontbreken")]
 )

@@ -331,10 +331,16 @@ def _own(changes: list[dict]) -> list[dict]:
 
 
 def _lapsed(changes: list[dict]) -> dict[str, set[str | None]]:
-    """De regelingen die als geheel van rechtswege vervallen, met de dag waarop."""
-    days: dict[str, set[str | None]] = defaultdict(set)
-    for change in changes:
-        if change.get("lapsed") and change["change"] == REPEALED:
+    """De regelingen die als geheel van rechtswege vervallen, met elke dag die de bron noemt.
+
+    De bron meldt het verval vaak in twee regels, en zegt maar in één daarvan "van rechtswege".
+    """
+    repeals = [change for change in changes if change["change"] == REPEALED]
+    days: dict[str, set[str | None]] = {
+        change["regulation"]: set() for change in repeals if change.get("lapsed")
+    }
+    for change in repeals:
+        if change["regulation"] in days:
             days[change["regulation"]].add(change["date"])
     return days
 

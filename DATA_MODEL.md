@@ -76,7 +76,7 @@ Een **document** heeft een nummer, titel, soort, datum, taal, bron en link. Bij 
 
 `vervalt-van-rechtswege` staat er alleen als de bron dit over de regeling als geheel meldt. De relatie zegt niets over het dossier zelf: zij telt niet mee voor de status, de nummers, de gebeurtenissen of `last_changed`. De vorm staat in [docs/contracten.md](docs/contracten.md#46-verval-van-rechtswege-relations).
 
-Alleen `vervalt-van-rechtswege` heeft een eigen datum (`date`): de dag waarop de regeling vervalt, als de bron er precies één noemt. Die dag staat nergens anders in het dossier. Andere relaties hebben geen datum. Ze komen uit de publicatie, en de datum daarvan staat in het dossier. Eén publicatie kan dezelfde regeling op meer dan één datum wijzigen. Wanneer LexScope een relatie voor het eerst zag, staat in de [historie](#historie); bij een nieuw dossier is dat de dag waarop het dossier voor het eerst is gezien (`first_fetched`).
+Alleen `vervalt-van-rechtswege` heeft een eigen datum (`date`): de dag waarop de regeling vervalt, als de bron er precies één noemt. Dezelfde dag kan ook als gebeurtenis in het dossier staan, maar alleen de relatie zegt welke regeling dan vervalt. Andere relaties hebben geen datum. Ze komen uit de publicatie, en de datum daarvan staat in het dossier. Eén publicatie kan dezelfde regeling op meer dan één datum wijzigen. Wanneer LexScope een relatie voor het eerst zag, staat in de [historie](#historie); bij een nieuw dossier is dat de dag waarop het dossier voor het eerst is gezien (`first_fetched`).
 
 LexScope legt nooit een relatie op basis van een gelijke titel.
 

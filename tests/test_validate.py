@@ -45,6 +45,17 @@ def change_date(**changes):
     return lambda record: in_force(record).update(changes)
 
 
+def lapse(**changes):
+    relation = {
+        "kind": "vervalt-van-rechtswege",
+        "target": "BWBR0002471",
+        "source": "bwb",
+        "url": "https://wetten.overheid.nl/BWBR0002471",
+        "note": "Regeling",
+    }
+    return lambda record: record["relations"].append({**relation, **changes})
+
+
 @pytest.mark.parametrize(
     ("change", "message"),
     [
@@ -55,6 +66,7 @@ def change_date(**changes):
         (change_status(date="2027-01-01"), "statusdatum ligt in de toekomst"),
         (change_status(phase="van kracht"), "is not one of"),
         (change_date(date="2026-02-30"), "ongeldige datum"),
+        (lapse(date="2027-02-30"), "ongeldige datum"),
         (change_date(date_status="onbekend"), "datumstatus passen niet"),
         (change_date(date_status="verwacht"), "verwachte datum ligt in het verleden"),
         (change_date(kind="tk-vergadering", date="2027-01-01"), "gepresenteerd als vaststaand"),
