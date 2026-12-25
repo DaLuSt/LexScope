@@ -1,10 +1,11 @@
 """Ophalen van brongegevens: alleen https, bekende hosts en een begrensde omvang."""
 
-import http.client
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+import urllib3
 
 ALLOWED_HOSTS = frozenset(
     {
@@ -16,7 +17,10 @@ ALLOWED_HOSTS = frozenset(
     }
 )
 USER_AGENT = "open-data-client/1.0"
-RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
+# 202 en 204 zijn geen fouten volgens HTTP, maar er zitten geen gegevens in.
+RETRY_STATUS = frozenset({202, 204, 429, 500, 502, 503, 504})
+CONNECTIONS = 4  # Per host, evenveel als de koppelingen tegelijk gebruiken
+MAX_REDIRECTS = 5
 
 
 class SourceError(Exception):
@@ -29,13 +33,42 @@ def check_url(url: str) -> None:
         raise SourceError(f"adres niet toegestaan: {parts.scheme}://{parts.hostname}")
 
 
-class _CheckedRedirects(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        check_url(newurl)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+class _Connections:
+    """Hergebruikt verbindingen. Een run doet ruim tweeduizend aanvragen, en voor elke aanvraag
+    een nieuwe verbinding belast de bronnen onnodig."""
+
+    def __init__(self, pool: urllib3.PoolManager | None = None):
+        proxy = urllib.request.getproxies().get("https")
+        self.pool = pool or (
+            urllib3.ProxyManager(proxy, maxsize=CONNECTIONS)
+            if proxy
+            else urllib3.PoolManager(maxsize=CONNECTIONS)
+        )
+
+    def __call__(self, request: urllib.request.Request, timeout: float):
+        url = request.full_url
+        for _ in range(1 + MAX_REDIRECTS):
+            response = self.pool.request(
+                "GET",
+                url,
+                headers=dict(request.header_items()),
+                timeout=timeout,
+                redirect=False,
+                retries=False,
+                preload_content=False,
+            )
+            if response.status == 200:
+                return response
+            response.close()
+            target = response.get_redirect_location()
+            if not target:
+                raise urllib.error.HTTPError(url, response.status, "", response.headers, None)
+            url = urllib.parse.urljoin(url, target)
+            check_url(url)
+        raise SourceError("te veel doorverwijzingen")
 
 
-_opener = urllib.request.build_opener(_CheckedRedirects)
+_open = _Connections()
 
 
 def fetch(
@@ -45,7 +78,7 @@ def fetch(
     timeout: float = 30,
     attempts: int = 3,
     max_bytes: int = 80_000_000,
-    open_url=_opener.open,
+    open_url=_open,
     sleep=time.sleep,
 ) -> bytes:
     """Haal `url` op. Tijdelijke fouten worden opnieuw geprobeerd, andere niet."""
@@ -65,8 +98,8 @@ def fetch(
             error = f"HTTP {exc.code}"
             if exc.code not in RETRY_STATUS:
                 break
-        except (OSError, http.client.HTTPException) as exc:
-            error = f"{type(exc).__name__}: {exc}"
+        except (OSError, urllib3.exceptions.HTTPError) as exc:
+            error = f"{type(exc).__name__}: {exc.args[-1] if exc.args else exc}"
         else:
             if len(body) > max_bytes:
                 raise SourceError(f"antwoord groter dan {max_bytes} bytes")

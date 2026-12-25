@@ -34,7 +34,7 @@ EU (Cellar) ──┘                                                           
 | `monitor/signals.py` | Signalen: wat een controle vond, en wat hersteld is |
 | `monitor/incidents.py` | Storingsissues in GitHub, op basis van de signalen |
 
-De keten draait op Python 3.13 met twee afhankelijkheden: Jinja2 en jsonschema. De website gebruikt gewone JavaScript zonder framework of bundler.
+De keten draait op Python 3.13 met drie afhankelijkheden: Jinja2, jsonschema en urllib3. Die laatste hergebruikt verbindingen, want een run doet ruim tweeduizend aanvragen. De website gebruikt gewone JavaScript zonder framework of bundler.
 
 ## Bijwerken: van bron tot dataset
 
