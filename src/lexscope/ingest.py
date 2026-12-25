@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date
 
-from lexscope.connectors import bwb, cellar, staatsblad, tweede_kamer
+from lexscope.connectors import bwb, cellar, eerste_kamer, staatsblad, tweede_kamer
 from lexscope.http import SourceError
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
 
@@ -31,6 +31,12 @@ def _run(source: str, load: Callable[[], object]) -> Outcome:
         traceback.print_exc()
         data, error = None, f"onverwachte fout: {type(exc).__name__}: {exc}"
     return Outcome(source, data, error, time.monotonic() - start)
+
+
+def _load_bills(since: date, previous: list[dict]) -> list[dict]:
+    bills = tweede_kamer.fetch_bills(since, known=[item["Id"] for item in previous])
+    eerste_kamer.add_outcomes(bills, previous)
+    return bills
 
 
 def _load_eu(since: date, known: list[str]) -> dict:
@@ -59,11 +65,11 @@ def _run_bwb(publications: Outcome) -> Outcome:
 
 def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
     """Haal alles op. `previous` zijn de vorige ruwe gegevens; die dossiers blijven gevolgd."""
-    bills = [item["Id"] for item in previous.get(TWEEDE_KAMER, [])]
+    bills = previous.get(TWEEDE_KAMER, [])
     proposals = list(previous.get(CELLAR, {}).get("proposals", {}))
     with ThreadPoolExecutor() as pool:
         futures = [
-            pool.submit(_run, TWEEDE_KAMER, lambda: tweede_kamer.fetch_bills(since, known=bills)),
+            pool.submit(_run, TWEEDE_KAMER, lambda: _load_bills(since, bills)),
             pool.submit(_run, CELLAR, lambda: _load_eu(since, proposals)),
         ]
         publications = _run(STAATSBLAD, lambda: staatsblad.fetch_publications(since))

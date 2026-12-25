@@ -14,6 +14,7 @@ De code staat per bron in [`connectors/`](src/lexscope/connectors).
 ## Wat elke koppeling doet
 
 - **Tweede Kamer.** Haalt voorstellen op die na de begindatum zijn gestart, nog open zijn of na de begindatum een document kregen. Het adres `v4/2.0` is uitgefaseerd; LexScope gebruikt `v5`.
+- **Uitkomst in de Eerste Kamer.** De Eerste Kamer meldt haar besluit in een brief, die de Tweede Kamer als gescande PDF aanbiedt. LexScope leest alleen de tekstlaag en neemt de uitkomst alleen over als het dossiernummer en de vaste zin ("heeft aangenomen" of "heeft verworpen") kloppen. Elke brief wordt één keer opgehaald. Van de 124 brieven tot en met 24 december 2026 waren er 98 zo te lezen: 96 aangenomen en 2 verworpen, allemaal gelijk aan wat er met het oog te lezen is. De andere 26 zijn beelden zonder tekst.
 - **Officiële publicaties.** Haalt het Staatsblad op. De dienst negeert een onbruikbaar filter en geeft dan alles terug; de koppeling leest daarom de diagnostische meldingen en stopt als er een is.
 - **EU.** Het adres verdeelt vragen over servers die niet even ver zijn bijgewerkt. Daarom wordt elke vraag meermaals gesteld en worden de antwoorden samengevoegd.
 - **BWB.** Zoekt per Staatsbladnummer de geraakte regelingen en leest daar de ingangsdatums uit. Dit is veruit het langste deel van een run, ongeveer negen minuten. Valt het Staatsblad uit, dan wordt het BWB overgeslagen.
@@ -39,4 +40,4 @@ De softwarelicentie (MIT) geldt niet voor de gegevens.
 
 ## Niet gebruikt
 
-De Eerste Kamer, de wetgevingskalender, internetconsultatie en het Europees Parlement hebben geen onderzochte of toegestane koppeling. De Staatscourant heeft geen veld waarmee wetgeving betrouwbaar te selecteren is. Zie de issues [#1](https://github.com/DaLuSt/LexScope/issues/1), [#2](https://github.com/DaLuSt/LexScope/issues/2), [#6](https://github.com/DaLuSt/LexScope/issues/6) en [#7](https://github.com/DaLuSt/LexScope/issues/7).
+De website van de Eerste Kamer, de wetgevingskalender, internetconsultatie en het Europees Parlement hebben geen onderzochte of toegestane koppeling. De Staatscourant heeft geen veld waarmee wetgeving betrouwbaar te selecteren is. Zie de issues [#1](https://github.com/DaLuSt/LexScope/issues/1), [#2](https://github.com/DaLuSt/LexScope/issues/2), [#6](https://github.com/DaLuSt/LexScope/issues/6) en [#7](https://github.com/DaLuSt/LexScope/issues/7).

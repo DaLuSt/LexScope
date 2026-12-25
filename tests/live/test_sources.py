@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from lexscope.connectors import bwb, cellar, staatsblad, tweede_kamer
+from lexscope.connectors import bwb, cellar, eerste_kamer, staatsblad, tweede_kamer
 
 pytestmark = pytest.mark.live
 SINCE = date.today() - timedelta(days=120)
@@ -14,6 +14,13 @@ def test_tweede_kamer():
     bills = tweede_kamer.fetch_bills(SINCE)
     assert len(bills) > 50
     assert all(len(bill["Kamerstukdossier"]) == 1 for bill in bills)
+
+
+def test_brief_van_de_eerste_kamer():
+    letter = {"Id": "9f756167-4f28-4932-ab16-a097d8f35f55", "Soort": eerste_kamer.LETTER}
+    bill = {"Kamerstukdossier": [{"Nummer": 36937}], "Document": [letter]}
+    eerste_kamer.add_outcomes([bill], [])
+    assert letter["Uitkomst"] == "aangenomen"
 
 
 def test_staatsblad_met_en_zonder_kleine_paginas():

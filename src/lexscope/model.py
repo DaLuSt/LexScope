@@ -21,6 +21,7 @@ class Phase(StrEnum):
     TK_PENDING = "in behandeling bij de Tweede Kamer"
     TK_ADOPTED = "aangenomen door de Tweede Kamer"
     EK_DECIDED = "besluit Eerste Kamer genomen"
+    EK_ADOPTED = "aangenomen door de Eerste Kamer"
     REJECTED = "verworpen"
     ENDED = "beëindigd, reden onbekend"
     # Europese Unie

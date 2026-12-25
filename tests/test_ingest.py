@@ -58,6 +58,16 @@ def test_bwb_wacht_op_staatsblad(sources):
     assert [name for name, outcome in result.items() if outcome.skipped] == ["bwb"]
 
 
+def test_gelezen_brief_van_de_eerste_kamer_blijft_bewaard(sources):
+    letter = {"Id": "b", "Soort": "Brief Eerste Kamer"}
+    sources.setattr(
+        ingest.tweede_kamer, "fetch_bills", lambda since, known: [{"Id": "a", "Document": [letter]}]
+    )
+    previous = {"Id": "a", "Document": [{**letter, "Uitkomst": "verworpen"}]}
+    result = outcomes({"tweede-kamer": [previous]})
+    assert result["tweede-kamer"].data == [previous]
+
+
 def test_bekende_dossiers_blijven_gevolgd(sources):
     seen = {}
     sources.setattr(

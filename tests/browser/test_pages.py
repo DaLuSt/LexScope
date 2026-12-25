@@ -177,7 +177,7 @@ def test_elk_cijfer_op_het_dashboard_klopt_met_de_lijst(open_page):
         (row.locator("a").get_attribute("href"), int(row.locator("td").inner_text()))
         for row in rows.all()
     ]
-    assert len(links) == 14
+    assert len(links) == 15
     assert sum(value for _, value in links) > 0
     for link, value in links:
         assert found(open_page(link)) == value, link

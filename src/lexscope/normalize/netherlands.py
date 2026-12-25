@@ -44,8 +44,14 @@ MEETING = "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderinge
 SENATE_LETTER = "Brief Eerste Kamer"
 UNCLEAR_LETTER = (
     "De Eerste Kamer stuurde daarna een brief over dit voorstel. "
-    "De bron vermeldt niet of dat haar besluit is."
+    "Het is niet automatisch te lezen of dat haar besluit is."
 )
+SENATE_DECISION = "Besluit van de Eerste Kamer gemeld"
+SENATE_OUTCOMES = {
+    f"{SENATE_DECISION}: aangenomen": Phase.EK_ADOPTED,
+    f"{SENATE_DECISION}: verworpen": Phase.REJECTED,
+}
+UNREAD_LETTER = "De uitkomst is niet automatisch uit de brief te lezen."
 
 
 def is_budget(publication: dict) -> bool:
@@ -123,7 +129,8 @@ def _bill(bill: dict, today: str) -> Dossier:
     # De Kamer heeft lang niet voor elk wetsvoorstel een eigen pagina; elk stuk heeft die wel.
     if proposal := _proposal(dossier.documents):
         dossier.url = proposal.url
-    dossier.events += _document_events(dossier.documents, bill["Datum"][:10], dossier.url)
+    outcomes = {item["Nummer"]: item.get("Uitkomst") for item in bill["Document"]}
+    dossier.events += _document_events(dossier.documents, outcomes, bill["Datum"][:10], dossier.url)
     dossier.events += _meeting_events(bill["Besluit"], today)
     return dossier
 
@@ -139,7 +146,9 @@ def _proposal(documents: list[Document]) -> Document | None:
     return next((d for d in by_date if d.kind in PROPOSALS), None)
 
 
-def _document_events(documents: list[Document], opened: str, url: str) -> list[Event]:
+def _document_events(
+    documents: list[Document], outcomes: dict[str, str | None], opened: str, url: str
+) -> list[Event]:
     def event(kind: str, label: str, document: Document) -> Event:
         return Event(kind, label, document.date, DateStatus.ESTABLISHED, TWEEDE_KAMER, document.url)
 
@@ -153,10 +162,12 @@ def _document_events(documents: list[Document], opened: str, url: str) -> list[E
     if advice := next((d for d in by_date if d.kind.startswith(ADVICE)), None):
         events.append(event("rvs-advies", "Advies van de Raad van State bij de Kamer", advice))
     for document in by_date:
-        if document.kind == SENATE_LETTER and document.title.lower().startswith(
-            "besluit eerste kamer"
-        ):
-            events.append(event("ek-besluit", "Besluit van de Eerste Kamer gemeld", document))
+        if document.kind != SENATE_LETTER:
+            continue
+        if outcome := outcomes[document.id]:
+            events.append(event("ek-besluit", f"{SENATE_DECISION}: {outcome}", document))
+        elif document.title.lower().startswith("besluit eerste kamer"):
+            events.append(event("ek-besluit", SENATE_DECISION, document))
     return events
 
 
@@ -308,9 +319,14 @@ def _status(dossier: Dossier, closed: dict[str, bool], today: str) -> Status:
     adopted = latest["tk-aangenomen"].date if "tk-aangenomen" in latest else ""
     letters = [d.date for d in dossier.documents if d.kind == SENATE_LETTER]
     letter = "" if not adopted or max(letters, default="") <= adopted else UNCLEAR_LETTER
+    decision = latest["ek-besluit"].label if "ek-besluit" in latest else ""
     for kind, phase, uncertainty in (
         ("tk-verworpen", Phase.REJECTED, ""),
-        ("ek-besluit", Phase.EK_DECIDED, "De bron vermeldt de uitkomst niet."),
+        (
+            "ek-besluit",
+            SENATE_OUTCOMES.get(decision, Phase.EK_DECIDED),
+            UNREAD_LETTER if decision == SENATE_DECISION else "",
+        ),
         ("tk-aangenomen", Phase.TK_ADOPTED, letter),
     ):
         if kind in latest:
