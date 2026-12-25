@@ -580,7 +580,7 @@ def test_export_begint_niet_twee_keer_en_houdt_de_focus(open_page):
     waiting, downloads = [], []
     page.route("**/dossiers.csv", lambda route: waiting.append(route))
     page.on("download", lambda download: downloads.append(download))
-    button, notice = exporter(page), page.get_by_role("status").last
+    button, notice = exporter(page), page.locator("#export-melding")
     top = "item => item.getBoundingClientRect().top + scrollY"
     place, label = button.evaluate(top), button.inner_text()
     button.focus()
