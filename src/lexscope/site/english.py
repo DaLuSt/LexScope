@@ -18,14 +18,100 @@ from lexscope.site import sectors
 from lexscope.store.files import Dataset
 
 TEXTS = Path(__file__).with_name("engels.toml")
-EUR_LEX = re.compile(r"(https://eur-lex\.europa\.eu/legal-content)/NL/(TXT/\?uri=CELEX:(.+))")
+EUR_LEX = re.compile(r"https://eur-lex\.europa\.eu/legal-content/NL/TXT/\?uri=CELEX:(.+)")
+
+
+# Wat LexScope zelf in een veld van een dossier zet. De rest van dat veld komt uit een bron.
+OWN = {
+    "stap-nl": frozenset(
+        {
+            texts.SUBMITTED,
+            texts.COUNCIL_OF_STATE,
+            texts.REFERRED,
+            texts.REPORT_INPUT,
+            texts.COMMITTEE_DEBATE,
+            texts.PLENARY_DEBATE,
+            texts.ROUND_TABLE,
+            texts.BRIEFING,
+            texts.HOUSE_ADOPTED,
+            texts.HOUSE_ADOPTED_WITHOUT_VOTE,
+            texts.HOUSE_REJECTED,
+            texts.SENATE_REPORTED,
+            texts.SENATE_REPORTED_ADOPTED,
+            texts.SENATE_REPORTED_REJECTED,
+            texts.SENATE_ADOPTED,
+            texts.SENATE_REJECTED,
+            texts.SIGNED,
+            texts.PUBLISHED_NL,
+            texts.IN_FORCE,
+            texts.IN_FORCE_UNKNOWN,
+        }
+    ),
+    "stap-eu": frozenset(
+        {
+            texts.PROPOSED,
+            texts.ACT_DATE,
+            texts.PUBLISHED_EU,
+            texts.IN_FORCE,
+            texts.APPLICABLE,
+            texts.END_OF_VALIDITY,
+            texts.END_OF_VALIDITY_PARTLY,
+            texts.TRANSPOSITION,
+        }
+    ),
+    "toelichting": frozenset({texts.CONCERNS}),
+    "indiener": frozenset({texts.MEMBERS, texts.UNKNOWN_ROLE}),
+    "onzekerheid": frozenset(
+        {
+            texts.UNCLEAR_LETTER,
+            texts.UNREAD_LETTER,
+            texts.NO_DATE,
+            texts.NO_BUDGET_DATE,
+            texts.ENDED,
+            texts.UNLINKED,
+            texts.NOT_PUBLISHED,
+            texts.NO_ADOPTION_DATE,
+            texts.NO_WITHDRAWAL_DATE,
+            texts.NOT_ADOPTED,
+        }
+    ),
+    "kwaliteit": frozenset(
+        {
+            texts.ONLY_TITLE,
+            texts.SEVERAL_CONFIRMED,
+            texts.STILL_OPEN,
+            texts.NOT_CONFIRMED,
+            texts.SEVERAL_PROPOSALS,
+            texts.SEVERAL_PROCEDURES,
+            texts.PENDING_AND_WITHDRAWN,
+            texts.POSITION_MISSING,
+        }
+    ),
+    "document": frozenset(
+        {
+            texts.GAZETTE,
+            texts.GAZETTE_APPENDIX,
+            texts.GAZETTE_ADVICE,
+            texts.COMMISSION_PROPOSAL,
+            texts.ADOPTED_REGULATION,
+            texts.ADOPTED_DIRECTIVE,
+        }
+    ),
+    "relatie": frozenset({texts.MENTIONED}),
+}
+NUMBER = r"[\w/-]*\d[\w/-]*"
+VALUES = {"number": NUMBER, "numbers": f"{NUMBER}(?:, {NUMBER})*", "day": r"\d{4}-\d\d-\d\d"}
+
+
+@cache
+def _parts() -> dict[str, dict[str, str]]:
+    return tomllib.loads(TEXTS.read_text("utf-8"))
 
 
 @cache
 def load() -> dict[str, str]:
     """De Engelse tekst bij elke Nederlandse, uit beide delen van het bestand."""
-    parts = tomllib.loads(TEXTS.read_text("utf-8"))
-    return {dutch: text for part in parts.values() for dutch, text in part.items()}
+    return {dutch: text for part in _parts().values() for dutch, text in part.items()}
 
 
 def translate(text: str) -> str:
@@ -41,12 +127,13 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
     de sectoren vooraf: de sectortabel kent alleen de Nederlandse onderwerpen.
     """
     raw = dataset.raw["eu-cellar"]
-    steps, amended = raw.get("labels_en", {}), raw.get("amended_en", {})
+    steps, amended = _filled(raw.get("labels_en", {})), _filled(raw.get("amended_en", {}))
     subjects, bodies = subject_names(dataset), _names(raw, "corporate-body")
     keywords = {rule["naam"] for rule in sectors.load().keywords.values()}
     dutch = keywords - subjects.keys()
     items = raw["proposals"] | raw["acts"]
-    in_english = {celex for celex, item in items.items() if "ENG" in item["titles"]} | set(amended)
+    titles = _filled({celex: item["titles"].get("ENG", "") for celex, item in items.items()})
+    kinds = {dutch: translate(dutch) for dutch in _document_kinds()}
 
     def show(text: str, english: str | None) -> str:
         if english is None:
@@ -54,12 +141,12 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
             return text
         return english
 
-    def own(text: str) -> str:
-        return show(text, _own(text))
+    def own(field: str, text: str) -> str:
+        return show(text, _own(field, text))
 
     def link(url: str) -> str:
-        match = EUR_LEX.fullmatch(url)
-        return f"{match[1]}/EN/{match[2]}" if match and unquote(match[3]) in in_english else url
+        celex = _celex(url)
+        return url.replace("/NL/", "/EN/", 1) if celex in titles or celex in amended else url
 
     def titled(item: dict, english: str | None) -> dict:
         if item["language"] == "en":  # De bron had alleen een Engelse titel.
@@ -67,18 +154,20 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
         language = "nl" if english is None else "en"
         return item | {"title": show(item["title"], english), "language": language}
 
-    def step(event: dict) -> dict:
-        english = steps.get(f"event/{event['kind']}") or _own(event["label"])
+    def step(event: dict, field: str) -> dict:
+        # Een code van EUR-Lex heeft hoofdletters, zoals `PUB_OJ`. Een stap van LexScope niet.
+        own_step = event["kind"].islower()
+        english = _own(field, event["label"]) if own_step else steps.get(f"event/{event['kind']}")
         return event | {
             "label": show(event["label"], english),
-            "note": own(event["note"]),
+            "note": own("toelichting", event["note"]),
             "url": link(event["url"]),
         }
 
     def relation(item: dict) -> dict:
         note, target = item["note"], item["target"]
         if item["kind"] == "genoemd-kamerstuk":
-            english = _own(note)
+            english = _own("relatie", note)
         elif item["kind"] == "nederlandse-omzetting":
             place, comma, rest = note.partition(",")
             english = translate(place) + comma + rest if place == texts.NO_JOURNAL else None
@@ -88,26 +177,29 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
 
     def localized(record: dict) -> dict:
         european = record["origin"] == "eu"
-        titles = _titles(record, raw)
-        by_name = {item["title"]: titles[item["id"]] for item in _leading_last(record, raw)}
-
-        def names(found: list[str]) -> list[str]:
-            return [show(name, bodies.get(name) if european else _own(name)) for name in found]
-
-        return titled(record, by_name.get(record["title"])) | {
+        by_name = {item["title"]: titles.get(item["id"]) for item in record["documents"]}
+        # Het adres wijst naar het stuk waarvan `normalize` de titel nam.
+        return titled(record, titles.get(_celex(record["url"]))) | {
             "url": link(record["url"]),
             "alternative_titles": [show(t, by_name.get(t)) for t in record["alternative_titles"]],
             "subjects": [
                 show(name, subjects.get(name) if european else None) for name in record["subjects"]
             ],
-            "responsible": names(record["responsible"]),
-            "institutions": names(record["institutions"]),
-            "status": record["status"] | {"uncertainty": own(record["status"]["uncertainty"])},
-            "quality_notes": [own(note) for note in record["quality_notes"]],
-            "events": [step(event) for event in record["events"]],
+            "responsible": [
+                show(name, bodies.get(name) if european else _own("indiener", name))
+                for name in record["responsible"]
+            ],
+            "institutions": [
+                show(name, bodies.get(name) if european else None)
+                for name in record["institutions"]
+            ],
+            "status": record["status"]
+            | {"uncertainty": own("onzekerheid", record["status"]["uncertainty"])},
+            "quality_notes": [own("kwaliteit", note) for note in record["quality_notes"]],
+            "events": [step(event, f"stap-{record['origin']}") for event in record["events"]],
             "documents": [
-                titled(item, titles[item["id"]])
-                | {"kind": own(item["kind"]), "url": link(item["url"])}
+                titled(item, titles.get(item["id"]))
+                | {"kind": show(item["kind"], kinds.get(item["kind"])), "url": link(item["url"])}
                 for item in record["documents"]
             ],
             "relations": [relation(item) for item in record["relations"]],
@@ -116,7 +208,9 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
     records = {key: localized(record) for key, record in dataset.records.items()}
     sources = {}
     for key, state in dataset.sources.items():
-        sources[key] = state | {"name": own(state["name"]), "content": own(state["content"])}
+        sources[key] = state | {
+            field: show(state[field], load().get(state[field])) for field in ("name", "content")
+        }
         if state["last_error"]:
             dutch.add(state["last_error"]["message"])
     for item in dataset.voorhang.get("items", []):
@@ -127,7 +221,7 @@ def localize(dataset: Dataset) -> tuple[Dataset, frozenset[str]]:
 def subject_names(dataset: Dataset) -> dict[str, str]:
     """De officiële Engelse naam bij Europese onderwerpen, en bij trefwoorden in de sectortabel."""
     raw = dataset.raw["eu-cellar"]
-    english = raw.get("labels_en", {})
+    english = _filled(raw.get("labels_en", {}))
     keywords = {
         rule["naam"]: english[f"eurovoc/{code}"]
         for code, rule in sectors.load().keywords.items()
@@ -142,10 +236,10 @@ def _names(raw: dict, table: str) -> dict[str, str]:
     Hoort een naam bij codes met een verschillend Engels, dan is niet te zeggen welk Engels klopt.
     Alleen een ander gebruik van hoofdletters telt niet als verschil.
     """
-    found = defaultdict(set)
+    found, english = defaultdict(set), _filled(raw.get("labels_en", {}))
     for code, dutch in raw["labels"].items():
         if code.startswith(f"{table}/"):
-            found[dutch].add(raw.get("labels_en", {}).get(code, ""))
+            found[dutch].add(english.get(code, ""))
     return {
         dutch: max(names)
         for dutch, names in found.items()
@@ -153,37 +247,41 @@ def _names(raw: dict, table: str) -> dict[str, str]:
     }
 
 
-def _titles(record: dict, raw: dict) -> dict[str, str | None]:
-    """De Engelse titel per document. Een Nederlands stuk heeft er geen."""
-    items = raw["proposals"] | raw["acts"]
-    found = {item["id"]: items.get(item["id"]) for item in record["documents"]}
-    return {key: item["titles"].get("ENG") if item else None for key, item in found.items()}
+def _celex(url: str) -> str:
+    """Het CELEX-nummer in een adres van EUR-Lex, of leeg."""
+    match = EUR_LEX.fullmatch(url)
+    return unquote(match[1]) if match else ""
 
 
-def _leading_last(record: dict, raw: dict) -> list[dict]:
-    """De documenten, met achteraan het stuk waarvan `normalize` de titel van het dossier nam."""
-    return sorted(
-        record["documents"],
-        key=lambda item: (item["id"] in raw["acts"], item["date"] or "", item["id"]),
-    )
+def _filled(found: dict[str, str]) -> dict[str, str]:
+    """Zonder lege teksten: een lege Engelse titel of naam telt als ontbrekend."""
+    return {key: text for key, text in found.items() if text.strip()}
 
 
-@cache
-def _own(text: str) -> str | None:
-    """De Engelse versie van een tekst die LexScope in een dossier zet, ook als die is ingevuld."""
-    if not text or text in load():
-        return load().get(text, "")
-    for pattern, english in _patterns():
-        if match := pattern.fullmatch(text):
-            return english.format(**match.groupdict())
+def _own(field: str, text: str) -> str | None:
+    """De Engelse versie van een tekst die LexScope zelf in dit veld zet, ook als die is ingevuld.
+
+    Een woord van een bron kan toevallig op een vaste tekst lijken. Zoek daarom alleen in de
+    teksten van het veld.
+    """
+    for dutch in OWN[field]:
+        if match := _pattern(dutch).fullmatch(text):
+            return translate(dutch).format(**match.groupdict())
     return None
 
 
 @cache
-def _patterns() -> list[tuple[re.Pattern, str]]:
-    """Elke tekst met een invulplek, als patroon dat de ingevulde waarde teruggeeft."""
-    return [
-        (re.compile(re.sub(r"\\\{(\w+)\\\}", r"(?P<\1>.+)", re.escape(dutch))), english)
-        for dutch, english in load().items()
-        if re.search(r"\{\w+\}", dutch)
-    ]
+def _pattern(dutch: str) -> re.Pattern:
+    """De tekst als patroon, dat op een invulplek alleen nummers of een datum toelaat."""
+    return re.compile(
+        re.sub(
+            r"\\\{(\w+)\\\}", lambda place: f"(?P<{place[1]}>{VALUES[place[1]]})", re.escape(dutch)
+        )
+    )
+
+
+@cache
+def _document_kinds() -> frozenset[str]:
+    """Soorten van LexScope, en die van de Tweede Kamer waarvan een mens het Engels goedkeurde."""
+    others = frozenset().union(*(found for field, found in OWN.items() if field != "document"))
+    return OWN["document"] | (_parts()["dossiers"].keys() - others)

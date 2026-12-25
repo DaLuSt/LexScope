@@ -480,7 +480,11 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - **Ongewijzigd:** ID's, `kind` van een dossier, gebeurtenis of relatie, `origin`, fasen, nummers en datums. Een datum in een tekst blijft `2026-12-25`. Een sjabloon vertaalt de fase en schrijft de datum uit.
 - **Soort document** (`documents[].kind`) is een tekst en wordt wel vertaald.
 - **`(redactionele titel)`** achter de titel van een regeling blijft staan, want `regulation_title` herkent de tekst daaraan.
-- **Eén naam bij twee codes:** verschilt het Engels, dan blijft de naam Nederlands. Bij een stap is de code bekend.
+- **Eén naam bij twee codes:** verschilt het Engels, dan blijft de naam Nederlands. Een verschil in alleen hoofdletters telt niet, zoals `Value added tax` en `Value Added Tax`. Bij een stap is de code bekend.
+- **Leeg telt als ontbrekend.** Is een Engelse titel of naam leeg, of alleen spaties, dan blijft het Nederlands.
+- **Titel van een dossier:** die van het stuk waar `url` naar wijst. De datum van een stuk zegt niet altijd welk stuk leidend is.
+- **Een woord van een bron** blijft Nederlands, ook als het toevallig gelijk is aan een tekst van LexScope. `OWN` in `english.py` zegt per veld welke teksten LexScope daar zelf zet. Een nieuwe tekst in `normalize/texts.py` hoort daar ook bij; een test bewaakt dat. Alleen soorten Kamerstukken krijgen Engels uit `engels.toml`.
+- **`language` zegt alleen in welke taal de titel nu staat.** Bijna elk EU-dossier heeft hier `en`. `record.language != "nl"` betekent op de Engelse site dus niet dat een Nederlandse titel ontbreekt. Vraag dat aan het Nederlandse dossier.
 - **De tweede waarde** bevat hele teksten, zoals ze in de dataset staan. Kort een pagina een tekst in, kijk dan eerst of hij erin staat. Ook trefwoorden uit de sectortabel zonder Engelse naam staan erin.
 
 Bepaal op de Nederlandse dossiers, niet op de Engelse:

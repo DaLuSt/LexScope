@@ -316,6 +316,13 @@ def english_feeds(tmp_path, dataset):
     return make
 
 
+def test_nederlands_bericht_houdt_de_soort_uit_de_gegevens(export):
+    """Abonnees zien anders bij elk bericht een wijziging."""
+    lines = own_items(export())[0].findtext("description").split("<br>")
+    assert lines[1:3] == ["Soort: amvb", "Herkomst: Nederland"]
+    assert lines[3].startswith("Huidige fase: gepubliceerd</p>")
+
+
 def test_engelse_feed(english_feeds):
     out = english_feeds()
     assert sorted(str(p.relative_to(out)) for p in out.rglob("*.*")) == [
