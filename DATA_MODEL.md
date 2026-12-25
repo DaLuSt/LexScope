@@ -38,6 +38,16 @@ Hebben meer EU-voorstellen dezelfde procedure, dan vormen ze samen één dossier
 
 Gaat een dossier op in een ander, of krijgt een wetsvoorstel een nieuw nummer, dan staat het oude ID met zijn vervanger in `meta.json`. Het oude adres verwijst dan door.
 
+## Teksten en talen
+
+Een dossier is in het Nederlands. Alleen een titel kan Engels zijn; dan staat dat in `language`. Er zijn drie soorten tekst:
+
+- **Van de bron:** titels, onderwerpen, instellingen, soorten Kamerstukken en de stappen van EU-procedures.
+- **Van LexScope:** eigen stappen, onzekerheden, opmerkingen en toelichtingen. Ze staan allemaal in `normalize/texts.py`, soms met een invulplek zoals `{number}`.
+- **Fasen,** uit `model.py`.
+
+De Engelse namen en titels van de EU-bron staan niet in het dossier, maar in `ruw/eu-cellar.json` ([ARCHITECTURE.md](ARCHITECTURE.md#opslag)).
+
 ## Begrotingswetten
 
 Begrotings- en slotwetten hebben het type `begrotingswet` ([#5](https://github.com/DaLuSt/LexScope/issues/5)). Ze staan in de exports en hebben een eigen pagina, maar tellen niet mee in de cijfers, Nieuw, de tijdlijn, de sectoraantallen, de feeds en Mijn overzicht. Bij Dossiers verschijnen ze pas als iemand dat type kiest.

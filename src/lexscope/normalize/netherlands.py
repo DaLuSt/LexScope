@@ -5,7 +5,7 @@ from collections import defaultdict
 from urllib.parse import urlencode
 
 from lexscope.model import DateStatus, Document, Dossier, Event, Phase, Relation, Status
-from lexscope.normalize import BUDGET, BWB, LAPSES, STAATSBLAD, TWEEDE_KAMER
+from lexscope.normalize import BUDGET, BWB, LAPSES, STAATSBLAD, TWEEDE_KAMER, texts
 from lexscope.normalize.effective import phase_in_force
 
 LAWS = {"Wet": "wet", "Rijkswet": "rijkswet"}
@@ -21,24 +21,21 @@ BUDGET_SUBJECT = "Financiën | Begroting"
 BUDGET_TITLE = re.compile(r"begrotingssta(at|ten)|slotwet", re.IGNORECASE)
 
 OUTCOMES = {
-    "Stemmen - aangenomen": ("tk-aangenomen", "Aangenomen door de Tweede Kamer"),
-    "Stemmen - zonder stemming aannemen": (
-        "tk-aangenomen",
-        "Zonder stemming aangenomen door de Tweede Kamer",
-    ),
-    "Stemmen - verworpen": ("tk-verworpen", "Verworpen door de Tweede Kamer"),
+    "Stemmen - aangenomen": ("tk-aangenomen", texts.HOUSE_ADOPTED),
+    "Stemmen - zonder stemming aannemen": ("tk-aangenomen", texts.HOUSE_ADOPTED_WITHOUT_VOTE),
+    "Stemmen - verworpen": ("tk-verworpen", texts.HOUSE_REJECTED),
 }
 REFERRALS = (
     "In handen van commissie stellen (algemeen)",
     "In handen van commissie stellen (initiatiefwetgeving)",
 )
 MEETINGS = {
-    "Inbreng verslag (wetsvoorstel)": "Commissie levert inbreng voor het verslag",
-    "Wetgevingsoverleg": "Wetgevingsoverleg",
-    "Plenair debat (wetgeving)": "Plenair debat",
-    "Plenair debat (initiatiefwetgeving)": "Plenair debat",
-    "Rondetafelgesprek": "Rondetafelgesprek",
-    "Technische briefing": "Technische briefing",
+    "Inbreng verslag (wetsvoorstel)": texts.REPORT_INPUT,
+    "Wetgevingsoverleg": texts.COMMITTEE_DEBATE,
+    "Plenair debat (wetgeving)": texts.PLENARY_DEBATE,
+    "Plenair debat (initiatiefwetgeving)": texts.PLENARY_DEBATE,
+    "Rondetafelgesprek": texts.ROUND_TABLE,
+    "Technische briefing": texts.BRIEFING,
 }
 PROPOSALS = (
     "Voorstel van wet",
@@ -46,31 +43,21 @@ PROPOSALS = (
     "Voorstel van wet (tweede lezing)",
 )
 ADVICE = "Advies Afdeling advisering Raad van State"
-# Het advies bij een AMvB. De datum is die van de Staatscourant, niet die van het advies.
-GAZETTE_ADVICE = "Advies Raad van State (Staatscourant)"
 # Werkt voor elke soort vergadering, ook plenair.
 MEETING = "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id="
 SENATE_LETTER = "Brief Eerste Kamer"
-UNCLEAR_LETTER = (
-    "De Eerste Kamer stuurde daarna een brief over dit voorstel. "
-    "Het is niet automatisch te lezen of dat haar besluit is."
-)
-SENATE_DECISION = "Besluit van de Eerste Kamer gemeld"
-SENATE_VOTE = "Besluit van de Eerste Kamer"
-SENATE_OUTCOMES = {
-    f"{SENATE_DECISION}: aangenomen": Phase.EK_ADOPTED,
-    f"{SENATE_DECISION}: verworpen": Phase.REJECTED,
-    f"{SENATE_VOTE}: aangenomen": Phase.EK_ADOPTED,
-    f"{SENATE_VOTE}: verworpen": Phase.REJECTED,
+# De uitkomst volgens een brief, en volgens de Handelingen.
+LETTER_OUTCOMES = {
+    "aangenomen": texts.SENATE_REPORTED_ADOPTED,
+    "verworpen": texts.SENATE_REPORTED_REJECTED,
 }
-UNREAD_LETTER = "De uitkomst is niet automatisch uit de brief te lezen."
-NO_BUDGET_DATE = (
-    "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
-)
-ONLY_TITLE = (
-    "Het Staatsblad geeft bij deze wet een ander onderwerp dan begroting, en LexScope heeft geen "
-    "bijbehorende zaak van de Tweede Kamer. Het type volgt alleen uit de titel."
-)
+VOTE_OUTCOMES = {"aangenomen": texts.SENATE_ADOPTED, "verworpen": texts.SENATE_REJECTED}
+SENATE_PHASES = {
+    texts.SENATE_REPORTED_ADOPTED: Phase.EK_ADOPTED,
+    texts.SENATE_REPORTED_REJECTED: Phase.REJECTED,
+    texts.SENATE_ADOPTED: Phase.EK_ADOPTED,
+    texts.SENATE_REJECTED: Phase.REJECTED,
+}
 
 
 def is_budget(publication: dict) -> bool:
@@ -102,7 +89,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
                     continue  # Anders krijgt ze eerst een Staatsbladnummer als ID, later een ander.
                 dossier = _published(item, BUDGET if budget else LAWS[item["type"]])
                 if budget and BUDGET_SUBJECT not in item["subjects"]:
-                    dossier.quality_notes.append(ONLY_TITLE)
+                    dossier.quality_notes.append(texts.ONLY_TITLE)
                 if reason:
                     dossier.quality_notes.append(reason)
                 dossiers.append(dossier)
@@ -197,7 +184,7 @@ def _senate_vote(items: list[dict]) -> Event | None:
     decided = [item for item in items if item["Uitkomst"]]
     if len({item["Uitkomst"] for item in decided}) != 1:
         return None
-    label = f"{SENATE_VOTE}: {decided[0]['Uitkomst']}"
+    label = VOTE_OUTCOMES[decided[0]["Uitkomst"]]
     day, url = decided[0]["Datum"], decided[0]["Url"]
     return Event("ek-besluit", label, day, DateStatus.ESTABLISHED, STAATSBLAD, url)
 
@@ -209,8 +196,8 @@ def document_url(number: str) -> str:
 
 def _role(function: str | None) -> str:
     if not function:
-        return "Onbekend"
-    return "Leden van de Tweede Kamer" if function == "Tweede Kamerlid" else function
+        return texts.UNKNOWN_ROLE
+    return texts.MEMBERS if function == "Tweede Kamerlid" else function
 
 
 def _proposal(documents: list[Document]) -> Document | None:
@@ -226,20 +213,20 @@ def _document_events(
 
     events = []
     by_date = sorted(documents, key=lambda d: (d.date, d.id))
-    label = "Ingediend bij de Tweede Kamer"
+    label = texts.SUBMITTED
     if proposal := _proposal(documents):
         events.append(event("ingediend", label, proposal))
     else:
         events.append(Event("ingediend", label, opened, DateStatus.ESTABLISHED, TWEEDE_KAMER, url))
     if advice := next((d for d in by_date if d.kind.startswith(ADVICE)), None):
-        events.append(event("rvs-advies", "Advies van de Raad van State bij de Kamer", advice))
+        events.append(event("rvs-advies", texts.COUNCIL_OF_STATE, advice))
     for document in by_date:
         if document.kind != SENATE_LETTER:
             continue
         if outcome := outcomes[document.id]:
-            events.append(event("ek-besluit", f"{SENATE_DECISION}: {outcome}", document))
+            events.append(event("ek-besluit", LETTER_OUTCOMES[outcome], document))
         elif document.title.lower().startswith("besluit eerste kamer"):
-            events.append(event("ek-besluit", SENATE_DECISION, document))
+            events.append(event("ek-besluit", texts.SENATE_REPORTED, document))
     return events
 
 
@@ -268,7 +255,7 @@ def _meeting_events(decisions: list[dict], today: str) -> list[Event]:
         if decision["Soort"] in OUTCOMES:
             add(*OUTCOMES[decision["Soort"]])
         elif decision["Soort"] in REFERRALS:
-            add("tk-commissie", "In handen gesteld van een commissie")
+            add("tk-commissie", texts.REFERRED)
     return events
 
 
@@ -331,15 +318,15 @@ def _own_dossier(
     if len(confirmed) == 1:
         return confirmed.pop(), ""
     if len(confirmed) > 1:
-        return None, f"Het BWB noemt meer dan één dossier: {', '.join(sorted(confirmed))}."
+        return None, texts.SEVERAL_CONFIRMED.format(numbers=", ".join(sorted(confirmed)))
     named = {_base(number) for number in item["dossiers"]} - {""}
     if len(named) == 1:
         number = named.pop()
         if closed.get(number, True):
             return number, ""
-        return None, f"Dossier {number} loopt volgens de Tweede Kamer nog."
+        return None, texts.STILL_OPEN.format(number=number)
     if named:
-        return None, f"Eigen dossier nog niet bevestigd; genoemd zijn {', '.join(sorted(named))}."
+        return None, texts.NOT_CONFIRMED.format(numbers=", ".join(sorted(named)))
     return None, ""
 
 
@@ -426,8 +413,8 @@ def _relation(
 
 def _regulation_title(title: dict | None) -> str:
     """De citeertitel, of leeg als niet bekend is of die officieel is."""
-    forms = {"officieel": "{}", "redactioneel": "{} (redactionele titel)"}
-    return forms.get(title["status"], "").format(title["text"]) if title else ""
+    forms = {"officieel": "{title}", "redactioneel": texts.UNOFFICIAL_TITLE}
+    return forms.get(title["status"], "").format(title=title["text"]) if title else ""
 
 
 def _add_publication(
@@ -443,7 +430,7 @@ def _add_publication(
             Document(
                 id=publication["id"],
                 title=publication["title"],
-                kind="Staatsblad" if publication is item else "Verbeterblad of bijlage",
+                kind=texts.GAZETTE if publication is item else texts.GAZETTE_APPENDIX,
                 date=publication["published"],
                 source=STAATSBLAD,
                 url=publication["url"],
@@ -455,14 +442,16 @@ def _add_publication(
         dossier.events.append(Event(kind, label, day, status, source, item["url"], note))
 
     if item["signed"]:
-        event("ondertekend", "Ondertekend", item["signed"])
-    event("gepubliceerd", f"Gepubliceerd in het Staatsblad ({item['id']})", item["published"])
+        event("ondertekend", texts.SIGNED, item["signed"])
+    event("gepubliceerd", texts.PUBLISHED_NL.format(number=item["id"]), item["published"])
     regulations: dict[str | None, set[str]] = defaultdict(set)
     for change in _own(changes):  # De datum van een andere wet zegt niets over deze publicatie.
         regulations[change["date"]].add(change["regulation"])
     for day, touched in regulations.items():
-        label = "Inwerkingtreding" if day else "Inwerkingtreding, datum nog niet bekend"
-        event("in-werking", label, day, BWB, f"Betreft {', '.join(sorted(touched))}")
+        label = texts.IN_FORCE if day else texts.IN_FORCE_UNKNOWN
+        event(
+            "in-werking", label, day, BWB, texts.CONCERNS.format(numbers=", ".join(sorted(touched)))
+        )
     if touched := _touched(changes).keys():
         known = dossier.identifiers.get("bwb", [])
         dossier.identifiers["bwb"] = sorted({*known, *touched})
@@ -476,7 +465,7 @@ def _add_publication(
                 number,
                 STAATSBLAD,
                 item["url"],
-                "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie.",
+                texts.MENTIONED,
             )
         )
 
@@ -488,8 +477,8 @@ def _add_advice(dossier: Dossier, item: dict) -> None:
             Document(
                 id=advice["id"],
                 title=advice["title"],
-                kind=GAZETTE_ADVICE,
-                date=advice["published"],
+                kind=texts.GAZETTE_ADVICE,
+                date=advice["published"],  # Van de Staatscourant, niet van het advies zelf.
                 source=STAATSBLAD,
                 url=advice["url"],
             )
@@ -502,21 +491,19 @@ def _status(dossier: Dossier, closed: dict[str, bool], today: str) -> Status:
         dates = [e.date for e in dossier.events if e.kind == "in-werking"]
         if found := phase_in_force(dates, today):
             return Status(*found, BWB)
-        unknown = "De ingangsdatum is nog niet bekend."
-        if dossier.kind == BUDGET:
-            unknown = NO_BUDGET_DATE
+        unknown = texts.NO_BUDGET_DATE if dossier.kind == BUDGET else texts.NO_DATE
         uncertainty = "" if any(dates) else unknown
         return Status(Phase.PUBLISHED, latest["gepubliceerd"].date, STAATSBLAD, uncertainty)
     adopted = latest["tk-aangenomen"].date if "tk-aangenomen" in latest else ""
     letters = [d.date for d in dossier.documents if d.kind == SENATE_LETTER]
-    letter = "" if not adopted or max(letters, default="") <= adopted else UNCLEAR_LETTER
+    letter = "" if not adopted or max(letters, default="") <= adopted else texts.UNCLEAR_LETTER
     decision = latest["ek-besluit"].label if "ek-besluit" in latest else ""
     for kind, phase, uncertainty in (
         ("tk-verworpen", Phase.REJECTED, ""),
         (
             "ek-besluit",
-            SENATE_OUTCOMES.get(decision, Phase.EK_DECIDED),
-            UNREAD_LETTER if decision == SENATE_DECISION else "",
+            SENATE_PHASES.get(decision, Phase.EK_DECIDED),
+            texts.UNREAD_LETTER if decision == texts.SENATE_REPORTED else "",
         ),
         ("tk-aangenomen", Phase.TK_ADOPTED, letter),
     ):
@@ -527,7 +514,7 @@ def _status(dossier: Dossier, closed: dict[str, bool], today: str) -> Status:
             Phase.ENDED,
             None,
             TWEEDE_KAMER,
-            "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie.",
+            texts.ENDED,
         )
     held = [
         e.date

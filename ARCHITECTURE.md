@@ -23,6 +23,7 @@ EU (Cellar) ──┘                                                           
 | `ingest.py` | Alle bronnen parallel ophalen. Een fout bij één bron raakt de andere niet; alleen het BWB wacht op het Staatsblad |
 | `model.py` | Het gegevensmodel: dossier, gebeurtenis, document, relatie, status en fasen |
 | `normalize/` | Bronvelden omzetten naar dossiers. De status volgt uit gebeurtenissen |
+| `normalize/texts.py` | Alle teksten die LexScope zelf in een dossier zet, met invulplekken. De namen van de fasen staan in `model.py` |
 | `store/history.py` | Samenvoegen met de vorige versie en wijzigingen vastleggen |
 | `store/files.py` | De dataset lezen en schrijven |
 | `validate/` | JSON-schema (`schema.py`), wetgevingslogica (`rules.py`) en afwijkingen (`anomalies.py`) |
