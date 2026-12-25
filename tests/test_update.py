@@ -11,7 +11,7 @@ from lexscope import config
 from lexscope import update as pipeline
 from lexscope.ingest import Outcome
 from lexscope.monitor.signals import Signal
-from lexscope.normalize import VOORHANG
+from lexscope.normalize import RULES_VERSION, VOORHANG
 from lexscope.store import files
 from lexscope.update import SOURCES, update
 from tests.test_normalize_netherlands import law
@@ -313,6 +313,95 @@ def test_nieuwe_soort_relatie_is_geen_wijziging_van_het_dossier(tmp_path, raw):
     act["amends"] = ["32005R0396", "32006R1907"]
     run(tmp_path, raw, days=2)
     assert dossier()["last_changed"] == "2026-12-26"
+
+
+def previous_rules(root):
+    """Alsof deze dataset met de vorige regelversie is gemaakt, vóór de regelversie per bron."""
+    dataset = files.read(root)
+    files._save(root / "meta.json", {**dataset.meta, "rules_version": 0})
+    for state in dataset.sources.values():
+        state.pop("rules_version", None)
+    files.write_sources(root, dataset.sources)
+
+
+@pytest.mark.parametrize("published", [True, False])
+def test_bron_die_bij_nieuwe_regels_uitvalt_geeft_later_geen_nieuws(tmp_path, raw, published):
+    """De gegevens van het BWB en de EU volgen pas na de eerste run met de nieuwe regels."""
+    celex, act = next(iter(raw["eu-cellar"]["acts"].items()))
+    act["amends"] = []
+    run(tmp_path, raw)
+    previous_rules(tmp_path)
+    broken = copy.deepcopy(raw)
+    if not published:
+        broken["tweede-kamer"][0].pop("Titel")
+        broken["officiele-publicaties"][0].pop("title")
+    assert run(tmp_path, broken, days=1, failing=["bwb", "eu-cellar"]).published == published
+    run(tmp_path, raw, days=2, failing=["bwb", "eu-cellar"])
+
+    act["amends"] = ["32005R0396"]
+    template = raw["bwb"]["changes"]["BWBR0000001"]
+    raw["bwb"]["changes"]["BWBR0000002"] = copy.deepcopy(template)
+    raw["tweede-kamer"][0]["Titel"] = "Andere titel"
+    assert run(tmp_path, raw, days=3).published
+    logged = [item for item in changes(tmp_path) if item["discovered"] == "2026-12-27"]
+    assert {(c["field"], c["source"], c["cause"]) for c in logged if c["field"] != "title"} == {
+        ("relations", "bwb", "normalisatie"),
+        ("relations", "eu-cellar", "normalisatie"),
+    }
+    assert [c["cause"] for c in logged if c["field"] == "title"] == ["bron"]
+    records = files.read(tmp_path).records
+    assert [r["id"] for r in records.values() if r["last_changed"] == "2026-12-27"] == ["nl-36932"]
+
+    # Vanaf nu is een nieuwe relatie wel nieuws.
+    act["amends"] = ["32005R0396", "32006R1907"]
+    raw["bwb"]["changes"]["BWBR0000003"] = template[:1]
+    run(tmp_path, raw, days=4)
+    logged = [item for item in changes(tmp_path) if item["discovered"] == "2026-12-28"]
+    assert {(c["source"], c["cause"]) for c in logged} == {("bwb", "bron"), ("eu-cellar", "bron")}
+    assert files.read(tmp_path).records["nl-stb-2026-1"]["last_changed"] == "2026-12-28"
+
+
+def test_oorzaak_terwijl_een_bron_nog_de_vorige_regels_heeft(tmp_path, raw):
+    """Zolang het BWB uitvalt, verandert er niets door de nieuwe regels. Bij herstel wel."""
+    run(tmp_path, raw)
+    previous_rules(tmp_path)
+    run(tmp_path, raw, days=1, failing=["bwb"])
+    run(tmp_path, raw, days=8, failing=["bwb"])
+    logged = changes(tmp_path)
+    assert {(c["field"], c["source"], c["cause"]) for c in logged} == {
+        ("status", "bwb", "kalender")
+    }
+
+    raw["bwb"]["changes"]["BWBR0000001"][1]["date"] = "2027-02-01"
+    raw["officiele-publicaties"][0]["title"] = "Andere titel"
+    run(tmp_path, raw, days=9)
+    new = [(c["dossier"], c["field"], c["cause"]) for c in changes(tmp_path)[len(logged) :]]
+    assert ("nl-stb-2026-1", "title", "bron") in new
+    assert ("nl-stb-2026-2", "status", "normalisatie") in new
+
+
+def test_nieuwe_regels_op_een_bereikte_datum(tmp_path, raw):
+    """Dan is niet zeker dat de fase alleen door de kalender verandert."""
+    run(tmp_path, raw)
+    previous_rules(tmp_path)
+    run(tmp_path, raw, days=8)
+    assert {(c["field"], c["cause"]) for c in changes(tmp_path)} == {("status", "normalisatie")}
+
+
+def test_regelversie_blijft_staan_zolang_een_bron_wordt_geweigerd(tmp_path, raw):
+    def versions():
+        return {name: s["rules_version"] for name, s in files.read(tmp_path).sources.items()}
+
+    run(tmp_path, raw)
+    assert versions() == dict.fromkeys(SOURCES, RULES_VERSION)
+    previous_rules(tmp_path)
+    kept = raw["bwb"]["regulations"]
+    raw["bwb"]["regulations"] = {}
+    run(tmp_path, raw, days=1)
+    assert versions() == {**dict.fromkeys(SOURCES, RULES_VERSION), "bwb": 0}
+    raw["bwb"]["regulations"] = kept
+    run(tmp_path, raw, days=2)
+    assert versions() == dict.fromkeys(SOURCES, RULES_VERSION)
 
 
 def test_wijziging_door_eigen_regels_is_herkenbaar(tmp_path, raw):

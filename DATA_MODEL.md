@@ -107,7 +107,9 @@ De fase wordt bij elke run opnieuw afgeleid uit de gebeurtenissen. De belangrijk
 | Oorzaak | Betekenis |
 |---|---|
 | `bron` | De officiële bron gaf iets anders |
-| `normalisatie` | Onze eigen regels veranderden (`RULES_VERSION` in [`normalize`](src/lexscope/normalize/__init__.py)) |
+| `normalisatie` | Onze eigen regels veranderden (`RULES_VERSION` in [`normalize`](src/lexscope/normalize/__init__.py)). Op zo'n dag krijgt ook een gelijktijdige wijziging in de bron deze oorzaak |
 | `kalender` | Een al bekende datum werd bereikt |
+
+De regelversie wordt per bron bijgehouden. Valt een bron uit bij de eerste run met nieuwe regels, dan krijgen haar wijzigingen pas bij herstel de oorzaak `normalisatie`; andere bronnen geven dan gewoon nieuws. Titel, soort, kwaliteit en omzettingstermijnen hebben geen eigen bron. Die krijgen `normalisatie` pas als het voor alle bronnen van het dossier geldt.
 
 Hoe de bestanden zijn verdeeld, staat in de [architectuur](ARCHITECTURE.md#opslag).

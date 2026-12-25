@@ -69,7 +69,7 @@ De grenzen voor afwijkingen staan in [`config.toml`](config.toml). Een mens kan 
 
 Elk bestand wordt eerst tijdelijk geschreven en dan hernoemd. Dat de bestanden sámen kloppen, wordt geborgd door één commit per run.
 
-Drie datums blijven gescheiden: wanneer iets gebeurde (`date`), wanneer de bron het record wijzigde (`source_modified`) en wanneer LexScope het zag (`discovered`). `RULES_VERSION` maakt zichtbaar of een wijziging uit de bron komt of uit onze eigen regels.
+Drie datums blijven gescheiden: wanneer iets gebeurde (`date`), wanneer de bron het record wijzigde (`source_modified`) en wanneer LexScope het zag (`discovered`). `RULES_VERSION` maakt zichtbaar of een wijziging uit de bron komt of uit onze eigen regels. De versie staat ook per bron in `bronnen.json`, want een bron kan uitvallen op de dag dat de regels veranderen.
 
 Velden met namen van personen worden niet opgevraagd en dus ook niet in `ruw/` bewaard. Een naam kan wel voorkomen in de officiële titel van een Kamerstuk, zoals "Brief van het lid …". Van een brief van de Eerste Kamer wordt alleen de uitkomst bewaard (`Uitkomst` bij het document; `null` als die niet te lezen is), niet de brief met handtekening. Zo hoeft geen brief twee keer te worden opgehaald. Een mislukte brief houdt de bron niet tegen en komt de volgende run weer aan de beurt.
 
