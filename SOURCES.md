@@ -40,4 +40,4 @@ De softwarelicentie (MIT) geldt niet voor de gegevens.
 
 ## Niet gebruikt
 
-De website van de Eerste Kamer, de wetgevingskalender, internetconsultatie en het Europees Parlement hebben geen onderzochte of toegestane koppeling. De Staatscourant heeft geen veld waarmee wetgeving betrouwbaar te selecteren is. Zie de issues [#1](https://github.com/DaLuSt/LexScope/issues/1), [#2](https://github.com/DaLuSt/LexScope/issues/2), [#6](https://github.com/DaLuSt/LexScope/issues/6) en [#7](https://github.com/DaLuSt/LexScope/issues/7).
+De website van de Eerste Kamer, de wetgevingskalender en internetconsultatie hebben geen onderzochte of toegestane koppeling. De open data van het Europees Parlement is [onderzocht](docs/onderzoek/fase-2-europees-parlement.md) en voegt voor afgeronde stappen vrijwel niets toe. De Staatscourant heeft geen veld waarmee wetgeving betrouwbaar te selecteren is. Zie de issues [#2](https://github.com/DaLuSt/LexScope/issues/2), [#6](https://github.com/DaLuSt/LexScope/issues/6), [#45](https://github.com/DaLuSt/LexScope/issues/45) en [#49](https://github.com/DaLuSt/LexScope/issues/49).
