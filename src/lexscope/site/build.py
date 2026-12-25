@@ -86,7 +86,7 @@ STATUS_NOTES = {
 }
 SOURCE_NAMES = {
     TWEEDE_KAMER: "Tweede Kamer",
-    STAATSBLAD: "Staatsblad",
+    STAATSBLAD: "Officiële publicaties",
     BWB: "Basiswettenbestand",
     CELLAR: "EUR-Lex",
 }
