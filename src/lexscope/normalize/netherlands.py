@@ -83,8 +83,8 @@ def is_budget(publication: dict) -> bool:
 def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str) -> list[Dossier]:
     bills = [bill for bill in bills if not _is_estimate(bill)]
     dossiers = [_bill(bill, today) for bill in bills]
-    budgets = {dossier.id: dossier for dossier in dossiers if dossier.kind == BUDGET}
-    proposals = {dossier.id: dossier for dossier in dossiers if dossier.kind != BUDGET}
+    proposals = {dossier.id: dossier for dossier in dossiers}
+    budgets = {key: dossier for key, dossier in proposals.items() if dossier.kind == BUDGET}
     closed = {_number(bill): bill["Afgedaan"] for bill in bills}
     changes = _changes_by_publication(bwb)
     titles = bwb.get("titles", {})  # Ontbreekt in gegevens van vóór regelversie 7.
