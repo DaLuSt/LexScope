@@ -260,7 +260,9 @@ def test_statuspagina_bij_storing_en_herstel(tmp_path, raw):
 def test_geblokkeerde_run_meldt_dat_de_vorige_versie_zichtbaar_blijft(tmp_path, raw):
     data, out = tmp_path / "data", tmp_path / "site"
     run(data, raw)
+    # Eén foute bron houdt de andere niet tegen; twee wel.
     raw["officiele-publicaties"][0]["url"] = "javascript:alert(1)"
+    raw["tweede-kamer"][0]["Kamerstukdossier"] = []
     assert not run(data, raw, days=1).published
     dataset = files.read(data)
     for name in ("index.html", "bronnen.html"):
