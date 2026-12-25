@@ -16,8 +16,15 @@ NL_PHASES = (
 )
 EU_PHASES = (Phase.PROPOSED, Phase.EU_PENDING, Phase.PROVISIONAL, Phase.ADOPTED)
 ACTIVE = {*NL_PHASES, *EU_PHASES}
-IN_PARLIAMENT = {Phase.TK_PENDING, Phase.TK_ADOPTED, Phase.EU_PENDING, Phase.PROVISIONAL}
+# Na "aangenomen door de Tweede Kamer" ligt een voorstel bij de Eerste Kamer.
+IN_PARLIAMENT = {
+    *(Phase.SUBMITTED, Phase.TK_PENDING, Phase.TK_ADOPTED),
+    *(Phase.EU_PENDING, Phase.PROVISIONAL),
+}
+STOPPED = {Phase.REJECTED, Phase.WITHDRAWN, Phase.ENDED}
 PUBLICATION = {"gepubliceerd", "PUB_OJ"}
+# Deze datums volgen uit de inhoud van de regeling en kunnen vóór het voorstel liggen.
+CONTENT_DATES = {"in-werking", "toepassing", "omzettingstermijn", "einde-geldigheid"}
 
 KINDS = {
     "wet": "Wetten",
@@ -30,9 +37,12 @@ KINDS = {
 
 
 FIGURES = {
-    "actief": ("Actief", "nog niet in Staatsblad of Publicatieblad"),
+    "actief": ("Actief", "nog geen bevestigde publicatie"),
     "nieuw": ("Nieuw", f"eerste datum in de afgelopen {RECENT_DAYS} dagen"),
-    "parlement": ("In het parlement", "bij de Tweede Kamer of bij Parlement en Raad"),
+    "parlement": (
+        "In het parlement",
+        "bij de Tweede of Eerste Kamer, of in behandeling bij de EU",
+    ),
     "vastgesteld": ("Recent vastgesteld", f"gepubliceerd in de afgelopen {RECENT_DAYS} dagen"),
     "binnenkort": ("Binnenkort van kracht", f"geheel of deels, binnen {SOON_DAYS} dagen"),
     "termijn": ("Met omzettingstermijn", "EU-richtlijnen met een deadline die nog komt"),
@@ -43,6 +53,7 @@ EFFECTS = {
     "toekomst": "Nog niet, datum bekend",
     "onbekend": "Nog niet, geen datum bekend",
     "verlopen": "Niet meer geldig",
+    "nee": "Gaat niet door of beëindigd",
 }
 # Mijlpalen voor de tijdlijn. Alle andere stappen staan op de dossierpagina.
 MILESTONES = {
@@ -83,8 +94,10 @@ class KindRow:
 
 
 def started(record: dict) -> str:
-    """Datum van de eerste bekende gebeurtenis."""
-    return min((event["date"] for event in record["events"] if event["date"]), default="")
+    """Datum van de eerste bekende stap. Een ingangsdatum telt alleen als er niets anders is."""
+    dated = [event for event in record["events"] if event["date"]]
+    steps = [event for event in dated if event["kind"] not in CONTENT_DATES]
+    return min((event["date"] for event in steps or dated), default="")
 
 
 def published(record: dict) -> str:
@@ -128,6 +141,8 @@ def effect(record: dict, today: str) -> str:
     phase = record["status"]["phase"]
     if phase in {Phase.IN_FORCE, Phase.PARTLY_IN_FORCE, Phase.EXPIRED}:
         return {Phase.IN_FORCE: "ja", Phase.PARTLY_IN_FORCE: "deels"}.get(phase, "verlopen")
+    if phase in STOPPED:
+        return "nee"
     return "toekomst" if next_start(record, today) else "onbekend"
 
 
@@ -197,14 +212,14 @@ def kinds(records: list[dict], today: str) -> list[KindRow]:
 
 def steps(record: dict, today: str) -> list[tuple[str, Item | None]]:
     """De eerste, meest recente en eerstvolgende datum, als korte beschrijving."""
-    past = [(day, labels) for day, labels in _by_day(record["events"]).items() if day <= today]
+    past = {day: labels for day, labels in _by_day(record["events"]).items() if day <= today}
     ahead = [event for event in record["events"] if is_ahead(event, today)]
     found = []
     if past:
-        last = max(past)
-        if min(past) != last:
-            found.append(("Eerste datum", Item(record, *min(past))))
-        found.append(("Meest recent", Item(record, *last)))
+        first, last = started(record), max(past)
+        if first in past and first != last:
+            found.append(("Eerste datum", Item(record, first, past[first])))
+        found.append(("Meest recent", Item(record, last, past[last])))
     if ahead:
         event = min(ahead, key=lambda event: event["date"])
         same = [

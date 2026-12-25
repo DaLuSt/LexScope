@@ -1,22 +1,36 @@
-import { dutchDate, entry, failed, filters, load, readUrl, showList, writeUrl } from "./gedeeld.js";
+import { dutchDate, entry, failed, filters, load, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
 
 const form = document.getElementById("filters");
 const count = document.getElementById("aantal");
 
-const plain = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+const plain = (text) =>
+  text.replace(/[‘’ʼ´`]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
 /** Alleen letters en cijfers. "COM(2021) 206 final" en "COM(2021)0206" zijn hetzelfde nummer. */
 const compact = (text) =>
   plain(text)
     .replace(/^\s*com\W*(\d{4})\W*0*(\d+)(\s*(final|definitief|def\.?))?\s*$/, "com$1$2")
     .replace(/[^a-z0-9]/g, "");
 
+/** Een nummer zoals mensen het schrijven, bijvoorbeeld "Kamerstuk 36 777, nr. 3" of "Stb. 2026, nr. 12". */
+function wantedNumber(query) {
+  const text = plain(query)
+    .replace(/^\W*(kamerstuk(ken)?( ii?)?|dossier|zaak|document|celex)(-?nummer|-?nr)?\b\W*/, "")
+    .replace(/^\W*(staatsblad|stb)\b/, "stb")
+    .trim();
+  // Een Kamerstuk heeft vijf cijfers. Het vergaderjaar ervoor en het stuknummer erna tellen niet mee.
+  const paper = text.match(/^(?:\d{4}[/-]\d{2,4}\W+)?(\d{2}[ .]?\d{3})(?:\W*\(?r\d{4}\)?)?(?:,?\s*nr\b\W*\w+|-\d+)?\W*$/);
+  return compact(paper ? paper[1] : text.replace(/\bnr\b/, ""));
+}
+
 /** Alle woorden moeten voorkomen, of de hele zoekvraag is (het begin van) een nummer. */
 function search(row, query) {
-  const number = compact(query);
+  const number = wantedNumber(query);
   if (number.length > 2 && /\d/.test(number) && row.codes.some((code) => code.startsWith(number))) {
     return true;
   }
-  return plain(query).split(/\s+/).filter(Boolean).every((word) => row.text.includes(word));
+  // Aanhalingstekens en leestekens rond een woord horen niet bij de zoekvraag.
+  const words = plain(query).split(/\s+/).map((word) => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""));
+  return words.some(Boolean) && words.every((word) => row.text.includes(word));
 }
 
 function matches(row, { q, lijst, ...exact }) {
@@ -39,7 +53,8 @@ try {
     const found = rows.filter((row) => matches(row, wanted));
     if (wanted.q) {
       // Wie "stb-2026-3" zoekt, ziet die eerst en stb-2026-30 daarna.
-      const exact = (row) => Number(row.codes.includes(compact(wanted.q)));
+      const number = wantedNumber(wanted.q);
+      const exact = (row) => Number(row.codes.includes(number));
       found.sort((a, b) => exact(b) - exact(a));
     }
     const total = found.length === 1 ? "1 dossier" : `${found.length.toLocaleString("nl")} dossiers`;
@@ -51,10 +66,11 @@ try {
   };
   const update = (push) => {
     writeUrl(filters(form), { push });
+    showUnknown();
     show();
   };
 
-  readUrl(form);
+  showUnknown(readUrl(form));
   form.hidden = false;
   show();
   let wait;
@@ -69,7 +85,7 @@ try {
   });
   form.addEventListener("reset", () => setTimeout(() => update(true)));
   addEventListener("popstate", () => {
-    readUrl(form);
+    showUnknown(readUrl(form));
     show();
   });
 } catch (error) {

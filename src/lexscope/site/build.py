@@ -8,6 +8,7 @@ import json
 import re
 import shutil
 import textwrap
+from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -29,6 +30,7 @@ CITED = re.compile(r"(wet|wetboek|besluit)\b", re.IGNORECASE)
 UNFINISHED = re.compile(r"\.\.|#")  # Zoals "Spoorwegwet 20.."
 KETEN_ID = re.compile(r"\s*[\[(]\s*(Keten[ -]?ID[^\])]*|WGK\d+)[\])]", re.IGNORECASE)
 DAY = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+WORD = re.compile(r"\w+")
 MONTHS = (
     "januari februari maart april mei juni juli augustus september oktober november december"
 ).split()
@@ -58,6 +60,17 @@ RELATIONS = {
 DOCUMENTS = {
     "Nota n.a.v. het (nader/tweede nader/enz.) verslag": "Nota naar aanleiding van een verslag",
     "Verslag (initiatief)wetsvoorstel (nader)": "Verslag van een commissie",
+}
+# Woorden die een documenttitel niet anders maken dan de soort en de titel van het dossier.
+FILLER = {
+    *"aan bij d de dd den der door een en het houdende in inzake met naar nr of om op".split(),
+    *"over s t te ter tot van voor".split(),
+    *MONTHS,
+}
+# Een toelichting uit de normalisatie die voor bezoekers te kort is.
+EXPLANATIONS = {
+    "Handeling niet gekoppeld.": "De bron meldt dat de wet is gepubliceerd, maar LexScope heeft de "
+    "vastgestelde tekst niet aan dit voorstel kunnen koppelen."
 }
 # Deze fasen horen bij één moment. Alle andere duren voort "sinds" een datum.
 MOMENTS = {
@@ -100,6 +113,7 @@ def build(dataset: Dataset, out: Path) -> None:
         today=today,
         is_ahead=figures.is_ahead,
     )
+    choices = {"phases": list(Phase), "types": KIND_NAMES}
     pages = {
         "index.html": {
             "figures": figures.key_figures(records, today),
@@ -114,8 +128,8 @@ def build(dataset: Dataset, out: Path) -> None:
             "recent": figures.recent(records, today, NEWS_DAYS),
             "days": NEWS_DAYS,
         },
-        "tijdlijn.html": _filters(rows),
-        "dossiers.html": _filters(rows)
+        "tijdlijn.html": choices,
+        "dossiers.html": choices
         | {
             "years": sorted({row["jaar"] for row in rows} - {""}, reverse=True),
             "effects": figures.EFFECTS,
@@ -138,6 +152,7 @@ def build(dataset: Dataset, out: Path) -> None:
     for name, context in pages.items():
         write(name, name, **context)
     owners = _owners(records)
+    mentions = _mentions(records, owners)
     for record in records:
         write(
             f"dossier/{record['id']}.html",
@@ -148,8 +163,12 @@ def build(dataset: Dataset, out: Path) -> None:
                 for relation in record["relations"]
                 if relation["kind"] in RELATIONS
             ],
+            mentions=mentions[record["id"]],
             steps=figures.steps(record, today),
-            documents=_newest_first(record["documents"]),
+            documents=[
+                (document, document_title(record, document))
+                for document in _newest_first(record["documents"])
+            ],
         )
     for old, new in dataset.meta["replaced"].items():
         if new in dataset.records and old not in dataset.records:
@@ -183,20 +202,6 @@ def _sources(dataset: Dataset) -> list[dict]:
     return found
 
 
-def _filters(rows: list[dict]) -> dict:
-    """Fasen en typen die voorkomen, in de volgorde van het gegevensmodel.
-
-    Fasen waar het dashboard naar verwijst, staan er altijd bij: anders toont een link bij het
-    cijfer 0 alle dossiers.
-    """
-    found = {row["fase"] for row in rows} | figures.ACTIVE
-    types = {row["type"] for row in rows}
-    return {
-        "phases": [str(phase) for phase in Phase if phase in found],
-        "types": {kind: name for kind, name in KIND_NAMES.items() if kind in types},
-    }
-
-
 def _owners(records: list[dict]) -> dict[str, dict]:
     """Zoek bij een Kamerstuk- of CELEX-nummer het dossier in LexScope."""
     return {
@@ -205,6 +210,31 @@ def _owners(records: list[dict]) -> dict[str, dict]:
         for kind in ("kamerstuk", "celex")
         for number in record["identifiers"].get(kind, [])
     }
+
+
+def _mentions(records: list[dict], owners: dict[str, dict]) -> dict[str, list]:
+    """Per dossier de publicaties die het noemen: de omgekeerde richting van `related`."""
+    found = defaultdict(list)
+    for record in records:
+        for relation in record["relations"]:
+            owner = owners.get(relation["target"])
+            if relation["kind"] == "genoemd-kamerstuk" and owner and owner is not record:
+                found[owner["id"]].append((relation, record))
+    return found
+
+
+def document_title(record: dict, document: dict) -> str:
+    """De titel van een document, of leeg als die vooral de soort of het dossier herhaalt."""
+    known = [DOCUMENTS.get(document["kind"], document["kind"]), KIND_NAMES[record["kind"]]]
+    known += [record["title"], *record["alternative_titles"]]
+    known += [number for numbers in record["identifiers"].values() for number in numbers]
+    title = _clean(document["title"])
+    words = _words(title)
+    return title if len(words - _words(" ".join(known))) * 4 >= max(1, len(words)) else ""
+
+
+def _words(text: str) -> set[str]:
+    return set(WORD.findall(text.lower())) - FILLER
 
 
 def _newest_first(documents: list[dict]) -> list[dict]:
@@ -229,6 +259,7 @@ def _environment() -> Environment:
         tijdstip=lambda moment: f"{dutch_date(moment.date().isoformat())}, {moment:%H:%M} uur",
         datums=lambda text: DAY.sub(lambda match: dutch_date(match[0]), text),
         duizendtallen=_thousands,
+        kort=lambda text: textwrap.shorten(text, TITLE_LENGTH, placeholder=" …"),
         korte_titel=short_title,
         lijsttitel=list_title,
         hoofdletter=_capital,
@@ -238,6 +269,8 @@ def _environment() -> Environment:
         relation_names=RELATIONS,
         document_names=DOCUMENTS,
         moments=MOMENTS,
+        explanations=EXPLANATIONS,
+        active=figures.ACTIVE,
         status_notes=STATUS_NOTES,
     )
     return environment

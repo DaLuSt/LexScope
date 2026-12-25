@@ -14,7 +14,8 @@
 
 <div class="status">
   <p><strong>{{ phase|hoofdletter }}</strong>{% if record.status.date %} {{ "na" if phase == "niet meer geldig" else "op" if phase in moments else "sinds" }} {{ day(record.status.date) }}{% endif %}</p>
-  {% if record.status.uncertainty %}<p>{{ record.status.uncertainty }}</p>{% endif %}
+  {% if record.status.uncertainty %}<p>{{ explanations[record.status.uncertainty]|default(record.status.uncertainty) }}</p>{% endif %}
+  {% if mentions and phase in active %}<p>Een publicatie in het Staatsblad noemt dit dossier. Zie <a href="#verwant">Genoemde stukken</a>.</p>{% endif %}
   <dl class="steps">
     {% for label, item in steps %}
     <div>
@@ -86,23 +87,29 @@
 </section>
 {% endif %}
 
-{% if related %}
+{% if related or mentions %}
 <section aria-labelledby="verwant">
   <h2 id="verwant">Genoemde stukken</h2>
   <ul>
     {% for relation, target in related %}
     <li>{{ relation_names[relation.kind] }} {{ relation.target }}{% if target and target.id != record.id %}: {{ title(target, root) }}{% endif %} (bron: {{ source(relation) }})</li>
     {% endfor %}
+    {% for relation, origin in mentions %}
+    <li>Genoemd bij de publicatie van {{ title(origin, root) }} (bron: {{ source(relation) }})</li>
+    {% endfor %}
   </ul>
-  {% for note in related|map(attribute="0.note")|select|unique %}<p class="note">{{ note }}</p>{% endfor %}
+  {% for note in (related + mentions)|map(attribute="0.note")|select|unique %}<p class="note">{{ note }}</p>{% endfor %}
 </section>
 {% endif %}
 
 <section aria-labelledby="documenten">
   <h2 id="documenten">Documenten</h2>
   <ul class="documents">
-    {% for document in documents %}
-    <li><a href="{{ document.url }}">{{ document_names[document.kind]|default(document.kind) }}</a> <span class="note">{{ document.date|datum if document.date else "datum onbekend" }}, {{ document.id }}</span></li>
+    {% for document, title in documents %}
+    <li><a href="{{ document.url }}">{{ document_names[document.kind]|default(document.kind) }}</a> <span class="note">{{ document.date|datum if document.date else "datum onbekend" }}, {{ document.id }}</span>
+      {% if title|length > 180 %}<details class="note"><summary>{{ title|kort }}</summary>{{ title }}</details>
+      {% elif title %}<p class="note">{{ title }}</p>{% endif %}
+    </li>
     {% endfor %}
   </ul>
 </section>

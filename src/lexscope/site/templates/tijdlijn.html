@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import choose %}
+{% from "onderdelen.html" import unknown_notice, choose %}
 {% block title %}Tijdlijn{% endblock %}
 {% block head %}<script type="module" src="static/tijdlijn.js"></script>{% endblock %}
 {% macro list(id, title) %}
@@ -20,6 +20,7 @@
   {{ choose("jaar", "Jaar", (), "Alle jaren") }}
   <button type="reset">Wis filters</button>
 </form>
+{{ unknown_notice() }}
 <section id="grafiek" aria-labelledby="periode" data-vandaag="{{ today }}" hidden>
   <div class="period">
     <h2 id="periode"></h2>

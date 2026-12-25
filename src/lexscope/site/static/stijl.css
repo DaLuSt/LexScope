@@ -221,6 +221,8 @@ article .columns { margin-top: 2rem; }
 .columns ul { padding-left: 1.25rem; margin-top: 0.5rem; }
 .columns li, .facts dd, .steps dd, h1, .lead { overflow-wrap: anywhere; }
 .columns .documents { list-style: none; padding: 0; }
+.documents summary { cursor: pointer; }
+.documents [open] summary { margin-bottom: 0.35rem; }
 .documents li { border-top: 1px solid var(--line); padding: 0.5rem 0; }
 .facts dt { color: var(--soft); font-size: 0.875rem; margin-top: 0.75rem; }
 .updated { margin-top: 2.5rem; }
@@ -240,4 +242,5 @@ article .columns { margin-top: 2rem; }
 }
 @media (forced-colors: active) {
   .part { forced-color-adjust: none; }
+  nav a:not([aria-current]) { border-color: Canvas; }
 }

@@ -58,6 +58,7 @@ def dataset(tmp_path, raw):
     dataset = files.read(tmp_path / "data")
     bill = dataset.records["nl-36777"]
     debate = {**bill["events"][0], "kind": "tk-vergadering", "label": "Plenair debat"}
+    bill["alternative_titles"].append("Regels voor bbb’s")
     bill["events"] += [
         {**debate, "date": "2027-01-20", "date_status": "verwacht"},
         {**debate, "date": None, "date_status": "onbekend"},
@@ -195,6 +196,16 @@ def test_elk_cijfer_op_het_dashboard_klopt_met_de_lijst(open_page):
         ("com(2025)0002", "eu-2025-0002-cod"),
         ("2025/0002(COD)", "eu-2025-0002-cod"),
         ("propósal for a regulation", "eu-2025-0002-cod"),
+        ("Kamerstuk 36777", "nl-36777"),
+        ("Kamerstukken II 2025/26, 36 777, nr. 3", "nl-36777"),
+        ("36777-3", "nl-36777"),
+        ("Zaak 2025Z13580", "nl-36777"),
+        ("Staatsblad 2026, 30", "nl-stb-2026-30"),
+        ("Stb. 2026, nr. 30.", "nl-stb-2026-30"),
+        ("CELEX:52025PC0002", "eu-2025-0002-cod"),
+        ("CELEX 52025PC0002", "eu-2025-0002-cod"),
+        ("“vrij en veilig onderwijs”,", "nl-36777"),
+        ("bbb's", "nl-36777"),
     ],
 )
 def test_zoeken(open_page, query, record):
@@ -249,10 +260,24 @@ def test_filters_staan_in_de_url(open_page):
 
 @pytest.mark.parametrize(
     ("query", "count"),
-    [("fase=verworpen", 1), ("jaar=2025", 3), ("inwerking=toekomst", 30), ("type=onzin", 34)],
+    [("fase=verworpen", 1), ("jaar=2025", 3), ("inwerking=toekomst", 30), ("fase=ingediend", 0)],
 )
 def test_filter_uit_een_gedeelde_link(open_page, query, count):
     assert found(open_page(f"dossiers.html?{query}")) == count
+
+
+def test_onbekend_filter_uit_een_link_wordt_gemeld(open_page):
+    page = open_page("dossiers.html?type=onzin&herkomst=nl")
+    notice = page.locator("#onbekend")
+    expect(notice).to_have_text(
+        "De link bevat een onbekende waarde bij Type: “onzin”. Dat filter is niet toegepast."
+    )
+    page.get_by_label("Type").select_option("wet")
+    expect(notice).to_be_hidden()
+    page = open_page("tijdlijn.html?periode=1900")
+    expect(page.locator("#onbekend")).to_contain_text("bij Periode: “1900”")
+    page.get_by_role("button", name=re.compile("^2026: ")).click()
+    expect(page.locator("#onbekend")).to_be_hidden()
 
 
 def test_toon_meer(open_page, dataset, site, tmp_path):
@@ -315,6 +340,13 @@ def test_verwachte_en_vaste_datum_verschillen_in_woorden(open_page):
     expect(page.locator(".status")).to_contain_text("Verworpen op 30 juni 2026")
 
 
+def test_verwachte_datum_blijft_verwacht_als_die_voorbij_is(open_page, dataset, site, tmp_path):
+    dataset.records["nl-36777"]["events"][-2]["date"] = "2026-12-01"
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("tijdlijn.html?periode=2026-12")
+    expect(page.locator("#verleden li")).to_contain_text("verwachte datum")
+
+
 def test_storing_bij_het_laden_wordt_gemeld(browser, site):
     page = browser.new_page()
     page.route("**/zoekindex.json", lambda route: route.abort())
@@ -354,6 +386,7 @@ def test_meldingen_bij_een_geblokkeerde_run(open_page, dataset, site, tmp_path, 
 def test_melding_als_de_dagelijkse_controle_stilligt(browser, site, moment, silent):
     page = browser.new_page()
     page.clock.set_fixed_time(moment)
-    page.goto(f"{site}/bronnen.html")
-    assert page.get_by_text("De dagelijkse controle staat stil").is_visible() == silent
+    for name in ("bronnen.html", "index.html"):
+        page.goto(f"{site}/{name}")
+        assert page.get_by_text("De dagelijkse controle staat stil").is_visible() == silent
     page.close()

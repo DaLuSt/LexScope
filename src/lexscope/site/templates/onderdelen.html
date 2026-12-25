@@ -19,6 +19,14 @@
 
 {% macro moment(value) %}<time datetime="{{ value.isoformat() }}">{{ value|tijdstip }}</time>{% endmacro %}
 
+{# Een statische pagina merkt niet dat de controle stilligt. bronnen.js toont deze melding. #}
+{% macro silent_notice() %}
+<p id="stil" class="notice" data-laatste="{{ last_run.isoformat() }}" hidden><strong>De dagelijkse controle staat stil.</strong> De laatste is langer dan 48 uur geleden. De gegevens kunnen verouderd zijn.</p>
+{% endmacro %}
+
+{# Voor een filterwaarde in de URL die niet bestaat. #}
+{% macro unknown_notice() %}<p id="onbekend" class="notice" role="alert" hidden></p>{% endmacro %}
+
 {% macro blocked_notice() %}
 {% if blocked %}
 <p class="notice"><strong>De laatste controle, op {{ last_run|tijdstip }}, is niet verwerkt.</strong> Je ziet de vorige versie, van {{ updated|tijdstip }}.</p>

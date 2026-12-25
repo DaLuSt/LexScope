@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 import pytest
 
 from lexscope.site import figures, search
-from lexscope.site.build import build, dutch_date, short_title
+from lexscope.site.build import build, document_title, dutch_date, short_title
 from lexscope.store import files
 from lexscope.validate import schema
 from tests.test_update import run
@@ -54,11 +54,60 @@ def test_kerncijfers():
     assert found == {
         "Actief": 2,
         "Nieuw": 2,
-        "In het parlement": 1,
+        "In het parlement": 2,
         "Recent vastgesteld": 1,
         "Binnenkort van kracht": 1,
         "Met omzettingstermijn": 1,
     }
+
+
+def test_begin_volgt_uit_de_procedure_en_niet_uit_een_ingangsdatum():
+    """Een wet kan met terugwerkende kracht gelden, dus van voor het voorstel."""
+    events = [("in-werking", "2023-10-17", FIXED), ("vastgesteld", "2026-06-01", FIXED)]
+    item = record(events=events)
+    assert figures.started(item) == "2026-06-01"
+    assert [(label, step.day) for label, step in figures.steps(item, TODAY)] == [
+        ("Meest recent", "2026-06-01")
+    ]
+    assert figures.started(record(events=events[:1])) == "2023-10-17"
+
+
+@pytest.mark.parametrize(
+    ("phase", "expected"),
+    [
+        ("in werking", "ja"),
+        ("gedeeltelijk in werking", "deels"),
+        ("niet meer geldig", "verlopen"),
+        ("gepubliceerd", "onbekend"),
+        ("ingediend", "onbekend"),
+        ("verworpen", "nee"),
+        ("ingetrokken", "nee"),
+        ("beëindigd, reden onbekend", "nee"),
+    ],
+)
+def test_inwerkingtreding_per_fase(phase, expected):
+    assert figures.effect(record(phase=phase), TODAY) == expected
+    assert expected in figures.EFFECTS
+
+
+@pytest.mark.parametrize(
+    ("title", "shown"),
+    [
+        ("Nota van wijziging", False),
+        ("Tweede nota van wijziging", True),
+        ("36001 Nota van wijziging inzake Regels over de warmtevoorziening (Warmtewet)", False),
+        ("Nota van wijziging op verzoek van de commissie", True),
+    ],
+)
+def test_documenttitel_alleen_als_die_iets_toevoegt(title, shown):
+    item = {
+        "title": "Regels over de warmtevoorziening (Warmtewet)",
+        "alternative_titles": [],
+        "identifiers": {"kamerstuk": ["36001"]},
+        "kind": "wet",
+    }
+    found = document_title(item, {"kind": "Nota van wijziging", "title": title})
+    assert found == (title if shown else "")
 
 
 def test_recent_toont_geen_verwachte_of_toekomstige_datums():
@@ -174,6 +223,11 @@ def test_genoemd_kamerstuk_verwijst_naar_het_dossier(tmp_path, dataset):
     html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
     assert re.search(r'Noemt Kamerstuk 36777: \s*<a href="../dossier/nl-36777.html"', html)
     assert "Geen bewijs." in html
+    html = (tmp_path / "site/dossier/nl-36777.html").read_text()
+    assert re.search(
+        r'Genoemd bij de publicatie van \s*<a href="../dossier/nl-stb-2026-1.html"', html
+    )
+    assert "Geen bewijs." in html
 
 
 def test_richtlijn_toont_omzetting_in_nederland(tmp_path, dataset):
@@ -208,12 +262,16 @@ def test_externe_tekst_wordt_niet_uitgevoerd(tmp_path, dataset):
     html = page(dataset, tmp_path / "site")
     assert "<script>alert" not in html
     assert "&lt;script&gt;" in html
-    assert not re.search(r"<script(?! src=)|\son\w+=|\sstyle=", html)
+    assert not re.search(r"<script(?![^>]* src=)|\son\w+=|\sstyle=", html)
 
 
 def test_storing_staat_op_het_dashboard(tmp_path, raw):
     run(tmp_path / "data", raw)
-    assert 'class="notice"' not in page(files.read(tmp_path / "data"), tmp_path / "site")
+    html = page(files.read(tmp_path / "data"), tmp_path / "site")
+    # Alleen de verborgen melding die bronnen.js na 48 uur toont.
+    assert re.findall(r'<\w+[^>]*class="notice"[^>]*>', html) == re.findall(
+        r"<p[^>]* hidden>", html
+    )
     run(tmp_path / "data", raw, days=1, failing=["bwb"])
     html = page(files.read(tmp_path / "data"), tmp_path / "site")
     assert "Basiswettenbestand: storing." in html
@@ -255,6 +313,24 @@ def test_statuspagina_bij_storing_en_herstel(tmp_path, raw):
     assert found["Status"].startswith("In orde. ")
     assert "Fout" not in found
     assert found["Laatste storing"].startswith("25 december")
+
+
+def test_lopend_dossier_meldt_een_publicatie_die_het_noemt(tmp_path, dataset):
+    """Zo'n voorstel telt als actief, terwijl de wet al gepubliceerd kan zijn."""
+    note = "Een publicatie in het Staatsblad noemt dit dossier."
+    bill = dataset.records["nl-36777"]
+    decree = dataset.records["nl-stb-2026-1"]
+    source = {"source": "officiele-publicaties", "url": decree["url"]}
+    decree["relations"] = [
+        {"kind": "genoemd-kamerstuk", "target": "36777", "note": "Geen bewijs.", **source}
+    ]
+    assert note not in page(dataset, tmp_path / "site", "dossier/nl-36777.html")
+    bill["status"]["phase"] = "besluit Eerste Kamer genomen"
+    assert note in page(dataset, tmp_path / "site", "dossier/nl-36777.html")
+    bill["status"]["uncertainty"] = "Handeling niet gekoppeld."
+    html = page(dataset, tmp_path / "site", "dossier/nl-36777.html")
+    assert "Handeling niet gekoppeld." not in html
+    assert "niet aan dit voorstel kunnen koppelen." in html
 
 
 def test_geblokkeerde_run_meldt_dat_de_vorige_versie_zichtbaar_blijft(tmp_path, raw):
