@@ -17,12 +17,12 @@ dan één waarde hebben; de normalisatie beslist wat dat betekent.
 import csv
 import io
 import re
+import threading
 import time
 from collections import defaultdict
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
-from functools import partial
 
 from lexscope.http import SourceError, fetch
 
@@ -31,7 +31,8 @@ RUNS = 8
 EXTRA_ROUNDS = 3
 WORKERS = 4
 BATCH = 100
-PAUSES = (5, 20, 60)  # Seconden wachten na een onbruikbaar antwoord
+INTERVAL = 0.25  # Seconden tussen twee vragen. Een run stelt er honderden.
+PAUSES = (5, 20, 60)  # Seconden wachten na een weigering of een onbruikbaar antwoord
 
 AUTHORITY = "http://publications.europa.eu/resource/authority"
 TYPE = f"{AUTHORITY}/resource-type"
@@ -111,9 +112,32 @@ VALUES ?language {{ <{AUTHORITY}/language/NLD> <{AUTHORITY}/language/ENG> }}
 
 Row = tuple[str, ...]
 
-# Soms reageert één van de servers niet. Een nieuwe poging komt vaak bij een andere uit, dus
-# korter wachten en vaker proberen helpt meer dan lang wachten.
-fetch_any_server = partial(fetch, timeout=20, attempts=8)
+
+class _Pace:
+    """Verdeelt vragen over de tijd, ook als meer taken tegelijk vragen."""
+
+    def __init__(self, interval: float, *, clock=time.monotonic, sleep=time.sleep):
+        self.interval, self.clock, self.sleep = interval, clock, sleep
+        self.free_at = 0.0
+        self.lock = threading.Lock()
+
+    def __call__(self) -> None:
+        with self.lock:
+            now = self.clock()
+            turn = max(now, self.free_at)
+            self.free_at = turn + self.interval
+        if turn > now:
+            self.sleep(turn - now)
+
+
+_wait_for_turn = _Pace(INTERVAL)
+
+
+def fetch_any_server(url: str, params: dict[str, str] | None = None, **options) -> bytes:
+    """Soms reageert één van de servers niet. Een nieuwe poging komt vaak bij een andere uit, dus
+    kort wachten en vaker proberen helpt dan. Houdt de fout aan, dan wacht `_select` langer."""
+    _wait_for_turn()
+    return fetch(url, params, **{"timeout": 20, "attempts": 8, **options})
 
 
 def fetch_proposals(
@@ -253,11 +277,11 @@ class _Client:
             return set().union(*pool.map(self._select, queries))
 
     def _select(self, query: str) -> set[Row]:
-        """Een server geeft soms code 200 met een leeg antwoord. Dan proberen we het opnieuw."""
+        """Soms weigert de bron even, of geeft een server code 200 met een leeg antwoord."""
         columns = re.findall(r"\?(\w+)", query.partition(" WHERE ")[0])
         for wait in (*PAUSES, None):
-            body = self.get(URL, {"format": "text/csv", "query": PREFIXES + query})
             try:
+                body = self.get(URL, {"format": "text/csv", "query": PREFIXES + query})
                 return _rows(body, columns)
             except SourceError:
                 if wait is None:
