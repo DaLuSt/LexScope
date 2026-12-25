@@ -5,8 +5,9 @@ import urllib.error
 import urllib.request
 
 import pytest
+import urllib3
 
-from lexscope.http import SourceError, _CheckedRedirects, fetch
+from lexscope.http import SourceError, _Connections, fetch
 
 URL = "https://publications.europa.eu/webapi/rdf/sparql"
 
@@ -79,31 +80,69 @@ def test_onbekend_adres_wordt_geweigerd(url):
     assert server.urls == []
 
 
-def test_doorverwijzing_naar_onbekend_adres_wordt_geweigerd():
-    with pytest.raises(SourceError, match="niet toegestaan"):
-        _CheckedRedirects().redirect_request(None, None, 302, "", {}, "https://example.org/")
+class LocalServer:
+    """Een echte server op deze computer. Elke verbinding krijgt de volgende reeks antwoorden."""
+
+    def __init__(self, *connections):
+        self.server = socket.create_server(("127.0.0.1", 0))
+        self.address = f"http://127.0.0.1:{self.server.getsockname()[1]}/"
+        self.thread = threading.Thread(target=self.serve, args=(connections,))
+        self.thread.start()
+        self.open = _Connections(urllib3.PoolManager())
+
+    def serve(self, connections):
+        for answers in connections:
+            connection, _ = self.server.accept()
+            for answer in answers:
+                connection.recv(4096)
+                connection.sendall(b"HTTP/1.1 " + answer)
+            connection.close()
+
+    def fetch(self, **options):
+        def open_url(_, timeout):
+            return self.open(urllib.request.Request(self.address), timeout)
+
+        return fetch(URL, open_url=open_url, timeout=5, **options)
+
+    def close(self):
+        self.thread.join(5)
+        self.server.close()
+
+
+OK = b"200 OK\r\nContent-Length: 8\r\n\r\nhelemaal"
 
 
 def test_afgebroken_antwoord_wordt_opnieuw_geprobeerd():
-    """Een echte server die de verbinding halverwege sluit, en daarna volledig antwoordt."""
-    server = socket.create_server(("127.0.0.1", 0))
-
-    def serve():
-        for body in (b"half", b"helemaal"):
-            connection, _ = server.accept()
-            connection.recv(4096)
-            connection.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 8\r\n\r\n" + body)
-            connection.close()
-
-    thread = threading.Thread(target=serve)
-    thread.start()
-    direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    address = f"http://127.0.0.1:{server.getsockname()[1]}/"
+    server = LocalServer([b"200 OK\r\nContent-Length: 8\r\n\r\nhalf"], [OK])
     waits = []
-    body = fetch(
-        URL, open_url=lambda _, timeout: direct.open(address, timeout=timeout), sleep=waits.append
-    )
-    thread.join()
-    server.close()
-    assert body == b"helemaal"
+    assert server.fetch(sleep=waits.append) == b"helemaal"
     assert waits == [2]
+    server.close()
+
+
+def test_verbinding_wordt_hergebruikt():
+    server = LocalServer([OK, OK, OK])
+    assert [server.fetch() for _ in range(3)] == [b"helemaal"] * 3
+    server.close()
+
+
+def test_doorverwijzing_naar_onbekend_adres_wordt_geweigerd():
+    redirect = b"302 Found\r\nLocation: https://example.org/\r\nContent-Length: 0\r\n\r\n"
+    server = LocalServer([redirect])
+    with pytest.raises(SourceError, match="niet toegestaan"):
+        server.fetch()
+    server.close()
+
+
+def test_code_202_zonder_gegevens_wordt_opnieuw_geprobeerd():
+    """Zo'n antwoord lijkt geslaagd, maar is leeg."""
+    server = LocalServer([b"202 Accepted\r\nContent-Length: 0\r\n\r\n"], [OK])
+    assert server.fetch(sleep=lambda _: None) == b"helemaal"
+    server.close()
+
+
+def test_onbereikbare_server_geeft_een_leesbare_fout():
+    server = LocalServer()
+    server.close()
+    with pytest.raises(SourceError, match="Connection refused"):
+        server.fetch(attempts=1)

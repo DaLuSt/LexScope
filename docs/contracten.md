@@ -21,7 +21,7 @@ Dit document legt vast wat Backend en Frontend van elkaar mogen verwachten, zoda
 
 - Heeft Frontend iets nodig in een bestand van Backend, bijvoorbeeld een zin in de README, dan staat dat in het eindverslag en verwerkt Backend of de coördinator het.
 - `pyproject.toml` neemt alle bestanden direct in `static/` en `templates/` mee. Maak daar dus geen submappen.
-- Er komen geen nieuwe afhankelijkheden bij voor de keten of de website.
+- Een nieuwe afhankelijkheid voor de keten of de website komt er alleen met een goede reden in de pull request.
 
 **Bevroren voor de ander.** Deze namen en betekenissen blijven gelijk, omdat de andere kant ze gebruikt:
 
