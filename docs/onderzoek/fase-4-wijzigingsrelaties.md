@@ -130,3 +130,32 @@ Een onafhankelijke controle vond na de bouw twee soorten foute relaties. De trek
 Beide relaties vallen sinds regelversie 9 weg. Op de dataset van 25 december verdwenen zo 26 van de 86 relaties `trekt-in` en 27 van de 1.368 relaties `wijzigt`; er kwam er één bij.
 
 Van elf van die 27 is de tekst in het Staatsblad gelezen. In tien staat geen wijziging van die regeling zelf. De elfde, `stb-2025-349` bij de Telecommunicatiewet, wijzigt haar alleen als een andere wet eerder ingaat. Die relatie ontbreekt nu. Van de 26 relaties `trekt-in` zijn er drie in het bronbestand nagelezen; de andere volgen uit dezelfde opmerking.
+
+## Verval van rechtswege (issue #66)
+
+Sinds regelversie 11 is verval van rechtswege een eigen soort relatie, `vervalt-van-rechtswege`. Zij komt uit dezelfde opmerking als hierboven en kost geen extra aanvragen.
+
+Van de 36 combinaties in de dataset van 25 december worden er 26 een relatie, bij 15 dossiers. Negen horen bij `stb-2025-348`, een klein koninklijk besluit zonder dossier. Bij `stb-2026-222` gaat het om de tijdelijke regeling die het besluit zelf invoert. Alle andere relaties, statussen, datums en nummers bleven gelijk.
+
+**Wat de bron meldt.** In de twaalf gelezen bronbestanden staat de opmerking bij alle onderdelen die op die dag vervallen, steeds als "Regeling (of Besluit) van rechtswege vervallen door het vervallen van de grondslag". De publicatie en de dag zijn dezelfde als bij de regeling als geheel.
+
+**De dag.** Het bronveld is bij alle 36 ingevuld en noemt per regeling precies één dag. Van de 26 relaties ligt de dag bij zes na 25 december 2026.
+
+**Steekproef.** Eerst zijn tien publicaties willekeurig getrokken, elk met één regeling. `stb-2025-348` bleek geen dossier te hebben; daarom zijn er twee bijgekozen (de laatste twee in de tabel). Gelezen zijn de tekst in het Staatsblad, het bronbestand en het besluit dat de datum vaststelt. Alle twaalf kloppen, ook de dag.
+
+| Publicatie | Regeling | Waarom de grondslag wegvalt | Dag |
+|---|---|---|---|
+| stb-2025-161 | BWBR0030525 | Artikelen 79 en 83 van het Besluit personenvervoer 2000 vervallen (artikel II, onderdeel D) | 2028-01-01 |
+| stb-2025-347 | BWBR0036498 | Trekt het Besluit experimenten decentrale duurzame elektriciteitsopwekking in | 2026-01-01 |
+| stb-2025-348 | BWBR0047222 | Trekt de Elektriciteitswet 1998 en de Gaswet in (artikel 2) | 2026-01-01 |
+| stb-2025-62 | BWBR0050390 | Artikel 15, derde lid, van de Tijdelijke wet Groningen vervalt (artikel I, onderdeel I) | 2025-07-17 |
+| stb-2025-9 | BWBR0004035 | Trekt de Wet zeevarenden in (artikel 87) | 2025-07-01 |
+| stb-2025-94 | BWBR0008713 | Trekt het Schepelingenbesluit in (artikel 6.3.1) | 2025-07-01 |
+| stb-2026-10 | BWBR0044454 | Trekt de Warmtewet in (artikel 13.31). Daardoor vervalt de Warmteregeling, en daardoor deze regeling | 2027-01-01 |
+| stb-2026-187 | BWBR0041524 | Trekt de Wet beveiliging netwerk- en informatiesystemen in (artikel 106) | 2026-08-15 |
+| stb-2026-205 | BWBR0042352 | Vervangt artikel 628a van Boek 7 BW; het tiende lid keert niet terug | 2028-01-01 |
+| stb-2026-80 | BWBR0027937 | Trekt het Eisenbesluit lichaamsmateriaal 2006 in (artikel 8.2) | 2026-07-01 |
+| stb-2026-249 | BWBR0040683 | Hoofdstuk 12, paragraaf 1, van het Algemeen militair ambtenarenreglement vervalt, met de artikelen 154f tot en met 154h | 2026-08-26 |
+| stb-2026-94 | BWBR0035167 | Bijlage 2 van de Wet milieubeheer vervalt (artikel XXXIII, onderdeel D) | 2026-06-04 |
+
+Geen van deze publicaties noemt de regeling zelf. Twaalf gevallen zonder fout sluiten een foutkans van ruim één op de vijf nog niet uit. Of de bron elk verval meldt, is niet onderzocht.

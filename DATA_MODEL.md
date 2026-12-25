@@ -20,7 +20,7 @@ De centrale eenheid is het **dossier**: één wetgevingstraject met zijn gebeurt
 | `transposition_deadlines` | Omzettingstermijnen van een richtlijn |
 | `sources`, `source_modified` | Gebruikte bronnen en de laatste wijziging volgens de bron |
 | `quality`, `quality_notes` | `in orde` of `tegenstrijdig`, met uitleg |
-| `first_fetched`, `last_changed` | Eerste keer gezien en laatste wijziging in LexScope. Relaties die er alleen door een nieuwe regel van LexScope bijkomen, tellen niet als wijziging |
+| `first_fetched`, `last_changed` | Eerste keer gezien en laatste wijziging in LexScope. Relaties die er alleen door een nieuwe regel van LexScope bijkomen, en regelingen die van rechtswege vervallen, tellen niet als wijziging |
 | `missing_checks` | Hoe vaak op rij het dossier in de bron ontbrak |
 
 **ID's** zijn afgeleid van officiële nummers en vormen het adres van de dossierpagina:
@@ -68,12 +68,15 @@ Een **document** heeft een nummer, titel, soort, datum, taal, bron en link. Bij 
 | `wijzigt` | Regeling die deze publicatie of EU-handeling wijzigt, volgens het Basiswettenbestand of Cellar. Bij de EU kan het ook gaan om het verbeteren van de tekst |
 | `trekt-in` | Regeling die deze Nederlandse publicatie intrekt, volgens het Basiswettenbestand |
 | `grondslag` | Regeling waarop deze AMvB rust, volgens het Basiswettenbestand |
+| `vervalt-van-rechtswege` | Regeling die door deze Nederlandse publicatie vanzelf vervalt, zonder dat zij die intrekt, volgens het Basiswettenbestand |
 
-`wijzigt` en `trekt-in` zeggen niet dat dit al geldt; dat volgt uit de ingangsdatums. Een regeling die de publicatie zelf invoert, staat er niet bij. Een regeling die van rechtswege vervalt of alleen via een novelle is geraakt, ook niet. Wat een EU-handeling intrekt, wordt niet opgenomen ([onderzoek](docs/onderzoek/fase-4-wijzigingsrelaties.md)). De vorm staat in [docs/contracten.md](docs/contracten.md#43-wijzigingsrelaties-relations).
+`wijzigt` en `trekt-in` zeggen niet dat dit al geldt; dat volgt uit de ingangsdatums. Een regeling die de publicatie zelf invoert, staat er niet bij. Een regeling die alleen via een novelle is geraakt, ook niet. Wat een EU-handeling intrekt, wordt niet opgenomen ([onderzoek](docs/onderzoek/fase-4-wijzigingsrelaties.md)). De vorm staat in [docs/contracten.md](docs/contracten.md#43-wijzigingsrelaties-relations).
 
 `grondslag` staat er alleen als de AMvB een eigen regeling invoert en het Basiswettenbestand de grondslag met een nummer noemt. Het gaat om de grondslag op de dag van invoering, en alleen als op die dag geen andere publicatie de regeling wijzigde. De vorm staat in [docs/contracten.md](docs/contracten.md#44-grondslag-relations).
 
-Een relatie heeft geen eigen datum. Ze komt uit de publicatie, en de datum daarvan staat in het dossier. Eén publicatie kan dezelfde regeling op meer dan één datum wijzigen. Wanneer LexScope een relatie voor het eerst zag, staat in de [historie](#historie); bij een nieuw dossier is dat de dag waarop het dossier voor het eerst is gezien (`first_fetched`).
+`vervalt-van-rechtswege` staat er alleen als de bron dit over de regeling als geheel meldt. De relatie zegt niets over het dossier zelf: zij telt niet mee voor de status, de nummers, de gebeurtenissen of `last_changed`. De vorm staat in [docs/contracten.md](docs/contracten.md#46-verval-van-rechtswege-relations).
+
+Alleen `vervalt-van-rechtswege` heeft een eigen datum (`date`): de dag waarop de regeling vervalt, als de bron er precies één noemt. Die dag staat nergens anders in het dossier. Andere relaties hebben geen datum. Ze komen uit de publicatie, en de datum daarvan staat in het dossier. Eén publicatie kan dezelfde regeling op meer dan één datum wijzigen. Wanneer LexScope een relatie voor het eerst zag, staat in de [historie](#historie); bij een nieuw dossier is dat de dag waarop het dossier voor het eerst is gezien (`first_fetched`).
 
 LexScope legt nooit een relatie op basis van een gelijke titel.
 
