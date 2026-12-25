@@ -108,6 +108,26 @@ Volgorde: datum aflopend, daarna dossier-ID en `kind` aflopend.
 - **Niet volledig:** een dossier zonder sector staat alleen in `rss.xml`. In de gegevens van 25 december 2026 gold dat voor alle 246 lopende Nederlandse voorstellen. Zeg dit ook bij de link.
 - **Vast adres:** een sleutel in `sectoren.toml` hernoemen of weghalen breekt de feed. Dat vraagt eerst een oplossing voor abonnees. Een andere naam bij dezelfde sleutel kan wel.
 
+**Engelse feeds** (`en/rss.xml` en `en/rss/{sleutel}.xml`). Alleen de feeds zijn er in het Engels; JSON en CSV niet.
+
+```python
+def write_feeds(
+    out: Path,                              # de map `en`, die al bestaat
+    records: list[dict],                    # Engelse dossiers, zie 5.6
+    *,
+    moment: datetime,
+    short_title: Callable[[dict], str],
+    sectors: dict[str, list[Assignment]],   # bepaald op de Nederlandse dossiers
+    translate: Translate,
+) -> None:
+```
+
+- **Zelfde berichten:** selectie, volgorde, periode en sleutels zijn gelijk aan die van de Nederlandse feeds.
+- **`guid`:** `tag:dalust.github.io,2026:LexScope/en/{id}/{kind}/{date}`. Ook deze vorm verandert nooit. Hij verschilt van de Nederlandse, zodat iemand met beide feeds beide berichten ziet.
+- **Kanaal:** `language` is `en`, en alle adressen beginnen met `SITE_URL + "en/"`.
+- **Niet alles is Engels:** de titel van een Nederlands dossier blijft Nederlands. RSS kan de taal niet per bericht aangeven.
+- De soort staat voluit, zoals `Order in council`. In de Nederlandse feeds staat de waarde uit de gegevens, zoals `amvb`; die blijft zo.
+
 ### 3.3 JSON
 
 Compact, `ensure_ascii=False`:
@@ -437,7 +457,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 
 - **De Nederlandse tekst is de sleutel.** In een sjabloon staat die op zijn plek, in `_("…")` of `{% trans %}`. Alle andere vaste teksten staan in `site/texts.py`, per soort. Hoe je er een toevoegt, staat in [CONTRIBUTING](../CONTRIBUTING.md#een-tekst-toevoegen-of-wijzigen).
 - **Een invulplek is overal `%(naam)s`**, ook in de scripts. Een vertaling houdt dezelfde invulplekken en opmaak.
-- `build(dataset, out, translate)` stuurt elke vaste tekst door `translate`, behalve die van RSS en de exports. Zonder `translate` is de site Nederlands.
+- `build(dataset, out, translate)` stuurt elke vaste tekst door `translate`, behalve die van de Nederlandse feeds en de exports. Zonder `translate` is de site Nederlands.
 - Filterwaarden, ID's en `zoekindex.json` gaan niet door `translate`. Links met filters blijven dus in elke taal gelijk.
 - **Wat van Backend komt, hoort hier niet bij:** namen van gebeurtenissen, toelichtingen bij een status, naam en inhoud van een bron, en foutmeldingen. Zie [5.6](#56-engelse-gegevens).
 - `static/teksten-*.js` staat niet in de repository. De build maakt één bestand per deel van `BROWSER` in `texts.py`: `gedeeld` en één per pagina.

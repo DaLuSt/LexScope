@@ -31,7 +31,7 @@ EU (Cellar) ──┘                                                           
 | `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
 | `site/texts.py`, `site/keys.py` | De vaste teksten buiten de sjablonen, en een lijst van alle vaste teksten met hun plek |
 | `site/english.py`, `site/engels.toml` | De goedgekeurde Engelse teksten, en de dossiers zoals een Engelse website ze toont |
-| `site/exports.py` | RSS, JSON en CSV |
+| `site/exports.py` | RSS, JSON en CSV. `write_feeds` maakt de Engelse feeds, maar `build.py` roept dat nog niet aan |
 | `site/sectors.py`, `site/sectoren.toml` | Sectoren afleiden uit officiële onderwerpen, met een vaste tabel |
 | `site/size.py` | Meten hoeveel een bezoeker per pagina ophaalt, met een waarschuwing boven de grens in `config.toml` |
 | `monitor/reachability.py` | Snelle controle of de bronnen met de verwachte structuur antwoorden |
