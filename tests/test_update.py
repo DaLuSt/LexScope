@@ -442,8 +442,12 @@ def set_change(numbers, value):
             "van de 0 met zo'n relatie",
         ),
         (
-            set_change("BWBR1", ""),
+            set_change("BWBR1", "wijziging"),
             "30 dossiers kregen zonder nieuw nummer een relatie wijzigt uit bwb",
+        ),
+        (
+            set_change("BWBR0", ""),
+            "30 dossiers verloren een relatie wijzigt uit bwb",
         ),
         (
             lambda raw: raw["bwb"].pop("titles"),
@@ -454,7 +458,13 @@ def set_change(numbers, value):
             "30 dossiers verloren een relatie grondslag uit bwb",
         ),
     ],
-    ids=["andere soort", "geen soort", "geen titels", "geen grondslagen"],
+    ids=[
+        "andere soort",
+        "invoering als wijziging",
+        "geen soort",
+        "geen titels",
+        "geen grondslagen",
+    ],
 )
 def test_massaal_andere_relaties_houden_alleen_die_bron_tegen(tmp_path, raw, change, message):
     own_regulations(raw)
