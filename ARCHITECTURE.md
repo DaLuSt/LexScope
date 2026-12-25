@@ -32,7 +32,9 @@ EU (Cellar) ──┘                                                           
 | `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
 | `site/exports.py` | RSS, JSON en CSV *(gepland, PR 8)* |
 | `monitor/reachability.py` | Snelle controle of de bronnen met de verwachte structuur antwoorden |
-| `monitor/` (overig) | Storingsissues *(gepland, PR 9)*, wekelijkse controle van dataset en links *(gepland, PR 7)* |
+| `monitor/dataset.py`, `monitor/links.py` | Wekelijkse controle van de opgeslagen dataset en van links naar de bronnen |
+| `monitor/signals.py` | Signalen: wat een controle vond, en wat hersteld is |
+| `monitor/incidents.py` | Storingsissues, op basis van de signalen *(gepland, PR 9)* |
 
 De keten draait op Python 3.13 met twee afhankelijkheden: Jinja2 en jsonschema. De website gebruikt gewone JavaScript zonder framework of bundler.
 
@@ -53,7 +55,7 @@ De grenzen voor afwijkingen staan in [`config.toml`](config.toml). Een mens kan 
 
 ## Opslag
 
-`main` bevat alleen code. De dataset is een map met JSON-bestanden, bedoeld voor een aparte branch `data` *(gepland, PR 7)*:
+`main` bevat alleen code. De dataset is een map met JSON-bestanden, op een aparte branch `data`:
 
 | Pad | Inhoud |
 |---|---|
@@ -63,7 +65,7 @@ De grenzen voor afwijkingen staan in [`config.toml`](config.toml). Een mens kan 
 | `bronnen.json` | Toestand van elke bron, ook na een geblokkeerde run |
 | `meta.json` | Moment van publicatie, begindatum, regelversie, aantal dossiers en vervangen dossier-ID's |
 
-Elk bestand wordt eerst tijdelijk geschreven en dan hernoemd. Dat de bestanden sámen kloppen, wordt geborgd door één commit per run *(gepland, PR 7)*.
+Elk bestand wordt eerst tijdelijk geschreven en dan hernoemd. Dat de bestanden sámen kloppen, wordt geborgd door één commit per run.
 
 Drie datums blijven gescheiden: wanneer iets gebeurde (`date`), wanneer de bron het record wijzigde (`source_modified`) en wanneer LexScope het zag (`discovered`). `RULES_VERSION` maakt zichtbaar of een wijziging uit de bron komt of uit onze eigen regels.
 
@@ -76,9 +78,9 @@ Namen van personen worden niet opgevraagd en dus ook niet in `ruw/` bewaard.
 | Eén bron valt uit | Vorige gegevens van die bron, andere bronnen gaan door | `storing` | Bijgewerkt, met melding op het dashboard |
 | Bron levert leeg of sterk afwijkend antwoord | Als hierboven | `afwijking` | Als hierboven |
 | Fout, ongeldig dossier of te veel gewijzigde dossiers door één bron | Vorige gegevens van die bron, andere bronnen gaan door | `afwijking` | Bijgewerkt, met melding op het dashboard |
-| Hetzelfde, maar niet aan één bron toe te schrijven | Niets opgeslagen | Wel bijgewerkt | Laatst goede versie *(gepland, PR 7)* |
+| Hetzelfde, maar niet aan één bron toe te schrijven | Niets opgeslagen | Wel bijgewerkt | Laatst goede versie, met de nieuwe bronstatus |
 | Allereerste run mist een bron | Niets opgeslagen | Wel bijgewerkt | Geen |
-| Programmafout buiten de verwerking | Niets opgeslagen | Niet bijgewerkt | Ongewijzigd *(gepland, PR 7)* |
+| Programmafout buiten de verwerking | Niets opgeslagen | Niet bijgewerkt | Ongewijzigd |
 
 Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou één verouderd dossier alle andere tegenhouden. Hetzelfde geldt voor een officieel nummer dat zo'n dossier deelt met een ander.
 
@@ -97,7 +99,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |
 | `bronnen.html` | Toestand per bron *(gepland, PR 9)* | Volledig, behalve de melding dat de controle zelf stilligt |
 
-De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen *(gepland, PR 8)*. Het adres wordt `https://dalust.github.io/LexScope/` *(gepland, PR 7)*.
+De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen *(gepland, PR 8)*. Het adres is `https://dalust.github.io/LexScope/`.
 
 ## Workflows
 
@@ -105,22 +107,23 @@ De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website
 |---|---|---|
 | `controle.yml` | Elk pull request en elke push naar `main` | Codestijl, tests en browsertests |
 | `bronnen.yml` | Handmatig, en bij wijzigingen aan de koppelingen | Bereikbaarheid en contracttests tegen de echte bronnen |
-| `dagelijks.yml` *(gepland, PR 7)* | Elke nacht en handmatig | Bijwerken, opslaan op `data`, website bouwen en publiceren |
-| `wekelijks.yml` *(gepland, PR 7)* | Zondag en handmatig | Contracttests, opgeslagen dataset en bronlinks nakijken |
+| `dagelijks.yml` | Elke nacht en handmatig | Bijwerken, opslaan op `data`, website bouwen en publiceren |
+| `wekelijks.yml` | Zondag en handmatig | Contracttests, opgeslagen dataset en bronlinks nakijken |
 | `codeql.yml` *(gepland, PR 9)* | Pull request en wekelijks | Beveiligingsanalyse |
 
-### Dagelijkse keten *(gepland, PR 7; storingsissues PR 9)*
+### Dagelijkse keten
 
 Bijwerken, bouwen en publiceren gebeuren in één workflow, omdat een push met `GITHUB_TOKEN` geen andere workflow start. Elke taak krijgt alleen de rechten die ze nodig heeft:
 
 ```
-verwerken ──────→ opslaan ─────────→ publiceren ───────→ storingen
+verwerken ──────→ opslaan ─────────→ publiceren ───────→ storingen (gepland, PR 9)
 contents: read    contents: write    pages, id-token     issues: write
 bijwerken+bouwen  commit op `data`   GitHub Pages        draait ook na een fout
 ```
 
 - De taak die gegevens van buiten verwerkt, heeft geen schrijfrechten. De taak die schrijft, voert geen Python of pakketten uit.
 - De website wordt pas gepubliceerd als de dataset op `data` staat. Elke versie van de site is zo te herleiden tot een commit.
+- Een nieuwe commit volgt altijd op de versie die is verwerkt. Is `data` intussen veranderd, dan mislukt de push en blijft alles zoals het was.
 - Een geblokkeerde run doorloopt dezelfde keten: `bronnen.json` komt op `data` en de site wordt opnieuw gemaakt uit de laatst goede dossiers.
 - Er draait één publicatie tegelijk; een lopende run wordt niet afgebroken.
 
@@ -132,12 +135,12 @@ bijwerken+bouwen  commit op `data`   GitHub Pages        draait ook na een fout
 - Links in dossiers moeten volgens het schema naar drie bekende officiële hosts wijzen.
 - Sjablonen escapen alle tekst automatisch; JavaScript zet brontekst alleen neer als tekst.
 - Een Content-Security-Policy staat alleen eigen scripts, stijlen en gegevens toe. Er zijn geen cookies, geen bezoekmeting en geen externe bestanden.
-- Actions staan vast op een commit, workflows hebben alleen leesrechten en `checkout` bewaart geen token.
+- Actions staan vast op een commit. Workflows hebben alleen leesrechten, behalve de taken die opslaan of publiceren; die draaien alleen vanaf `main` en nooit voor code uit een fork.
+- `checkout` bewaart geen token, behalve in de taak die naar `data` schrijft.
+- Gegevens van buiten komen niet in een shellopdracht. Uitvoer waar brontekst in kan staan, leest GitHub niet als workflowopdracht (`.github/afgeschermd.sh`).
 
 **Gepland**
 
-- Schrijfrechten per taak en alleen in workflows die vanaf `main` draaien, nooit voor code uit een fork (PR 7).
-- Gegevens van buiten komen nooit rechtstreeks in een shellopdracht of workflowopdracht terecht (PR 7).
 - Cellen in de CSV-export kunnen geen formule worden (PR 8).
 - Foutmeldingen van bronnen staan in issues als platte tekst (PR 9).
 - CodeQL, Dependabot en controle van nieuwe afhankelijkheden (PR 9).

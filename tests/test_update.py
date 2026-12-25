@@ -1,6 +1,7 @@
 """De hele keten na het ophalen: storing, afwijking, herstel en historie."""
 
 import copy
+import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -9,6 +10,7 @@ import pytest
 from lexscope import config
 from lexscope import update as pipeline
 from lexscope.ingest import Outcome
+from lexscope.monitor.signals import Signal
 from lexscope.store import files
 from lexscope.update import SOURCES, update
 from tests.test_normalize_netherlands import law
@@ -375,6 +377,63 @@ def test_teruggekeerd_dossier_is_niet_meer_vervangen(tmp_path, raw):
     dataset = files.read(tmp_path)
     assert "eu-52025PC0002" in dataset.records
     assert dataset.meta["replaced"] == {"eu-2025-0002-cod": "eu-52025PC0002"}
+
+
+def active(report):
+    return {(s.source, s.kind): s.active for s in report.signals}
+
+
+def test_signalen_van_bronnen(tmp_path, raw):
+    healthy = {(name, kind): False for name in SOURCES for kind in ("storing", "afwijking")}
+    saved = {("dossiers", "publicatie"): False, ("dossiers", "verdwenen"): False}
+    assert active(run(tmp_path, raw)) == healthy | saved
+
+    raw["officiele-publicaties"] = []
+    report = run(tmp_path, raw, days=1, failing=["eu-cellar"])
+    expected = healthy | saved
+    del expected["eu-cellar", "afwijking"]  # Tijdens een storing niet vast te stellen.
+    expected["eu-cellar", "storing"] = expected["officiele-publicaties", "afwijking"] = True
+    assert active(report) == expected
+    assert {s.message for s in report.signals if s.active} == {
+        "HTTP 503",
+        "geen records ontvangen",
+    }
+
+
+def test_signaal_bij_blokkade_en_verdwenen_dossier(tmp_path, raw):
+    run(tmp_path, raw)
+    del raw["eu-cellar"]["proposals"]["52025PC0002"]
+    for day in (1, 2):
+        run(tmp_path, raw, days=day, accept=["eu-cellar"])
+    report = run(tmp_path, raw, days=3)
+    assert active(report)["dossiers", "verdwenen"]
+    assert report.signals[-1].message == "eu-2025-0002-cod ontbreekt al 3 keer in de bron"
+
+    broken = copy.deepcopy(raw)
+    spoil(broken)
+    report = run(tmp_path, broken, days=4)
+    assert active(report)["dossiers", "publicatie"]
+    assert ("dossiers", "verdwenen") not in active(report)
+    assert "nl-stb-2026-1" in report.signals[-1].message
+
+    # Ligt het aan één bron, dan hoort het signaal daarbij en is er wel opgeslagen.
+    raw["officiele-publicaties"][0]["url"] = "javascript:alert(1)"
+    report = run(tmp_path, raw, days=5)
+    assert active(report)["officiele-publicaties", "afwijking"]
+    assert not active(report)["dossiers", "publicatie"]
+
+
+def test_signalen_worden_als_json_geschreven(tmp_path, monkeypatch):
+    report = pipeline.Report(True, [], [Signal("bwb", "storing", True, "HTTP 503")])
+    monkeypatch.setattr(pipeline, "update", lambda *a, **k: report)
+    path = tmp_path / "signalen/update.json"
+    settings = str(Path(__file__).parent.parent / "config.toml")
+    arguments = ["update", "--data", str(tmp_path), "--config", settings, "--signals", str(path)]
+    monkeypatch.setattr("sys.argv", arguments)
+    assert pipeline.main() == 0
+    assert json.loads(path.read_text()) == [
+        {"source": "bwb", "kind": "storing", "active": True, "message": "HTTP 503"}
+    ]
 
 
 def test_dossier_zonder_datum_wordt_bewaard(tmp_path, raw):

@@ -17,7 +17,7 @@ Een fase start pas na een expliciete opdracht.
 | 8 | RSS, JSON en CSV |
 | 9 | Storingsissues, statuspagina, documentatie en beveiliging |
 
-De website komt op `https://dalust.github.io/LexScope/`. Pull request 5 en 6 bouwen de pagina's; vanaf pull request 7 staan ze online en worden ze dagelijks bijgewerkt. Daarvoor moet de eigenaar eenmalig onder Settings → Pages de bron op "GitHub Actions" zetten.
+De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull request 7 dagelijks bijgewerkt.
 
 ## Phase 2 – Data enrichment
 
@@ -34,6 +34,7 @@ De website komt op `https://dalust.github.io/LexScope/`. Pull request 5 en 6 bou
 | [#9 Uitgebreid zoeken, ook in documenttekst](https://github.com/DaLuSt/LexScope/issues/9) | medium | Groot | #8 |
 | [#10 Uitgebreidere rapportages en exports](https://github.com/DaLuSt/LexScope/issues/10) | low | Middel | MVP |
 | [#28 Regel voor dossiers die uit de bron verdwijnen](https://github.com/DaLuSt/LexScope/issues/28) | medium | Klein | MVP |
+| [#33 Massale wijziging van titels en omschrijvingen herkennen](https://github.com/DaLuSt/LexScope/issues/33) | medium | Klein | MVP |
 | [#29 Website opnieuw publiceren zonder de bronnen op te halen](https://github.com/DaLuSt/LexScope/issues/29) | low | Klein | MVP |
 | [#30 Eigen pagina voor een adres dat niet bestaat](https://github.com/DaLuSt/LexScope/issues/30) | low | Klein | MVP |
 

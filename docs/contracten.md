@@ -260,7 +260,7 @@ De workflow roept `build` alleen aan als `MAP/meta.json` bestaat. Dat bestand on
 | `dossiers` | `publicatie` | run geblokkeerd | run opgeslagen |
 | `dossiers` | `verdwenen` | een dossier ontbreekt minstens `missing_checks` keer | geen zulke dossiers; alleen na een opgeslagen run |
 | `dossiers` | `dataset` | `monitor.dataset` vindt iets | niets gevonden |
-| elke bron | `links` | dode links bij die bron | alle links gecontroleerd en geen dode |
+| elke bron | `links` | dode links bij die bron | een hele ronde zonder dode links, met minstens één goede |
 | `dagelijks`, `wekelijks` | `workflow` | `--result failure` | `--result success` |
 
 Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron.
@@ -276,8 +276,8 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron.
 ### 6.5 Wekelijkse controles
 
 - `monitor.dataset` draait `rules.check` op de opgeslagen dossiers, met de dag van `meta["generated"]` als vandaag. Het meldt blokkerende problemen en een dataset die ouder is dan drie dagen.
-- `monitor.links` controleert het veld `url` van elk dossier, met een eigen vaste lijst van de drie hosts uit het schema. Per host één aanvraag per seconde. `robots.txt` wordt gevolgd: wat daar niet mag, wordt niet gecontroleerd.
-- Alleen 404 en 410 zijn dood. Elk ander antwoord dan 200 is "niet vast te stellen"; EUR-Lex gaf in het onderzoek bijvoorbeeld een leeg 202-antwoord. Na vijf zulke antwoorden op rij stopt de controle van die host.
+- `monitor.links` controleert het veld `url` van elk dossier, met een eigen vaste lijst van de drie hosts uit het schema. Per host één aanvraag per seconde. `robots.txt` wordt gevolgd: wat daar niet mag, wordt niet gecontroleerd. De ronde begint elke ISO-week verderop in de lijst.
+- Alleen 404 en 410 zijn dood. Elk ander antwoord dan 200 is "niet vast te stellen"; EUR-Lex gaf in het onderzoek bijvoorbeeld een leeg 202-antwoord. Na vijf zulke antwoorden op rij, of na veertig minuten, stopt de controle van die host. Zonder dode links volgt er dan geen signaal, omdat niet elke link aan de beurt kwam.
 
 ## 7. Workflows (Backend)
 
@@ -288,7 +288,7 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron.
 | Taak | Rechten | Stappen |
 |---|---|---|
 | `verwerken` | `contents: read` | `data` ophalen, `update`, dataset en signalen als artifact, dan `build` en het Pages-artifact |
-| `opslaan` | `contents: write` | `data` ophalen, inhoud vervangen, committen en pushen. Geen Python, geen pakketten |
+| `opslaan` | `contents: write` | De nieuwe dataset committen op de versie van `data` die is verwerkt, en pushen. Is `data` intussen veranderd, dan mislukt de push. Geen Python, geen pakketten |
 | `publiceren` | `pages: write`, `id-token: write` | Pages-artifact publiceren, omgeving `github-pages` |
 | `storingen` (vanaf B3) | `contents: read`, `issues: write` | `monitor.incidents`, ook als een eerdere taak mislukte |
 
@@ -301,13 +301,14 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron.
 
 - **Branch `data` ophalen:** controleer eerst met `git ls-remote --exit-code`. Alleen code `2` betekent dat de branch niet bestaat; dan begint een lege. Elke andere fout stopt de run. Anders zou een netwerkfout de historie kunnen vervangen.
 - **Pushen** gebeurt nooit met `--force`. Verwijderde bestanden worden ook op `data` verwijderd. De committekst bevat alleen vaste tekst en de datum.
-- **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen`, de vier bronnen en `dossiers`. Die gaat via een omgevingsvariabele naar `--accept`. Zonder deze keuze is een terechte grote afwijking op `data` niet door te laten.
+- **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen` en de vier bronnen, en een vinkje `accepteer_dossiers`. Ze zijn te combineren en gaan via omgevingsvariabelen naar `--accept`. Zonder deze keuzes is een terechte grote afwijking op `data` niet door te laten.
+- **Opnieuw starten:** de naam van elk artifact eindigt op het nummer van de poging. Latere taken gebruiken de poging waarin `verwerken` slaagde.
 - **Uitvoer van `update`** kan tekst van bronnen bevatten. Zet er `::stop-commands::` met een willekeurige sleutel omheen, zodat GitHub die nooit als opdracht leest.
 - `storingen` geeft `--result success` alleen als geen taak `failure` of `cancelled` is.
 
 ### 7.2 Overige workflows
 
-- `wekelijks.yml`: contracttests (`pytest -m live tests/live`), `monitor.dataset` en `monitor.links` met `contents: read`, en daarna `storingen` zoals hierboven. Schrijft niets naar `data`.
+- `wekelijks.yml`: contracttests (`pytest -m live tests/live`), `monitor.dataset` en `monitor.links` met `contents: read`, en daarna `storingen` zoals hierboven. Schrijft niets naar `data`. Eén run tegelijk (`concurrency: wekelijks`); de signalen worden ook bewaard als een controle vastloopt.
 - `controle.yml`: blijft `contents: read`. Erbij komt een controle van nieuwe afhankelijkheden. Er wordt nooit `pull_request_target` gebruikt.
 - `codeql.yml`: Python, JavaScript en Actions, met `security-events: write` alleen op die taak.
 - Elke action staat vast op een commit-SHA, met de versie erachter als commentaar.
