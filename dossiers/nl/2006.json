@@ -104,6 +104,13 @@
   ],
   "relations": [
    {
+    "kind": "grondslag",
+    "target": "BWBR0001952",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001952",
+    "note": "Wet ambtenaren defensie"
+   },
+   {
     "kind": "trekt-in",
     "target": "BWBR0044293",
     "source": "bwb",

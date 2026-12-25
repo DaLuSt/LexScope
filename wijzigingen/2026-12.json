@@ -48868,5 +48868,5624 @@
   "date": null,
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2024-444",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001827",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001827",
+   "note": "Wetboek van Burgerlijke Rechtsvordering"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2024-12-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2024-444",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002656",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002656",
+   "note": "Burgerlijk Wetboek Boek 1"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2024-12-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-1",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001903",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001903",
+   "note": "Wetboek van Strafvordering"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-1",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004581",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004581",
+   "note": "Wet administratiefrechtelijke handhaving verkeersvoorschriften"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-104",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0006622",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0006622",
+   "note": "Wegenverkeerswet 1994"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-04-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-106",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0009950",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0009950",
+   "note": "Telecommunicatiewet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-04-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-122",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0023746",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0023746",
+   "note": "Algemene douanewet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-13",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0043790",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0043790",
+   "note": "Tijdelijke Experimentenwet rechtspleging"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001903",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001903",
+   "note": "Wetboek van Strafvordering"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002402",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002402",
+   "note": "Kernenergiewet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004364",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004364",
+   "note": "Scheepvaartverkeerswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004541",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004541",
+   "note": "Kadasterwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005009",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005009",
+   "note": "Wet op de lijkbezorging"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005034",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005034",
+   "note": "Burgerlijk Wetboek Boek 8"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0007149",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007149",
+   "note": "Wet arbeid vreemdelingen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0007671",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007671",
+   "note": "Arbeidstijdenwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0010346",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0010346",
+   "note": "Arbeidsomstandighedenwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0011823",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011823",
+   "note": "Vreemdelingenwet 2000"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0017613",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0017613",
+   "note": "Rijkswet Onderzoeksraad voor veiligheid"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0042278",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0042278",
+   "note": "Wet ter Bescherming Koopvaardij"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-148",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0022463",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0022463",
+   "note": "Wet politiegegevens"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-06-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-148",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0049262",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0049262",
+   "note": "Wet coördinatie terrorismebestrijding en nationale veiligheid"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-06-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-158",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-06-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-160",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0006622",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0006622",
+   "note": "Wegenverkeerswet 1994"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-06-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-160",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0007671",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007671",
+   "note": "Arbeidstijdenwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-06-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-172",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004627",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004627",
+   "note": "Kieswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-07-01"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-187",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-07-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-19",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003396",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003396",
+   "note": "Wet afbreking zwangerschap"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-31"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-19",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0023864",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0023864",
+   "note": "Wet aanvullende bepalingen verwerking persoonsgegevens in de zorg"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-31"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-19",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0024705",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0024705",
+   "note": "Wet publieke gezondheid"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-31"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-192",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-07-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-192",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0041548",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041548",
+   "note": "Wet bekostiging financieel toezicht 2019"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-07-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-216",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0022463",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0022463",
+   "note": "Wet politiegegevens"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-09-04"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-216",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0048064",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0048064",
+   "note": "Uitvoeringswet verordening terroristische online-inhoud"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-09-04"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-242",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003245",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003245",
+   "note": "Wet milieubeheer"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-09-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-242",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0006622",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0006622",
+   "note": "Wegenverkeerswet 1994"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-09-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-242",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0027466",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0027466",
+   "note": "Wet veiligheidsregio’s"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-09-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-242",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-09-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-29",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001903",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001903",
+   "note": "Wetboek van Strafvordering"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-02-06"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-309",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002415",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002415",
+   "note": "Wet aansprakelijkheidsverzekering motorrijtuigen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-309",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0006622",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0006622",
+   "note": "Wegenverkeerswet 1994"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-309",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0007376",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007376",
+   "note": "Archiefwet 1995"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-311",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005555",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005555",
+   "note": "Wet luchtvaart"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-317",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0011823",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011823",
+   "note": "Vreemdelingenwet 2000"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-31"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-317",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0022463",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0022463",
+   "note": "Wet politiegegevens"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-31"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-317",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0048050",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0048050",
+   "note": "Uitvoeringswet EU-verordeningen grenzen en veiligheid"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-31"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-340",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-347",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0019517",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0019517",
+   "note": "Metrologiewet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-12"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-347",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-12"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-347",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0050714",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0050714",
+   "note": "Energiewet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-12"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001854",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001854",
+   "note": "Wetboek van Strafrecht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001903",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001903",
+   "note": "Wetboek van Strafvordering"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002469",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002469",
+   "note": "Wet op de kansspelen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002656",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002656",
+   "note": "Burgerlijk Wetboek Boek 1"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0008365",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0008365",
+   "note": "Wet rechtspositie rechterlijke ambtenaren"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0008765",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0008765",
+   "note": "Beginselenwet verpleging ter beschikking gestelden"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0011823",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011823",
+   "note": "Vreemdelingenwet 2000"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0017613",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0017613",
+   "note": "Rijkswet Onderzoeksraad voor veiligheid"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0027466",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0027466",
+   "note": "Wet veiligheidsregio’s"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0031788",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0031788",
+   "note": "Politiewet 2012"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-357",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0034925",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0034925",
+   "note": "Jeugdwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-373",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0023009",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0023009",
+   "note": "Binnenvaartwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-20"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-373",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-20"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-403",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0051827",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0051827",
+   "note": "Wet bescherming tegen discriminatie op de BES"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-404",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0028497",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0028497",
+   "note": "Wet ongevallenverzekering BES"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-404",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0028728",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0028728",
+   "note": "Wet ziekteverzekering BES"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-413",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001903",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001903",
+   "note": "Wetboek van Strafvordering"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-413",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004581",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004581",
+   "note": "Wet administratiefrechtelijke handhaving verkeersvoorschriften"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-415",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0006368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0006368",
+   "note": "Wet op de rechtsbijstand"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-425",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002320",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002320",
+   "note": "Algemene wet inzake rijksbelastingen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-425",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002515",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002515",
+   "note": "Wet op de dividendbelasting 1965"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-425",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002672",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002672",
+   "note": "Wet op de vennootschapsbelasting 1969"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-425",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004770",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004770",
+   "note": "Invorderingswet 1990"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-425",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0011353",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011353",
+   "note": "Wet inkomstenbelasting 2001"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-425",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0042952",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0042952",
+   "note": "Wet bronbelasting 2021"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-43",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005034",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005034",
+   "note": "Burgerlijk Wetboek Boek 8"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-02-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003549",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003549",
+   "note": "Wet op de expertisecentra"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004188",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004188",
+   "note": "Les- en cursusgeldwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005682",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005682",
+   "note": "Wet op het hoger onderwijs en wetenschappelijk onderzoek"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0007625",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007625",
+   "note": "Wet educatie en beroepsonderwijs"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0013060",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0013060",
+   "note": "Wet structuur uitvoeringsorganisatie werk en inkomen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0015703",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0015703",
+   "note": "Participatiewet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0028395",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0028395",
+   "note": "Wet educatie en beroepsonderwijs BES"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0034925",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0034925",
+   "note": "Jeugdwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0042012",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0042012",
+   "note": "Wet register onderwijsdeelnemers"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-430",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0044212",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0044212",
+   "note": "Wet voortgezet onderwijs 2020"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-434",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0030250",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0030250",
+   "note": "Wet dieren"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-439",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002368",
+   "note": "Algemene Kinderbijslagwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-439",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0018831",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0018831",
+   "note": "Wet verplichte beroepspensioenregeling"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-439",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020809",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020809",
+   "note": "Pensioenwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-439",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020871",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020871",
+   "note": "Besluit financieel toetsingskader pensioenfondsen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-451",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002226",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002226",
+   "note": "Successiewet 1956"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-451",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002320",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002320",
+   "note": "Algemene wet inzake rijksbelastingen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-451",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002471",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002471",
+   "note": "Wet op de loonbelasting 1964"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-451",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002629",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002629",
+   "note": "Wet op de omzetbelasting 1968"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-451",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0006324",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0006324",
+   "note": "Wet op de motorrijtuigenbelasting 1994"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-451",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0007168",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007168",
+   "note": "Wet belastingen op milieugrondslag"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-451",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0011353",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011353",
+   "note": "Wet inkomstenbelasting 2001"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-451",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0049111",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0049111",
+   "note": "Wet minimumbelasting 2024"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-5",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-53",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-03-06"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-6",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001952",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001952",
+   "note": "Wet ambtenaren defensie"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-01-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-67",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-03-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-78",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0050740",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0050740",
+   "note": "Wet gegevensverwerking persoonsgerichte aanpak radicalisering en terroristische activiteiten"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-03-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-88",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0042818",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0042818",
+   "note": "Wet experiment gesloten coffeeshopketen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-04-04"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-94",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0050681",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0050681",
+   "note": "Wet bemanning zeeschepen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-04-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-110",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0019468",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0019468",
+   "note": "Wet toezicht accountantsorganisaties"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-05-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-122",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-05-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-123",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001876",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001876",
+   "note": "Schepenwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-05-29"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-128",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003420",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003420",
+   "note": "Wet op het primair onderwijs"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-128",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003549",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003549",
+   "note": "Wet op de expertisecentra"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-128",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0011453",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011453",
+   "note": "Wet studiefinanciering 2000"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-128",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0011823",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011823",
+   "note": "Vreemdelingenwet 2000"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-128",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0012438",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0012438",
+   "note": "Wet tegemoetkoming onderwijsbijdrage en schoolkosten"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-128",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0014194",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0014194",
+   "note": "Wet justitiële en strafvorderlijke gegevens"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-128",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0022463",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0022463",
+   "note": "Wet politiegegevens"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-128",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0048050",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0048050",
+   "note": "Uitvoeringswet EU-verordeningen grenzen en veiligheid"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-130",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0023746",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0023746",
+   "note": "Algemene douanewet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-05"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-160",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0021670",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0021670",
+   "note": "Wet gewasbeschermingsmiddelen en biociden"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-160",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-164",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003245",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003245",
+   "note": "Wet milieubeheer"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-164",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0026338",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0026338",
+   "note": "Drinkwaterwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-164",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-164",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0043660",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0043660",
+   "note": "Invoeringswet Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-167",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-168",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003245",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003245",
+   "note": "Wet milieubeheer"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-168",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0007606",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007606",
+   "note": "Wet vervoer gevaarlijke stoffen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-186",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0009950",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0009950",
+   "note": "Telecommunicatiewet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0026338",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0026338",
+   "note": "Drinkwaterwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0052871",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0052871",
+   "note": "Wet weerbaarheid kritieke entiteiten"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0052872",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0052872",
+   "note": "Cyberbeveiligingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-198",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003420",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003420",
+   "note": "Wet op het primair onderwijs"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-198",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003549",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003549",
+   "note": "Wet op de expertisecentra"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-198",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0044212",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0044212",
+   "note": "Wet voortgezet onderwijs 2020"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-203",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0011173",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011173",
+   "note": "Wet flexibel werken"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-21",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0048875",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0048875",
+   "note": "Rijkswet tot wijziging artikelen 14 en 38 van het Statuut voor het Koninkrijk der Nederlanden (beperken van de mogelijkheid een algemene maatregel van rijksbestuur uit te vaardigen zonder wettelijke grondslag daartoe)"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-02-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-211",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-223",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-223",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0030883",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0030883",
+   "note": "Wet financiële markten BES"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-223",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0041583",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041583",
+   "note": "Wet toezicht trustkantoren 2018"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-232",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0050415",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0050415",
+   "note": "Uitvoeringswet datagovernanceverordening"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-249",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001952",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001952",
+   "note": "Wet ambtenaren defensie"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-251",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-08-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-258",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003245",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003245",
+   "note": "Wet milieubeheer"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-261",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001969",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001969",
+   "note": "Warenwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-261",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0010346",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0010346",
+   "note": "Arbeidsomstandighedenwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-268",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-268",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0041548",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041548",
+   "note": "Wet bekostiging financieel toezicht 2019"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-275",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0014194",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0014194",
+   "note": "Wet justitiële en strafvorderlijke gegevens"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-275",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0033715",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0033715",
+   "note": "Wet basisregistratie personen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-275",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0052951",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0052951",
+   "note": "Wet op de Nederlandse identiteitskaart"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-281",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-281",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0052969",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0052969",
+   "note": "Implementatiewet herziening MiFID II 2026"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-287",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-287",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0052973",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0052973",
+   "note": "Implementatiewet noteringen en benchmarks"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-3",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005555",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005555",
+   "note": "Wet luchtvaart"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-01-08"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-319",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0020368",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0020368",
+   "note": "Wet op het financieel toezicht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-33",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0051611",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0051611",
+   "note": "Wet regels integriteit en vervolgfuncties bewindspersonen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-02-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-333",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0021777",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0021777",
+   "note": "Handelsregisterwet 2007"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-333",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0046156",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0046156",
+   "note": "Implementatiewet registratie uiteindelijk belanghebbenden van trusts en soortgelijke juridische constructies"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-333",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0046747",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0046747",
+   "note": "Wet veiligheidstoets investeringen, fusies en overnames"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-335",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002267",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002267",
+   "note": "Luchtvaartwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-335",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005555",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005555",
+   "note": "Wet luchtvaart"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-338",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004541",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004541",
+   "note": "Kadasterwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-340",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0008290",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0008290",
+   "note": "Financiële-verhoudingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-389",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-11-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-398",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0008754",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0008754",
+   "note": "Kaderwet SZW-subsidies"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-11-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-398",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0013060",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0013060",
+   "note": "Wet structuur uitvoeringsorganisatie werk en inkomen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-11-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-440",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0021777",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0021777",
+   "note": "Handelsregisterwet 2007"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-440",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0046156",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0046156",
+   "note": "Implementatiewet registratie uiteindelijk belanghebbenden van trusts en soortgelijke juridische constructies"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-476",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003245",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003245",
+   "note": "Wet milieubeheer"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-476",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-80",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0008066",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0008066",
+   "note": "Wet op de orgaandonatie"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-04-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-80",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0014682",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0014682",
+   "note": "Wet veiligheid en kwaliteit lichaamsmateriaal"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-04-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-93",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003954",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003954",
+   "note": "Wet op de internationale bijstandsverlening bij de heffing van belastingen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-04-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-95",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0049813",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0049813",
+   "note": "Wet bestuursrechtelijke aanpak online kinderpornografisch materiaal"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-04-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_R1_POS_byEP",
+   "label": "Standpunt EP in eerste lezing",
+   "date": "2026-11-12",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-12",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2024-03-20",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-03-20",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "APR_AGRPROV_CONSIL_byEP_CMT",
+   "label": "Goedkeuring van het voorlopige akkoord met de Raad door de verantwoordelijke EP-commissie",
+   "date": "2026-06-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+   "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+   "date": "2024-04-11",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-04-11",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-03-18",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-18",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-07-09",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-09",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-09-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-10-21",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-21",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-11-25",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-25",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-12-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-17",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_OF_byEP",
+   "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+   "date": "2023-07-10",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-07-10",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R1_byEP_CMT",
+   "label": "Ontwerpverslag van een EP-commissie",
+   "date": "2023-10-02",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-10-02",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2024-03-25",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-03-25",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-11-04",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-04",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-11-06",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-06",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2026-11-12",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0278",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-12",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "status",
+  "old": {
+   "phase": "voorlopig akkoord",
+   "date": "2026-04-15",
+   "source": "eu-cellar",
+   "uncertainty": "Nog niet formeel vastgesteld."
+  },
+  "new": {
+   "phase": "vastgesteld",
+   "date": "2026-11-19",
+   "source": "eu-cellar",
+   "uncertainty": "Publicatie nog niet gevonden."
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-19",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0166-cod",
+  "field": "quality",
+  "old": "tegenstrijdig",
+  "new": "in orde",
+  "cause": "normalisatie",
+  "date": null,
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2024-03-20",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-03-20",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "APR_AGRPROV_CONSIL_byEP_CMT",
+   "label": "Goedkeuring van het voorlopige akkoord met de Raad door de verantwoordelijke EP-commissie",
+   "date": "2026-06-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+   "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+   "date": "2024-04-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-04-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-03-18",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-18",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-07-09",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-09",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-09-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-10-21",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-21",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-11-25",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-25",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-12-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-17",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_OF_byEP",
+   "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+   "date": "2023-07-10",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-07-10",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R1_byEP_CMT",
+   "label": "Ontwerpverslag van een EP-commissie",
+   "date": "2023-10-09",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-10-09",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2024-04-02",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-04-02",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-11-04",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-04",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-11-05",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-05",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2024-04-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-04-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2026-11-12",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0279",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-12",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "status",
+  "old": {
+   "phase": "voorlopig akkoord",
+   "date": "2026-04-15",
+   "source": "eu-cellar",
+   "uncertainty": "Nog niet formeel vastgesteld."
+  },
+  "new": {
+   "phase": "vastgesteld",
+   "date": "2026-11-19",
+   "source": "eu-cellar",
+   "uncertainty": "Publicatie nog niet gevonden."
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-19",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0167-cod",
+  "field": "quality",
+  "old": "tegenstrijdig",
+  "new": "in orde",
+  "cause": "normalisatie",
+  "date": null,
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_R1_POS_byEP",
+   "label": "Standpunt EP in eerste lezing",
+   "date": "2026-10-20",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-20",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2025-06-24",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-24",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "APR_AGRPROV_CONSIL_byEP_CMT",
+   "label": "Goedkeuring van het voorlopige akkoord met de Raad door de verantwoordelijke EP-commissie",
+   "date": "2026-06-03",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-03",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+   "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+   "date": "2025-07-09",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-09",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2026-03-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-17",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2026-05-12",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-12",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_OF_byEP",
+   "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+   "date": "2023-07-10",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-07-10",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R1_byEP_CMT",
+   "label": "Ontwerpverslag van een EP-commissie",
+   "date": "2025-03-03",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-03",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "SIGN_byEP_CONSIL",
+   "label": "Ondertekening door de voorzitter van het EP en de voorzitter van de Raad",
+   "date": "2026-11-25",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-25",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLAMEND_byEP_CMT",
+   "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+   "date": "2025-03-24",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-24",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2025-07-01",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-01",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-10-14",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-14",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0169-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2026-10-20",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-20",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2024-02-14",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-02-14",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2026-12-01",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-01",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "AMEND_R2_byEP",
+   "label": "Vaststelling door het EP van amendementen op het standpunt in eerste lezing van de Raad",
+   "date": "2026-12-15",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-15",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ANN_POSR1CONSIL_byEP",
+   "label": "Bekendmaking van het standpunt van de Raad in eerste lezing in de plenaire vergadering van het EP",
+   "date": "2026-11-12",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-12",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "APR_AGRPROV_CONSIL_byEP_CMT",
+   "label": "Goedkeuring van het voorlopige akkoord met de Raad door de verantwoordelijke EP-commissie",
+   "date": "2026-05-05",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-05",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-07-09",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-09",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-09-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-10-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-11-26",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-26",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_OF_byEP",
+   "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+   "date": "2023-09-11",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-09-11",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R1_byEP_CMT",
+   "label": "Ontwerpverslag van een EP-commissie",
+   "date": "2023-11-13",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-11-13",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R2_byEP_CMT",
+   "label": "Ontwerpaanbeveling van een EP-commissie voor tweede lezing",
+   "date": "2026-11-20",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-20",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "SIGN_byEP_CONSIL",
+   "label": "Ondertekening door de voorzitter van het EP en de voorzitter van de Raad",
+   "date": "2026-12-16",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-16",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLAMEND_byEP_CMT",
+   "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+   "date": "2023-12-04",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-12-04",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2024-02-21",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-02-21",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-12-03",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-03",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2024-04-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-04-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2026-12-15",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0366",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-15",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0209-cod",
+  "field": "status",
+  "old": {
+   "phase": "voorlopig akkoord",
+   "date": "2026-04-22",
+   "source": "eu-cellar",
+   "uncertainty": "Nog niet formeel vastgesteld."
+  },
+  "new": {
+   "phase": "vastgesteld",
+   "date": "2026-12-16",
+   "source": "eu-cellar",
+   "uncertainty": "Publicatie nog niet gevonden."
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-16",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_R1_POS_byEP",
+   "label": "Standpunt EP in eerste lezing",
+   "date": "2024-04-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-04-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2024-02-14",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-02-14",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2026-12-01",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-01",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ANN_POSR1CONSIL_byEP",
+   "label": "Bekendmaking van het standpunt van de Raad in eerste lezing in de plenaire vergadering van het EP",
+   "date": "2026-11-12",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-12",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "APR_AGRPROV_CONSIL_byEP_CMT",
+   "label": "Goedkeuring van het voorlopige akkoord met de Raad door de verantwoordelijke EP-commissie",
+   "date": "2026-05-05",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-05",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "APR_R2_POS_CONSIL_byEP",
+   "label": "Goedkeuring door het EP van het standpunt in eerste lezing van de Raad (vaststelling van de wetgevingshandeling)",
+   "date": "2026-12-15",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-15",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-07-09",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-09",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-09-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-10-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-11-26",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-26",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_OF_byEP",
+   "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+   "date": "2023-09-11",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-09-11",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R1_byEP_CMT",
+   "label": "Ontwerpverslag van een EP-commissie",
+   "date": "2023-11-13",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-11-13",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R2_byEP_CMT",
+   "label": "Ontwerpaanbeveling van een EP-commissie voor tweede lezing",
+   "date": "2026-11-20",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-20",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "SIGN_byEP_CONSIL",
+   "label": "Ondertekening door de voorzitter van het EP en de voorzitter van de Raad",
+   "date": "2026-12-16",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-16",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLAMEND_byEP_CMT",
+   "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+   "date": "2023-12-04",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2023-12-04",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2024-02-22",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-02-22",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-12-03",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-03",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-12-08",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-08",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2024-04-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-04-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2026-12-15",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-15",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0210-cod",
+  "field": "status",
+  "old": {
+   "phase": "voorlopig akkoord",
+   "date": "2026-04-22",
+   "source": "eu-cellar",
+   "uncertainty": "Nog niet formeel vastgesteld."
+  },
+  "new": {
+   "phase": "vastgesteld",
+   "date": "2026-12-16",
+   "source": "eu-cellar",
+   "uncertainty": "Publicatie nog niet gevonden."
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-16",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0439-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2026-12-07",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-07",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0439-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+   "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+   "date": "2026-12-16",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-16",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0439-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_OF_byEP",
+   "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+   "date": "2024-01-25",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-01-25",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0439-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R1_byEP_CMT",
+   "label": "Ontwerpverslag van een EP-commissie",
+   "date": "2025-03-26",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-26",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0439-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLAMEND_byEP_CMT",
+   "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+   "date": "2025-04-28",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-28",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2023-0439-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-12-09",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-09",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_R1_POS_byEP",
+   "label": "Standpunt EP in eerste lezing",
+   "date": "2026-12-15",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-15",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2025-05-13",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-05-13",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "AMEND_byEP",
+   "label": "Besluit van het EP over amendementen op het wetgevingsvoorstel",
+   "date": "2025-06-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-17",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "APR_AGRPROV_CONSIL_byEP_CMT",
+   "label": "Goedkeuring van het voorlopige akkoord met de Raad door de verantwoordelijke EP-commissie",
+   "date": "2026-11-04",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-04",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "DEBATE_byEP",
+   "label": "Debat in de plenaire vergadering van het EP",
+   "date": "2025-06-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-17",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-06-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2025-11-06",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-06",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2026-03-03",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-03",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2026-06-22",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-22",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "OPI_R1_byEP_CMT",
+   "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+   "date": "2024-11-18",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-11-18",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "OPI_R1_byEP_CMT",
+   "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+   "date": "2025-01-30",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-30",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "OPI_R1_byEP_CMT",
+   "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+   "date": "2025-03-03",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-03",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_OF_byEP",
+   "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+   "date": "2024-04-25",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-04-25",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_toCMT_NGTINST_byEP_PLEN",
+   "label": "Goedkeuring door de plenaire vergadering van het EP van het mandaat voor interinstitutionele onderhandelingen en terugverwijzing van de zaak naar de bevoegde commissie",
+   "date": "2025-06-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-17",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R1_byEP_CMT",
+   "label": "Ontwerpverslag van een EP-commissie",
+   "date": "2024-04-16",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-04-16",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLAMEND_byEP_CMT",
+   "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+   "date": "2024-11-14",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-11-14",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2025-05-26",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-05-26",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2025-06-11",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-11",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2025-06-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-17",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-12-08",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-08",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2024-0035-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2025-06-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0060",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-17",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_R1_POS_byEP",
+   "label": "Standpunt EP in eerste lezing",
+   "date": "2026-09-15",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-15",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2026-02-25",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-25",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "APR_AGRPROV_CONSIL_byEP_CMT",
+   "label": "Goedkeuring van het voorlopige akkoord met de Raad door de verantwoordelijke EP-commissie",
+   "date": "2026-05-06",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-06",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+   "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+   "date": "2026-03-11",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-11",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_OF_byEP",
+   "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+   "date": "2025-06-16",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-16",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R1_byEP_CMT",
+   "label": "Ontwerpverslag van een EP-commissie",
+   "date": "2025-11-13",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-13",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "SIGN_byEP_CONSIL",
+   "label": "Ondertekening door de voorzitter van het EP en de voorzitter van de Raad",
+   "date": "2026-10-21",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-21",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLAMEND_byEP_CMT",
+   "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+   "date": "2025-12-11",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-11",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-03-03",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-03",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-09-09",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-09",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-09-11",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-11",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0106-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "VOTE_byEP",
+   "label": "Stemming in de plenaire vergadering van het EP",
+   "date": "2026-09-15",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0195",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-15",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0335-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ADP_REP_byEP_CMT",
+   "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+   "date": "2026-11-19",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0335",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-19",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0335-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+   "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+   "date": "2026-11-25",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0335",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-25",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0335-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "OPI_R1_byEP_CMT",
+   "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+   "date": "2026-03-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0335",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-17",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0335-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "OPI_R1_byEP_CMT",
+   "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+   "date": "2026-03-24",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0335",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-24",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0335-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REF_OF_byEP",
+   "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+   "date": "2025-09-08",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0335",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-08",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0335-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "REP_R1_byEP_CMT",
+   "label": "Ontwerpverslag van een EP-commissie",
+   "date": "2026-03-03",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0335",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-03",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0335-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLAMEND_byEP_CMT",
+   "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+   "date": "2026-04-14",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0335",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-14",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0335-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLING_toEP_PLENARY",
+   "label": "Indiening van een document voor de plenaire vergadering van het EP",
+   "date": "2026-11-20",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0335",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-20",
+  "source": "eu-cellar",
+  "source_modified": null
  }
 ]

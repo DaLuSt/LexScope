@@ -28117,6 +28117,13 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0006622",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006622",
+    "note": "Wegenverkeerswet 1994"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0006951",
     "source": "bwb",
@@ -28220,7 +28227,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "grondslag",
+    "target": "BWBR0009950",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0009950",
+    "note": "Telecommunicatiewet"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -28537,6 +28552,13 @@
   ],
   "relations": [
    {
+    "kind": "grondslag",
+    "target": "BWBR0023746",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0023746",
+    "note": "Algemene douanewet"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0024235",
     "source": "bwb",
@@ -28672,6 +28694,13 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-13.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0043790",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0043790",
+    "note": "Tijdelijke Experimentenwet rechtspleging"
    },
    {
     "kind": "wijzigt",
@@ -28939,6 +28968,97 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-131.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0001903",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001903",
+    "note": "Wetboek van Strafvordering"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0002402",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002402",
+    "note": "Kernenergiewet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0004364",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004364",
+    "note": "Scheepvaartverkeerswet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0004541",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004541",
+    "note": "Kadasterwet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0005009",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005009",
+    "note": "Wet op de lijkbezorging"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0005034",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005034",
+    "note": "Burgerlijk Wetboek Boek 8"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0007149",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007149",
+    "note": "Wet arbeid vreemdelingen"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0007671",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007671",
+    "note": "Arbeidstijdenwet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0010346",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0010346",
+    "note": "Arbeidsomstandighedenwet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0011823",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011823",
+    "note": "Vreemdelingenwet 2000"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0017613",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0017613",
+    "note": "Rijkswet Onderzoeksraad voor veiligheid"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0037885",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037885",
+    "note": "Omgevingswet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0042278",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0042278",
+    "note": "Wet ter Bescherming Koopvaardij"
    },
    {
     "kind": "trekt-in",
@@ -29802,6 +29922,20 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0022463",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0022463",
+    "note": "Wet politiegegevens"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0049262",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0049262",
+    "note": "Wet coördinatie terrorismebestrijding en nationale veiligheid"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0023086",
     "source": "bwb",
@@ -30362,6 +30496,13 @@
   ],
   "relations": [
    {
+    "kind": "grondslag",
+    "target": "BWBR0037885",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037885",
+    "note": "Omgevingswet"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0041330",
     "source": "bwb",
@@ -30470,6 +30611,20 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-160.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0006622",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006622",
+    "note": "Wegenverkeerswet 1994"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0007671",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007671",
+    "note": "Arbeidstijdenwet"
    },
    {
     "kind": "wijzigt",
@@ -31434,6 +31589,13 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0004627",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004627",
+    "note": "Kieswet"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0004632",
     "source": "bwb",
@@ -31766,6 +31928,13 @@
   ],
   "relations": [
    {
+    "kind": "grondslag",
+    "target": "BWBR0020368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020368",
+    "note": "Wet op het financieel toezicht"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0020421",
     "source": "bwb",
@@ -32016,6 +32185,27 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0003396",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003396",
+    "note": "Wet afbreking zwangerschap"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0023864",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0023864",
+    "note": "Wet aanvullende bepalingen verwerking persoonsgegevens in de zorg"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0024705",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0024705",
+    "note": "Wet publieke gezondheid"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0003677",
     "source": "bwb",
@@ -32157,6 +32347,20 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-192.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0020368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020368",
+    "note": "Wet op het financieel toezicht"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0041548",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0041548",
+    "note": "Wet bekostiging financieel toezicht 2019"
    },
    {
     "kind": "wijzigt",
@@ -32827,6 +33031,20 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-216.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0022463",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0022463",
+    "note": "Wet politiegegevens"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0048064",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0048064",
+    "note": "Uitvoeringswet verordening terroristische online-inhoud"
    },
    {
     "kind": "wijzigt",
@@ -33827,6 +34045,34 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-242.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0003245",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003245",
+    "note": "Wet milieubeheer"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0006622",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006622",
+    "note": "Wegenverkeerswet 1994"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0027466",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0027466",
+    "note": "Wet veiligheidsregio’s"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0037885",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037885",
+    "note": "Omgevingswet"
    },
    {
     "kind": "wijzigt",
@@ -36133,6 +36379,13 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-29.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0001903",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001903",
+    "note": "Wetboek van Strafvordering"
    }
   ],
   "transposition_deadlines": [],
@@ -36601,6 +36854,27 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0002415",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002415",
+    "note": "Wet aansprakelijkheidsverzekering motorrijtuigen"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0006622",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006622",
+    "note": "Wegenverkeerswet 1994"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0007376",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007376",
+    "note": "Archiefwet 1995"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0002459",
     "source": "bwb",
@@ -36764,6 +37038,13 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0005555",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005555",
+    "note": "Wet luchtvaart"
+   },
+   {
     "kind": "trekt-in",
     "target": "BWBR0031775",
     "source": "bwb",
@@ -36893,6 +37174,27 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-317.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0011823",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011823",
+    "note": "Vreemdelingenwet 2000"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0022463",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0022463",
+    "note": "Wet politiegegevens"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0048050",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0048050",
+    "note": "Uitvoeringswet EU-verordeningen grenzen en veiligheid"
    },
    {
     "kind": "wijzigt",
@@ -37440,6 +37742,13 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0020368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020368",
+    "note": "Wet op het financieel toezicht"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0020420",
     "source": "bwb",
@@ -37685,6 +37994,27 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-347.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0019517",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0019517",
+    "note": "Metrologiewet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0037885",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037885",
+    "note": "Omgevingswet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0050714",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0050714",
+    "note": "Energiewet"
    },
    {
     "kind": "trekt-in",
@@ -38255,6 +38585,76 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0001854",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001854",
+    "note": "Wetboek van Strafrecht"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0001903",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001903",
+    "note": "Wetboek van Strafvordering"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0002469",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002469",
+    "note": "Wet op de kansspelen"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0002656",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002656",
+    "note": "Burgerlijk Wetboek Boek 1"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0008365",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0008365",
+    "note": "Wet rechtspositie rechterlijke ambtenaren"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0008765",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0008765",
+    "note": "Beginselenwet verpleging ter beschikking gestelden"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0011823",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011823",
+    "note": "Vreemdelingenwet 2000"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0017613",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0017613",
+    "note": "Rijkswet Onderzoeksraad voor veiligheid"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0027466",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0027466",
+    "note": "Wet veiligheidsregio’s"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0031788",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0031788",
+    "note": "Politiewet 2012"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0002685",
     "source": "bwb",
@@ -38472,6 +38872,13 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-357.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0034925",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0034925",
+    "note": "Jeugdwet"
    },
    {
     "kind": "wijzigt",
@@ -38696,6 +39103,20 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-373.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0023009",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0023009",
+    "note": "Binnenvaartwet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0037885",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037885",
+    "note": "Omgevingswet"
    },
    {
     "kind": "wijzigt",
@@ -39852,6 +40273,13 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-403.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0051827",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0051827",
+    "note": "Wet bescherming tegen discriminatie op de BES"
    }
   ],
   "transposition_deadlines": [],
@@ -39960,7 +40388,22 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "grondslag",
+    "target": "BWBR0028497",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0028497",
+    "note": "Wet ongevallenverzekering BES"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0028728",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0028728",
+    "note": "Wet ziekteverzekering BES"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -40800,6 +41243,20 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0001903",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001903",
+    "note": "Wetboek van Strafvordering"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0004581",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004581",
+    "note": "Wet administratiefrechtelijke handhaving verkeersvoorschriften"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0004581",
     "source": "bwb",
@@ -40924,6 +41381,13 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-415.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0006368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006368",
+    "note": "Wet op de rechtsbijstand"
    },
    {
     "kind": "wijzigt",
@@ -41730,6 +42194,48 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0002320",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002320",
+    "note": "Algemene wet inzake rijksbelastingen"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0002515",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002515",
+    "note": "Wet op de dividendbelasting 1965"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0002672",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002672",
+    "note": "Wet op de vennootschapsbelasting 1969"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0004770",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004770",
+    "note": "Invorderingswet 1990"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0011353",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011353",
+    "note": "Wet inkomstenbelasting 2001"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0042952",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0042952",
+    "note": "Wet bronbelasting 2021"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0004772",
     "source": "bwb",
@@ -42180,6 +42686,13 @@
   ],
   "relations": [
    {
+    "kind": "grondslag",
+    "target": "BWBR0005034",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005034",
+    "note": "Burgerlijk Wetboek Boek 8"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0008364",
     "source": "bwb",
@@ -42304,6 +42817,76 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-430.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0003549",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003549",
+    "note": "Wet op de expertisecentra"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0004188",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004188",
+    "note": "Les- en cursusgeldwet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0005682",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005682",
+    "note": "Wet op het hoger onderwijs en wetenschappelijk onderzoek"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0007625",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007625",
+    "note": "Wet educatie en beroepsonderwijs"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0013060",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0013060",
+    "note": "Wet structuur uitvoeringsorganisatie werk en inkomen"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0015703",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0015703",
+    "note": "Participatiewet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0028395",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0028395",
+    "note": "Wet educatie en beroepsonderwijs BES"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0034925",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0034925",
+    "note": "Jeugdwet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0042012",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0042012",
+    "note": "Wet register onderwijsdeelnemers"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0044212",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0044212",
+    "note": "Wet voortgezet onderwijs 2020"
    },
    {
     "kind": "trekt-in",
@@ -42608,6 +43191,13 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-434.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0030250",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0030250",
+    "note": "Wet dieren"
    },
    {
     "kind": "wijzigt",
@@ -43058,6 +43648,34 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0002368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002368",
+    "note": "Algemene Kinderbijslagwet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0018831",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0018831",
+    "note": "Wet verplichte beroepspensioenregeling"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0020809",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020809",
+    "note": "Pensioenwet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0020871",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020871",
+    "note": "Besluit financieel toetsingskader pensioenfondsen"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0012094",
     "source": "bwb",
@@ -43397,6 +44015,62 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0002226",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002226",
+    "note": "Successiewet 1956"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0002320",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002320",
+    "note": "Algemene wet inzake rijksbelastingen"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0002471",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002471",
+    "note": "Wet op de loonbelasting 1964"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0002629",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002629",
+    "note": "Wet op de omzetbelasting 1968"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0006324",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006324",
+    "note": "Wet op de motorrijtuigenbelasting 1994"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0007168",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007168",
+    "note": "Wet belastingen op milieugrondslag"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0011353",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011353",
+    "note": "Wet inkomstenbelasting 2001"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0049111",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0049111",
+    "note": "Wet minimumbelasting 2024"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0002227",
     "source": "bwb",
@@ -43574,6 +44248,13 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0020368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020368",
+    "note": "Wet op het financieel toezicht"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0049497",
     "source": "bwb",
@@ -43684,6 +44365,13 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-53.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0020368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020368",
+    "note": "Wet op het financieel toezicht"
    },
    {
     "kind": "wijzigt",
@@ -44022,6 +44710,13 @@
    }
   ],
   "relations": [
+   {
+    "kind": "grondslag",
+    "target": "BWBR0020368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020368",
+    "note": "Wet op het financieel toezicht"
+   },
    {
     "kind": "wijzigt",
     "target": "BWBR0020421",
@@ -44607,6 +45302,13 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-78.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0050740",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0050740",
+    "note": "Wet gegevensverwerking persoonsgerichte aanpak radicalisering en terroristische activiteiten"
    }
   ],
   "transposition_deadlines": [],
@@ -45318,6 +46020,13 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0042818",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0042818",
+    "note": "Wet experiment gesloten coffeeshopketen"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0043738",
     "source": "bwb",
@@ -45436,6 +46145,13 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-94.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0050681",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0050681",
+    "note": "Wet bemanning zeeschepen"
    },
    {
     "kind": "trekt-in",
@@ -45949,6 +46665,13 @@
    }
   ],
   "relations": [
+   {
+    "kind": "grondslag",
+    "target": "BWBR0005555",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005555",
+    "note": "Wet luchtvaart"
+   },
    {
     "kind": "wijzigt",
     "target": "BWBR0010629",

@@ -38070,5 +38070,972 @@
    "text": "Besluit uitvoering EU-verordening overbrenging van afvalstoffen en aanvullende implementatie Kaderrichtlijn afvalstoffen",
    "status": "officieel"
   }
+ },
+ "grounds": {
+  "BWBR0050659": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0001827": "Wetboek van Burgerlijke Rechtsvordering",
+    "BWBR0002656": "Burgerlijk Wetboek Boek 1"
+   },
+   "publications": [
+    "stb-2024-444"
+   ]
+  },
+  "BWBR0050673": {
+   "visible": "2025-01-15",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht"
+   },
+   "publications": [
+    "stb-2025-5"
+   ]
+  },
+  "BWBR0050674": {
+   "visible": "2025-02-01",
+   "laws": {
+    "BWBR0004581": "Wet administratiefrechtelijke handhaving verkeersvoorschriften",
+    "BWBR0001903": "Wetboek van Strafvordering"
+   },
+   "publications": [
+    "stb-2025-1"
+   ]
+  },
+  "BWBR0050691": {
+   "visible": "2025-01-17",
+   "laws": {
+    "BWBR0001952": "Wet ambtenaren defensie"
+   },
+   "publications": [
+    "stb-2025-6"
+   ]
+  },
+  "BWBR0050709": {
+   "visible": "2025-03-01",
+   "laws": {
+    "BWBR0043790": "Tijdelijke Experimentenwet rechtspleging"
+   },
+   "publications": [
+    "stb-2025-13"
+   ]
+  },
+  "BWBR0050725": {
+   "visible": "2025-03-01",
+   "laws": {
+    "BWBR0024705": "Wet publieke gezondheid",
+    "BWBR0023864": "Wet aanvullende bepalingen verwerking persoonsgegevens in de zorg",
+    "BWBR0003396": "Wet afbreking zwangerschap"
+   },
+   "publications": [
+    "stb-2025-19"
+   ]
+  },
+  "BWBR0050747": {
+   "visible": "2025-07-01",
+   "laws": {
+    "BWBR0001903": "Wetboek van Strafvordering"
+   },
+   "publications": [
+    "stb-2025-29"
+   ]
+  },
+  "BWBR0050800": {
+   "visible": "2025-03-01",
+   "laws": {
+    "BWBR0005034": "Burgerlijk Wetboek Boek 8"
+   },
+   "publications": [
+    "stb-2025-43"
+   ]
+  },
+  "BWBR0050835": {
+   "visible": "2025-03-07",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht"
+   },
+   "publications": [
+    "stb-2025-53"
+   ]
+  },
+  "BWBR0050844": {
+   "visible": "2025-05-01",
+   "laws": {
+    "BWBR0043247": "Aanvullingswet geluid Omgevingswet",
+    "BWBR0041278": "Omgevingsbesluit",
+    "BWBR0044923": "Invoeringsbesluit Omgevingswet"
+   },
+   "publications": [
+    "stb-2025-57"
+   ]
+  },
+  "BWBR0050856": {
+   "visible": "2025-03-18",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht"
+   },
+   "publications": [
+    "stb-2025-67"
+   ]
+  },
+  "BWBR0050899": {
+   "visible": "2025-07-01",
+   "laws": {
+    "BWBR0050740": "Wet gegevensverwerking persoonsgerichte aanpak radicalisering en terroristische activiteiten"
+   },
+   "publications": [
+    "stb-2025-78"
+   ]
+  },
+  "BWBR0050923": {
+   "visible": "2025-04-05",
+   "laws": {
+    "BWBR0042818": "Wet experiment gesloten coffeeshopketen"
+   },
+   "publications": [
+    "stb-2025-88"
+   ]
+  },
+  "BWBR0050941": {
+   "visible": "2025-07-01",
+   "laws": {
+    "BWBR0050681": "Wet bemanning zeeschepen"
+   },
+   "publications": [
+    "stb-2025-94"
+   ]
+  },
+  "BWBR0050976": {
+   "visible": "2025-07-01",
+   "laws": {
+    "BWBR0006622": "Wegenverkeerswet 1994"
+   },
+   "publications": [
+    "stb-2025-104"
+   ]
+  },
+  "BWBR0050978": {
+   "visible": "2025-06-27",
+   "laws": {
+    "BWBR0013064": "Muntwet 2002"
+   },
+   "publications": [
+    "stb-2025-105"
+   ]
+  },
+  "BWBR0050986": {
+   "visible": "2025-04-29",
+   "laws": {
+    "BWBR0009950": "Telecommunicatiewet"
+   },
+   "publications": [
+    "stb-2025-106"
+   ]
+  },
+  "BWBR0051016": {
+   "visible": "2025-05-10",
+   "laws": {
+    "BWBR0023746": "Algemene douanewet"
+   },
+   "publications": [
+    "stb-2025-122"
+   ]
+  },
+  "BWBR0051040": {
+   "visible": "2025-07-01",
+   "laws": {
+    "BWBR0010346": "Arbeidsomstandighedenwet",
+    "BWBR0007671": "Arbeidstijdenwet",
+    "BWBR0005034": "Burgerlijk Wetboek Boek 8",
+    "BWBR0004541": "Kadasterwet",
+    "BWBR0002402": "Kernenergiewet",
+    "BWBR0037885": "Omgevingswet",
+    "BWBR0017613": "Rijkswet Onderzoeksraad voor veiligheid",
+    "BWBR0004364": "Scheepvaartverkeerswet",
+    "BWBR0011823": "Vreemdelingenwet 2000",
+    "BWBR0007149": "Wet arbeid vreemdelingen",
+    "BWBR0005009": "Wet op de lijkbezorging",
+    "BWBR0042278": "Wet ter Bescherming Koopvaardij",
+    "BWBR0001903": "Wetboek van Strafvordering"
+   },
+   "publications": [
+    "stb-2025-131"
+   ]
+  },
+  "BWBR0051085": {
+   "visible": "2025-06-04",
+   "laws": {
+    "BWBR0049262": "Wet coördinatie terrorismebestrijding en nationale veiligheid",
+    "BWBR0022463": "Wet politiegegevens"
+   },
+   "publications": [
+    "stb-2025-148"
+   ]
+  },
+  "BWBR0051117": {
+   "visible": "2025-06-18",
+   "laws": {
+    "BWBR0037885": "Omgevingswet"
+   },
+   "publications": [
+    "stb-2025-158"
+   ]
+  },
+  "BWBR0051121": {
+   "visible": "2025-07-01",
+   "laws": {
+    "BWBR0006622": "Wegenverkeerswet 1994",
+    "BWBR0007671": "Arbeidstijdenwet"
+   },
+   "publications": [
+    "stb-2025-160"
+   ]
+  },
+  "BWBR0051174": {
+   "visible": "2025-08-01",
+   "laws": {
+    "BWBR0004627": "Kieswet"
+   },
+   "publications": [
+    "stb-2025-172"
+   ]
+  },
+  "BWBR0051236": {
+   "visible": "2025-07-15",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht"
+   },
+   "publications": [
+    "stb-2025-187"
+   ]
+  },
+  "BWBR0051280": {
+   "visible": "2025-07-18",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht",
+    "BWBR0041548": "Wet bekostiging financieel toezicht 2019"
+   },
+   "publications": [
+    "stb-2025-192"
+   ]
+  },
+  "BWBR0051455": {
+   "visible": "2025-09-05",
+   "laws": {
+    "BWBR0048064": "Uitvoeringswet verordening terroristische online-inhoud",
+    "BWBR0022463": "Wet politiegegevens"
+   },
+   "publications": [
+    "stb-2025-216"
+   ]
+  },
+  "BWBR0051527": {
+   "visible": "2025-09-20",
+   "laws": {
+    "BWBR0037885": "Omgevingswet",
+    "BWBR0006622": "Wegenverkeerswet 1994",
+    "BWBR0003245": "Wet milieubeheer",
+    "BWBR0027466": "Wet veiligheidsregio’s"
+   },
+   "publications": [
+    "stb-2025-242"
+   ]
+  },
+  "BWBR0051562": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0035362": "Wet maatschappelijke ondersteuning 2015",
+    "BWBR0035917": "Wet langdurige zorg"
+   },
+   "publications": [
+    "stb-2025-255",
+    "stcrt-2025-35082"
+   ]
+  },
+  "BWBR0051582": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0049771": "Wet kinderopvang BES"
+   },
+   "publications": [
+    "stb-2025-261",
+    "stcrt-2025-43553"
+   ]
+  },
+  "BWBR0051649": {
+   "visible": "2025-10-25",
+   "laws": {
+    "BWBR0013064": "Muntwet 2002"
+   },
+   "publications": [
+    "stb-2025-303"
+   ]
+  },
+  "BWBR0051670": {
+   "visible": "2025-11-01",
+   "laws": {
+    "BWBR0005555": "Wet luchtvaart"
+   },
+   "publications": [
+    "stb-2025-311"
+   ]
+  },
+  "BWBR0051671": {
+   "visible": "2026-07-04",
+   "laws": {
+    "BWBR0006622": "Wegenverkeerswet 1994",
+    "BWBR0007376": "Archiefwet 1995",
+    "BWBR0002415": "Wet aansprakelijkheidsverzekering motorrijtuigen"
+   },
+   "publications": [
+    "stb-2025-309"
+   ]
+  },
+  "BWBR0051701": {
+   "visible": "2025-11-01",
+   "laws": {
+    "BWBR0048050": "Uitvoeringswet EU-verordeningen grenzen en veiligheid",
+    "BWBR0011823": "Vreemdelingenwet 2000",
+    "BWBR0022463": "Wet politiegegevens"
+   },
+   "publications": [
+    "stb-2025-317"
+   ]
+  },
+  "BWBR0051735": {
+   "visible": "2025-11-19",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht"
+   },
+   "publications": [
+    "stb-2025-340"
+   ]
+  },
+  "BWBR0051745": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0050714": "Energiewet",
+    "BWBR0019517": "Metrologiewet",
+    "BWBR0037885": "Omgevingswet"
+   },
+   "publications": [
+    "stb-2025-347"
+   ]
+  },
+  "BWBR0051759": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0034925": "Jeugdwet"
+   },
+   "publications": [
+    "stb-2025-357"
+   ]
+  },
+  "BWBR0051763": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0008765": "Beginselenwet verpleging ter beschikking gestelden",
+    "BWBR0002656": "Burgerlijk Wetboek Boek 1",
+    "BWBR0031788": "Politiewet 2012",
+    "BWBR0017613": "Rijkswet Onderzoeksraad voor veiligheid",
+    "BWBR0011823": "Vreemdelingenwet 2000",
+    "BWBR0001854": "Wetboek van Strafrecht",
+    "BWBR0001903": "Wetboek van Strafvordering",
+    "BWBR0002469": "Wet op de kansspelen",
+    "BWBR0008365": "Wet rechtspositie rechterlijke ambtenaren",
+    "BWBR0027466": "Wet veiligheidsregio’s"
+   },
+   "publications": [
+    "stb-2025-356"
+   ]
+  },
+  "BWBR0051799": {
+   "visible": "2025-12-30",
+   "laws": {
+    "BWBR0037885": "Omgevingswet",
+    "BWBR0023009": "Binnenvaartwet"
+   },
+   "publications": [
+    "stb-2025-373"
+   ]
+  },
+  "BWBR0051810": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0025028": "Mediawet 2008"
+   },
+   "publications": [
+    "stb-2025-384"
+   ]
+  },
+  "BWBR0051904": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0028497": "Wet ongevallenverzekering BES",
+    "BWBR0028728": "Wet ziekteverzekering BES"
+   },
+   "publications": [
+    "stb-2025-404"
+   ]
+  },
+  "BWBR0051940": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0004581": "Wet administratiefrechtelijke handhaving verkeersvoorschriften",
+    "BWBR0001903": "Wetboek van Strafvordering"
+   },
+   "publications": [
+    "stb-2025-413"
+   ]
+  },
+  "BWBR0051948": {
+   "visible": "2025-12-12",
+   "laws": {
+    "BWBR0011353": "Wet inkomstenbelasting 2001",
+    "BWBR0002672": "Wet op de vennootschapsbelasting 1969",
+    "BWBR0002515": "Wet op de dividendbelasting 1965",
+    "BWBR0042952": "Wet bronbelasting 2021",
+    "BWBR0002320": "Algemene wet inzake rijksbelastingen",
+    "BWBR0004770": "Invorderingswet 1990"
+   },
+   "publications": [
+    "stb-2025-425"
+   ]
+  },
+  "BWBR0051964": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0051827": "Wet bescherming tegen discriminatie op de BES"
+   },
+   "publications": [
+    "stb-2025-403"
+   ]
+  },
+  "BWBR0051966": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0007625": "Wet educatie en beroepsonderwijs",
+    "BWBR0028395": "Wet educatie en beroepsonderwijs BES",
+    "BWBR0003549": "Wet op de expertisecentra",
+    "BWBR0044212": "Wet voortgezet onderwijs 2020",
+    "BWBR0042012": "Wet register onderwijsdeelnemers",
+    "BWBR0034925": "Jeugdwet",
+    "BWBR0015703": "Participatiewet",
+    "BWBR0013060": "Wet structuur uitvoeringsorganisatie werk en inkomen",
+    "BWBR0004188": "Les- en cursusgeldwet",
+    "BWBR0005682": "Wet op het hoger onderwijs en wetenschappelijk onderzoek"
+   },
+   "publications": [
+    "stb-2025-430"
+   ]
+  },
+  "BWBR0051970": {
+   "visible": "2026-02-01",
+   "laws": {
+    "BWBR0006368": "Wet op de rechtsbijstand"
+   },
+   "publications": [
+    "stb-2025-415"
+   ]
+  },
+  "BWBR0051975": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0030250": "Wet dieren"
+   },
+   "publications": [
+    "stb-2025-434"
+   ]
+  },
+  "BWBR0052001": {
+   "visible": "2025-12-20",
+   "laws": {
+    "BWBR0020871": "Besluit financieel toetsingskader pensioenfondsen",
+    "BWBR0020809": "Pensioenwet",
+    "BWBR0018831": "Wet verplichte beroepspensioenregeling",
+    "BWBR0002368": "Algemene Kinderbijslagwet"
+   },
+   "publications": [
+    "stb-2025-439"
+   ]
+  },
+  "BWBR0052072": {
+   "visible": "2026-01-01",
+   "laws": {
+    "BWBR0011353": "Wet inkomstenbelasting 2001",
+    "BWBR0002471": "Wet op de loonbelasting 1964",
+    "BWBR0049111": "Wet minimumbelasting 2024",
+    "BWBR0002226": "Successiewet 1956",
+    "BWBR0002629": "Wet op de omzetbelasting 1968",
+    "BWBR0006324": "Wet op de motorrijtuigenbelasting 1994",
+    "BWBR0007168": "Wet belastingen op milieugrondslag",
+    "BWBR0002320": "Algemene wet inzake rijksbelastingen"
+   },
+   "publications": [
+    "stb-2025-451"
+   ]
+  },
+  "BWBR0052139": {
+   "visible": "2026-01-09",
+   "laws": {
+    "BWBR0005555": "Wet luchtvaart"
+   },
+   "publications": [
+    "stb-2026-3"
+   ]
+  },
+  "BWBR0052278": {
+   "visible": "2026-04-01",
+   "laws": {
+    "BWBR0048875": "Rijkswet tot wijziging artikelen 14 en 38 van het Statuut voor het Koninkrijk der Nederlanden (beperken van de mogelijkheid een algemene maatregel van rijksbestuur uit te vaardigen zonder wettelijke grondslag daartoe)"
+   },
+   "publications": [
+    "stb-2026-21"
+   ]
+  },
+  "BWBR0052292": {
+   "visible": "2026-04-01",
+   "laws": {
+    "BWBR0047436": "Wet hersteloperatie toeslagen"
+   },
+   "publications": [
+    "stb-2026-32"
+   ]
+  },
+  "BWBR0052295": {
+   "visible": "2026-02-20",
+   "laws": {
+    "BWBR0051611": "Wet regels integriteit en vervolgfuncties bewindspersonen"
+   },
+   "publications": [
+    "stb-2026-33"
+   ]
+  },
+  "BWBR0052544": {
+   "visible": "2026-07-01",
+   "laws": {
+    "BWBR0014682": "Wet veiligheid en kwaliteit lichaamsmateriaal",
+    "BWBR0008066": "Wet op de orgaandonatie"
+   },
+   "publications": [
+    "stb-2026-80"
+   ]
+  },
+  "BWBR0052571": {
+   "visible": "2026-04-24",
+   "laws": {
+    "BWBR0003954": "Wet op de internationale bijstandsverlening bij de heffing van belastingen"
+   },
+   "publications": [
+    "stb-2026-93"
+   ]
+  },
+  "BWBR0052573": {
+   "visible": "2026-04-25",
+   "laws": {
+    "BWBR0049813": "Wet bestuursrechtelijke aanpak online kinderpornografisch materiaal"
+   },
+   "publications": [
+    "stb-2026-95"
+   ]
+  },
+  "BWBR0052628": {
+   "visible": "2026-05-20",
+   "laws": {
+    "BWBR0019468": "Wet toezicht accountantsorganisaties"
+   },
+   "publications": [
+    "stb-2026-110"
+   ]
+  },
+  "BWBR0052655": {
+   "visible": "2026-05-29",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht"
+   },
+   "publications": [
+    "stb-2026-122"
+   ]
+  },
+  "BWBR0052660": {
+   "visible": "2026-07-01",
+   "laws": {
+    "BWBR0001876": "Schepenwet"
+   },
+   "publications": [
+    "stb-2026-123"
+   ]
+  },
+  "BWBR0052674": {
+   "visible": "2026-07-01",
+   "laws": {
+    "BWBR0023746": "Algemene douanewet"
+   },
+   "publications": [
+    "stb-2026-130"
+   ]
+  },
+  "BWBR0052697": {
+   "visible": "2026-06-12",
+   "laws": {
+    "BWBR0048050": "Uitvoeringswet EU-verordeningen grenzen en veiligheid",
+    "BWBR0011823": "Vreemdelingenwet 2000",
+    "BWBR0014194": "Wet justitiële en strafvorderlijke gegevens",
+    "BWBR0003549": "Wet op de expertisecentra",
+    "BWBR0003420": "Wet op het primair onderwijs",
+    "BWBR0022463": "Wet politiegegevens",
+    "BWBR0011453": "Wet studiefinanciering 2000",
+    "BWBR0012438": "Wet tegemoetkoming onderwijsbijdrage en schoolkosten"
+   },
+   "publications": [
+    "stb-2026-128"
+   ]
+  },
+  "BWBR0052700": {
+   "visible": "2026-06-17",
+   "laws": {
+    "BWBR0013064": "Muntwet 2002"
+   },
+   "publications": [
+    "stb-2026-144"
+   ]
+  },
+  "BWBR0052722": {
+   "visible": "2026-06-23",
+   "laws": {
+    "BWBR0038194": "Traditiebesluit Koninklijke Landmacht"
+   },
+   "publications": [
+    "stb-2026-150"
+   ]
+  },
+  "BWBR0052747": {
+   "visible": "2026-07-01",
+   "laws": {
+    "BWBR0037885": "Omgevingswet",
+    "BWBR0021670": "Wet gewasbeschermingsmiddelen en biociden"
+   },
+   "publications": [
+    "stb-2026-160"
+   ]
+  },
+  "BWBR0052752": {
+   "visible": "2026-07-01",
+   "laws": {
+    "BWBR0037885": "Omgevingswet"
+   },
+   "publications": [
+    "stb-2026-167"
+   ]
+  },
+  "BWBR0052755": {
+   "visible": "2026-09-01",
+   "laws": {
+    "BWBR0001840": "Grondwet"
+   },
+   "publications": [
+    "stb-2026-154"
+   ]
+  },
+  "BWBR0052756": {
+   "visible": "2026-07-01",
+   "laws": {
+    "BWBR0037885": "Omgevingswet",
+    "BWBR0043660": "Invoeringswet Omgevingswet",
+    "BWBR0003245": "Wet milieubeheer",
+    "BWBR0026338": "Drinkwaterwet"
+   },
+   "publications": [
+    "stb-2026-164"
+   ]
+  },
+  "BWBR0052763": {
+   "visible": "2026-08-01",
+   "laws": {
+    "BWBR0003245": "Wet milieubeheer",
+    "BWBR0007606": "Wet vervoer gevaarlijke stoffen"
+   },
+   "publications": [
+    "stb-2026-168"
+   ]
+  },
+  "BWBR0052822": {
+   "visible": "2026-07-11",
+   "laws": {
+    "BWBR0037885": "Omgevingswet"
+   },
+   "publications": [
+    "stb-2026-186"
+   ]
+  },
+  "BWBR0052842": {
+   "visible": "2026-07-16",
+   "laws": {
+    "BWBR0011173": "Wet flexibel werken"
+   },
+   "publications": [
+    "stb-2026-203"
+   ]
+  },
+  "BWBR0052864": {
+   "visible": "2026-08-01",
+   "laws": {
+    "BWBR0003420": "Wet op het primair onderwijs",
+    "BWBR0003549": "Wet op de expertisecentra",
+    "BWBR0044212": "Wet voortgezet onderwijs 2020"
+   },
+   "publications": [
+    "stb-2026-198"
+   ]
+  },
+  "BWBR0052866": {
+   "visible": "2026-08-01",
+   "laws": {
+    "BWBR0003420": "Wet op het primair onderwijs",
+    "BWBR0003549": "Wet op de expertisecentra",
+    "BWBR0044212": "Wet voortgezet onderwijs 2020"
+   },
+   "publications": [
+    "stb-2026-198"
+   ]
+  },
+  "BWBR0052870": {
+   "visible": "2026-09-22",
+   "laws": {},
+   "publications": [
+    "stb-2026-222"
+   ]
+  },
+  "BWBR0052874": {
+   "visible": "2026-08-15",
+   "laws": {},
+   "publications": [
+    "stb-2026-190"
+   ]
+  },
+  "BWBR0052875": {
+   "visible": "2026-08-15",
+   "laws": {
+    "BWBR0052872": "Cyberbeveiligingswet",
+    "BWBR0052871": "Wet weerbaarheid kritieke entiteiten",
+    "BWBR0020368": "Wet op het financieel toezicht",
+    "BWBR0026338": "Drinkwaterwet",
+    "BWBR0009950": "Telecommunicatiewet"
+   },
+   "publications": [
+    "stb-2026-189"
+   ]
+  },
+  "BWBR0052889": {
+   "visible": "2026-07-24",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht",
+    "BWBR0041583": "Wet toezicht trustkantoren 2018",
+    "BWBR0030883": "Wet financiële markten BES"
+   },
+   "publications": [
+    "stb-2026-223"
+   ]
+  },
+  "BWBR0052910": {
+   "visible": "2026-10-01",
+   "laws": {
+    "BWBR0037885": "Omgevingswet"
+   },
+   "publications": [
+    "stb-2026-211"
+   ]
+  },
+  "BWBR0052925": {
+   "visible": "2026-10-10",
+   "laws": {
+    "BWBR0028136": "Samenwerkingsregeling waarborging plannen van aanpak landstaken Sint Maarten"
+   },
+   "publications": [
+    "stb-2026-227"
+   ]
+  },
+  "BWBR0053040": {
+   "visible": "2026-08-19",
+   "laws": {
+    "BWBR0050415": "Uitvoeringswet datagovernanceverordening"
+   },
+   "publications": [
+    "stb-2026-232"
+   ]
+  },
+  "BWBR0053053": {
+   "visible": "2026-08-26",
+   "laws": {
+    "BWBR0001952": "Wet ambtenaren defensie"
+   },
+   "publications": [
+    "stb-2026-249"
+   ]
+  },
+  "BWBR0053058": {
+   "visible": "2026-08-28",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht"
+   },
+   "publications": [
+    "stb-2026-251"
+   ]
+  },
+  "BWBR0053099": {
+   "visible": "2026-09-12",
+   "laws": {
+    "BWBR0003245": "Wet milieubeheer"
+   },
+   "publications": [
+    "stb-2026-258"
+   ]
+  },
+  "BWBR0053112": {
+   "visible": "2026-09-17",
+   "laws": {
+    "BWBR0001969": "Warenwet",
+    "BWBR0010346": "Arbeidsomstandighedenwet"
+   },
+   "publications": [
+    "stb-2026-261"
+   ]
+  },
+  "BWBR0053115": {
+   "visible": "2026-09-22",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht",
+    "BWBR0041548": "Wet bekostiging financieel toezicht 2019"
+   },
+   "publications": [
+    "stb-2026-268"
+   ]
+  },
+  "BWBR0053130": {
+   "visible": "2026-10-01",
+   "laws": {
+    "BWBR0052951": "Wet op de Nederlandse identiteitskaart",
+    "BWBR0033715": "Wet basisregistratie personen",
+    "BWBR0014194": "Wet justitiële en strafvorderlijke gegevens"
+   },
+   "publications": [
+    "stb-2026-275"
+   ]
+  },
+  "BWBR0053137": {
+   "visible": "2026-09-26",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht",
+    "BWBR0052969": "Implementatiewet herziening MiFID II 2026"
+   },
+   "publications": [
+    "stb-2026-281"
+   ]
+  },
+  "BWBR0053159": {
+   "visible": "2026-09-29",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht",
+    "BWBR0052973": "Implementatiewet noteringen en benchmarks"
+   },
+   "publications": [
+    "stb-2026-287"
+   ]
+  },
+  "BWBR0053204": {
+   "visible": "2026-10-16",
+   "laws": {
+    "BWBR0020368": "Wet op het financieel toezicht"
+   },
+   "publications": [
+    "stb-2026-319"
+   ]
+  },
+  "BWBR0053237": {
+   "visible": "2026-10-24",
+   "laws": {
+    "BWBR0021777": "Handelsregisterwet 2007",
+    "BWBR0046156": "Implementatiewet registratie uiteindelijk belanghebbenden van trusts en soortgelijke juridische constructies",
+    "BWBR0046747": "Wet veiligheidstoets investeringen, fusies en overnames"
+   },
+   "publications": [
+    "stb-2026-333"
+   ]
+  },
+  "BWBR0053246": {
+   "visible": "2026-11-01",
+   "laws": {
+    "BWBR0005555": "Wet luchtvaart",
+    "BWBR0002267": "Luchtvaartwet"
+   },
+   "publications": [
+    "stb-2026-335"
+   ]
+  },
+  "BWBR0053249": {
+   "visible": "2026-10-29",
+   "laws": {
+    "BWBR0008290": "Financiële-verhoudingswet"
+   },
+   "publications": [
+    "stb-2026-340"
+   ]
+  },
+  "BWBR0053253": {
+   "visible": "2026-10-29",
+   "laws": {
+    "BWBR0004541": "Kadasterwet"
+   },
+   "publications": [
+    "stb-2026-338"
+   ]
+  },
+  "BWBR0053309": {
+   "visible": "2026-11-06",
+   "laws": {
+    "BWBR0013064": "Muntwet 2002"
+   },
+   "publications": [
+    "stb-2026-371"
+   ]
+  },
+  "BWBR0053412": {
+   "visible": "2026-11-20",
+   "laws": {
+    "BWBR0037885": "Omgevingswet"
+   },
+   "publications": [
+    "stb-2026-389"
+   ]
+  },
+  "BWBR0053469": {
+   "visible": "2026-12-01",
+   "laws": {
+    "BWBR0013060": "Wet structuur uitvoeringsorganisatie werk en inkomen",
+    "BWBR0008754": "Kaderwet SZW-subsidies"
+   },
+   "publications": [
+    "stb-2026-398"
+   ]
+  },
+  "BWBR0053541": {
+   "visible": "2026-12-10",
+   "laws": {
+    "BWBR0021777": "Handelsregisterwet 2007",
+    "BWBR0046156": "Implementatiewet registratie uiteindelijk belanghebbenden van trusts en soortgelijke juridische constructies"
+   },
+   "publications": [
+    "stb-2026-440"
+   ]
+  },
+  "BWBR0053659": {
+   "visible": "2026-12-18",
+   "laws": {
+    "BWBR0037885": "Omgevingswet",
+    "BWBR0003245": "Wet milieubeheer"
+   },
+   "publications": [
+    "stb-2026-476"
+   ]
+  }
  }
 }

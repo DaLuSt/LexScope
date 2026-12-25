@@ -17399,6 +17399,20 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2024-444.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0001827",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001827",
+    "note": "Wetboek van Burgerlijke Rechtsvordering"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0002656",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002656",
+    "note": "Burgerlijk Wetboek Boek 1"
    }
   ],
   "transposition_deadlines": [],
@@ -17506,6 +17520,20 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-1.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0001903",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001903",
+    "note": "Wetboek van Strafvordering"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0004581",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004581",
+    "note": "Wet administratiefrechtelijke handhaving verkeersvoorschriften"
    },
    {
     "kind": "wijzigt",

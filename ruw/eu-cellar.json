@@ -2694,6 +2694,11 @@
      "type": "DIS_byCONSIL"
     },
     {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0017",
+     "date": "2023-07-10",
+     "type": "REF_OF_byEP"
+    },
+    {
      "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0003",
      "date": "2023-07-14",
      "type": "DIS_byCONSIL"
@@ -2702,6 +2707,11 @@
      "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0004",
      "date": "2023-07-17",
      "type": "DIS_byCONSIL"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0021",
+     "date": "2023-10-02",
+     "type": "REP_R1_byEP_CMT"
     },
     {
      "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0005",
@@ -2714,9 +2724,24 @@
      "type": "OPI_byEESC"
     },
     {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0016",
+     "date": "2024-03-20",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0007",
+     "date": "2024-03-25",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0008",
      "date": "2024-04-04",
      "type": "DIS_byCONSIL"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0009",
+     "date": "2024-04-11",
+     "type": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN"
     },
     {
      "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0010",
@@ -2734,9 +2759,39 @@
      "type": "DELIB_COREPER_byCONSIL"
     },
     {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0015",
+     "date": "2025-03-18",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0019",
      "date": "2025-03-26",
      "type": "DELIB_COREPER_byCONSIL"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0014",
+     "date": "2025-07-09",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0025",
+     "date": "2025-09-23",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0027",
+     "date": "2025-10-21",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0028",
+     "date": "2025-11-25",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0026",
+     "date": "2025-12-17",
+     "type": "NGT_INST_byEP_CONSIL_COM"
     },
     {
      "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0022",
@@ -2752,6 +2807,31 @@
      "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0024",
      "date": "2026-06-05",
      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0029",
+     "date": "2026-06-23",
+     "type": "APR_AGRPROV_CONSIL_byEP_CMT"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0032",
+     "date": "2026-11-04",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0033",
+     "date": "2026-11-06",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0034",
+     "date": "2026-11-12",
+     "type": "ADP_R1_POS_byEP"
+    },
+    {
+     "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0031",
+     "date": "2026-11-12",
+     "type": "VOTE_byEP"
     },
     {
      "id": "6d9baade-fae0-11ed-a05c-01aa75ed71a1.0030",
@@ -2821,6 +2901,11 @@
      "type": "DIS_byCONSIL"
     },
     {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0017",
+     "date": "2023-07-10",
+     "type": "REF_OF_byEP"
+    },
+    {
      "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0004",
      "date": "2023-07-17",
      "type": "DIS_byCONSIL"
@@ -2831,14 +2916,39 @@
      "type": "DIS_byCONSIL"
     },
     {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0021",
+     "date": "2023-10-09",
+     "type": "REP_R1_byEP_CMT"
+    },
+    {
      "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0006",
      "date": "2023-10-25",
      "type": "OPI_byEESC"
     },
     {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0015",
+     "date": "2024-03-20",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0007",
+     "date": "2024-04-02",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0008",
      "date": "2024-04-04",
      "type": "DIS_byCONSIL"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0009",
+     "date": "2024-04-23",
+     "type": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0014",
+     "date": "2024-04-23",
+     "type": "VOTE_byEP"
     },
     {
      "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0010",
@@ -2856,9 +2966,39 @@
      "type": "DELIB_COREPER_byCONSIL"
     },
     {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0016",
+     "date": "2025-03-18",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0019",
      "date": "2025-03-26",
      "type": "DELIB_COREPER_byCONSIL"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0028",
+     "date": "2025-07-09",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0029",
+     "date": "2025-09-23",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0026",
+     "date": "2025-10-21",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0025",
+     "date": "2025-11-25",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0027",
+     "date": "2025-12-17",
+     "type": "NGT_INST_byEP_CONSIL_COM"
     },
     {
      "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0022",
@@ -2876,9 +3016,29 @@
      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL"
     },
     {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0030",
+     "date": "2026-06-23",
+     "type": "APR_AGRPROV_CONSIL_byEP_CMT"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0033",
+     "date": "2026-11-04",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0035",
+     "date": "2026-11-05",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0034",
      "date": "2026-11-06",
      "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0031",
+     "date": "2026-11-12",
+     "type": "VOTE_byEP"
     },
     {
      "id": "73cac44f-fae0-11ed-a05c-01aa75ed71a1.0032",
@@ -2942,6 +3102,11 @@
      "type": "DIS_byCONSIL"
     },
     {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0012",
+     "date": "2023-07-10",
+     "type": "REF_OF_byEP"
+    },
+    {
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0003",
      "date": "2023-07-20",
      "type": "DIS_byCONSIL"
@@ -2965,6 +3130,16 @@
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0013",
      "date": "2024-11-13",
      "type": "REF_OF_byEP"
+    },
+    {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0014",
+     "date": "2025-03-03",
+     "type": "REP_R1_byEP_CMT"
+    },
+    {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0011",
+     "date": "2025-03-24",
+     "type": "TABLAMEND_byEP_CMT"
     },
     {
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0016",
@@ -2997,9 +3172,24 @@
      "type": "PART_APPRGEN_byCONSIL"
     },
     {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0010",
+     "date": "2025-06-24",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0008",
+     "date": "2025-07-01",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0023",
      "date": "2025-07-04",
      "type": "DELIB_WP_byCONSIL"
+    },
+    {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0009",
+     "date": "2025-07-09",
+     "type": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN"
     },
     {
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0022",
@@ -3067,6 +3257,11 @@
      "type": "ADP_APPRGEN_byCONSIL"
     },
     {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0039",
+     "date": "2026-03-17",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0035",
      "date": "2026-03-30",
      "type": "DELIB_WP_byCONSIL"
@@ -3087,9 +3282,19 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0040",
+     "date": "2026-05-12",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0041",
      "date": "2026-05-27",
      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL"
+    },
+    {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0042",
+     "date": "2026-06-03",
+     "type": "APR_AGRPROV_CONSIL_byEP_CMT"
     },
     {
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0043",
@@ -3097,14 +3302,34 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0046",
+     "date": "2026-10-14",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0045",
      "date": "2026-10-16",
      "type": "TABLING_toEP_PLENARY"
     },
     {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0047",
+     "date": "2026-10-20",
+     "type": "ADP_R1_POS_byEP"
+    },
+    {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0044",
+     "date": "2026-10-20",
+     "type": "VOTE_byEP"
+    },
+    {
      "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0048",
      "date": "2026-11-19",
      "type": "APR_R1_byCONSIL"
+    },
+    {
+     "id": "204193d7-007b-11ee-87ec-01aa75ed71a1.0049",
+     "date": "2026-11-25",
+     "type": "SIGN_byEP_CONSIL"
     }
    ]
   },
@@ -3517,9 +3742,34 @@
      "type": "DIS_byCONSIL"
     },
     {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0017",
+     "date": "2023-09-11",
+     "type": "REF_OF_byEP"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0029",
+     "date": "2023-11-13",
+     "type": "REP_R1_byEP_CMT"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0035",
+     "date": "2023-12-04",
+     "type": "TABLAMEND_byEP_CMT"
+    },
+    {
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0004",
      "date": "2023-12-13",
      "type": "OPI_byEESC"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0019",
+     "date": "2024-02-14",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0005",
+     "date": "2024-02-21",
+     "type": "TABLING_toEP_PLENARY"
     },
     {
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0006",
@@ -3530,6 +3780,11 @@
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0007",
      "date": "2024-04-23",
      "type": "ADP_R1_POS_byEP"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0016",
+     "date": "2024-04-23",
+     "type": "VOTE_byEP"
     },
     {
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0009",
@@ -3577,6 +3832,11 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0015",
+     "date": "2025-07-09",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0023",
      "date": "2025-09-08",
      "type": "DELIB_WP_byCONSIL"
@@ -3587,9 +3847,19 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0031",
+     "date": "2025-09-23",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0021",
      "date": "2025-10-02",
      "type": "DELIB_WP_byCONSIL"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0030",
+     "date": "2025-10-23",
+     "type": "NGT_INST_byEP_CONSIL_COM"
     },
     {
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0028",
@@ -3597,9 +3867,19 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0032",
+     "date": "2025-11-26",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0033",
      "date": "2026-04-22",
      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0034",
+     "date": "2026-05-05",
+     "type": "APR_AGRPROV_CONSIL_byEP_CMT"
     },
     {
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0036",
@@ -3610,6 +3890,41 @@
      "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0037",
      "date": "2026-11-03",
      "type": "ADP_CCPOSR1CONSIL_byCOM"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0038",
+     "date": "2026-11-12",
+     "type": "ANN_POSR1CONSIL_byEP"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0039",
+     "date": "2026-11-20",
+     "type": "REP_R2_byEP_CMT"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0040",
+     "date": "2026-12-01",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0042",
+     "date": "2026-12-03",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0044",
+     "date": "2026-12-15",
+     "type": "AMEND_R2_byEP"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0041",
+     "date": "2026-12-15",
+     "type": "VOTE_byEP"
+    },
+    {
+     "id": "d5c5a637-1687-11ee-806b-01aa75ed71a1.0043",
+     "date": "2026-12-16",
+     "type": "SIGN_byEP_CONSIL"
     }
    ]
   },
@@ -3669,14 +3984,49 @@
      "type": "DIS_byCONSIL"
     },
     {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0019",
+     "date": "2023-09-11",
+     "type": "REF_OF_byEP"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0028",
+     "date": "2023-11-13",
+     "type": "REP_R1_byEP_CMT"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0034",
+     "date": "2023-12-04",
+     "type": "TABLAMEND_byEP_CMT"
+    },
+    {
      "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0004",
      "date": "2023-12-13",
      "type": "OPI_byEESC"
     },
     {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0016",
+     "date": "2024-02-14",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0005",
+     "date": "2024-02-22",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0006",
      "date": "2024-04-19",
      "type": "DIS_byCONSIL"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0007",
+     "date": "2024-04-23",
+     "type": "ADP_R1_POS_byEP"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0017",
+     "date": "2024-04-23",
+     "type": "VOTE_byEP"
     },
     {
      "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0009",
@@ -3719,6 +4069,11 @@
      "type": "ADP_MAND_NGT_INST_COREPER_byCONSIL"
     },
     {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0015",
+     "date": "2025-07-09",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0023",
      "date": "2025-09-08",
      "type": "DELIB_WP_byCONSIL"
@@ -3729,9 +4084,19 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0027",
+     "date": "2025-09-23",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0021",
      "date": "2025-10-02",
      "type": "DELIB_WP_byCONSIL"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0031",
+     "date": "2025-10-23",
+     "type": "NGT_INST_byEP_CONSIL_COM"
     },
     {
      "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0029",
@@ -3739,9 +4104,19 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0030",
+     "date": "2025-11-26",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0032",
      "date": "2026-04-22",
      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0033",
+     "date": "2026-05-05",
+     "type": "APR_AGRPROV_CONSIL_byEP_CMT"
     },
     {
      "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0035",
@@ -3752,6 +4127,46 @@
      "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0036",
      "date": "2026-11-03",
      "type": "ADP_CCPOSR1CONSIL_byCOM"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0037",
+     "date": "2026-11-12",
+     "type": "ANN_POSR1CONSIL_byEP"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0038",
+     "date": "2026-11-20",
+     "type": "REP_R2_byEP_CMT"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0039",
+     "date": "2026-12-01",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0042",
+     "date": "2026-12-03",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0041",
+     "date": "2026-12-08",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0044",
+     "date": "2026-12-15",
+     "type": "APR_R2_POS_CONSIL_byEP"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0040",
+     "date": "2026-12-15",
+     "type": "VOTE_byEP"
+    },
+    {
+     "id": "fc2cb794-196e-11ee-806b-01aa75ed71a1.0043",
+     "date": "2026-12-16",
+     "type": "SIGN_byEP_CONSIL"
     }
    ]
   },
@@ -6498,6 +6913,11 @@
      "type": "DIS_byCONSIL"
     },
     {
+     "id": "452190a3-8dc7-11ee-8aa6-01aa75ed71a1.0018",
+     "date": "2024-01-25",
+     "type": "REF_OF_byEP"
+    },
+    {
      "id": "452190a3-8dc7-11ee-8aa6-01aa75ed71a1.0004",
      "date": "2024-02-29",
      "type": "DIS_byCONSIL"
@@ -6548,6 +6968,16 @@
      "type": "ADP_APPRGEN_byCONSIL"
     },
     {
+     "id": "452190a3-8dc7-11ee-8aa6-01aa75ed71a1.0017",
+     "date": "2025-03-26",
+     "type": "REP_R1_byEP_CMT"
+    },
+    {
+     "id": "452190a3-8dc7-11ee-8aa6-01aa75ed71a1.0015",
+     "date": "2025-04-28",
+     "type": "TABLAMEND_byEP_CMT"
+    },
+    {
      "id": "452190a3-8dc7-11ee-8aa6-01aa75ed71a1.0022",
      "date": "2025-06-30",
      "type": "DELIB_WP_byCONSIL"
@@ -6561,6 +6991,21 @@
      "id": "452190a3-8dc7-11ee-8aa6-01aa75ed71a1.0023",
      "date": "2025-12-08",
      "type": "APR_R1_byCONSIL"
+    },
+    {
+     "id": "452190a3-8dc7-11ee-8aa6-01aa75ed71a1.0024",
+     "date": "2026-12-07",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "452190a3-8dc7-11ee-8aa6-01aa75ed71a1.0025",
+     "date": "2026-12-09",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "452190a3-8dc7-11ee-8aa6-01aa75ed71a1.0026",
+     "date": "2026-12-16",
+     "type": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN"
     }
    ]
   },
@@ -6992,6 +7437,16 @@
      "type": "DIS_byCONSIL"
     },
     {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0026",
+     "date": "2024-04-16",
+     "type": "REP_R1_byEP_CMT"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0029",
+     "date": "2024-04-25",
+     "type": "REF_OF_byEP"
+    },
+    {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0005",
      "date": "2024-05-02",
      "type": "DIS_byCONSIL"
@@ -7027,6 +7482,16 @@
      "type": "REF_OF_byEP"
     },
     {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0025",
+     "date": "2024-11-14",
+     "type": "TABLAMEND_byEP_CMT"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0024",
+     "date": "2024-11-18",
+     "type": "OPI_R1_byEP_CMT"
+    },
+    {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0031",
      "date": "2024-12-04",
      "type": "DELIB_COREPER_byCONSIL"
@@ -7037,14 +7502,69 @@
      "type": "ADP_APPRGEN_byCONSIL"
     },
     {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0027",
+     "date": "2025-01-30",
+     "type": "OPI_R1_byEP_CMT"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0042",
+     "date": "2025-03-03",
+     "type": "OPI_R1_byEP_CMT"
+    },
+    {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0035",
      "date": "2025-04-08",
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0040",
+     "date": "2025-05-13",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0015",
+     "date": "2025-05-26",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0034",
      "date": "2025-06-03",
      "type": "DELIB_WP_byCONSIL"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0016",
+     "date": "2025-06-11",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0020",
+     "date": "2025-06-17",
+     "type": "AMEND_byEP"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0023",
+     "date": "2025-06-17",
+     "type": "DEBATE_byEP"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0021",
+     "date": "2025-06-17",
+     "type": "REF_toCMT_NGTINST_byEP_PLEN"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0019",
+     "date": "2025-06-17",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0022",
+     "date": "2025-06-17",
+     "type": "VOTE_byEP"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0039",
+     "date": "2025-06-23",
+     "type": "NGT_INST_byEP_CONSIL_COM"
     },
     {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0033",
@@ -7070,6 +7590,11 @@
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0036",
      "date": "2025-10-23",
      "type": "DELIB_WP_byCONSIL"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0041",
+     "date": "2025-11-06",
+     "type": "NGT_INST_byEP_CONSIL_COM"
     },
     {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0038",
@@ -7122,6 +7647,11 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0053",
+     "date": "2026-03-03",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0055",
      "date": "2026-03-11",
      "type": "DELIB_COREPER_byCONSIL"
@@ -7172,6 +7702,11 @@
      "type": "DELIB_COREPER_byCONSIL"
     },
     {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0063",
+     "date": "2026-06-22",
+     "type": "NGT_INST_byEP_CONSIL_COM"
+    },
+    {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0064",
      "date": "2026-09-07",
      "type": "DELIB_WP_byCONSIL"
@@ -7182,14 +7717,29 @@
      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL"
     },
     {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0066",
+     "date": "2026-11-04",
+     "type": "APR_AGRPROV_CONSIL_byEP_CMT"
+    },
+    {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0067",
      "date": "2026-11-23",
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0070",
+     "date": "2026-12-08",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0069",
      "date": "2026-12-14",
      "type": "DEBATE_byEP"
+    },
+    {
+     "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0071",
+     "date": "2026-12-15",
+     "type": "ADP_R1_POS_byEP"
     },
     {
      "id": "99ba8593-c5be-11ee-95d9-01aa75ed71a1.0068",
@@ -13057,6 +13607,11 @@
      "type": "ADP_PROPLEG_byCOM"
     },
     {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0003",
+     "date": "2025-06-16",
+     "type": "REF_OF_byEP"
+    },
+    {
      "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0005",
      "date": "2025-06-19",
      "type": "DELIB_WP_byCONSIL"
@@ -13082,9 +13637,39 @@
      "type": "ADP_MAND_NGT_INST_COREPER_byCONSIL"
     },
     {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0009",
+     "date": "2025-11-13",
+     "type": "REP_R1_byEP_CMT"
+    },
+    {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0010",
+     "date": "2025-12-11",
+     "type": "TABLAMEND_byEP_CMT"
+    },
+    {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0011",
+     "date": "2026-02-25",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0012",
+     "date": "2026-03-03",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0013",
+     "date": "2026-03-11",
+     "type": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN"
+    },
+    {
      "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0014",
      "date": "2026-04-29",
      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL"
+    },
+    {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0015",
+     "date": "2026-05-06",
+     "type": "APR_AGRPROV_CONSIL_byEP_CMT"
     },
     {
      "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0018",
@@ -13092,9 +13677,29 @@
      "type": "TABLING_toEP_PLENARY"
     },
     {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0017",
+     "date": "2026-09-09",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0019",
      "date": "2026-09-10",
      "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0020",
+     "date": "2026-09-11",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0021",
+     "date": "2026-09-15",
+     "type": "ADP_R1_POS_byEP"
+    },
+    {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0016",
+     "date": "2026-09-15",
+     "type": "VOTE_byEP"
     },
     {
      "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0023",
@@ -13110,6 +13715,11 @@
      "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0024",
      "date": "2026-10-13",
      "type": "APR_R1_byCONSIL"
+    },
+    {
+     "id": "636e2d52-2f1c-11f0-8a44-01aa75ed71a1.0025",
+     "date": "2026-10-21",
+     "type": "SIGN_byEP_CONSIL"
     }
    ]
   },
@@ -14303,6 +14913,11 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0003",
+     "date": "2025-09-08",
+     "type": "REF_OF_byEP"
+    },
+    {
      "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0004",
      "date": "2025-09-09",
      "type": "DELIB_WP_byCONSIL"
@@ -14403,6 +15018,26 @@
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0028",
+     "date": "2026-03-03",
+     "type": "REP_R1_byEP_CMT"
+    },
+    {
+     "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0029",
+     "date": "2026-03-17",
+     "type": "OPI_R1_byEP_CMT"
+    },
+    {
+     "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0030",
+     "date": "2026-03-24",
+     "type": "OPI_R1_byEP_CMT"
+    },
+    {
+     "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0032",
+     "date": "2026-04-14",
+     "type": "TABLAMEND_byEP_CMT"
+    },
+    {
      "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0034",
      "date": "2026-04-21",
      "type": "DELIB_WP_byCONSIL"
@@ -14463,14 +15098,29 @@
      "type": "DELIB_COREPER_byCONSIL"
     },
     {
+     "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0048",
+     "date": "2026-11-19",
+     "type": "ADP_REP_byEP_CMT"
+    },
+    {
      "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0049",
      "date": "2026-11-20",
      "type": "DELIB_WP_byCONSIL"
     },
     {
+     "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0051",
+     "date": "2026-11-20",
+     "type": "TABLING_toEP_PLENARY"
+    },
+    {
      "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0050",
      "date": "2026-11-23",
      "type": "DELIB_WP_byCONSIL"
+    },
+    {
+     "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0052",
+     "date": "2026-11-25",
+     "type": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN"
     },
     {
      "id": "bbe13fa6-5283-11f0-a9d0-01aa75ed71a1.0047",
@@ -59196,6 +59846,7 @@
   "event/ANN_POSR1CONSIL_byEP": "Bekendmaking van het standpunt van de Raad in eerste lezing in de plenaire vergadering van het EP",
   "event/APR_AGRPROV_CONSIL_byEP_CMT": "Goedkeuring van het voorlopige akkoord met de Raad door de verantwoordelijke EP-commissie",
   "event/APR_R1_byCONSIL": "Goedkeuring door de Raad van het standpunt in eerste lezing van het EP (vaststelling van de wetgevingshandeling)",
+  "event/APR_R2_POS_CONSIL_byEP": "Goedkeuring door het EP van het standpunt in eerste lezing van de Raad (vaststelling van de wetgevingshandeling)",
   "event/DEBATE_byEP": "Debat in de plenaire vergadering van het EP",
   "event/DEC_byEP": "Besluit EP",
   "event/DELIB_COREPER_byCONSIL": "Beraadslagingen in het Coreper",
@@ -59218,6 +59869,7 @@
   "event/REF_toCMT_NGTINST_byEP_PLEN": "Goedkeuring door de plenaire vergadering van het EP van het mandaat voor interinstitutionele onderhandelingen en terugverwijzing van de zaak naar de bevoegde commissie",
   "event/REF_toCMT_RECONS_byEP_PLEN": "Terugverwijzing van de zaak door de plenaire vergadering van het EP naar de verantwoordelijke EP-commissie voor heroverweging",
   "event/REP_R1_byEP_CMT": "Ontwerpverslag van een EP-commissie",
+  "event/REP_R2_byEP_CMT": "Ontwerpaanbeveling van een EP-commissie voor tweede lezing",
   "event/RJ_CMTDEC_NGTINST_byEP_PLEN": "Verwerping door de plenaire vergadering van het EP van het commissiebesluit tot het starten van interinstitutionele onderhandelingen",
   "event/SIGN_byEP_CONSIL": "Ondertekening door de voorzitter van het EP en de voorzitter van de Raad",
   "event/TABLAMEND_byEP_CMT": "Indiening van amendementen in de verantwoordelijke EP-commissie",
