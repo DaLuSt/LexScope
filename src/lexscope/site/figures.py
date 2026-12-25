@@ -202,6 +202,20 @@ def transposition(records: list[dict], today: str) -> dict[str, list[tuple[dict,
     return found
 
 
+def consultations(items: list[dict], today: str) -> dict[str, list[dict]]:
+    """Voorhangzaken naar hun einddatum. `today` is de dag waarop de lijst is opgehaald."""
+    newest = sorted(items, key=lambda item: (item["date"], item["id"]), reverse=True)
+    ending = sorted(items, key=lambda item: (item["end_date"] or "", item["id"]))
+    found = {
+        "loopt": [item for item in ending if item["end_date"] and item["end_date"] >= today],
+        "onbekend": [item for item in newest if not item["end_date"]],
+        "voorbij": [
+            item for item in reversed(ending) if item["end_date"] and item["end_date"] < today
+        ],
+    }
+    return {name: rows for name, rows in found.items() if rows or name != "onbekend"}
+
+
 def phases(records: list[dict]) -> list[tuple[str, list[tuple[str, int]]]]:
     """Aantal lopende dossiers per fase, in de volgorde van de procedure."""
     count = Counter((record["origin"], record["status"]["phase"]) for record in records)

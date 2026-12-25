@@ -49,9 +49,12 @@ UNCLEAR_LETTER = (
     "Het is niet automatisch te lezen of dat haar besluit is."
 )
 SENATE_DECISION = "Besluit van de Eerste Kamer gemeld"
+SENATE_VOTE = "Besluit van de Eerste Kamer"
 SENATE_OUTCOMES = {
     f"{SENATE_DECISION}: aangenomen": Phase.EK_ADOPTED,
     f"{SENATE_DECISION}: verworpen": Phase.REJECTED,
+    f"{SENATE_VOTE}: aangenomen": Phase.EK_ADOPTED,
+    f"{SENATE_VOTE}: verworpen": Phase.REJECTED,
 }
 UNREAD_LETTER = "De uitkomst is niet automatisch uit de brief te lezen."
 
@@ -133,8 +136,20 @@ def _bill(bill: dict, today: str) -> Dossier:
         dossier.url = proposal.url
     outcomes = {item["Nummer"]: item.get("Uitkomst") for item in bill["Document"]}
     dossier.events += _document_events(dossier.documents, outcomes, bill["Datum"][:10], dossier.url)
+    if not any(outcomes.values()) and (vote := _senate_vote(bill.get("Handelingen", []))):
+        dossier.events = [e for e in dossier.events if e.kind != vote.kind] + [vote]
     dossier.events += _meeting_events(bill["Besluit"], today)
     return dossier
+
+
+def _senate_vote(items: list[dict]) -> Event | None:
+    """Het besluit volgens de Handelingen, als die het over de uitkomst eens zijn."""
+    decided = [item for item in items if item["Uitkomst"]]
+    if len({item["Uitkomst"] for item in decided}) != 1:
+        return None
+    label = f"{SENATE_VOTE}: {decided[0]['Uitkomst']}"
+    day, url = decided[0]["Datum"], decided[0]["Url"]
+    return Event("ek-besluit", label, day, DateStatus.ESTABLISHED, STAATSBLAD, url)
 
 
 def document_url(number: str) -> str:
@@ -352,7 +367,7 @@ def _status(dossier: Dossier, closed: dict[str, bool], today: str) -> Status:
         ("tk-aangenomen", Phase.TK_ADOPTED, letter),
     ):
         if kind in latest:
-            return Status(phase, latest[kind].date, TWEEDE_KAMER, uncertainty)
+            return Status(phase, latest[kind].date, latest[kind].source, uncertainty)
     if closed.get(dossier.id.removeprefix("nl-")):
         return Status(
             Phase.ENDED,

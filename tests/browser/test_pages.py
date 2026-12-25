@@ -32,6 +32,7 @@ PAGES = (
     "dossiers.html?q=bestaat-niet",
     "alle-dossiers.html",
     "omzetting.html",
+    "voorhang.html",
     "bronnen.html",
     "over.html",
     "404.html",
@@ -126,6 +127,13 @@ def dataset(tmp_path, raw):
             **source,
         }
         for number in range(2)
+    ]
+    letter = {"article": "Artikel 1 (lichte voorhang)", "date": "2026-01-01"}
+    letter["url"] = "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D1&did=2026D1"
+    dataset.voorhang["items"] = [
+        {**letter, "id": "2026Z00001", "subject": HOSTILE, "end_date": "2027-02-01"},
+        {**letter, "id": "2026Z00002", "subject": "Kwaliteitsregeling" * 6, "end_date": None},
+        {**letter, "id": "2026Z00003", "subject": "Ontwerpbesluit", "end_date": "2026-02-01"},
     ]
     dataset.records["nl-stb-2026-2"]["title"] = HOSTILE
     dataset.records["nl-stb-2026-2"]["alternative_titles"] = []
@@ -301,6 +309,8 @@ def test_zonder_javascript(open_page):
     page.get_by_role("link", name="alle dossiers op één pagina").click()
     page.get_by_role("link", name="Wet vrij en veilig onderwijs").click()
     expect(page.get_by_role("heading", level=1)).to_have_text("Wet vrij en veilig onderwijs")
+    page = open_page("voorhang.html", java_script_enabled=False)
+    assert page.locator("main li h3").count() == 3
     page = open_page("tijdlijn.html", java_script_enabled=False)
     assert not page.get_by_role("button").count()
     assert page.get_by_role("link", name="recente ontwikkelingen").is_visible()

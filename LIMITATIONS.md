@@ -12,7 +12,7 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 
 ## Wat onzeker is
 
-- **De uitkomst in de Eerste Kamer** komt uit een gescande brief. Bij ongeveer een op de vijf brieven is de tekst niet automatisch te lezen. Dan toont LexScope alleen dat er een besluit of een brief is, ook als het voorstel is verworpen. Is het aangenomen, dan blijkt dat bij publicatie in het Staatsblad ([#45](https://github.com/DaLuSt/LexScope/issues/45)).
+- **De uitkomst in de Eerste Kamer** komt uit een gescande brief. Bij ongeveer een op de vijf brieven is de tekst niet automatisch te lezen. Dan toont LexScope alleen dat er een besluit of een brief is, ook als het voorstel is verworpen. De uitkomst volgt later uit de Handelingen, meestal na zeven tot negen weken, of uit publicatie in het Staatsblad. Een enkele keer staat ze ook in de Handelingen niet in een vaste zin ([onderzoek](docs/onderzoek/fase-2-uitkomst-eerste-kamer.md)).
 - **Nederlandse ingangsdatums** komen uit het Basiswettenbestand. Nieuwe publicaties staan daar soms nog niet in; dan toont LexScope dat de datum onbekend is of ontbreekt.
 - **Voorhang:** de Tweede Kamer zegt niet of een ontwerp een AMvB, een ministeriële regeling of iets anders is, en ook niet welke publicatie eruit volgde. Of de einddatum wordt bijgewerkt na een verlenging, is niet vastgesteld.
 - **De koppeling van een wet aan haar wetsvoorstel** wacht soms op bevestiging. Tot die tijd staan het voorstel en de publicatie als twee dossiers in LexScope.

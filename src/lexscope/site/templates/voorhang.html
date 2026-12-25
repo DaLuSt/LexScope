@@ -1,0 +1,38 @@
+{% extends "basis.html" %}
+{% block title %}Voorhang{% endblock %}
+{% macro day(value) %}<time datetime="{{ value }}">{{ value|datum }}</time>{% endmacro %}
+{% block content %}
+<h1>Voorhang bij de Tweede Kamer</h1>
+<p class="lead narrow">De regering legt sommige ontwerpen en voornemens voor aan de Tweede Kamer, meestal voordat ze worden vastgesteld. Dat heet voorhang. Gebeurt het pas achteraf, dan heet het nahang.</p>
+{% if not consultations %}
+<p class="notice narrow"><strong>Deze lijst is nog niet beschikbaar.</strong> LexScope heeft de gegevens nog niet kunnen ophalen.</p>
+{% else %}
+{% if state.status != "in orde" %}
+<p class="notice narrow"><strong>Op {{ attempt|tijdstip }} lukte het bijwerken niet.</strong> Je ziet de lijst van {{ fetched|tijdstip }}.</p>
+{% else %}
+<p class="note">Lijst van {{ fetched|tijdstip }}, uit gegevens van de Tweede Kamer.</p>
+{% endif %}
+<p class="notice narrow">De bron zegt niet of het om een algemene maatregel van bestuur (AMvB) gaat, en ook niet welke publicatie erop volgde. Daarom staan deze zaken los van de dossiers. Is een termijn verlengd, dan staat dat misschien niet in de bron.</p>
+{% set parts = (("loopt", "Einddatum komt nog"), ("onbekend", "Einddatum onbekend"), ("voorbij", "Einddatum voorbij"))|selectattr("0", "in", consultations)|list %}
+<p class="jump">{% for name, label in parts %}<a href="#{{ name }}">{{ label }}, {{ consultations[name]|length }}</a> {% endfor %}</p>
+{% for name, label in parts %}
+<section class="narrow" aria-labelledby="{{ name }}">
+  <h2 id="{{ name }}">{{ label }}</h2>
+  {% if consultations[name] %}
+  <ol class="entries">
+    {% for item in consultations[name] %}
+    <li>
+      <p class="when">{% if item.end_date %}Einddatum: {{ day(item.end_date) }}{% else %}De bron noemt geen einddatum.{% endif %}</p>
+      <h3>{{ item.subject }}</h3>
+      <p class="what">{{ item.article }}</p>
+      <p class="what"><a href="{{ item.url }}">Brief van {{ day(item.date) }}, zaak {{ item.id }}</a></p>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>{% if name == "loopt" %}Op de dag van deze lijst was er geen zaak met een einddatum die nog komt.{% else %}Er is geen zaak met een einddatum die voorbij is.{% endif %}</p>
+  {% endif %}
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

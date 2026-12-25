@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from lexscope.model import DateStatus, Phase
-from lexscope.normalize import netherlands
+from lexscope.model import DateStatus, Phase, Status
+from lexscope.normalize import STAATSBLAD, netherlands
 
 TODAY = "2026-12-24"
 
@@ -269,3 +269,37 @@ def test_latere_brief_van_de_eerste_kamer_maakt_de_status_onzeker(fixture_bytes,
     status = normalize([row])["nl-36777"].status
     assert status.phase is Phase.TK_ADOPTED
     assert bool(status.uncertainty) == uncertain
+
+
+VOTE = {"Id": "h-ek-1-2-3", "Datum": "2026-10-05", "Url": "https://voorbeeld.nl/h-ek-1-2-3.html"}
+
+
+def with_unread_letter(fixture_bytes, *outcomes, letter=None):
+    (row,) = json.loads(fixture_bytes("tweedekamer/zaak-36932-aangenomen.json"))["value"]
+    (found,) = [d for d in row["Document"] if d["Soort"] == "Brief Eerste Kamer"]
+    found["Uitkomst"] = letter
+    row["Handelingen"] = [VOTE | {"Uitkomst": outcome} for outcome in outcomes]
+    return normalize([row])["nl-36932"]
+
+
+@pytest.mark.parametrize(
+    ("outcome", "phase"), [("aangenomen", Phase.EK_ADOPTED), ("verworpen", Phase.REJECTED)]
+)
+def test_uitkomst_uit_de_handelingen_vervangt_een_onleesbare_brief(fixture_bytes, outcome, phase):
+    dossier = with_unread_letter(fixture_bytes, None, outcome)
+    (event,) = [e for e in dossier.events if e.kind == "ek-besluit"]
+    assert event.label == f"Besluit van de Eerste Kamer: {outcome}"
+    assert (event.date, event.url, event.source) == (VOTE["Datum"], VOTE["Url"], STAATSBLAD)
+    assert dossier.status == Status(phase, VOTE["Datum"], STAATSBLAD)
+
+
+@pytest.mark.parametrize("outcomes", [(), (None,), ("aangenomen", "verworpen")])
+def test_zonder_eenduidige_uitkomst_blijft_de_status_neutraal(fixture_bytes, outcomes):
+    status = with_unread_letter(fixture_bytes, *outcomes).status
+    assert (status.phase, status.source) == (Phase.EK_DECIDED, "tweede-kamer")
+    assert status.uncertainty
+
+
+def test_leesbare_brief_gaat_voor(fixture_bytes):
+    dossier = with_unread_letter(fixture_bytes, "verworpen", letter="aangenomen")
+    assert dossier.status.phase is Phase.EK_ADOPTED

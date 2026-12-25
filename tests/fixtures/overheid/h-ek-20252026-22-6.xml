@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<officiele-publicatie xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/OP/2020-10-12/xsd/OP.xsd">
+  <handelingen>
+    <agendapunt>
+      <nr>6</nr>
+      <item-titel>Stemming Wet transparantie en tegengaan ondermijning door maatschappelijke organisaties</item-titel>
+      <onderwerp>
+        <al-groep>
+          <al>Stemming Wet transparantie en tegengaan ondermijning door maatschappelijke organisaties</al>
+        </al-groep>
+        <al-groep>
+          <al>Aan de orde is <nadruk type="vet">de stemming</nadruk> in verband met het wetsvoorstel <nadruk type="vet">Regels voor het inzichtelijk maken van donaties ontvangen door maatschappelijke organisaties en tot het tegengaan van ondermijning door maatschappelijke organisaties, alsmede tot wijziging van het Burgerlijk Wetboek, de Handelsregisterwet 2007 en de Wet op de economische delicten in verband met het deponeren van de balans en de staat van baten en lasten door stichtingen (Wet transparantie en tegengaan ondermijning door maatschappelijke organisaties) (</nadruk>
+            <extref soort="document" status="actief" doc="dossier/35646">
+              <nadruk type="vet">35646</nadruk>
+            </extref>
+            <nadruk type="vet">)</nadruk>.</al>
+        </al-groep>
+      </onderwerp>
+      <tekst status="goed">
+        <al-groep>
+          <al>Ik constateer dat de leden van de fracties van de SGP, de VVD, de PVV en JA21 voor dit wetsvoorstel hebben gestemd en de leden van de fracties van GroenLinks-PvdA, Volt, de ChristenUnie, het CDA, D66, de SP, FVD, de PvdD, BBB, 50PLUS en OPNL ertegen, zodat het is verworpen.</al>
+        </al-groep>
+      </tekst>
+    </agendapunt>
+  </handelingen>
+</officiele-publicatie>

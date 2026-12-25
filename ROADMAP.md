@@ -23,7 +23,6 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#52 Lijst met voorhang bij de Tweede Kamer](https://github.com/DaLuSt/LexScope/issues/52) | high | Klein | #2 (onderzocht) |
 | [#4 Gedelegeerde en uitvoeringsverordeningen van de EU](https://github.com/DaLuSt/LexScope/issues/4) | medium | Middel | MVP |
 | [#5 Begrotingswetten opnemen als apart type](https://github.com/DaLuSt/LexScope/issues/5) | low | Klein | MVP |
 | [#6 Internetconsultatie: toegestane koppeling onderzoeken](https://github.com/DaLuSt/LexScope/issues/6) | medium | Klein | MVP |
@@ -33,7 +32,6 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | [#10 Uitgebreidere rapportages en exports](https://github.com/DaLuSt/LexScope/issues/10) | low | Middel | MVP |
 | [#57 Omvang van de echte website bewaken](https://github.com/DaLuSt/LexScope/issues/57) | low | Klein | Nodig vóór #4 en #8 |
 | [#28 Regel voor dossiers die uit de bron verdwijnen](https://github.com/DaLuSt/LexScope/issues/28) | medium | Klein | MVP |
-| [#45 Uitkomst Eerste Kamer bij brieven zonder tekstlaag](https://github.com/DaLuSt/LexScope/issues/45) | medium | Middel | MVP |
 
 ## Phase 3 – Sector intelligence
 

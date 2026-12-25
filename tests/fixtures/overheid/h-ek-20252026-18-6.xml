@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<officiele-publicatie xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/OP/2020-10-12/xsd/OP.xsd">
+  <handelingen>
+    <agendapunt>
+      <nr>6</nr>
+      <item-titel>Hamerstukken</item-titel>
+      <onderwerp>
+        <al-groep>
+          <al>Hamerstukken</al>
+        </al-groep>
+        <al-groep>
+          <al>Aan de orde is de behandeling van:</al>
+          <al>
+            <nadruk type="vet">- het wetsvoorstel Uitvoering van verordening (EU) 2022/2560 van het Europees Parlement en de Raad van 14 december 2022 betreffende buitenlandse subsidies die de interne markt verstoren (Uitvoeringswet verordening buitenlandse subsidies) (</nadruk>
+            <extref soort="document" status="actief" doc="dossier/36671">
+              <nadruk type="vet">36671</nadruk>
+            </extref>
+            <nadruk type="vet">);</nadruk>
+          </al>
+          <al>
+            <nadruk type="vet">- het wetsvoorstel Verlenging en wijziging van Titel X van het Vierde Boek van het Wetboek van Strafvordering (Verlengingswet Innovatiewet Strafvordering) (</nadruk>
+            <extref soort="document" status="actief" doc="dossier/36784">
+              <nadruk type="vet">36784</nadruk>
+            </extref>
+            <nadruk type="vet">);</nadruk>
+          </al>
+          <al>
+            <nadruk type="vet">- de brief van de voorzitter van de commissie DIGI en de voorzitter van de commissie EZ/KGG aan de Voorzitter van de Eerste Kamer over het plaatsen van een parlementair behandelvoorbehoud bij de Omnibus Digitaal COM(2025)837 en Omnibus AI COM(2025)836 (36890, letter D).</nadruk>
+          </al>
+        </al-groep>
+      </onderwerp>
+      <spreekbeurt nieuw="nee">
+        <tekst status="goed">
+          <al-groep>
+            <al>Wenst een van de leden stemming? Dat is niet het geval. Dan zijn de wetsvoorstellen en het voorstel voor het plaatsen van een parlementair behandelvoorbehoud aanvaard.</al>
+          </al-groep>
+        </tekst>
+      </spreekbeurt>
+    </agendapunt>
+  </handelingen>
+</officiele-publicatie>
