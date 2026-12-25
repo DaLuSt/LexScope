@@ -19,7 +19,7 @@ Lees eerst [ARCHITECTURE.md](ARCHITECTURE.md) en [DATA_MODEL.md](DATA_MODEL.md).
 
 - De status volgt altijd uit gebeurtenissen. Pas dus de gebeurtenissen of de regels in `normalize/` aan, nooit een opgeslagen status.
 - Verander je de betekenis van gegevens, verhoog dan `RULES_VERSION`. Anders lijkt het of de bron veranderde.
-- `dossier/{id}.html`, `rss.xml`, `export/` en de `guid` in RSS zijn vaste adressen waar anderen op rekenen.
+- `dossier/{id}.html`, `rss.xml`, `rss/{sleutel}.xml`, `export/` en de `guid` in RSS zijn vaste adressen waar anderen op rekenen.
 - Een push met `GITHUB_TOKEN` start geen andere workflow. Daarom gebeurt alles in `dagelijks.yml`.
 - De bronnen zijn van anderen: vraag niet meer op dan nodig en doe het rustig aan. De volledige run duurt ongeveer tien minuten.
 - Actions staan vast op een commit-SHA. Zoek die op bij de bron; schrijf er nooit een uit je hoofd.
