@@ -1,7 +1,7 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import unknown_notice, choose %}
 {% block title %}Tijdlijn{% endblock %}
-{% block head %}<script type="module" src="static/tijdlijn.js"></script>{% endblock %}
+{% block head %}<script type="module" src="static/tijdlijn.js?v={{ version }}"></script>{% endblock %}
 {% macro list(id, title) %}
 <section id="{{ id }}" class="narrow" aria-labelledby="{{ id }}-kop" hidden>
   <h2 id="{{ id }}-kop">{{ title }}</h2>
@@ -13,7 +13,7 @@
 <h1>Tijdlijn</h1>
 <p class="lead">Belangrijke datums en geplande vergaderingen. Alle andere datums staan bij het dossier zelf.</p>
 <noscript><p class="notice">De tijdlijn werkt alleen met JavaScript. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.</p></noscript>
-<form id="filters" class="filters" autocomplete="off" hidden>
+<form id="filters" class="filters" autocomplete="off" data-index="{{ index }}" data-tijdlijn="{{ timeline }}" hidden>
   {{ choose("herkomst", "Herkomst", origins.items(), "Alle") }}
   {{ choose("type", "Type", types.items(), "Alle typen") }}
   {{ choose("fase", "Huidige fase", phases, "Alle fasen") }}

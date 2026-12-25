@@ -4,6 +4,7 @@ import { dutchDate, make } from "./gedeeld.js";
 
 const button = document.getElementById("exporteer");
 const notice = document.getElementById("export-melding");
+const address = document.getElementById("filters").dataset.index;
 // Een regeleinde of scheidingsteken tussen aanhalingstekens hoort bij de regel.
 const RECORD = /(?:[^"\r\n]|"[^"]*")+/g;
 
@@ -18,9 +19,10 @@ export function offer(rows, total, index) {
   if (!busy) notice.replaceChildren();
 }
 
-async function hash(bytes) {
+/** Hetzelfde kenmerk als `_mark` in build.py. */
+async function mark(bytes) {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-  return [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  return [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("").slice(0, 12);
 }
 
 /** Het bestand, of niets als de pagina, de zoekindex en het bestand niet bij elkaar horen. */
@@ -29,13 +31,12 @@ async function create(ids, index) {
   const response = await fetch("export/dossiers.csv", options);
   if (!response.ok) throw new Error(`dossiers.csv: ${response.status}`);
   const bytes = await response.arrayBuffer();
-  const { dataset } = button;
-  if ((await hash(bytes)) !== dataset.export) return null;
-  if ((await hash(new TextEncoder().encode(index))) !== dataset.index) return null;
+  if ((await mark(bytes)) !== button.dataset.export) return null;
+  if (!address.endsWith(`=${await mark(new TextEncoder().encode(index))}`)) return null;
   const [header, ...records] = new TextDecoder().decode(bytes).match(RECORD);
   const lines = new Map(records.map((record) => [record.slice(0, record.indexOf(";")), record]));
   if (!ids.every((id) => lines.has(id))) return null;
-  const { peildatum } = dataset;
+  const { peildatum } = button.dataset;
   const text = [`${header};peildatum`, ...ids.map((id) => `${lines.get(id)};${peildatum}`)];
   // De BOM en de regeleinden zijn die van dossiers.csv.
   return new Blob(["\ufeff", ...text.map((line) => `${line}\r\n`)], { type: "text/csv;charset=utf-8" });
@@ -47,9 +48,9 @@ function save(file) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-/** Ververs eerst de zoekindex, anders komt de oude weer uit de cache van de browser. */
+/** Ververs eerst de zoekindex, want ook op een nieuw adres kan de server nog de oude geven. */
 async function reload() {
-  await fetch("zoekindex.json", { cache: "reload" }).catch(() => {});
+  await fetch(address, { cache: "reload" }).catch(() => {});
   location.reload();
 }
 
