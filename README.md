@@ -63,7 +63,7 @@ playwright install chromium
 | [AGENTS.md](AGENTS.md) | Instructies voor AI-coding agents |
 | [ROADMAP.md](ROADMAP.md) | Wat er nog komt |
 
-Achtergrond: [bronnenonderzoek](docs/onderzoek/fase-1-bronnenonderzoek.md), [architectuurvoorstel](docs/onderzoek/fase-2-architectuurvoorstel.md) en [afspraken tussen onderdelen](docs/contracten.md).
+Achtergrond: [opleverrapport](docs/oplevering-mvp.md), [bronnenonderzoek](docs/onderzoek/fase-1-bronnenonderzoek.md), [architectuurvoorstel](docs/onderzoek/fase-2-architectuurvoorstel.md) en [afspraken tussen onderdelen](docs/contracten.md).
 
 ## Licentie
 
