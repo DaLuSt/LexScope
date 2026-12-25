@@ -1,3 +1,4 @@
+import time
 from datetime import date
 
 import pytest
@@ -161,3 +162,43 @@ def test_bwb_leest_elke_regeling_een_keer(fixture_bytes):
     assert len(files) == 1
     assert result["regulations"]["stb-2026-999"] == ["BWBR0052660"]
     assert {d["publication"] for d in result["changes"]["BWBR0052660"]} == {"stb-2026-123"}
+
+
+def flaky(fixture_bytes, failing):
+    """Een bron die de eerste `failing` aanvragen van bestanden niet beantwoordt."""
+    left = [failing]
+
+    def get(url, params):
+        if url == bwb.SEARCH_URL:
+            return sru_page(1, "BWBR0052660")
+        if left[0]:
+            left[0] -= 1
+            raise SourceError("onbereikbaar")
+        return fixture_bytes("bwb/BWBR0052660.WTI")
+
+    return get
+
+
+def test_bwb_probeert_mislukte_aanvragen_later_opnieuw(fixture_bytes):
+    waits = []
+    result = bwb.fetch_all(["stb-2026-123"], get=flaky(fixture_bytes, 2), sleep=waits.append)
+    assert result["changes"]["BWBR0052660"]
+    assert waits == list(bwb.PAUSES)
+
+
+def test_bwb_blijvende_storing_geeft_de_fout(fixture_bytes):
+    with pytest.raises(SourceError, match="onbereikbaar"):
+        bwb.fetch_all(["stb-2026-123"], get=flaky(fixture_bytes, 99), sleep=lambda _: None)
+
+
+def test_bwb_stopt_snel_als_alles_mislukt():
+    asked = []
+
+    def get(url, params):
+        asked.append(url)
+        time.sleep(0.002)  # Zoals een echte aanvraag: niet alles is al klaar bij de eerste fout.
+        raise SourceError("onbereikbaar")
+
+    with pytest.raises(SourceError):
+        bwb.fetch_all([f"stb-2026-{n}" for n in range(1, 900)], get=get, sleep=lambda _: None)
+    assert len(asked) < 450

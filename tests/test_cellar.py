@@ -15,6 +15,11 @@ OLD, NEW = "32026R0001", "32026L0002"
 KIND = "{%s|http://publications.europa.eu/resource/authority/fd_335/%s}"
 
 
+@pytest.fixture(autouse=True)
+def no_waiting(monkeypatch):
+    monkeypatch.setattr(cellar, "PAUSES", (0, 0, 0))
+
+
 def csv_of(header, *rows):
     return "\n".join(",".join(f'"{v}"' for v in row) for row in (header, *rows)).encode()
 
@@ -172,3 +177,22 @@ def test_niet_reagerende_server_wordt_herhaald_geprobeerd():
     assert body == b"celex"
     assert len(timeouts) == 5
     assert max(waits) <= 8
+
+
+@pytest.mark.parametrize("bad", [b"", b"\xff\xfe", b"<html>Onderhoud</html>"])
+def test_onbruikbaar_antwoord_wordt_opnieuw_gevraagd(bad):
+    good, answers = FakeCellar(stale=(False,)), [bad, bad]
+    waits = []
+
+    def get(url, params):
+        return answers.pop() if answers else good(url, params)
+
+    client = cellar._Client(1, get, waits.append)
+    assert client.members("", SINCE) == {OLD, NEW}
+    assert len(waits) == 2
+
+
+def test_blijvend_onbruikbaar_antwoord_geeft_een_fout():
+    client = cellar._Client(1, lambda url, params: b"", lambda _: None)
+    with pytest.raises(SourceError, match="geen CSV-antwoord"):
+        client.members("", SINCE)
