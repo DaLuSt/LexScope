@@ -277,7 +277,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001854",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001854",
+    "note": "Wetboek van Strafrecht"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -1995,7 +2003,204 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "trekt-in",
+    "target": "BWBR0007376",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007376",
+    "note": "Archiefwet 1995"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0002416",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002416",
+    "note": "Visserijwet 1963"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0002656",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002656",
+    "note": "Burgerlijk Wetboek Boek 1"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0003250",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003250",
+    "note": "Wet instelling gemeente Lelystad"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0003603",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003603",
+    "note": "Wet tot instelling gemeenten Almere en Zeewolde"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0003718",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003718",
+    "note": "Wet algemene regels herindeling"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0003816",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003816",
+    "note": "Wet instelling provincie Flevoland"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0003894",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003894",
+    "note": "Wet tot gemeentelijke indeling van de Waddenzee"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0003919",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003919",
+    "note": "Wet opheffing openbaar lichaam Rijnmond"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0005537",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005537",
+    "note": "Algemene wet bestuursrecht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0007285",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007285",
+    "note": "Wet gemeentelijke indeling zuidelijk deel IJsselmeer behorende bij Flevoland"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0010388",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0010388",
+    "note": "Wet op het notarisambt"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0022463",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0022463",
+    "note": "Wet politiegegevens"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0026723",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0026723",
+    "note": "Wijzigingswet Wet educatie en beroepsonderwijs, enz. (oprichting Dienst Uitvoering Onderwijs (DUO)) (redactionele titel)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0026784",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0026784",
+    "note": "Uitvoeringswet EGTS-verordening"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0030033",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0030033",
+    "note": "Wet stichting administratiekantoor beheer financiële instellingen"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0033715",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0033715",
+    "note": "Wet basisregistratie personen"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0034047",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0034047",
+    "note": "Wet gebruik Friese taal"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0034293",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0034293",
+    "note": "Wijzigingswet financiële markten 2014"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0034925",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0034925",
+    "note": "Jeugdwet"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0036083",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0036083",
+    "note": "Wet opheffing bedrijfslichamen"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0036795",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0036795",
+    "note": "Wet hergebruik van overheidsinformatie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0037521",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037521",
+    "note": "Erfgoedwet"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0039896",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0039896",
+    "note": "Wet op de inlichtingen- en veiligheidsdiensten 2017"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0040940",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0040940",
+    "note": "Uitvoeringswet Algemene verordening gegevensbescherming"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0042840",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0042840",
+    "note": "Machtigingswet oprichting Invest-NL"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0045430",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0045430",
+    "note": "Machtigingswet oprichting Invest International"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0045754",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0045754",
+    "note": "Wet open overheid"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",

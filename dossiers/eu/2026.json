@@ -417,7 +417,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32024R0792",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R0792",
+    "note": "Verordening (EU) 2024/792 van het Europees Parlement en de Raad van 29 februari 2024 tot instelling van de faciliteit voor Oekraïne"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -1998,7 +2006,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32019R1753",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32019R1753",
+    "note": "Verordening (EU) 2019/1753 van het Europees Parlement en de Raad van 23 oktober 2019 inzake de maatregelen van de Unie ingevolge haar toetreding tot de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -3170,7 +3186,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32026R0249",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R0249",
+    "note": "Verordening (EU) 2026/249 van de Raad van 26 januari 2026 tot vaststelling, voor 2026, 2027 en 2028, van de vangstmogelijkheden voor bepaalde visbestanden die in de wateren van de Unie en, voor vissersvaartuigen van de Unie, in bepaalde wateren buiten de Unie van toepassing zijn, en tot wijziging van Verordening (EU) 2025/202"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -3525,7 +3549,22 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32024R0795",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R0795",
+    "note": "Verordening (EU) 2024/795 van het Europees Parlement en de Raad van 29 februari 2024 tot oprichting van het platform voor strategische technologieën voor Europa (STEP) en tot wijziging van Richtlijn 2003/87/EG en Verordeningen (EU) 2021/1058, (EU) 2021/1056, (EU) 2021/1057, (EU) nr. 1303/2013, (EU) nr. 223/2014, (EU) 2021/1060, (EU) 2021/523, (EU) 2021/695, (EU) 2021/697 en (EU) 2021/241"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32026R0467",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R0467",
+    "note": "Verordening (EU) 2026/467 van het Europees Parlement en de Raad van 24 februari 2026 betreffende het tot stand brengen van nauwere samenwerking bij het opzetten van de steunlening aan Oekraïne voor 2026 en 2027"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -3921,7 +3960,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32021R2278",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32021R2278",
+    "note": "Verordening (EU) 2021/2278 van de Raad van 20 december 2021 tot schorsing van de in artikel 56, lid 2, punt c), van Verordening (EU) nr. 952/2013 bedoelde rechten van het gemeenschappelijk douanetarief voor bepaalde landbouw- en industrieproducten, en tot intrekking van Verordening (EU) nr. 1387/2013"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -4055,7 +4102,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32021R2283",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32021R2283",
+    "note": "Verordening (EU) 2021/2283 van de Raad van 20 december 2021 betreffende de opening en het beheer van autonome tariefcontingenten van de Unie voor bepaalde landbouw- en industrieproducten, en tot intrekking van Verordening (EU) nr. 1388/2013"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -4248,7 +4303,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32024R1157",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1157",
+    "note": "Verordening (EU) 2024/1157 van het Europees Parlement en de Raad van 11 april 2024 betreffende de overbrenging van afvalstoffen, tot wijziging van de Verordeningen (EU) nr. 1257/2013 en (EU) 2020/1056 en tot intrekking van Verordening (EG) nr. 1013/2006 (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -6080,7 +6143,22 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32021R2115",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32021R2115",
+    "note": "Verordening (EU) 2021/2115 van het Europees Parlement en de Raad van 2 december 2021 tot vaststelling van voorschriften inzake steun voor de strategische plannen die de lidstaten in het kader van het gemeenschappelijk landbouwbeleid opstellen (strategische GLB-plannen) en die uit het Europees Landbouwgarantiefonds (ELGF) en het Europees Landbouwfonds voor plattelandsontwikkeling (Elfpo) worden gefinancierd, en tot intrekking van Verordeningen (EU) nr. 1305/2013 en (EU) nr. 1307/2013"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32021R2116",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32021R2116",
+    "note": "Verordening (EU) 2021/2116 van het Europees Parlement en de Raad van 2 december 2021 inzake de financiering, het beheer en de monitoring van het gemeenschappelijk landbouwbeleid en tot intrekking van Verordening (EU) nr. 1306/2013"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -9047,7 +9125,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32026R0249",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R0249",
+    "note": "Verordening (EU) 2026/249 van de Raad van 26 januari 2026 tot vaststelling, voor 2026, 2027 en 2028, van de vangstmogelijkheden voor bepaalde visbestanden die in de wateren van de Unie en, voor vissersvaartuigen van de Unie, in bepaalde wateren buiten de Unie van toepassing zijn, en tot wijziging van Verordening (EU) 2025/202"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -9210,7 +9296,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R2720",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R2720",
+    "note": "Verordening (EU) 2023/2720 van de Raad van 27 november 2023 tot opening en beheer van de autonome tariefcontingenten van de Unie voor bepaalde visserijproducten voor de periode 2024-2026"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -11001,7 +11095,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006L0112",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006L0112",
+    "note": "Richtlijn 2006/112/EG van de Raad van 28 november 2006 betreffende het gemeenschappelijke stelsel van belasting over de toegevoegde waarde"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -11899,7 +12001,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32024R1787",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1787",
+    "note": "Verordening (EU) 2024/1787 van het Europees Parlement en de Raad van 13 juni 2024 inzake de vermindering van methaanemissies in de energiesector en tot wijziging van Verordening (EU) 2019/942 (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -12562,7 +12672,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32021R2283",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32021R2283",
+    "note": "Verordening (EU) 2021/2283 van de Raad van 20 december 2021 betreffende de opening en het beheer van autonome tariefcontingenten van de Unie voor bepaalde landbouw- en industrieproducten, en tot intrekking van Verordening (EU) nr. 1388/2013"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -14765,6 +14883,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L0192",
     "note": "Publicatieblad niet vermeld, 20377, 2026-06-02"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32009L0048",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32009L0048",
+    "note": "Richtlijn 2009/48/EG van het Europees Parlement en de Raad van 18 juni 2009 betreffende de veiligheid van speelgoed (Voor de EER relevante tekst)"
    }
   ],
   "transposition_deadlines": [
@@ -14875,6 +15000,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L0288",
     "note": "Publicatieblad niet vermeld, 20044, 2026-06-11"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "31991L0676",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:31991L0676",
+    "note": "Richtlijn 91/676/EEG van de Raad van 12 december 1991 inzake de bescherming van water tegen verontreiniging door nitraten uit agrarische bronnen"
    }
   ],
   "transposition_deadlines": [
@@ -14966,7 +15098,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32008L0063",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32008L0063",
+    "note": "Richtlijn 2008/63/EG van de Commissie van 20 juni 2008 betreffende de mededinging op de markten van telecommunicatie-eindapparatuur (Gecodificeerde versie) (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -15080,6 +15220,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0561",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0032",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0032",
+    "note": "Richtlijn 2014/32/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van meetinstrumenten (herschikking)  Voor de EER relevante tekst"
    }
   ],
   "transposition_deadlines": [
@@ -15316,6 +15463,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0228",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0049",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0049",
+    "note": "Richtlijn 2014/49/EU van het Europees Parlement en de Raad van 16 april 2014 inzake de depositogarantiestelsels (herschikking)  Voor de EER relevante tekst"
    }
   ],
   "transposition_deadlines": [
@@ -15424,6 +15578,27 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52022PC0540",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32000L0060",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32000L0060",
+    "note": "Richtlijn 2000/60/EG van het Europees Parlement en de Raad van 23 oktober 2000 tot vaststelling van een kader voor communautaire maatregelen betreffende het waterbeleid"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32006L0118",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006L0118",
+    "note": "Richtlijn 2006/118/EG van het Europees Parlement en de Raad van 12 december 2006 betreffende de bescherming van het grondwater tegen verontreiniging en achteruitgang van de toestand"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32008L0105",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32008L0105",
+    "note": "Richtlijn 2008/105/EG van het Europees Parlement en de Raad van 16 december 2008 inzake milieukwaliteitsnormen op het gebied van het waterbeleid tot wijziging en vervolgens intrekking van de Richtlijnen 82/176/EEG, 83/513/EEG, 84/156/EEG, 84/491/EEG en 86/280/EEG van de Raad, en tot wijziging van Richtlijn 2000/60/EG"
    }
   ],
   "transposition_deadlines": [
@@ -15561,6 +15736,20 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0227",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0024",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0024",
+    "note": "Richtlijn 2014/24/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende het plaatsen van overheidsopdrachten en tot intrekking van Richtlijn 2004/18/EG  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0059",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0059",
+    "note": "Richtlijn 2014/59/EU van het Europees Parlement en de Raad van 15 mei 2014 betreffende de totstandbrenging van een kader voor het herstel en de afwikkeling van kredietinstellingen en beleggingsondernemingen en tot wijziging van Richtlijn 82/891/EEG van de Raad en de Richtlijnen 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU en 2013/36/EU en de Verordeningen (EU) nr. 1093/2010 en (EU) nr. 648/2012, van het Europees Parlement en de Raad  Voor de EER relevante tekst"
    }
   ],
   "transposition_deadlines": [
@@ -15678,6 +15867,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0234",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32017L1371",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32017L1371",
+    "note": "Richtlijn (EU) 2017/1371 van het Europees Parlement en de Raad van 5 juli 2017 betreffende de strafrechtelijke bestrijding van fraude die de financiële belangen van de Unie schaadt"
    }
   ],
   "transposition_deadlines": [
@@ -15797,6 +15993,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0905",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32015L2302",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32015L2302",
+    "note": "Richtlijn (EU) 2015/2302 van het Europees Parlement en de Raad van 25 november 2015 betreffende pakketreizen en gekoppelde reisarrangementen, houdende wijziging van Verordening (EG) nr. 2006/2004 en van Richtlijn 2011/83/EU van het Europees Parlement en de Raad, en tot intrekking van Richtlijn 90/314/EEG van de Raad"
    }
   ],
   "transposition_deadlines": [
@@ -16030,6 +16233,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0424",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32012L0029",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012L0029",
+    "note": "Richtlijn 2012/29/EU van het Europees Parlement en de Raad van 25 oktober 2012 tot vaststelling van minimumnormen voor de rechten, de ondersteuning en de bescherming van slachtoffers van strafbare feiten, en ter vervanging van Kaderbesluit 2001/220/JBZ"
    }
   ],
   "transposition_deadlines": [
@@ -16151,6 +16361,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0189",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "31999L0062",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:31999L0062",
+    "note": "Richtlijn 1999/62/EG van het Europees Parlement en de Raad van 17 juni 1999 betreffende het in rekening brengen van het gebruik van bepaalde infrastructuurvoorzieningen aan zware vrachtvoertuigen"
    }
   ],
   "transposition_deadlines": [
@@ -16372,7 +16589,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32009R1223",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32009R1223",
+    "note": "Verordening (EG) nr. 1223/2009 van het Europees Parlement en de Raad van 30 november 2009 betreffende cosmetische producten (herschikking) (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -16461,7 +16686,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -16560,7 +16793,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -16649,7 +16890,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32008R1334",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32008R1334",
+    "note": "Verordening (EG) nr. 1334/2008 van het Europees Parlement en de Raad van 16 december 2008 inzake aroma’s en bepaalde voedselingrediënten met aromatiserende eigenschappen voor gebruik in levensmiddelen en tot wijziging van Verordening (EEG) nr. 1601/91 van de Raad, Verordening (EG) nr. 2232/96, Verordening (EG) nr. 110/2008 en Richtlijn 2000/13/EG (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -16738,7 +16987,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32008R1334",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32008R1334",
+    "note": "Verordening (EG) nr. 1334/2008 van het Europees Parlement en de Raad van 16 december 2008 inzake aroma’s en bepaalde voedselingrediënten met aromatiserende eigenschappen voor gebruik in levensmiddelen en tot wijziging van Verordening (EEG) nr. 1601/91 van de Raad, Verordening (EG) nr. 2232/96, Verordening (EG) nr. 110/2008 en Richtlijn 2000/13/EG (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -16828,7 +17085,22 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32008R1333",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32008R1333",
+    "note": "Verordening (EG) nr. 1333/2008 van het Europees Parlement en de Raad van 16 december 2008 inzake levensmiddelenadditieven (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32012R0231",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R0231",
+    "note": "Verordening (EU) nr. 231/2012 van de Commissie van 9 maart 2012 tot vaststelling van de specificaties van de in de bijlagen II en III bij Verordening (EG) nr. 1333/2008 van het Europees Parlement en de Raad opgenomen levensmiddelenadditieven  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -16928,7 +17200,22 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32008R1333",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32008R1333",
+    "note": "Verordening (EG) nr. 1333/2008 van het Europees Parlement en de Raad van 16 december 2008 inzake levensmiddelenadditieven (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32012R0231",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R0231",
+    "note": "Verordening (EU) nr. 231/2012 van de Commissie van 9 maart 2012 tot vaststelling van de specificaties van de in de bijlagen II en III bij Verordening (EG) nr. 1333/2008 van het Europees Parlement en de Raad opgenomen levensmiddelenadditieven  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -17027,7 +17314,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -17115,7 +17410,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32011R0010",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32011R0010",
+    "note": "Verordening (EU) nr. 10/2011 van de Commissie van 14 januari 2011 betreffende materialen en voorwerpen van kunststof, bestemd om met levensmiddelen in contact te komen  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -17203,7 +17506,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32008R0300",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32008R0300",
+    "note": "Verordening (EG) nr. 300/2008 van het Europees Parlement en de Raad van 11 maart 2008 inzake gemeenschappelijke regels op het gebied van de beveiliging van de burgerluchtvaart en tot intrekking van Verordening (EG) nr. 2320/2002 (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -17290,7 +17601,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32024R3190",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3190",
+    "note": "Verordening (EU) 2024/3190 van de Commissie van 19 december 2024 betreffende het gebruik van bisfenol A (BPA) en andere bisfenolen en bisfenolderivaten met een geharmoniseerde indeling in verband met specifieke gevaarlijke eigenschappen in bepaalde materialen en voorwerpen bestemd om met levensmiddelen in contact te komen, tot wijziging van Verordening (EU) nr. 10/2011 en tot intrekking van Verordening (EU) 2018/213"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -17374,7 +17693,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R1529",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1529",
+    "note": "Verordening (EU) 2023/1529 van de Raad van 20 juli 2023 betreffende beperkende maatregelen in het licht van de militaire steun van Iran aan de Russische aanvalsoorlog tegen Oekraïne"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -17472,7 +17799,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R1803",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1803",
+    "note": "Verordening (EU) 2023/1803 van de Commissie van 13 augustus 2023 tot goedkeuring van bepaalde internationale standaarden voor jaarrekeningen overeenkomstig Verordening (EG) nr. 1606/2002 van het Europees Parlement en de Raad (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -17559,7 +17894,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32012R0231",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R0231",
+    "note": "Verordening (EU) nr. 231/2012 van de Commissie van 9 maart 2012 tot vaststelling van de specificaties van de in de bijlagen II en III bij Verordening (EG) nr. 1333/2008 van het Europees Parlement en de Raad opgenomen levensmiddelenadditieven  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -17656,7 +17999,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32011R0582",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32011R0582",
+    "note": "Verordening (EU) nr. 582/2011 van de Commissie van 25 mei 2011 tot uitvoering en wijziging van Verordening (EG) nr. 595/2009 van het Europees Parlement en de Raad met betrekking tot emissies van zware bedrijfsvoertuigen (Euro VI) en tot wijziging van de bijlagen I en III bij Richtlijn 2007/46/EG van het Europees Parlement en de Raad  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -17758,6 +18109,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0259",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32009R1186",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32009R1186",
+    "note": "Verordening (EG) nr. 1186/2009 van de Raad van 16 november 2009 betreffende de instelling van een communautaire regeling inzake douanevrijstellingen (gecodificeerde versie)"
    }
   ],
   "transposition_deadlines": [],
@@ -17843,7 +18201,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32004R0314",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32004R0314",
+    "note": "Verordening (EG) nr. 314/2004 van de Raad van 19 februari 2004 inzake bepaalde beperkende maatregelen tegen Zimbabwe"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18034,7 +18400,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32001R2580",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32001R2580",
+    "note": "Verordening (EG) nr. 2580/2001 van de Raad van 27 december 2001 inzake specifieke beperkende maatregelen tegen bepaalde personen en entiteiten met het oog op de strĳd tegen het terrorisme"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18118,7 +18492,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32014R0833",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0833",
+    "note": "Verordening (EU) nr. 833/2014 van de Raad van 31 juli 2014 betreffende beperkende maatregelen naar aanleiding van de acties van Rusland die de situatie in Oekraïne destabiliseren"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18202,7 +18584,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32014R0269",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0269",
+    "note": "Verordening (EU) nr. 269/2014 van de Raad van 17 maart 2014 betreffende beperkende maatregelen met betrekking tot acties die de territoriale integriteit, soevereiniteit en onafhankelijkheid van Oekraïne ondermijnen of bedreigen"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18286,7 +18676,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R0765",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R0765",
+    "note": "Verordening (EG) nr. 765/2006 van de Raad van  18 mei 2006  betreffende beperkende maatregelen tegen president Loekasjenko en bepaalde functionarissen van Belarus"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18575,7 +18973,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18664,7 +19070,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18753,7 +19167,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18837,7 +19259,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32012R0267",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R0267",
+    "note": "Verordening (EU) nr. 267/2012 van de Raad van 23 maart 2012 betreffende beperkende maatregelen ten aanzien van Iran en tot intrekking van Verordening (EU) nr. 961/2010"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18924,7 +19354,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32009R0748",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32009R0748",
+    "note": "Verordening (EG) nr. 748/2009 van de Commissie van 5 augustus 2009 betreffende de lijst van vliegtuigexploitanten die op of na 1 januari 2006 een in bijlage I bij Richtlijn 2003/87/EG genoemde luchtvaartactiviteit hebben uitgeoefend, met specificatie van de administrerende lidstaat van elke vliegtuigexploitant (Voor de EER relevante tekst )"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -19037,6 +19475,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0226",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014R0806",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0806",
+    "note": "Verordening (EU) nr. 806/2014 van het Europees Parlement en de Raad van 15 juli 2014 tot vaststelling van eenvormige regels en een eenvormige procedure voor de afwikkeling van kredietinstellingen en bepaalde beleggingsondernemingen in het kader van een gemeenschappelijk afwikkelingsmechanisme en een gemeenschappelijk afwikkelingsfonds en tot wijziging van Verordening (EU) nr. 1093/2010"
    }
   ],
   "transposition_deadlines": [],
@@ -19127,7 +19572,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -19216,7 +19669,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R1907",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1907",
+    "note": "Verordening (EG) nr. 1907/2006 van het Europees Parlement en de Raad van 18 december 2006 inzake de registratie en beoordeling van en de autorisatie en beperkingen ten aanzien van chemische stoffen (REACH), tot oprichting van een Europees Agentschap voor chemische stoffen, houdende wijziging van Richtlijn 1999/45/EG en houdende intrekking van Verordening (EEG) nr. 793/93 van de Raad en Verordening (EG) nr. 1488/94 van de Commissie alsmede Richtlijn 76/769/EEG van de Raad en de Richtlijnen 91/155/EEG, 93/67/EEG, 93/105/EG en 2000/21/EG van de Commissie"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -19305,7 +19766,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -19490,7 +19959,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32009R1223",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32009R1223",
+    "note": "Verordening (EG) nr. 1223/2009 van het Europees Parlement en de Raad van 30 november 2009 betreffende cosmetische producten (herschikking) (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -19875,7 +20352,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32009R1107",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32009R1107",
+    "note": "Verordening (EG) nr. 1107/2009 van het Europees Parlement en de Raad van 21 oktober 2009 betreffende het op de markt brengen van gewasbeschermingsmiddelen en tot intrekking van de Richtlijnen 79/117/EEG en 91/414/EEG van de Raad"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -20056,7 +20541,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R1529",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1529",
+    "note": "Verordening (EU) 2023/1529 van de Raad van 20 juli 2023 betreffende beperkende maatregelen in het licht van de militaire steun van Iran aan de Russische aanvalsoorlog tegen Oekraïne"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -20140,7 +20633,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32024R0386",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R0386",
+    "note": "Verordening (EU) 2024/386 van de Raad van 19 januari 2024 tot vaststelling van beperkende maatregelen tegen degenen die gewelddadige acties door Hamas en de Palestijnse Islamitische Jihad steunen, faciliteren of mogelijk maken"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -20273,6 +20774,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0443",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32012L0034",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012L0034",
+    "note": "Richtlijn 2012/34/EU van het Europees Parlement en de Raad van 21 november 2012 tot instelling van één Europese spoorwegruimte (herschikking)  Voor de EER relevante tekst"
    }
   ],
   "transposition_deadlines": [],
@@ -20373,7 +20881,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -20457,7 +20973,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32016R0044",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0044",
+    "note": "Verordening (EU) 2016/44 van de Raad van 18 januari 2016 betreffende beperkende maatregelen in het licht van de situatie in Libië en tot intrekking van Verordening (EU) nr. 204/2011"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -20541,7 +21065,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32014R0269",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0269",
+    "note": "Verordening (EU) nr. 269/2014 van de Raad van 17 maart 2014 betreffende beperkende maatregelen met betrekking tot acties die de territoriale integriteit, soevereiniteit en onafhankelijkheid van Oekraïne ondermijnen of bedreigen"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -20630,7 +21162,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -20717,7 +21257,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32011R0010",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32011R0010",
+    "note": "Verordening (EU) nr. 10/2011 van de Commissie van 14 januari 2011 betreffende materialen en voorwerpen van kunststof, bestemd om met levensmiddelen in contact te komen  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -20806,7 +21354,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "31997R0338",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:31997R0338",
+    "note": "Verordening (EG) nr. 338/97 van de Raad van 9 december 1996 inzake de bescherming van in het wild levende dier- en plantesoorten door controle op het desbetreffende handelsverkeer"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -21034,6 +21590,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0411",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32017R0625",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32017R0625",
+    "note": "Verordening (EU) 2017/625 van het Europees Parlement en de Raad van 15 maart 2017 betreffende officiële controles en andere officiële activiteiten die worden uitgevoerd om de toepassing van de levensmiddelen- en diervoederwetgeving en van de voorschriften inzake diergezondheid, dierenwelzijn, plantgezondheid en gewasbeschermingsmiddelen te waarborgen, tot wijziging van de Verordeningen (EG) nr. 999/2001, (EG) nr. 396/2005, (EG) nr. 1069/2009, (EG) nr. 1107/2009, (EU) nr. 1151/2012, (EU) nr. 652/2014, (EU) 2016/429 en (EU) 2016/2031 van het Europees Parlement en de Raad, de Verordeningen (EG) nr. 1/2005 en (EG) nr. 1099/2009 van de Raad en de Richtlijnen 98/58/EG, 1999/74/EG, 2007/43/EG, 2008/119/EG en 2008/120/EG van de Raad, en tot intrekking van de Verordeningen (EG) nr. 854/2004 en (EG) nr. 882/2004 van het Europees Parlement en de Raad, de Richtlijnen 89/608/EEG, 89/662/EEG, 90/425/EEG, 91/496/EEG, 96/23/EG, 96/93/EG en 97/78/EG van de Raad en Besluit 92/438/EEG van de Raad (verordening officiële controles) (Voor de EER relevante tekst)"
    }
   ],
   "transposition_deadlines": [],
@@ -21140,6 +21703,20 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0415",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32016R2031",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R2031",
+    "note": "Verordening (EU) 2016/2031 van het Europees Parlement en de Raad van 26 oktober 2016 betreffende beschermende maatregelen tegen plaagorganismen bij planten, tot wijziging van de Verordeningen (EU) nr. 228/2013, (EU) nr. 652/2014 en (EU) nr. 1143/2014 van het Europees Parlement en de Raad en tot intrekking van de Richtlijnen 69/464/EEG, 74/647/EEG, 93/85/EEG, 98/57/EG, 2000/29/EG, 2006/91/EG en 2007/33/EG van de Raad"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32017R0625",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32017R0625",
+    "note": "Verordening (EU) 2017/625 van het Europees Parlement en de Raad van 15 maart 2017 betreffende officiële controles en andere officiële activiteiten die worden uitgevoerd om de toepassing van de levensmiddelen- en diervoederwetgeving en van de voorschriften inzake diergezondheid, dierenwelzijn, plantgezondheid en gewasbeschermingsmiddelen te waarborgen, tot wijziging van de Verordeningen (EG) nr. 999/2001, (EG) nr. 396/2005, (EG) nr. 1069/2009, (EG) nr. 1107/2009, (EU) nr. 1151/2012, (EU) nr. 652/2014, (EU) 2016/429 en (EU) 2016/2031 van het Europees Parlement en de Raad, de Verordeningen (EG) nr. 1/2005 en (EG) nr. 1099/2009 van de Raad en de Richtlijnen 98/58/EG, 1999/74/EG, 2007/43/EG, 2008/119/EG en 2008/120/EG van de Raad, en tot intrekking van de Verordeningen (EG) nr. 854/2004 en (EG) nr. 882/2004 van het Europees Parlement en de Raad, de Richtlijnen 89/608/EEG, 89/662/EEG, 90/425/EEG, 91/496/EEG, 96/23/EG, 96/93/EG en 97/78/EG van de Raad en Besluit 92/438/EEG van de Raad (verordening officiële controles) (Voor de EER relevante tekst)"
    }
   ],
   "transposition_deadlines": [],
@@ -21366,7 +21943,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -21470,7 +22055,22 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32025R2454",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R2454",
+    "note": "Verordening (EU) 2025/2454 van de Raad van 1 december 2025 tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2026 en tot wijziging van Verordening (EU) 2025/202 wat betreft bepaalde vangstmogelijkheden in andere wateren"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32026R0249",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R0249",
+    "note": "Verordening (EU) 2026/249 van de Raad van 26 januari 2026 tot vaststelling, voor 2026, 2027 en 2028, van de vangstmogelijkheden voor bepaalde visbestanden die in de wateren van de Unie en, voor vissersvaartuigen van de Unie, in bepaalde wateren buiten de Unie van toepassing zijn, en tot wijziging van Verordening (EU) 2025/202"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -21554,7 +22154,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R2147",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R2147",
+    "note": "Verordening (EU) 2023/2147 van de Raad van 9 oktober 2023 betreffende beperkende maatregelen in het licht van activiteiten die de stabiliteit en de politieke transitie van Sudan ondermijnen"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -21688,6 +22296,34 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0451",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32013R0168",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32013R0168",
+    "note": "Verordening (EU) nr. 168/2013 van het Europees Parlement en de Raad van 15 januari 2013 betreffende de goedkeuring van en het markttoezicht op twee- of driewielige voertuigen en vierwielers  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32018R0858",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32018R0858",
+    "note": "Verordening (EU) 2018/858 van het Europees Parlement en de Raad van 30 mei 2018 betreffende de goedkeuring van en het markttoezicht op motorvoertuigen en aanhangwagens daarvan en systemen, onderdelen en technische eenheden die voor dergelijke voertuigen zijn bestemd, tot wijziging van Verordeningen (EG) nr. 715/2007 en (EG) nr. 595/2009 en tot intrekking van Richtlijn 2007/46/EG (Voor de EER relevante tekst.)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32019R1020",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32019R1020",
+    "note": "Verordening (EU) 2019/1020 van het Europees Parlement en de Raad van 20 juni 2019 betreffende markttoezicht en conformiteit van producten en tot wijziging van Richtlijn 2004/42/EG en de Verordeningen (EG) nr. 765/2008 en (EU) nr. 305/2011 (Voor de EER relevante tekst.)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32023R1542",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1542",
+    "note": "Verordening (EU) 2023/1542 van het Europees Parlement en de Raad van 12 juli 2023 inzake batterijen en afgedankte batterijen, tot wijziging van Richtlijn 2008/98/EG en Verordening (EU) 2019/1020 en tot intrekking van Richtlijn 2006/66/EG (Voor de EER relevante tekst)"
    }
   ],
   "transposition_deadlines": [],
@@ -21805,6 +22441,27 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0577",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32013R1308",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32013R1308",
+    "note": "Verordening (EU) nr. 1308/2013 van het Europees Parlement en de Raad van 17 december 2013 tot vaststelling van een gemeenschappelijke ordening van de markten voor landbouwproducten en tot intrekking van de Verordeningen (EEG) nr. 922/72, (EEG) nr. 234/79, (EG) nr. 1037/2001 en (EG) nr. 1234/2007 van de Raad"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32021R2115",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32021R2115",
+    "note": "Verordening (EU) 2021/2115 van het Europees Parlement en de Raad van 2 december 2021 tot vaststelling van voorschriften inzake steun voor de strategische plannen die de lidstaten in het kader van het gemeenschappelijk landbouwbeleid opstellen (strategische GLB-plannen) en die uit het Europees Landbouwgarantiefonds (ELGF) en het Europees Landbouwfonds voor plattelandsontwikkeling (Elfpo) worden gefinancierd, en tot intrekking van Verordeningen (EU) nr. 1305/2013 en (EU) nr. 1307/2013"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32021R2116",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32021R2116",
+    "note": "Verordening (EU) 2021/2116 van het Europees Parlement en de Raad van 2 december 2021 inzake de financiering, het beheer en de monitoring van het gemeenschappelijk landbouwbeleid en tot intrekking van Verordening (EU) nr. 1306/2013"
    }
   ],
   "transposition_deadlines": [],
@@ -21904,7 +22561,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32017R1151",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32017R1151",
+    "note": "Verordening (EU) 2017/1151 van de Commissie van 1 juni 2017 tot aanvulling van Verordening (EG) nr. 715/2007 van het Europees Parlement en de Raad betreffende de typegoedkeuring van motorvoertuigen met betrekking tot emissies van lichte personen- en bedrijfsvoertuigen (Euro 5 en Euro 6) en de toegang tot reparatie- en onderhoudsinformatie, tot wijziging van Richtlijn 2007/46/EG van het Europees Parlement en de Raad, Verordening (EG) nr. 692/2008 van de Commissie en Verordening (EU) nr. 1230/2012 van de Commissie en tot intrekking van Verordening (EG) nr. 692/2008 van de Commissie (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -21988,7 +22653,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32014R0833",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0833",
+    "note": "Verordening (EU) nr. 833/2014 van de Raad van 31 juli 2014 betreffende beperkende maatregelen naar aanleiding van de acties van Rusland die de situatie in Oekraïne destabiliseren"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -22258,7 +22931,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R0915",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R0915",
+    "note": "Verordening (EU) 2023/915 van de Commissie van 25 april 2023 betreffende maximumgehalten aan bepaalde verontreinigingen in levensmiddelen en tot intrekking van Verordening (EG) nr. 1881/2006 (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -22354,7 +23035,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R0915",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R0915",
+    "note": "Verordening (EU) 2023/915 van de Commissie van 25 april 2023 betreffende maximumgehalten aan bepaalde verontreinigingen in levensmiddelen en tot intrekking van Verordening (EG) nr. 1881/2006 (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -22438,7 +23127,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32014R0269",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0269",
+    "note": "Verordening (EU) nr. 269/2014 van de Raad van 17 maart 2014 betreffende beperkende maatregelen met betrekking tot acties die de territoriale integriteit, soevereiniteit en onafhankelijkheid van Oekraïne ondermijnen of bedreigen"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -22522,7 +23219,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R0765",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R0765",
+    "note": "Verordening (EG) nr. 765/2006 van de Raad van  18 mei 2006  betreffende beperkende maatregelen tegen president Loekasjenko en bepaalde functionarissen van Belarus"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -22606,7 +23311,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32014R0833",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0833",
+    "note": "Verordening (EU) nr. 833/2014 van de Raad van 31 juli 2014 betreffende beperkende maatregelen naar aanleiding van de acties van Rusland die de situatie in Oekraïne destabiliseren"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -22690,7 +23403,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32012R0267",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R0267",
+    "note": "Verordening (EU) nr. 267/2012 van de Raad van 23 maart 2012 betreffende beperkende maatregelen ten aanzien van Iran en tot intrekking van Verordening (EU) nr. 961/2010"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -22786,7 +23507,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R0915",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R0915",
+    "note": "Verordening (EU) 2023/915 van de Commissie van 25 april 2023 betreffende maximumgehalten aan bepaalde verontreinigingen in levensmiddelen en tot intrekking van Verordening (EG) nr. 1881/2006 (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -22870,7 +23599,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R1529",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1529",
+    "note": "Verordening (EU) 2023/1529 van de Raad van 20 juli 2023 betreffende beperkende maatregelen in het licht van de militaire steun van Iran aan de Russische aanvalsoorlog tegen Oekraïne"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -23100,6 +23837,20 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52013PC0130",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "31997R2027",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:31997R2027",
+    "note": "Verordening (EG) nr. 2027/97 van de Raad van 9 oktober 1997 betreffende de aansprakelijkheid van luchtvervoerders bij ongevallen"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32004R0261",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32004R0261",
+    "note": "Verordening (EG) nr. 261/2004 van het Europees Parlement en de Raad van 11 februari 2004 tot vaststelling van gemeenschappelĳke regels inzake compensatie en bĳstand aan luchtreizigers bĳ instapweigering en annulering of langdurige vertraging van vluchten en tot intrekking van Verordening (EEG) nr. 295/91 (Voor de EER relevante tekst) - Verklaring van de Commissie"
    }
   ],
   "transposition_deadlines": [],
@@ -23185,7 +23936,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32016R0044",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0044",
+    "note": "Verordening (EU) 2016/44 van de Raad van 18 januari 2016 betreffende beperkende maatregelen in het licht van de situatie in Libië en tot intrekking van Verordening (EU) nr. 204/2011"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -23274,7 +24033,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -23364,7 +24131,22 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32008R1333",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32008R1333",
+    "note": "Verordening (EG) nr. 1333/2008 van het Europees Parlement en de Raad van 16 december 2008 inzake levensmiddelenadditieven (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32012R0231",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R0231",
+    "note": "Verordening (EU) nr. 231/2012 van de Commissie van 9 maart 2012 tot vaststelling van de specificaties van de in de bijlagen II en III bij Verordening (EG) nr. 1333/2008 van het Europees Parlement en de Raad opgenomen levensmiddelenadditieven  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -23463,7 +24245,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R0396",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R0396",
+    "note": "Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad van 23 februari 2005 tot vaststelling van maximumgehalten aan bestrijdingsmiddelenresiduen in of op levensmiddelen en diervoeders van plantaardige en dierlijke oorsprong en houdende wijziging van Richtlijn 91/414/EEG van de Raad Voor de EER relevante tekst."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -23550,7 +24340,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32012R0231",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R0231",
+    "note": "Verordening (EU) nr. 231/2012 van de Commissie van 9 maart 2012 tot vaststelling van de specificaties van de in de bijlagen II en III bij Verordening (EG) nr. 1333/2008 van het Europees Parlement en de Raad opgenomen levensmiddelenadditieven  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -23645,6 +24443,20 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52016PC0815",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32004R0883",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32004R0883",
+    "note": "Verordening (EG) nr. 883/2004 van het Europees Parlement en de Raad van 29 april 2004 betreffende de coördinatie van de socialezekerheidsstelsels (Voor de EER en Zwitserland relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32009R0987",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32009R0987",
+    "note": "Verordening (EG) nr. 987/2009 van het Europees Parlement en de Raad van 16 september 2009 tot vaststelling van de wijze van toepassing van Verordening (EG) nr. 883/2004 betreffende de coördinatie van de socialezekerheidsstelsels (Voor de EER en Zwitserland relevante tekst)"
    }
   ],
   "transposition_deadlines": [],
@@ -23730,7 +24542,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32005R1183",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32005R1183",
+    "note": "Verordening (EG) nr. 1183/2005 van de Raad van 18 juli 2005 tot vaststelling van bepaalde specifieke beperkende maatregelen tegen bepaalde personen die handelen in strijd met het wapenembargo tegen de Democratische Republiek Congo"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -23817,7 +24637,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32022R1616",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32022R1616",
+    "note": "Verordening (EU) 2022/1616 van de Commissie van 15 september 2022 betreffende materialen en voorwerpen van gerecycleerde kunststof bestemd om met levensmiddelen in aanraking te komen en tot intrekking van Verordening (EG) nr. 282/2008 (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -23905,7 +24733,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32011R0010",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32011R0010",
+    "note": "Verordening (EU) nr. 10/2011 van de Commissie van 14 januari 2011 betreffende materialen en voorwerpen van kunststof, bestemd om met levensmiddelen in contact te komen  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -23998,6 +24834,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0183",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32023R2124",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R2124",
+    "note": "Verordening (EU) 2023/2124 van het Europees Parlement en de Raad van 4 oktober 2023 tot vaststelling van een aantal bepalingen voor de visserij in het overeenkomstgebied van de Algemene Visserijcommissie voor de Middellandse Zee (General Fisheries Commission for the Mediterranean, GFCM) (herschikking)"
    }
   ],
   "transposition_deadlines": [],
@@ -24088,7 +24931,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R1907",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1907",
+    "note": "Verordening (EG) nr. 1907/2006 van het Europees Parlement en de Raad van 18 december 2006 inzake de registratie en beoordeling van en de autorisatie en beperkingen ten aanzien van chemische stoffen (REACH), tot oprichting van een Europees Agentschap voor chemische stoffen, houdende wijziging van Richtlijn 1999/45/EG en houdende intrekking van Verordening (EEG) nr. 793/93 van de Raad en Verordening (EG) nr. 1488/94 van de Commissie alsmede Richtlijn 76/769/EEG van de Raad en de Richtlijnen 91/155/EEG, 93/67/EEG, 93/105/EG en 2000/21/EG van de Commissie"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -24175,7 +25026,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32011R0142",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32011R0142",
+    "note": "Verordening (EU) nr. 142/2011 van de Commissie van 25 februari 2011 tot uitvoering van Verordening (EG) nr. 1069/2009 van het Europees Parlement en de Raad tot vaststelling van gezondheidsvoorschriften inzake niet voor menselijke consumptie bestemde dierlijke bijproducten en afgeleide producten en tot uitvoering van Richtlijn 97/78/EG van de Raad wat betreft bepaalde monsters en producten die vrijgesteld zijn van veterinaire controles aan de grens krachtens die richtlijn  Voor de EER relevante tekst"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -24264,7 +25123,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R1907",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1907",
+    "note": "Verordening (EG) nr. 1907/2006 van het Europees Parlement en de Raad van 18 december 2006 inzake de registratie en beoordeling van en de autorisatie en beperkingen ten aanzien van chemische stoffen (REACH), tot oprichting van een Europees Agentschap voor chemische stoffen, houdende wijziging van Richtlijn 1999/45/EG en houdende intrekking van Verordening (EEG) nr. 793/93 van de Raad en Verordening (EG) nr. 1488/94 van de Commissie alsmede Richtlijn 76/769/EEG van de Raad en de Richtlijnen 91/155/EEG, 93/67/EEG, 93/105/EG en 2000/21/EG van de Commissie"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -24363,7 +25230,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R1907",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1907",
+    "note": "Verordening (EG) nr. 1907/2006 van het Europees Parlement en de Raad van 18 december 2006 inzake de registratie en beoordeling van en de autorisatie en beperkingen ten aanzien van chemische stoffen (REACH), tot oprichting van een Europees Agentschap voor chemische stoffen, houdende wijziging van Richtlijn 1999/45/EG en houdende intrekking van Verordening (EEG) nr. 793/93 van de Raad en Verordening (EG) nr. 1488/94 van de Commissie alsmede Richtlijn 76/769/EEG van de Raad en de Richtlijnen 91/155/EEG, 93/67/EEG, 93/105/EG en 2000/21/EG van de Commissie"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -24447,7 +25322,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32014R0833",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0833",
+    "note": "Verordening (EU) nr. 833/2014 van de Raad van 31 juli 2014 betreffende beperkende maatregelen naar aanleiding van de acties van Rusland die de situatie in Oekraïne destabiliseren"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -24584,6 +25467,27 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0193",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32007R1394",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32007R1394",
+    "note": "Verordening (EG) nr. 1394/2007 van het Europees Parlement en de Raad van 13 november 2007 betreffende geneesmiddelen voor geavanceerde therapie en tot wijziging van Richtlijn 2001/83/EG en Verordening (EG) nr. 726/2004 (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014R0536",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0536",
+    "note": "Verordening (EU) nr. 536/2014 van het Europees Parlement en de Raad van 16 april 2014 betreffende klinische proeven met geneesmiddelen voor menselijk gebruik en tot intrekking van Richtlijn 2001/20/EG  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32022R0123",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32022R0123",
+    "note": "Verordening (EU) 2022/123 van het Europees Parlement en de Raad van 25 januari 2022 betreffende een grotere rol van het Europees Geneesmiddelenbureau inzake crisisparaatheid en -beheersing op het gebied van geneesmiddelen en medische hulpmiddelen (Voor de EER relevante tekst)"
    }
   ],
   "transposition_deadlines": [],
@@ -24674,7 +25578,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R1925",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1925",
+    "note": "Verordening (EG) nr. 1925/2006 van het Europees Parlement en de Raad van 20 december 2006 betreffende de toevoeging van vitaminen en mineralen en bepaalde andere stoffen aan levensmiddelen"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -24772,7 +25684,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R1803",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1803",
+    "note": "Verordening (EU) 2023/1803 van de Commissie van 13 augustus 2023 tot goedkeuring van bepaalde internationale standaarden voor jaarrekeningen overeenkomstig Verordening (EG) nr. 1606/2002 van het Europees Parlement en de Raad (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -24868,7 +25788,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R0915",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R0915",
+    "note": "Verordening (EU) 2023/915 van de Commissie van 25 april 2023 betreffende maximumgehalten aan bepaalde verontreinigingen in levensmiddelen en tot intrekking van Verordening (EG) nr. 1881/2006 (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -24963,6 +25891,13 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0531",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32012R1024",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R1024",
+    "note": "Verordening (EU) nr. 1024/2012 van het Europees Parlement en de Raad van 25 oktober 2012 betreffende de administratieve samenwerking via het Informatiesysteem interne markt en tot intrekking van Beschikking 2008/49/EG van de Commissie ( „de IMI-verordening” )  Voor de EER relevante tekst"
    }
   ],
   "transposition_deadlines": [],
@@ -25068,6 +26003,41 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0753",
     "note": ""
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32004R0261",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32004R0261",
+    "note": "Verordening (EG) nr. 261/2004 van het Europees Parlement en de Raad van 11 februari 2004 tot vaststelling van gemeenschappelĳke regels inzake compensatie en bĳstand aan luchtreizigers bĳ instapweigering en annulering of langdurige vertraging van vluchten en tot intrekking van Verordening (EEG) nr. 295/91 (Voor de EER relevante tekst) - Verklaring van de Commissie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32006R1107",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1107",
+    "note": "Verordening (EG) nr. 1107/2006 van het Europees Parlement en de Raad van  5 juli 2006  inzake de rechten van gehandicapten en personen met beperkte mobiliteit die per luchtvervoer reizen   (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32010R1177",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32010R1177",
+    "note": "Verordening (EU) nr.1177/2010 van het Europees Parlement en de Raad van 24 november 2010 betreffende de rechten van passagiers die over zee of binnenwateren reizen en houdende wijziging van Verordening (EG) nr. 2006/2004  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32011R0181",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32011R0181",
+    "note": "Verordening (EU) nr. 181/2011 van het Europees Parlement en de Raad van 16 februari 2011 betreffende de rechten van autobus- en touringcarpassagiers en tot wijziging van Verordening (EG) nr. 2006/2004  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32021R0782",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32021R0782",
+    "note": "Verordening (EU) 2021/782 van het Europees Parlement en de Raad van 29 april 2021 betreffende de rechten en verplichtingen van treinreizigers (herschikking) (Voor de EER relevante tekst)"
    }
   ],
   "transposition_deadlines": [],
@@ -25167,7 +26137,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32023R1803",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1803",
+    "note": "Verordening (EU) 2023/1803 van de Commissie van 13 augustus 2023 tot goedkeuring van bepaalde internationale standaarden voor jaarrekeningen overeenkomstig Verordening (EG) nr. 1606/2002 van het Europees Parlement en de Raad (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -25266,7 +26244,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R1907",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1907",
+    "note": "Verordening (EG) nr. 1907/2006 van het Europees Parlement en de Raad van 18 december 2006 inzake de registratie en beoordeling van en de autorisatie en beperkingen ten aanzien van chemische stoffen (REACH), tot oprichting van een Europees Agentschap voor chemische stoffen, houdende wijziging van Richtlijn 1999/45/EG en houdende intrekking van Verordening (EEG) nr. 793/93 van de Raad en Verordening (EG) nr. 1488/94 van de Commissie alsmede Richtlijn 76/769/EEG van de Raad en de Richtlijnen 91/155/EEG, 93/67/EEG, 93/105/EG en 2000/21/EG van de Commissie"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -25355,7 +26341,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R1925",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1925",
+    "note": "Verordening (EG) nr. 1925/2006 van het Europees Parlement en de Raad van 20 december 2006 betreffende de toevoeging van vitaminen en mineralen en bepaalde andere stoffen aan levensmiddelen"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -25441,7 +26435,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32016R0445",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0445",
+    "note": "Verordening (EU) 2016/445 van de Europese Centrale Bank van 14 maart 2016 betreffende de wijze waarop gebruik wordt gemaakt van de keuzemogelijkheden en manoeuvreerruimte die het Unierecht biedt (ECB/2016/4)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -25609,7 +26611,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32014R0269",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0269",
+    "note": "Verordening (EU) nr. 269/2014 van de Raad van 17 maart 2014 betreffende beperkende maatregelen met betrekking tot acties die de territoriale integriteit, soevereiniteit en onafhankelijkheid van Oekraïne ondermijnen of bedreigen"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -25693,7 +26703,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R0765",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R0765",
+    "note": "Verordening (EG) nr. 765/2006 van de Raad van  18 mei 2006  betreffende beperkende maatregelen tegen president Loekasjenko en bepaalde functionarissen van Belarus"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -25777,7 +26795,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32014R0833",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0833",
+    "note": "Verordening (EU) nr. 833/2014 van de Raad van 31 juli 2014 betreffende beperkende maatregelen naar aanleiding van de acties van Rusland die de situatie in Oekraïne destabiliseren"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"

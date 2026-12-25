@@ -1710,7 +1710,50 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0002471",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002471",
+    "note": "Wet op de loonbelasting 1964"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0011353",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011353",
+    "note": "Wet inkomstenbelasting 2001"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0018831",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0018831",
+    "note": "Wet verplichte beroepspensioenregeling"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0020368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020368",
+    "note": "Wet op het financieel toezicht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0020809",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020809",
+    "note": "Pensioenwet"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0044727",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0044727",
+    "note": "Wet bedrag ineens, RVU en verlofsparen"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -2381,7 +2424,29 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001854",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001854",
+    "note": "Wetboek van Strafrecht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001903",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001903",
+    "note": "Wetboek van Strafvordering"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0028570",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0028570",
+    "note": "Wetboek van Strafrecht BES"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -3025,6 +3090,90 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-154.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001860",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001860",
+    "note": "Faillissementswet"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0004581",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004581",
+    "note": "Wet administratiefrechtelijke handhaving verkeersvoorschriften"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0006368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006368",
+    "note": "Wet op de rechtsbijstand"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0006622",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006622",
+    "note": "Wegenverkeerswet 1994"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0011823",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011823",
+    "note": "Vreemdelingenwet 2000"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0014194",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0014194",
+    "note": "Wet justitiële en strafvorderlijke gegevens"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0019468",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0019468",
+    "note": "Wet toezicht accountantsorganisaties"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0020078",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020078",
+    "note": "Wet marktordening gezondheidszorg"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0020368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0020368",
+    "note": "Wet op het financieel toezicht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0022463",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0022463",
+    "note": "Wet politiegegevens"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0032573",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0032573",
+    "note": "Wet op het accountantsberoep"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0040940",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0040940",
+    "note": "Uitvoeringswet Algemene verordening gegevensbescherming"
    }
   ],
   "transposition_deadlines": [],
@@ -3294,7 +3443,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0037173",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037173",
+    "note": "Wet kwaliteit, klachten en geschillen zorg"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",

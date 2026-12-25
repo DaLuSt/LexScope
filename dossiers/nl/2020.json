@@ -470,7 +470,29 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0002063",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002063",
+    "note": "Wet op de economische delicten"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0003245",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003245",
+    "note": "Wet milieubeheer"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0013360",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0013360",
+    "note": "Vuurwerkbesluit"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -1741,6 +1763,34 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-315.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001854",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001854",
+    "note": "Wetboek van Strafrecht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0005537",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005537",
+    "note": "Algemene wet bestuursrecht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0011823",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011823",
+    "note": "Vreemdelingenwet 2000"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0053231",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0053231",
+    "note": "Wet terugkeer en vreemdelingenbewaring"
    }
   ],
   "transposition_deadlines": [],

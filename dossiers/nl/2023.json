@@ -2056,7 +2056,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0009709",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0009709",
+    "note": "Penitentiaire beginselenwet"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -2790,7 +2798,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0031788",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0031788",
+    "note": "Politiewet 2012"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -3649,6 +3665,41 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-385.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0002638",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002638",
+    "note": "Wet minimumloon en minimumvakantiebijslag"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0005537",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005537",
+    "note": "Algemene wet bestuursrecht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0009616",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0009616",
+    "note": "Wet allocatie arbeidskrachten door intermediairs"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0038054",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0038054",
+    "note": "Wet arbeidsvoorwaarden gedetacheerde werknemers in de Europese Unie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0048028",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0048028",
+    "note": "Wet goed verhuurderschap"
    }
   ],
   "transposition_deadlines": [],
@@ -3922,7 +3973,36 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001888",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001888",
+    "note": "Ziektewet"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0009616",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0009616",
+    "note": "Wet allocatie arbeidskrachten door intermediairs"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0017745",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0017745",
+    "note": "Wet financiering sociale verzekeringen"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0037522",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037522",
+    "note": "Wet tegemoetkomingen loondomein"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -4978,7 +5058,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001854",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001854",
+    "note": "Wetboek van Strafrecht"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -5247,7 +5335,92 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001827",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001827",
+    "note": "Wetboek van Burgerlijke Rechtsvordering (redactionele titel)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001854",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001854",
+    "note": "Wetboek van Strafrecht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001903",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001903",
+    "note": "Wetboek van Strafvordering"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001941",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001941",
+    "note": "Opiumwet"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0002063",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002063",
+    "note": "Wet op de economische delicten"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0005290",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005290",
+    "note": "Burgerlijk Wetboek Boek 7"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0005537",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005537",
+    "note": "Algemene wet bestuursrecht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0007286",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007286",
+    "note": "Wet voorkoming misbruik chemicaliën"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0008804",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0008804",
+    "note": "Wet wapens en munitie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0022604",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0022604",
+    "note": "Wet wederzijdse erkenning en tenuitvoerlegging geldelijke sancties en beslissingen tot confiscatie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0024282",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0024282",
+    "note": "Wet ter voorkoming van witwassen en financieren van terrorisme"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0037885",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037885",
+    "note": "Omgevingswet"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -6235,7 +6408,29 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0019468",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0019468",
+    "note": "Wet toezicht accountantsorganisaties"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0024238",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0024238",
+    "note": "Wet tuchtrechtspraak accountants"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0032573",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0032573",
+    "note": "Wet op het accountantsberoep"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",

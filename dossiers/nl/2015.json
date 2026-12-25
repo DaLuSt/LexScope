@@ -233,7 +233,15 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001854",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001854",
+    "note": "Wetboek van Strafrecht"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
@@ -572,7 +580,50 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "trekt-in",
+    "target": "BWBR0005848",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005848",
+    "note": "Reglement regime grenslogies"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0001854",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0001854",
+    "note": "Wetboek van Strafrecht"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0006368",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006368",
+    "note": "Wet op de rechtsbijstand"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0009709",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0009709",
+    "note": "Penitentiaire beginselenwet"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0011756",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011756",
+    "note": "Beginselenwet justitiële jeugdinrichtingen"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0011823",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011823",
+    "note": "Vreemdelingenwet 2000"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",

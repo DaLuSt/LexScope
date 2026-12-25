@@ -102,7 +102,64 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "trekt-in",
+    "target": "BWBR0044293",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0044293",
+    "note": "Voorziening Tijdelijke Toelage Loongebouw"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0003482",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0003482",
+    "note": "Algemeen militair ambtenarenreglement"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0006040",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006040",
+    "note": "Burgerlijk ambtenarenreglement defensie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0006041",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0006041",
+    "note": "Besluit uitkering wegens functioneel leeftijdsontslag burgerlijke ambtenaren defensie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0007816",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007816",
+    "note": "Inkomstenbesluit militairen"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0010280",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0010280",
+    "note": "Besluit personenchauffeurs defensie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0010510",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0010510",
+    "note": "Besluit bovenwettelijke uitkeringen bij werkloosheid voor de sector Defensie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0018191",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0018191",
+    "note": "Inkomstenbesluit burgerlijke ambtenaren defensie"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "bwb",
