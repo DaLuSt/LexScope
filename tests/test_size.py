@@ -24,6 +24,8 @@ def site(tmp_path):
         "404.html": '<link rel="stylesheet" href="/LexScope/static/a.css">',
         "dossier/nl-1.html": style,
         "dossier/nl-2.html": style + os.urandom(300).hex(),
+        "regeling/A1.html": style,
+        "regeling/A2.html": style + os.urandom(200).hex(),
         "static/a.css": "a",
         "static/zoek.js": 'import { load } from "./deel.js"; await load("index.json");',
         "static/deel.js": "",
@@ -58,7 +60,9 @@ def test_waarschuwt_alleen_boven_de_grens(site):
     assert not [line for line in size.report(site, {**LIMITS, "zoek": 2}) if "::" in line]
 
 
-def test_noemt_alleen_het_grootste_dossier(site):
+def test_noemt_per_map_alleen_de_grootste_pagina(site):
+    (line,) = [line for line in size.report(site, LIMITS) if "regeling" in line]
+    assert "regeling/A2.html" in line and "grens: 1 kB" in line
     lines = [line for line in size.report(site, LIMITS) if "dossier" in line]
     assert len(lines) == 1 and "dossier/nl-2.html" in lines[0] and "2 pagina's" in lines[0]
     warnings = [line for line in size.report(site, {**LIMITS, "dossier": 0}) if "::" in line]
