@@ -61,6 +61,7 @@ RELATIONS = {
     "genoemd-kamerstuk": "Noemt Kamerstuk",
     "vastgesteld-voorstel": "Komt voort uit voorstel",
 }
+AMENDMENTS = ("wijzigt", "trekt-in")
 # De Tweede Kamer gebruikt een paar soortnamen met alle varianten erin.
 DOCUMENTS = {
     "Nota n.a.v. het (nader/tweede nader/enz.) verslag": "Nota naar aanleiding van een verslag",
@@ -160,6 +161,8 @@ def build(dataset: Dataset, out: Path) -> None:
     write("404.html", "404.html", root=urlsplit(SITE_URL).path)
     owners = _owners(records)
     mentions = _mentions(records, owners)
+    regulations = _regulations(records)
+    amended_by = _amended_by(records, regulations)
     for record in records:
         write(
             f"dossier/{record['id']}.html",
@@ -171,6 +174,11 @@ def build(dataset: Dataset, out: Path) -> None:
                 if relation["kind"] in RELATIONS
             ],
             mentions=mentions[record["id"]],
+            amends=[
+                (relation, regulations.get(relation["target"]))
+                for relation in sorted(_amendments(record), key=_amendment_title)
+            ],
+            amended_by=amended_by[record["id"]],
             steps=figures.steps(record, today),
             documents=[
                 (document, document_title(record, document))
@@ -260,6 +268,41 @@ def _mentions(records: list[dict], owners: dict[str, dict]) -> dict[str, list]:
         for relation in record["relations"]:
             owner = owners.get(relation["target"])
             if relation["kind"] == "genoemd-kamerstuk" and owner and owner is not record:
+                found[owner["id"]].append((relation, record))
+    return found
+
+
+def _amendments(record: dict) -> list[dict]:
+    return [relation for relation in record["relations"] if relation["kind"] in AMENDMENTS]
+
+
+def _amendment_title(relation: dict) -> str:
+    return (relation["note"] or relation["target"]).lower()
+
+
+def _regulations(records: list[dict]) -> dict[str, dict]:
+    """Zoek bij een regeling het dossier waarmee die is ingevoerd.
+
+    Een dossier noemt elk BWB-nummer dat de publicatie raakt. Alleen wat de publicatie niet
+    wijzigt of intrekt, voert zij zelf in. Doen meer dossiers dat, dan is geen van beide zeker.
+    """
+    found = defaultdict(list)
+    for record in records:
+        touched = {relation["target"] for relation in _amendments(record)}
+        for number in record["identifiers"].get("celex", []):
+            found[number].append(record)
+        for number in set(record["identifiers"].get("bwb", [])) - touched:
+            found[number].append(record)
+    return {number: owners[0] for number, owners in found.items() if len(owners) == 1}
+
+
+def _amended_by(records: list[dict], regulations: dict[str, dict]) -> dict[str, list]:
+    """Per dossier de publicaties die het wijzigen of intrekken: de omgekeerde richting."""
+    found = defaultdict(list)
+    for record in records:
+        for relation in _amendments(record):
+            owner = regulations.get(relation["target"])
+            if owner and owner is not record:
                 found[owner["id"]].append((relation, record))
     return found
 

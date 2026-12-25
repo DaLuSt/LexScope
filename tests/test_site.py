@@ -277,6 +277,142 @@ def test_richtlijn_toont_omzetting_in_nederland(tmp_path, dataset):
     assert "Staatsblad, 449, 23 december 2025" in html
 
 
+def amends(target, title="", kind="wijzigt"):
+    """Een relatie met een regeling: uit het BWB, of met een CELEX-nummer uit Cellar."""
+    dutch = target.startswith("BWB")
+    host = "wetten.overheid.nl" if dutch else "eur-lex.europa.eu"
+    source = "bwb" if dutch else "eu-cellar"
+    url = f"https://{host}/{target}"
+    return {"kind": kind, "target": target, "source": source, "url": url, "note": title}
+
+
+def section(html, name):
+    """De tekst van één onderdeel van een dossier, met de links die erin staan."""
+    part = html.split(f'<section aria-labelledby="{name}">')[1].split("</section>")[0]
+    text = " ".join(re.sub(r"<[^>]+>", " ", part).split())
+    return unescape(text), re.findall(r'href="([^"]+)"', part)
+
+
+def test_dossier_toont_wat_het_wijzigt_en_intrekt(tmp_path, dataset):
+    dataset.records["nl-stb-2026-1"]["relations"] = [
+        amends("BWBR0002471", "Wet op de loonbelasting 1964"),
+        amends("BWBR0030517", "Besluit <b>tarieven</b>", kind="trekt-in"),
+        amends("BWBR0000001"),
+    ]
+    html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
+    text, links = section(html, "wijzigt")
+    amended, repealed = text.split("Volgens het Basiswettenbestand trekt de publicatie in:")
+    assert "Volgens het Basiswettenbestand wijzigt de publicatie:" in amended
+    assert "Wet op de loonbelasting 1964 BWBR0002471" in amended
+    assert "Besluit <b>tarieven</b> BWBR0030517" in repealed
+    assert "hoeft nog niet te gelden" in text and "onvolledig" in text
+    assert links == [
+        "https://wetten.overheid.nl/BWBR0000001",
+        "https://wetten.overheid.nl/BWBR0002471",
+        "https://wetten.overheid.nl/BWBR0030517",
+    ]
+    # Zonder titel is het nummer de link, en staat het er niet twee keer.
+    assert amended.count("BWBR0000001") == 1
+    assert "<b>tarieven" not in html and 'id="verwant"' not in html
+
+
+def test_europese_wijziging_kan_ook_een_verbetering_zijn(tmp_path, dataset):
+    title = "Verordening (EG) nr. 396/2005 " + "tot vaststelling van maximumgehalten " * 8
+    dataset.records["eu-2025-0001-cod"]["relations"] = [amends("32005R0396", title.strip())]
+    text, links = section(
+        page(dataset, tmp_path / "site", "dossier/eu-2025-0001-cod.html"), "wijzigt"
+    )
+    assert "Volgens EUR-Lex wijzigt of verbetert de publicatie de tekst van:" in text
+    assert "… 32005R0396" in text and title.strip() not in text
+    assert links == ["https://eur-lex.europa.eu/32005R0396"]
+
+
+def test_veel_wijzigingen_staan_niet_allemaal_open(tmp_path, dataset):
+    item = dataset.records["nl-stb-2026-1"]
+    for count, more in ((5, 0), (6, 1), (55, 50)):
+        item["relations"] = [amends(f"BWBR{n:07}", f"Wet {n:02}") for n in reversed(range(count))]
+        html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
+        text, links = section(html, "wijzigt")
+        assert len(links) == count
+        shown, _, rest = text.partition(f"Nog {more} tonen")
+        assert shown.count("BWBR") == 5 and rest.count("BWBR") == more
+        assert shown.index("Wet 00") < shown.index("Wet 04")
+
+
+def test_gewijzigd_door_volgt_uit_de_andere_dossiers(tmp_path, dataset):
+    law, change = dataset.records["nl-stb-2026-1"], dataset.records["nl-stb-2026-2"]
+    act, correction = dataset.records["eu-2025-0001-cod"], dataset.records["eu-2025-0002-cod"]
+    law["identifiers"]["bwb"] = ["BWBR0050710", "BWBR0002471"]
+    law["relations"] = [amends("BWBR0002471", "Wet op de loonbelasting 1964")]
+    change["identifiers"]["bwb"] = ["BWBR0050710", "BWBR0002471"]
+    change["relations"] = [
+        amends("BWBR0050710", "Uitvoeringswet"),
+        amends("BWBR0002471", "Wet op de loonbelasting 1964"),
+    ]
+    act["identifiers"]["celex"] = ["52025PC0001", "32025R0001"]
+    correction["relations"] = [amends("32025R0001", "Verordening")]
+    build(dataset, tmp_path / "site")
+
+    def read(record):
+        return (tmp_path / f"site/dossier/{record['id']}.html").read_text()
+
+    text, links = section(read(law), "gewijzigd-door")
+    assert text.startswith("Gewijzigd door ") and "(wijzigt BWBR0050710, bron:" in text
+    assert links == ["../dossier/nl-stb-2026-2.html", "https://wetten.overheid.nl/BWBR0050710"]
+    text, links = section(read(change), "wijzigt")
+    assert "../dossier/nl-stb-2026-1.html" in links and "Dossier over BWBR0050710" in text
+    # Een regeling die beide alleen wijzigen, is van geen van beide.
+    assert "Dossier over BWBR0002471" not in text
+    assert 'id="gewijzigd-door"' not in read(change)
+
+    text, links = section(read(act), "gewijzigd-door")
+    assert "(wijzigt of verbetert de tekst van 32025R0001, bron: EUR-Lex )" in text
+    assert "../dossier/eu-2025-0001-cod.html" in section(read(correction), "wijzigt")[1]
+
+    change["relations"][0]["kind"] = "trekt-in"
+    build(dataset, tmp_path / "site")
+    text, _ = section(read(law), "gewijzigd-door")
+    assert text.startswith("Gewijzigd of ingetrokken door ")
+    assert "(trekt BWBR0050710 in, bron:" in text
+
+
+def test_regeling_die_bij_twee_dossiers_hoort_krijgt_geen_link(tmp_path, dataset):
+    """Een novelle kan een regeling mee invoeren. Dan is niet zeker welk dossier het is."""
+    for name in ("nl-stb-2026-1", "nl-36777"):
+        dataset.records[name]["identifiers"]["bwb"] = ["BWBR0052753"]
+    dataset.records["nl-stb-2026-2"]["relations"] = [amends("BWBR0052753", "Wet regie")]
+    html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-2.html")
+    assert section(html, "wijzigt")[1] == ["https://wetten.overheid.nl/BWBR0052753"]
+    assert 'id="gewijzigd-door"' not in (tmp_path / "site/dossier/nl-stb-2026-1.html").read_text()
+
+
+def test_zonder_bekende_relatie_beweert_het_dossier_niets(tmp_path, dataset):
+    dataset.records["nl-stb-2026-1"]["relations"] = [
+        amends("BWBR0002471", "Onbekende soort", kind="schort-op")
+    ]
+    build(dataset, tmp_path / "site")
+    for path in (tmp_path / "site/dossier").glob("*.html"):
+        html = path.read_text()
+        assert 'id="wijzigt"' not in html and 'id="gewijzigd-door"' not in html
+        assert "Onbekende soort" not in html
+
+
+def test_wijzigingsrelaties_veranderen_alleen_dossierpagina_en_volledige_export(tmp_path, dataset):
+    def contents(out):
+        build(dataset, out)
+        return {
+            path.relative_to(out).as_posix(): path.read_bytes()
+            for path in out.rglob("*")
+            if path.is_file()
+        }
+
+    before = contents(tmp_path / "voor")
+    dataset.records["nl-stb-2026-1"]["relations"] = [amends("BWBR0002471", "Loonbelasting")]
+    after = contents(tmp_path / "na")
+    changed = {name for name in before | after if before.get(name) != after.get(name)}
+    assert changed == {"dossier/nl-stb-2026-1.html", "export/dossiers.json"}
+
+
 def directive(dataset, deadlines=(), notes=()):
     """Maak van een EU-dossier een vastgestelde richtlijn met Nederlandse meldingen."""
     item = dataset.records["eu-2025-0001-cod"]

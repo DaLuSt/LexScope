@@ -27,6 +27,17 @@
 </ul>
 {% endmacro %}
 
+{# De eerste vijf staan open, de rest klapt uit zonder JavaScript. #}
+{% macro few(items) %}
+<ul>{% for item in items[:5] %}<li>{{ caller(*item) }}</li>{% endfor %}</ul>
+{% if items|length > 5 %}
+<details>
+  <summary>Nog {{ items|length - 5 }} tonen</summary>
+  <ul>{% for item in items[5:] %}<li>{{ caller(*item) }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
+{% endmacro %}
+
 {% macro moment(value) %}<time datetime="{{ value.isoformat() }}">{{ value|tijdstip }}</time>{% endmacro %}
 
 {# Een statische pagina merkt niet dat de controle stilligt. bronnen.js toont deze melding. #}
