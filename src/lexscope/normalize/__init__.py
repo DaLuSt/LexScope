@@ -2,7 +2,7 @@
 
 # Verhoog dit als een regel verandert. Zo is in de historie te zien of een wijziging uit de bron
 # komt of uit onze eigen normalisatie.
-RULES_VERSION = 8
+RULES_VERSION = 9
 
 TWEEDE_KAMER = "tweede-kamer"
 STAATSBLAD = "officiele-publicaties"

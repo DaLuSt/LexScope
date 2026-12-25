@@ -11,6 +11,9 @@ from lexscope.normalize.effective import phase_in_force
 LAWS = {"Wet": "wet", "Rijkswet": "rijkswet"}
 DECREES = {"AMvB": "amvb", "RijksAMvB": "rijks-amvb"}
 REGULATION = "https://wetten.overheid.nl/"
+INTRODUCED, REPEALED = "nieuwe-regeling", "intrekking-regeling"
+# Een onbekende soort geeft geen relatie: dan is niet zeker wat de publicatie deed.
+AMENDED = {"wijziging", "nieuw", "vervallen", "vernummering", "vernummerd-wijziging"}
 BUDGET_SUBJECT = "Financiën | Begroting"
 BUDGET_TITLE = re.compile(r"begrotingssta(at|ten)|slotwet", re.IGNORECASE)
 
@@ -247,12 +250,15 @@ def _grounds_by_publication(bwb: dict) -> dict[str, list[Relation]]:
         introduced = {
             change["publication"]
             for change in bwb["changes"][regulation]
-            if change["change"] == "nieuwe-regeling" and change["date"] == first["visible"]
+            if change["change"] == INTRODUCED and change["date"] == first["visible"]
         }
         if len(introduced) == 1 and first["publications"] == list(introduced):
-            found[introduced.pop()] += [
+            relations = found[introduced.pop()]
+            known = {relation.target for relation in relations}
+            relations += [
                 Relation("grondslag", number, BWB, REGULATION + number, name)
                 for number, name in first["laws"].items()
+                if number not in known
             ]
     return found
 
@@ -307,21 +313,39 @@ def _published(item: dict, kind: str) -> Dossier:
     )
 
 
+def _touched(changes: list[dict]) -> dict[str, set[str]]:
+    """Per regeling wat één publicatie er zelf mee doet.
+
+    Een novelle wijzigt een voorstel en niet de regeling zelf. En een regeling die van rechtswege
+    vervalt, wordt niet door de publicatie ingetrokken; de bron zegt dat soms alleen per artikel.
+    """
+    kinds: dict[str, set[str]] = defaultdict(set)
+    lapsed = {
+        change["regulation"]
+        for change in changes
+        if change.get("lapsed") and change["change"] == REPEALED
+    }
+    for change in changes:
+        regulation, kind = change["regulation"], change["change"]
+        if change.get("juncto") or change.get("lapsed"):
+            continue
+        if kind in AMENDED | {INTRODUCED} or kind == REPEALED and regulation not in lapsed:
+            kinds[regulation].add(kind)
+    return kinds
+
+
 def _amendments(changes: list[dict], titles: dict[str, dict]) -> list[Relation]:
     """De regelingen die één publicatie wijzigt of intrekt, zonder de regeling die ze invoert."""
-    kinds: dict[str, set[str]] = defaultdict(set)
-    for change in changes:
-        kinds[change["regulation"]].add(change["change"])
     return [
         Relation(
-            "trekt-in" if "intrekking-regeling" in found else "wijzigt",
+            "trekt-in" if REPEALED in found else "wijzigt",
             regulation,
             BWB,
             REGULATION + regulation,
             _regulation_title(titles.get(regulation)) or regulation,
         )
-        for regulation, found in kinds.items()
-        if "nieuwe-regeling" not in found
+        for regulation, found in _touched(changes).items()
+        if INTRODUCED not in found
     ]
 
 
@@ -364,7 +388,7 @@ def _add_publication(
     for day, touched in regulations.items():
         label = "Inwerkingtreding" if day else "Inwerkingtreding, datum nog niet bekend"
         event("in-werking", label, day, BWB, f"Betreft {', '.join(sorted(touched))}")
-    if touched := set().union(*regulations.values()):
+    if touched := _touched(changes).keys():
         known = dossier.identifiers.get("bwb", [])
         dossier.identifiers["bwb"] = sorted({*known, *touched})
 

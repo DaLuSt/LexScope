@@ -44,6 +44,7 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
 | [#16 Interactieve relatievisualisatie](https://github.com/DaLuSt/LexScope/issues/16) | medium | Groot | MVP |
+| [#66 Regelingen tonen die van rechtswege vervallen](https://github.com/DaLuSt/LexScope/issues/66) | low | Klein | MVP |
 
 ## Phase 5 – Personal monitoring
 

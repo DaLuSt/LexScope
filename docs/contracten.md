@@ -271,6 +271,11 @@ De relaties `wijzigt` en `trekt-in` zeggen welke bestaande regeling een publicat
 - **Bij de EU kan het ook een rectificatie zijn,** soms van maar één taalversie. "Wijzigt" betekent daar "wijzigt of verbetert de tekst van".
 - **Ontbreekt een relatie, dan is niet zeker dat er geen is.** Van de EU ontbreekt "trekt in" altijd: de bron noemt daar ook oude wijzigingen ([onderzoek](onderzoek/fase-4-wijzigingsrelaties.md)).
 - **Eigen regeling.** Een regeling die door dezelfde publicatie is ingevoerd, staat er niet bij.
+- **Alleen wat de publicatie zelf doet.** Geen relatie, en geen nummer in `identifiers["bwb"]`, volgt uit:
+  - een publicatie die de bron alleen als `juncto` noemt. Een novelle wijzigt een voorstel, en niet de wet die dat voorstel wijzigt (`juncto` in `ruw/bwb.json`);
+  - een regeling die volgens de bron "van rechtswege vervallen" is (`lapsed`). De publicatie trekt haar niet in;
+  - een soort wijziging die de code niet kent.
+- **`identifiers["bwb"]`** bevat dus wat de publicatie invoert, wijzigt of intrekt. Wat daarvan geen relatie heeft, heeft de publicatie zelf ingevoerd. De website gebruikt dat om bij een regeling het dossier te vinden.
 - **Volgorde:** alle relaties van een dossier staan op `kind` en dan op `target`. Er is geen maximum; op 24 december 2026 had één dossier er 55.
 - **Geen datum in de relatie.** Zie [DATA_MODEL.md](../DATA_MODEL.md#gebeurtenis).
 - **Andere richting.** Wijst `target` naar een dossier in LexScope, dan volgt "gewijzigd door" daaruit. Dat wordt niet opgeslagen.

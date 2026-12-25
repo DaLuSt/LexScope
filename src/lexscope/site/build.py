@@ -299,7 +299,7 @@ def regulation_title(relation: dict) -> str:
 def _regulations(records: list[dict]) -> dict[str, dict]:
     """Zoek bij een regeling het dossier waarmee die is ingevoerd.
 
-    Een dossier noemt elk BWB-nummer dat de publicatie raakt. Alleen wat de publicatie niet
+    Een dossier noemt elk BWB-nummer dat de publicatie zelf raakt. Alleen wat de publicatie niet
     wijzigt of intrekt, voert zij zelf in. Doen meer dossiers dat, dan is geen van beide zeker.
     """
     found = defaultdict(list)

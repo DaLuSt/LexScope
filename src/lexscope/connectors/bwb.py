@@ -20,6 +20,8 @@ FILE_URL = "https://repository.officiele-overheidspublicaties.nl/bwb/{0}/{0}.WTI
 WORKERS = 4
 PAUSES = (30, 120)  # Seconden wachten voor een nieuwe ronde met mislukte aanvragen
 MAX_FAILURES = 25
+NUMBER = re.compile(r"BWB[A-Z]\d{7}")
+LAPSED = "van rechtswege vervallen"
 
 
 def fetch_regulations(publication: str, *, page_size: int = 1000, get=fetch) -> list[str]:
@@ -45,8 +47,12 @@ def fetch_regulation(regulation: str, *, get=fetch) -> dict:
     `publications` zijn alle publicaties die de regeling op die dag wijzigden, ook ministeriële.
     `date` is None als de ingangsdatum nog niet bekend is. `dossiers` bevat het Kamerstukdossier
     waaruit de publicatie voortkomt; het Staatsblad noemt soms ook andere dossiers.
+
+    Twee kenmerken staan er alleen als ze gelden. `juncto`: de publicatie wijzigt de regeling niet
+    zelf, maar bijvoorbeeld het voorstel daarvoor (een novelle). `lapsed`: de regeling verviel van
+    rechtswege; de publicatie trok haar niet in.
     """
-    if not re.fullmatch(r"BWB[A-Z]\d{7}", regulation):
+    if not NUMBER.fullmatch(regulation):
         raise ValueError(f"geen BWB-nummer: {regulation}")
     body = get(FILE_URL.format(regulation), None)
     refuse_dtd(body)
@@ -74,8 +80,10 @@ def fetch_regulation(regulation: str, *, get=fetch) -> dict:
             "change": change,
             "commencement": list(orders),
             "dossiers": list(dossiers),
+            **({"juncto": True} if juncto else {}),
+            **({"lapsed": True} if lapsed else {}),
         }
-        for publication, day, change, orders, dossiers in sorted(changes)
+        for publication, day, change, orders, dossiers, juncto, lapsed in sorted(changes)
     ]
     if grounds:
         same_day = {item["publication"] for item in found if item["date"] == grounds["visible"]}
@@ -101,7 +109,9 @@ def _read_grounds(element: ElementTree.Element) -> dict | None:
     laws = {}
     for item in items:
         # De bron noemt een regeling soms alleen in tekst. Zonder nummer is die niet zeker.
-        if item.get("zichtbaar-van") == visible and (number := item.get("bwb-id")):
+        if item.get("zichtbaar-van") == visible and NUMBER.fullmatch(
+            number := item.get("bwb-id", "")
+        ):
             names = [e.get("label") for e in find(item, "extref") if e.get("bwb-id") == number]
             laws[number] = next(filter(None, names), number)
     return {"visible": visible, "laws": laws} if visible else None
@@ -112,15 +122,26 @@ def _read_date(element: ElementTree.Element) -> Iterable[tuple]:
     for details in find(element, "details"):
         change = next(iter(texts(details, "betreft")), "")
         orders = tuple(sorted(_publications(details, "inwerkingtreding")))
-        for publication, dossiers in _publications(details, "ontstaansbron").items():
-            yield publication, element.get("waarde", ""), change, orders, dossiers
+        remarks = (
+            " ".join("".join(item.itertext()).split()) for item in find(details, "opmerking")
+        )
+        lapsed = any(LAPSED in remark for remark in remarks)
+        sources = _publications(details, "ontstaansbron")
+        own = _publications(details, "ontstaansbron", juncto=False)
+        for publication, dossiers in sources.items():
+            day, juncto = element.get("waarde", ""), publication not in own
+            yield publication, day, change, orders, dossiers, juncto, lapsed
 
 
-def _publications(element: ElementTree.Element, role: str) -> dict[str, tuple[str, ...]]:
+def _publications(
+    element: ElementTree.Element, role: str, *, juncto: bool = True
+) -> dict[str, tuple[str, ...]]:
     """Geef per publicatie in deze rol de bijbehorende dossiernummers."""
     found: dict[str, set[str]] = {}
     for part in find(element, role):
         for source in find(part, "bron"):
+            if source.get("type") == "juncto" and not juncto:
+                continue
             for notice in find(source, "bekendmaking"):
                 if identifier := notice.get("urlidentifier"):
                     dossiers = filter(None, texts(source, "dossiernummer"))
