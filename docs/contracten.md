@@ -501,7 +501,7 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 | Pagina's, `static/`, `zoekindex.json`, `tijdlijn.json`, `rss.xml` en `rss/` | `export/` en `404.html` |
 
 - **De Nederlandse pagina's veranderen niet** door de Engelse, op de taalkeuze en de `hreflang`-regels na. `test_languages.py` vergelijkt daarvoor alle bestanden met een build zonder Engels.
-- **Taalkeuze:** een gewone link naar dezelfde pagina in de andere taal, met `lang` en `hreflang`. `thema.js` geeft de filters en het anker mee. Het thema en de keuze van [Mijn overzicht](#54-mijn-overzicht-mijnhtml) staan in de browser en gelden in beide talen; ze komen nooit in de link.
+- **Taalkeuze:** een gewone link naar dezelfde pagina in de andere taal, met `lang` en `hreflang`. `thema.js` geeft de filters en het anker mee, bij een klik, een nieuw tabblad en het contextmenu. Het thema en de keuze van [Mijn overzicht](#54-mijn-overzicht-mijnhtml) staan in de browser en gelden in beide talen; ze komen nooit in de link.
 - **Voor zoekmachines** noemt elke pagina beide adressen. Nederlands is de standaard (`x-default`).
 - **Dezelfde filters geven dezelfde dossiers.** Filterwaarden, volgorde en nummers zijn in beide zoekindexen gelijk. Alleen de titels en de taal ervan verschillen: een EU-dossier is te vinden op de Engelse titel, een Nederlands dossier op de Nederlandse.
 - **Wat Nederlands blijft, heet zo.** Bij titels volgt `lang` uit `language`. Voor andere tekst uit de gegevens zet het filter `bron` `lang="nl"` om wat in de tweede waarde van `localize` staat. Sjablonen die tekst uit een bron tonen, gebruiken dat filter dus altijd. In `tijdlijn.json` staan zulke namen onder `nederlands`. Pagina's met Nederlandse titels zeggen in één zin dat die oorspronkelijk zijn.

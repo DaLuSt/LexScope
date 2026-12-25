@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 import pytest
 
 from lexscope.normalize.texts import UNOFFICIAL_TITLE
-from lexscope.site import english, search
+from lexscope.site import english, search, sectors
 from lexscope.site.address import SITE_URL
 from lexscope.site.build import DUTCH, ENGLISH, _thousands, build, environment
 from lexscope.store import files
@@ -232,7 +232,7 @@ def test_redactionele_titel_heet_in_het_engels_ook_zo(site):
     html = (site / "en/dossier/nl-stb-2026-1.html").read_text()
     assert f'<span lang="nl">Loonbelasting</span>{mark}</a>' in html
     html = (site / "en/regeling/BWBR0002471.html").read_text()
-    assert f"<title>Loonbelasting{mark} – LexScope</title>" in html
+    assert f'<title lang="nl">Loonbelasting{mark} – LexScope</title>' in html
     assert f'<h1 class="long"><span lang="nl">Loonbelasting</span>{mark}</h1>' in html
 
 
@@ -284,3 +284,124 @@ def test_tijdlijn_zegt_welke_naam_nederlands_is():
     record = {"id": "nl-1", "kind": "wet", "events": [event, event | {"label": "Debate"}]}
     assert search.timeline([record], frozenset({"Zitting"}))["nederlands"] == [0]
     assert "nederlands" not in search.timeline([record])
+
+
+def english_name(dataset, table, code, dutch, name):
+    dataset.raw["eu-cellar"]["labels"][f"{table}/{code}"] = dutch
+    dataset.raw["eu-cellar"].setdefault("labels_en", {})[f"{table}/{code}"] = name
+
+
+def test_onderwerp_met_een_engelse_naam_houdt_zijn_sector(site, dataset):
+    """De sectortabel kent alleen de Nederlandse onderwerpen."""
+    dataset.records["eu-2025-0001-cod"]["eurovoc"] = []
+    english_name(dataset, "subject-matter", "TRAN", "Vervoer", "Transport")
+    build(dataset, site)
+    for rows in in_both(site, "zoekindex.json"):
+        assert {row["id"]: row for row in rows}["eu-2025-0001-cod"]["sector"] == ["mobiliteit"]
+    html = unescape((site / "en/dossier/eu-2025-0001-cod.html").read_text())
+    assert "the subject “Transport”" in html
+
+
+def test_onderwerpen_met_dezelfde_engelse_naam_staan_er_een_keer(site, dataset):
+    record = dataset.records["eu-2025-0001-cod"]
+    record.update(eurovoc=[], subjects=["Afval", "Afvalstoffen"])
+    for code, name in enumerate(record["subjects"]):
+        english_name(dataset, "subject-matter", code, name, "Waste")
+    build(dataset, site)
+    texts = [
+        unescape((site / folder / "dossier/eu-2025-0001-cod.html").read_text())
+        for folder in ("", "en")
+    ]
+    assert "“Afval”" in texts[0] and "“Afvalstoffen”" in texts[0]
+    assert texts[1].count("the subject “Waste”") == 1
+
+
+def test_vijandige_tekst_uit_een_bron_wordt_nergens_opmaak(site, dataset):
+    """`Markup` slaat de automatische bescherming van een sjabloon over."""
+    bad = "<script>kwaad</script>"
+    english_name(dataset, "subject-matter", "TRAN", "Vervoer", bad + "en")
+    english_name(dataset, "subject-matter", "AFV", "Afval", bad + "ook")
+    for record in dataset.records.values():
+        record["title"] = record["status"]["uncertainty"] = bad
+        record["subjects"] = [*record["subjects"], bad, "Afval"]
+        record["responsible"], record["institutions"] = [bad], [bad + "2"]
+        record["quality_notes"] = [bad]
+        for item in record["events"]:
+            item.update(label=bad, note=bad)
+        for item in record["documents"]:
+            item.update(title=bad, kind=bad)
+        for item in record["relations"]:
+            item["note"] = bad
+    dataset.sources["bwb"]["last_error"]["message"] = bad
+    build(dataset, site)
+    found = [path.read_text() for path in pages(site).values()]
+    assert not [html for html in found if "<script>kwaad" in html]
+    assert not [html for html in found if "&amp;lt;script" in html]
+    html = (site / "en/dossier/eu-2025-0001-cod.html").read_text()
+    assert "the subject “&lt;script&gt;kwaad&lt;/script&gt;en”" in html
+    assert '<span lang="nl">&lt;script&gt;kwaad' in html
+
+
+def test_elke_stap_en_elk_document_in_het_nederlands_heet_zo(site, dataset):
+    """Ook op het dashboard, bovenin een dossier en bij een titel die uitklapt."""
+    long = "Een lang opschrift " + "met veel woorden " * 12
+    for record in dataset.records.values():
+        if record["origin"] == "nl":
+            for event in record["events"]:
+                event["label"] = "Onbekende stap"
+                event["date"] = dataset.meta["generated"][:10]  # Dan staat hij op het dashboard.
+            for document in record["documents"]:
+                document["title"] = long
+    build(dataset, site)
+    seen = {"Onbekende stap": set(), "Een lang opschrift": set()}
+    for name, path in pages(site / "en").items():
+        for text, language in Reader(path.read_text()).found:
+            for part, where in seen.items():
+                if part in text:
+                    assert language == "nl", (name, text)
+                    where.add(name)
+    assert {"index.html", "nieuw.html", "dossier/nl-36932.html"} <= seen["Onbekende stap"]
+    assert "dossier/nl-36932.html" in seen["Een lang opschrift"]
+
+
+def test_paginas_met_nederlandse_titels_leggen_dat_uit(site, dataset):
+    note = english.translate("Titels en namen uit Nederlandse bronnen staan in het Nederlands.")
+    lists = ("index", "nieuw", "tijdlijn", "dossiers", "alle-dossiers", "mijn", "voorhang")
+    for name in lists:
+        assert note in (site / f"en/{name}.html").read_text(), name
+    # Zonder Engelse titel komt de Nederlandse uit EUR-Lex. Dat is geen Nederlandse bron.
+    for item in dataset.raw["eu-cellar"]["proposals"].values():
+        item["titles"].pop("ENG", None)
+    build(dataset, site)
+    html = (site / "en/dossier/eu-2025-0002-cod.html").read_text()
+    assert '<h1 class="long" lang="nl">' in html and note not in html
+
+
+def test_titel_van_het_tabblad_noemt_zijn_taal(site):
+    for name, language in (("dossier/nl-36932", "nl"), ("regeling/BWBR0002471", "nl")):
+        assert f'<title lang="{language}">' in (site / f"en/{name}.html").read_text()
+        assert "<title>" in (site / f"{name}.html").read_text()
+    assert "<title>" in (site / "en/dossier/eu-2025-0002-cod.html").read_text()
+
+
+def test_grote_aantallen_krijgen_het_teken_van_de_taal(site, dataset, monkeypatch):
+    monkeypatch.setattr("lexscope.site.build._thousands", lambda value, language: f"~{value}")
+    budget = dataset.records["nl-stb-2026-2"]
+    budget["kind"] = "begrotingswet"
+    build(dataset, site)
+    for name in ("alle-dossiers", "nieuw", "voorhang", "index"):
+        text = " ".join(text for text, _ in Reader((site / f"en/{name}.html").read_text()).found)
+        assert "~" in text, name
+    assert "Budget Acts: ~1" in (site / "en/alle-dossiers.html").read_text()
+    assert "Developments, ~" in (site / "en/nieuw.html").read_text()
+
+
+def test_onderwerpen_staan_op_alfabet_van_de_getoonde_taal():
+    table = sectors.load()
+    records = [
+        {"origin": "eu", "subjects": ["Aap", "Beer"], "eurovoc": []},
+    ]
+    names = {"Aap": "Monkey", "Beer": "Bear"}
+    assert sectors.overview(records, table)["unmatched"]["eu"] == ["Aap", "Beer"]
+    shown = sectors.overview(records, table, names.get)["unmatched"]["eu"]
+    assert shown == ["Beer", "Aap"]

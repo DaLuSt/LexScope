@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; connect-src 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="{{ _("LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding.") }}">
-<title>{% block title %}{% endblock %} – LexScope</title>
+<title{% block title_lang %}{% endblock %}>{% block title %}{% endblock %} – LexScope</title>
 <link rel="icon" href="{{ root }}static/icoon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{{ _("LexScope: ontwikkelingen in wetgeving") }}" href="{{ root }}rss.xml">
 {% if others %}

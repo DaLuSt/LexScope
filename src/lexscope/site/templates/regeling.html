@@ -5,6 +5,8 @@
 {% set changes = regulation.changes %}
 {% set dated = changes.values()|sum(start=[]) %}
 {% set eu = regulation.origin == "eu" %}
+{# Het filter geeft alleen opmaak terug als de titel Nederlands bleef. #}
+{% block title_lang %}{% if name is escaped %} lang="nl"{% endif %}{% endblock %}
 {% block title %}{{ (regulation.named|regelingtitel(plain=true) or number)|truncate(80) }}{% endblock %}
 {% macro day(value) %}<time datetime="{{ value }}">{{ value|datum }}</time>{% endmacro %}
 {% macro also(events) %}{% for event in events %}{% if event.date %}{{ day(event.date) }}{{ certainty(event.date, event.date_status) }}{% else %}{{ _("een datum die nog niet bekend is") }}{% endif %}{% if eu %} ({{ event.label|lower|bron(event.label) }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endmacro %}

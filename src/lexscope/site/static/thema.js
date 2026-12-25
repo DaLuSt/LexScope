@@ -32,7 +32,7 @@
     apply();
     // De taalkeuze houdt de filters en de plek vast.
     const other = document.getElementById("taal");
-    for (const event of ["pointerdown", "click"]) {
+    for (const event of ["pointerdown", "contextmenu", "click"]) {
       other?.addEventListener(event, () => {
         other.search = location.search;
         other.hash = location.hash;

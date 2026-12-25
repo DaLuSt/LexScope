@@ -538,10 +538,12 @@ def origin_of(
     reasons: tuple[sector_table.Reason, ...], translate: Translate, named: Callable[[str], str]
 ) -> Markup:
     """In woorden uit welke officiële onderwerpen een sector volgt."""
-    *others, last = [
+    found = [
         escape(translate(texts.SECTOR_REASONS[reason.kind])) % {"naam": named(reason.name)}
         for reason in reasons
     ]
+    # Twee Nederlandse onderwerpen kunnen in het Engels hetzelfde heten, zoals "Waste".
+    *others, last = dict.fromkeys(found)
     if not others:
         return last
     end = escape(translate(texts.LIST_END))

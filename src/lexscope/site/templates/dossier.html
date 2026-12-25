@@ -3,6 +3,7 @@
 {% set name = record|korte_titel %}
 {% set phase = record.status.phase %}
 {% set foreign = record.language != language.code %}
+{% block title_lang %}{% if foreign %} lang="{{ record.language }}"{% endif %}{% endblock %}
 {% block title %}{{ name|truncate(80) }}{% endblock %}
 {% macro source(item) %}<a href="{{ item.url }}">{{ source_names[item.source] }}</a>{% endmacro %}
 {% macro day(value) %}<time datetime="{{ value }}">{{ value|datum }}</time>{% endmacro %}
@@ -12,7 +13,7 @@
 <h1 class="long"{% if foreign %} lang="{{ record.language }}"{% endif %}>{{ name }}</h1>
 {% if name != record.title %}<p class="lead"{% if foreign %} lang="{{ record.language }}"{% endif %}>{{ record.title }}</p>{% endif %}
 {% if foreign and language.code == "nl" %}<p class="note">{{ _("De bron heeft geen Nederlandse titel.") }}</p>{% endif %}
-{% if foreign %}{{ in_dutch() }}{% endif %}
+{% if foreign and record.origin == "nl" %}{{ in_dutch() }}{% endif %}
 
 <div class="status">
   {% set naam = phase_names[phase]|hoofdletter %}

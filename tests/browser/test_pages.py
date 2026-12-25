@@ -1718,6 +1718,11 @@ def test_taalkeuze_in_een_nieuw_tabblad_en_zonder_javascript(open_page, site):
     with page.context.expect_page() as opened:
         page.get_by_role("link", name="English").click(button="middle")
     expect(opened.value).to_have_url(f"{site}/en/dossiers.html?herkomst=eu")
+    # Met de menutoets komt er geen klik aan te pas.
+    page = open_page("dossiers.html?herkomst=nl")
+    choice = page.get_by_role("link", name="English")
+    choice.dispatch_event("contextmenu")
+    expect(choice).to_have_attribute("href", f"{site}/en/dossiers.html?herkomst=nl")
     page = open_page("dossier/nl-36777.html", java_script_enabled=False)
     page.get_by_role("link", name="English").click()
     expect(page).to_have_url(f"{site}/en/dossier/nl-36777.html")
@@ -1757,6 +1762,19 @@ def test_zoeken_in_het_engels_vindt_de_titel_in_de_taal_van_de_bron(open_page):
     assert dutch.locator("#resultaten h3 a").get_attribute("lang") == "nl"
     script = "async (path) => (await import(path)).number(1312)"
     assert english.evaluate(script, "/LexScope/en/static/gedeeld.js") == "1,312"
+
+
+def test_script_zet_de_taal_bij_een_nederlandse_naam(open_page):
+    page = open_page("en/tijdlijn.html")
+    script = """async (path) => {
+      const { datesOf } = await import(path);
+      const timeline = { dossiers: ["a"], namen: ["Stap", "Step"], nederlands: [0],
+                         gebeurtenissen: [["2026-01-01", 0, 0, 0], ["2026-01-02", 0, 1, 0]] };
+      const found = datesOf([{ id: "a" }], timeline, "2026-12-01");
+      return found.map(({ name }) => name.outerHTML ?? name);
+    }"""
+    names = page.evaluate(script, "/LexScope/en/static/gedeeld.js")
+    assert names == ['<span lang="nl">Stap</span>', "Step"]
 
 
 def test_export_van_de_engelse_pagina_is_die_van_de_nederlandse(open_page):
