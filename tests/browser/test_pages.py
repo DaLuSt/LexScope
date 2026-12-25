@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from lexscope.site import size
 from lexscope.site.build import build
 from lexscope.store import files
 from lexscope.validate import schema
@@ -307,6 +308,16 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
     if name in ("dossiers.html", "tijdlijn.html"):
         assert "/zoekindex.json" in sizes
     assert sum(sizes.values()) <= BUDGET[name] * 1000, sizes
+
+
+@pytest.mark.parametrize("name", [name for name in PAGES if "?" not in name])
+def test_meting_van_de_omvang_telt_wat_de_browser_ophaalt(browser, site, tmp_path, name):
+    page = browser.new_page()
+    loaded = set()
+    page.on("response", lambda response: loaded.add(response.url.removeprefix(f"{site}/")))
+    page.goto(f"{site}/{name}", wait_until="networkidle")
+    page.close()
+    assert loaded == size.fetched(tmp_path / "www/LexScope", name)
 
 
 def test_themakeuze_blijft_bewaard(open_page):
