@@ -155,6 +155,7 @@ def build(dataset: Dataset, out: Path) -> None:
         "mijn.html": {
             "sectors": division["sectors"],
             "sector_names": sector_names,
+            "types": countable,
             "days": figures.RECENT_DAYS,
             "from": (moment.date() - timedelta(days=figures.RECENT_DAYS)).isoformat(),
         },

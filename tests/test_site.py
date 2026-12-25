@@ -115,16 +115,17 @@ def test_begrotingswet_op_de_website(tmp_path, dataset):
     dataset.records["nl-36800-XV"] = budget | {"identifiers": {}, "relations": []}
     after = contents(tmp_path / "na")
     changed = {name for name in after if after[name] != before.get(name)}
-    pages = {"alle-dossiers.html", "dossiers.html", "tijdlijn.html"}
+    pages = {"alle-dossiers.html", "dossiers.html", "tijdlijn.html", "mijn.html"}
     assert changed == {"dossier/nl-36800-XV.html", *pages}
-    # De tijdlijn noemt alleen een ander adres voor de zoekindex.
-    assert Counter(before["tijdlijn.html"].split()) - Counter(after["tijdlijn.html"].split()) == {
-        next(word for word in before["tijdlijn.html"].split() if "zoekindex" in word): 1
-    }
+    for name in ("tijdlijn.html", "mijn.html"):  # Alleen het adres van de zoekindex is anders.
+        words = before[name].split()
+        assert Counter(words) - Counter(after[name].split()) == {
+            next(word for word in words if "zoekindex" in word): 1
+        }
+        assert "begrotingswet" not in after[name]
     assert "<dd>Begrotingswet</dd>" in after["dossier/nl-36800-XV.html"]
     assert "Begrotingswetten: 1." in after["alle-dossiers.html"]
     assert '<option value="begrotingswet">Begrotingswet</option>' in after["dossiers.html"]
-    assert "begrotingswet" not in after["tijdlijn.html"]
     rows = json.loads((tmp_path / "na/zoekindex.json").read_text())
     assert [row["lijst"] for row in rows if row["type"] == "begrotingswet"] == [[]]
 

@@ -1255,6 +1255,28 @@ def test_mijn_overzicht_is_eerlijk_over_sectoren(open_page):
     expect(note).to_contain_text("kunnen wel een sector raken", use_inner_text=True)
 
 
+def test_mijn_overzicht_laat_begrotingswetten_weg(open_page, with_budgets, dataset):
+    page = open_page("mijn.html")
+    assert not page.get_by_role("checkbox", name="Begrotingswet", include_hidden=True).count()
+    others = [r for r in dataset.records.values() if r["kind"] != "begrotingswet"]
+    choose(page, "Nederland")
+    expected = sum(item["origin"] == "nl" for item in others)
+    expect(page.locator("#aantal")).to_have_text(f"{expected} dossiers passen bij je keuze.")
+    for section in ("recent", "komend", "lopend"):
+        while page.locator(f"#{section} button").is_visible():
+            page.locator(f"#{section} button").click()
+    assert not page.locator('main a[href*="36800"]').count()
+    # De sector heeft alleen Nederlandse begrotingswetten, en die staan hier niet.
+    choose(page, "Nederland", "Zorg en gezondheidszorg")
+    expect(page.locator("#aantal")).to_have_text("Geen dossiers bij deze keuze.")
+    note = page.locator("#sector-uitleg")
+    expect(note).to_contain_text("Geen Nederlandse dossiers", use_inner_text=True)
+    # Een keuze voor dit type kan in een bestand staan, maar bestaat hier niet.
+    upload(page, '{"herkomst": ["eu"], "type": ["begrotingswet"]}')
+    expect(page.locator("#melding")).to_contain_text("1 waarde uit het bestand kent LexScope niet")
+    assert kept(page) == '{"herkomst":["eu"]}'
+
+
 def test_keuze_blijft_alleen_in_de_browser(browser, site):
     """De aanvragen verraden niet wat, en ook niet dat er iets is gekozen."""
     context = browser.new_context(accept_downloads=True)
@@ -1407,6 +1429,7 @@ def test_zonder_opslag_werkt_de_pagina_en_zegt_ze_dat(browser, site, broken):
     [
         ("kapot", None, "De bewaarde keuze was niet te lezen"),
         ('{"sector": ["oud"]}', None, "De bewaarde keuze was niet te lezen"),
+        ('{"type": ["begrotingswet"]}', None, "De bewaarde keuze was niet te lezen"),
         ('{"sector": ["oud", "zorg"]}', '{"sector":["zorg"]}', "1 waarde uit je bewaarde keuze"),
     ],
 )

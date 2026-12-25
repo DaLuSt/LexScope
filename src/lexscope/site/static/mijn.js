@@ -1,6 +1,6 @@
 // De keuze blijft in de browser. Daarom staat ze niet in een formulier, dat haar in een adres kan
 // zetten, en haalt de pagina altijd dezelfde bestanden op, wat er ook gekozen is.
-import { dateEntry, datesOf, dossierEntry, explain, failed, load, make, showList } from "./gedeeld.js";
+import { BUDGET, dateEntry, datesOf, dossierEntry, explain, failed, load, make, showList } from "./gedeeld.js";
 
 const KEY = "lexscope-overzicht";
 const LARGEST = 10_000; // Bytes. Een volledige keuze is veel kleiner.
@@ -210,7 +210,9 @@ addEventListener("pageshow", ({ persisted }) => persisted && follow());
 
 try {
   const [rows, timeline] = await Promise.all([load(index), load(tijdlijn)]);
-  show = overview(rows, datesOf(rows, timeline, vandaag));
+  // Begrotingswetten doen hier niet mee, net als in de cijfers en de tijdlijn.
+  const others = rows.filter((row) => row.type !== BUDGET);
+  show = overview(others, datesOf(others, timeline, vandaag));
   show(chosen());
 } catch (error) {
   failed();
