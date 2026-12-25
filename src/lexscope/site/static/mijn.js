@@ -1,6 +1,9 @@
 // De keuze blijft in de browser. Daarom staat ze niet in een formulier, dat haar in een adres kan
 // zetten, en haalt de pagina altijd dezelfde bestanden op, wat er ook gekozen is.
-import { BUDGET, dateEntry, datesOf, dossierEntry, explain, failed, load, make, showList } from "./gedeeld.js";
+import {
+  BUDGET, dateEntry, datesOf, dossierEntry, explain, failed, fill, load, make, number, plural, showList,
+} from "./gedeeld.js";
+import texts from "./teksten-mijn.js";
 
 const KEY = "lexscope-overzicht";
 const LARGEST = 10_000; // Bytes. Een volledige keuze is veel kleiner.
@@ -17,8 +20,8 @@ const groups = new Map(
 );
 const boxes = [...groups.values()].flat();
 const nameOf = (box) => box.labels[0].textContent.trim();
-const number = (value) => value.toLocaleString("nl");
-const amount = (value, one, many) => `${number(value)} ${value === 1 ? one : many}`;
+/** Zinnen achter elkaar. Een lege telt niet mee. */
+const join = (...sentences) => sentences.filter(Boolean).join(" ");
 
 /** Per groep wat is aangevinkt. Een groep zonder keuze staat er niet in. */
 function chosen() {
@@ -73,9 +76,9 @@ function keep() {
     // Dan staat er nog wat er stond.
   }
   warning.hidden = saved === wanted;
-  if (saved === null) warning.textContent = "Je browser bewaart je keuze niet. De pagina werkt wel, maar bij het sluiten verdwijnt je keuze.";
-  else if (wanted === null) warning.textContent = "Je browser kon je bewaarde keuze niet wissen. Bij een volgend bezoek staat die er weer.";
-  else warning.textContent = "Je browser kon deze keuze niet bewaren. Bij een volgend bezoek staat je vorige keuze er weer.";
+  if (saved === null) warning.textContent = texts.notKept;
+  else if (wanted === null) warning.textContent = texts.notCleared;
+  else warning.textContent = texts.oldKept;
   return warning.hidden;
 }
 
@@ -107,26 +110,23 @@ function follow() {
   select(known);
   warning.hidden = true;
   notice.textContent = known.size
-    ? `Je keuze is elders aangepast en hier overgenomen.${rest(unknown, "je bewaarde keuze")}`
-    : "Je keuze is elders gewist.";
+    ? join(texts.changedElsewhere, rest(unknown, texts.unknownKept))
+    : texts.clearedElsewhere;
 }
 
-const rest = (unknown, where) =>
-  unknown
-    ? ` ${amount(unknown, "waarde", "waarden")} uit ${where} kent LexScope niet. Die ${unknown === 1 ? "is" : "zijn"} niet overgenomen.`
-    : "";
+const rest = (unknown, forms) => (unknown ? plural(unknown, forms) : "");
 
 async function restore(file) {
-  if (file.size > LARGEST) return "Dit bestand is te groot voor een keuze. Er is niets veranderd.";
+  if (file.size > LARGEST) return texts.fileTooBig;
   const { known, unknown } = parse(await file.text());
-  if (!known.size) return "Dit bestand bevat geen keuze die LexScope kent. Er is niets veranderd.";
+  if (!known.size) return texts.fileWithoutChoice;
   select(known);
   keep();
-  return `Je keuze uit het bestand is overgenomen.${rest(unknown, "het bestand")}`;
+  return join(texts.fileUsed, rest(unknown, texts.unknownInFile));
 }
 
 /** Een lijst die leeg kan zijn: dan staat dat er in woorden. */
-function fill(id, items, size, render, text) {
+function fillList(id, items, size, render, text) {
   const section = document.getElementById(id);
   section.hidden = false;
   section.querySelector(".note").textContent = text;
@@ -150,13 +150,11 @@ function overview(rows, dates) {
     for (const section of sections) section.hidden = true;
     tip.hidden = !missed(choice);
     if (!Object.keys(choice).length) {
-      count.textContent = "Kies een sector, herkomst of type. Dan zie je hier wat daarbij hoort.";
+      count.textContent = texts.choose;
       return;
     }
     const found = rows.filter((row) => fits(row, choice));
-    count.textContent = found.length
-      ? `${amount(found.length, "dossier past", "dossiers passen")} bij je keuze.`
-      : "Geen dossiers bij deze keuze.";
+    count.textContent = found.length ? plural(found.length, texts.matches) : texts.noMatches;
     if (!found.length) return;
 
     const chosenDates = dates.filter(({ row }) => fits(row, choice));
@@ -164,14 +162,15 @@ function overview(rows, dates) {
     const coming = chosenDates.filter(({ ahead }) => ahead);
     const expected = coming.filter((item) => item.expected).length;
     const running = found.filter(active);
-    const lately = recent.length ? amount(recent.length, "belangrijke datum", "belangrijke datums") : "Geen belangrijke datums";
-    fill("recent", recent, 10, dateEntry, `${lately} in de afgelopen ${panel.dataset.dagen} dagen.`);
-    fill("komend", coming, 10, dateEntry, coming.length
-      ? `${amount(coming.length, "datum", "datums")}${expected ? `, waarvan ${number(expected)} verwacht` : ""}.`
-      : "Geen datums bekend.");
-    fill("lopend", running, 10, (row) => dossierEntry(row, typeName(row.type)), running.length
-      ? `${amount(running.length, "dossier", "dossiers")}, nog zonder bevestigde publicatie.`
-      : "Geen dossiers zonder bevestigde publicatie.");
+    const { dagen } = panel.dataset;
+    const lately = recent.length ? plural(recent.length, texts.recent, { dagen }) : fill(texts.noRecent, { dagen });
+    fillList("recent", recent, 10, dateEntry, lately);
+    fillList("komend", coming, 10, dateEntry, coming.length
+      ? plural(coming.length, expected ? texts.comingExpected : texts.coming, { verwacht: number(expected) })
+      : texts.noComing);
+    fillList("lopend", running, 10, (row) => dossierEntry(row, typeName(row.type)), running.length
+      ? plural(running.length, texts.running)
+      : texts.noRunning);
   };
 }
 
@@ -180,8 +179,8 @@ const before = saved;
 const { known, unknown } = parse(before);
 select(known);
 const kept = keep();
-if (before !== null && !known.size) notice.textContent = `De bewaarde keuze was niet te lezen${kept ? " en is gewist" : ""}.`;
-else notice.textContent = rest(unknown, "je bewaarde keuze").trim();
+if (before !== null && !known.size) notice.textContent = kept ? texts.unreadableCleared : texts.unreadable;
+else notice.textContent = rest(unknown, texts.unknownKept);
 
 panel.addEventListener("change", async ({ target }) => {
   if (target.type === "checkbox") {
@@ -190,7 +189,7 @@ panel.addEventListener("change", async ({ target }) => {
     update();
   } else if (target.files.length) {
     const [file] = target.files;
-    notice.textContent = await restore(file).catch(() => "Het bestand was niet te lezen. Er is niets veranderd.");
+    notice.textContent = await restore(file).catch(() => texts.fileUnreadable);
     target.value = ""; // Anders kan hetzelfde bestand niet nog een keer.
   }
 });
@@ -201,7 +200,7 @@ download.addEventListener("click", () => {
 });
 clear.addEventListener("click", () => {
   select(new Set());
-  notice.textContent = keep() ? "Je keuze is gewist." : "Alle vinkjes staan uit.";
+  notice.textContent = keep() ? texts.cleared : texts.unchecked;
   document.getElementById("keuze-kop").focus(); // De knop zelf verdwijnt.
 });
 addEventListener("storage", follow);

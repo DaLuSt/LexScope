@@ -1,38 +1,38 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import unknown_notice, choose, search_field, search_hint, without_sector, empty_sector, unknown_sector with context %}
-{% block title %}Dossiers{% endblock %}
+{% block title %}{{ _("Dossiers") }}{% endblock %}
 {% block head %}<script type="module" src="static/dossiers.js?v={{ version }}"></script>{% endblock %}
 {% block content %}
-<h1>Dossiers</h1>
-<noscript><p class="notice">Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers op één pagina</a> bekijken.</p></noscript>
+<h1>{{ _("Dossiers") }}</h1>
+<noscript><p class="notice">{% trans %}Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers op één pagina</a> bekijken.{% endtrans %}</p></noscript>
 <form id="filters" class="filters many" role="search" autocomplete="off" data-index="{{ index }}" hidden>
   <div class="wide">{{ search_field() }}{{ search_hint() }}</div>
-  {{ choose("herkomst", "Herkomst", origins.items(), "Alle") }}
-  {{ choose("type", "Type", types.items(), "Alle typen, zonder begrotingswetten") }}
-  {{ choose("sector", "Sector", sector_names.items(), "Alle sectoren") }}
-  {{ choose("fase", "Huidige fase", phases, "Alle fasen") }}
-  {{ choose("jaar", "Jaar van eerste datum", years, "Alle jaren") }}
-  {{ choose("inwerking", "In werking", effects.items(), "Alle") }}
-  {{ choose("lijst", "Kerncijfer", lists, "Geen selectie") }}
-  <button type="reset">Wis filters</button>
+  {{ choose("herkomst", _("Herkomst"), origins.items(), _("Alle")) }}
+  {{ choose("type", _("Type"), types.items(), _("Alle typen, zonder begrotingswetten")) }}
+  {{ choose("sector", _("Sector"), sector_choices.items(), _("Alle sectoren")) }}
+  {{ choose("fase", _("Huidige fase"), phase_names.items(), _("Alle fasen")) }}
+  {{ choose("jaar", _("Jaar van eerste datum"), years, _("Alle jaren")) }}
+  {{ choose("inwerking", _("In werking"), effects.items(), _("Alle")) }}
+  {{ choose("lijst", _("Kerncijfer"), lists, _("Geen selectie")) }}
+  <button type="reset">{{ _("Wis filters") }}</button>
 </form>
 {{ unknown_notice() }}
-<p class="note">Wil je een keuze bewaren? Dat kan bij <a href="mijn.html">Mijn overzicht</a>.</p>
+<p class="note">{% trans %}Wil je een keuze bewaren? Dat kan bij <a href="mijn.html">Mijn overzicht</a>.{% endtrans %}</p>
 {# dossiers.js toont wat bij de gekozen sector en herkomst hoort. Een schermlezer leest alleen wat
    erbij komt; zonder `aria-atomic` begint hij elke keer opnieuw. #}
 <div id="sector-uitleg" class="narrow" role="status" aria-atomic="false">
   {% set keys = sectors|map(attribute="key")|join(" ") %}
   <div class="notice" data-sectoren="{{ keys }} onbekend" hidden>
-    <p data-sectoren="{{ keys }}" hidden><strong>Deze lijst is niet volledig.</strong> {{ without_sector() }}</p>
+    <p data-sectoren="{{ keys }}" hidden><strong>{{ _("Deze lijst is niet volledig.") }}</strong> {{ without_sector() }}</p>
     {% for origin, other in (("nl", "eu"), ("eu", "nl")) %}
     <p data-sectoren="{{ sectors|rejectattr("counts." ~ origin)|map(attribute="key")|join(" ") }}" data-niet-bij="{{ other }}" hidden>{{ empty_sector(origin) }}</p>
     {% endfor %}
     {{ unknown_sector() }}
-    <p><a href="sectoren.html">Hoe LexScope een sector bepaalt</a></p>
+    <p><a href="sectoren.html">{{ _("Hoe LexScope een sector bepaalt") }}</a></p>
   </div>
 </div>
 <section id="resultaten" class="narrow" aria-labelledby="gevonden">
-  <h2 id="gevonden" class="visually-hidden">Gevonden dossiers</h2>
+  <h2 id="gevonden" class="visually-hidden">{{ _("Gevonden dossiers") }}</h2>
   <div class="found">
     <p id="aantal" class="count" role="status"></p>
     <button id="exporteer" type="button" data-peildatum="{{ today }}" data-export="{{ export }}" hidden></button>
@@ -40,6 +40,6 @@
   <p id="export-melding" class="note" role="status"></p>
   <div id="begrotingen" role="status"></div>
   <ol class="entries"></ol>
-  <button type="button" hidden>Toon meer</button>
+  <button type="button" hidden>{{ _("Toon meer") }}</button>
 </section>
 {% endblock %}

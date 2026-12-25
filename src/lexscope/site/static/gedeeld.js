@@ -1,7 +1,17 @@
 // Gedeeld door de pagina's Dossiers en Tijdlijn. Tekst uit de gegevens gaat altijd via
 // textContent, nooit als HTML.
 
-const MONTHS = "januari februari maart april mei juni juli augustus september oktober november december".split(" ");
+import texts from "./teksten-gedeeld.js";
+
+const MONTHS = texts.months.split(" ");
+
+/** De stukken van een tekst met `%(naam)s` ingevuld. Een waarde kan ook een element zijn, zoals een link. */
+export const parts = (text, values) => text.split(/%\((\w+)\)s/).map((part, i) => (i % 2 ? values[part] : part));
+export const fill = (text, values) => parts(text, values).join("");
+export const number = (value) => value.toLocaleString(document.documentElement.lang);
+/** Kies het enkelvoud of het meervoud, met `%(aantal)s` ingevuld. */
+export const plural = (value, [one, many], values) =>
+  fill(value === 1 ? one : many, { aantal: number(value), ...values });
 
 /** Een dag, maand of jaar in woorden. */
 export function dutchDate(day) {
@@ -32,8 +42,8 @@ export function entry(row, when, what, ...badges) {
 
 /** Een dossier met de meest recente datum. */
 export function dossierEntry(row, type) {
-  const last = row.laatst ? `Meest recent: ${dutchDate(row.laatst)}` : "Nog geen datum bereikt";
-  return entry(row, last, `${type}, ${row.fase}`);
+  const last = row.laatst ? fill(texts.latest, { datum: dutchDate(row.laatst) }) : texts.noDateYet;
+  return entry(row, last, `${type}, ${texts.phases[row.fase]}`);
 }
 
 /** De datums uit tijdlijn.json, van oud naar nieuw, met het dossier erbij. */
@@ -50,7 +60,7 @@ export function datesOf(rows, timeline, today) {
 
 export function dateEntry({ day, row, name, expected, ahead }) {
   const badge = ahead || expected
-    ? [make("span", { class: expected ? "expected" : "fixed" }, expected ? "verwachte datum" : "vastgestelde datum")]
+    ? [make("span", { class: expected ? "expected" : "fixed" }, expected ? texts.expected : texts.established)]
     : [];
   return entry(row, make("time", { datetime: day }, dutchDate(day)), name, ...badge);
 }
@@ -93,13 +103,8 @@ export async function load(name, form = "json") {
 }
 
 export function failed() {
-  document
-    .getElementById("aantal")
-    .replaceChildren(
-      "De gegevens konden niet worden geladen. Laad de pagina opnieuw of bekijk ",
-      make("a", { href: "alle-dossiers.html" }, "alle dossiers"),
-      ".",
-    );
+  const link = make("a", { href: "alle-dossiers.html" }, texts.allDossiers);
+  document.getElementById("aantal").replaceChildren(...parts(texts.loadFailed, { dossiers: link }));
 }
 
 /** Zet de filters uit de URL in het formulier en geef terug wat niet bestaat. */
@@ -122,7 +127,7 @@ export function showUnknown(values = []) {
   const notice = document.getElementById("onbekend");
   notice.hidden = !values.length;
   notice.textContent = values
-    .map(([name, value]) => `De link bevat een onbekende waarde bij ${name}: “${value}”. Dat filter is niet toegepast.`)
+    .map(([name, value]) => fill(texts.unknownValue, { filter: name, waarde: value }))
     .join(" ");
 }
 

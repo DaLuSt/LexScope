@@ -1,4 +1,7 @@
-import { dateEntry, datesOf, dutchDate, failed, filters, load, make, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
+import {
+  dateEntry, datesOf, dutchDate, failed, fill, filters, load, make, number, plural, readUrl, showList, showUnknown, writeUrl,
+} from "./gedeeld.js";
+import texts from "./teksten-tijdlijn.js";
 
 const form = document.getElementById("filters");
 const chart = document.getElementById("grafiek");
@@ -6,9 +9,8 @@ const bars = document.getElementById("staven");
 const heading = document.getElementById("periode");
 const today = chart.dataset.vandaag;
 const SLOT_LENGTH = { 0: 4, 4: 7, 7: 10 }; // Alle jaren toont jaren, een jaar maanden, een maand dagen.
-const SHORT_MONTHS = "jan feb mrt apr mei jun jul aug sep okt nov dec".split(" ");
-const number = (value) => value.toLocaleString("nl");
-const dates = (value) => (value === 1 ? "1 datum" : `${number(value)} datums`);
+const SHORT_MONTHS = texts.shortMonths.split(" ");
+const dates = (value) => plural(value, texts.dates);
 
 /** De staven binnen een periode: jaren, maanden of dagen. */
 function slots(period, years) {
@@ -26,7 +28,7 @@ function shortName(slot) {
 /** Eén staaf. Jaren en maanden zijn knoppen om in te zoomen, dagen niet. */
 function drawBar(slot, { nl, eu }, highest, zoom) {
   const total = nl + eu;
-  const label = `${dutchDate(slot)}: ${dates(total)}, Nederland ${number(nl)}, Europese Unie ${number(eu)}`;
+  const label = fill(texts.bar, { periode: dutchDate(slot), datums: dates(total), nl: number(nl), eu: number(eu) });
   const stack = make("span", { class: "stack", "aria-hidden": "true" });
   for (const [origin, count] of [["eu", eu], ["nl", nl]]) {
     if (!count) continue;
@@ -70,7 +72,7 @@ try {
     const valid = /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(wanted) && years.includes(wanted.slice(0, 4));
     period = valid ? wanted : "";
     form.elements.jaar.value = period.slice(0, 4);
-    if (wanted && wanted !== "alles" && !valid) unknown.push(["Periode", wanted]);
+    if (wanted && wanted !== "alles" && !valid) unknown.push([texts.period, wanted]);
     showUnknown(unknown);
   };
 
@@ -87,7 +89,7 @@ try {
     for (const { day, row } of chosen) counts.get(day.slice(0, SLOT_LENGTH[period.length]))[row.herkomst] += 1;
     const highest = Math.max(1, ...[...counts.values()].map(({ nl, eu }) => nl + eu));
 
-    heading.textContent = period ? dutchDate(period) : "Alle jaren";
+    heading.textContent = period ? dutchDate(period) : texts.allYears;
     document.getElementById("uit").hidden = !period;
     document.getElementById("uitleg").hidden = period.length === 7;
     bars.replaceChildren(...[...counts].map(([slot, count]) => drawBar(slot, count, highest, zoom)));
@@ -99,10 +101,15 @@ try {
     const ahead = chosen.filter((event) => event.ahead);
     const past = chosen.filter((event) => !event.ahead).reverse();
     const expected = ahead.filter((event) => event.expected).length;
+    const counted = {
+      datums: dates(chosen.length),
+      geweest: number(past.length),
+      komend: number(ahead.length),
+      verwacht: number(expected),
+    };
     document.getElementById("aantal").textContent = chosen.length
-      ? `${dates(chosen.length)}: ${number(past.length)} geweest, ${number(ahead.length)} nog te komen` +
-        (expected ? `, waarvan ${number(expected)} verwacht` : "")
-      : "Geen datums gevonden. Kies een andere periode of andere filters.";
+      ? fill(expected ? texts.summaryExpected : texts.summary, counted)
+      : texts.noDates;
     for (const [id, items, size] of [["toekomst", ahead, 10], ["verleden", past, 50]]) {
       const section = document.getElementById(id);
       section.hidden = !items.length;

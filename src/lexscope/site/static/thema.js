@@ -13,7 +13,7 @@
   const apply = () => {
     root.dataset.theme = dark() ? "dark" : "light";
     const button = document.getElementById("thema");
-    if (button) button.textContent = dark() ? "Licht thema" : "Donker thema";
+    if (button) button.textContent = dark() ? button.dataset.licht : button.dataset.donker;
   };
   apply();
   system.addEventListener("change", apply);

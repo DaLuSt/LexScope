@@ -1,29 +1,29 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import blocked_notice, entry, moment, search_field, search_hint, silent_notice with context %}
-{% block title %}Dashboard{% endblock %}
+{% block title %}{{ _("Dashboard") }}{% endblock %}
 {% block head %}<script type="module" src="static/bronnen.js?v={{ version }}"></script>{% endblock %}
 {% block content %}
-<h1>Dashboard</h1>
-<p class="lead">{{ total }} dossiers, van voorstel tot inwerkingtreding. Bijgewerkt op {{ moment(updated) }}.</p>
+<h1>{{ _("Dashboard") }}</h1>
+<p class="lead">{% trans aantal=total, bijgewerkt=moment(updated) %}{{ aantal }} dossiers, van voorstel tot inwerkingtreding. Bijgewerkt op {{ bijgewerkt }}.{% endtrans %}</p>
 {{ silent_notice() }}
 {{ blocked_notice() }}
 {% for source in failing %}
-<p class="notice"><strong>{{ source.name }}: {{ source.status }}.</strong> De gegevens van deze bron zijn {% if source.data_from %}van {{ source.data_from|tijdstip }}{% else %}niet bijgewerkt{% endif %}.</p>
+<p class="notice"><strong>{{ source.name }}: {{ statuses[source.status] }}.</strong> {% if source.data_from %}{% trans tijdstip=source.data_from|tijdstip %}De gegevens van deze bron zijn van {{ tijdstip }}.{% endtrans %}{% else %}{{ _("De gegevens van deze bron zijn niet bijgewerkt.") }}{% endif %}</p>
 {% endfor %}
 {% if blocked or failing %}
-<p class="more"><a href="bronnen.html">Bekijk de toestand van de bronnen</a></p>
+<p class="more"><a href="bronnen.html">{{ _("Bekijk de toestand van de bronnen") }}</a></p>
 {% endif %}
 
 <form class="search" action="dossiers.html" role="search">
   <div class="field">{{ search_field() }}</div>
-  <button type="submit">Zoek</button>
+  <button type="submit">{{ _("Zoek") }}</button>
   {{ search_hint() }}
 </form>
 
-<p class="more"><a href="mijn.html">Kies zelf welke sectoren je volgt in Mijn overzicht</a></p>
+<p class="more"><a href="mijn.html">{{ _("Kies zelf welke sectoren je volgt in Mijn overzicht") }}</a></p>
 
 <section aria-labelledby="cijfers">
-  <h2 id="cijfers" class="visually-hidden">Kerncijfers</h2>
+  <h2 id="cijfers" class="visually-hidden">{{ _("Kerncijfers") }}</h2>
   <dl class="figures">
     {% for figure in figures %}
     <div>
@@ -36,60 +36,60 @@
 
 <div class="columns">
   <section aria-labelledby="recent">
-    <h2 id="recent">Recente ontwikkelingen</h2>
+    <h2 id="recent">{{ _("Recente ontwikkelingen") }}</h2>
     {% if recent %}
     <ol class="entries">
       {% for item in recent %}{{ entry(item) }}{% endfor %}
     </ol>
-    <p class="more"><a href="nieuw.html">Alles wat nieuw is</a></p>
+    <p class="more"><a href="nieuw.html">{{ _("Alles wat nieuw is") }}</a></p>
     {% else %}
-    <p>In de afgelopen 30 dagen zijn geen gebeurtenissen gevonden.</p>
+    <p>{{ _("In de afgelopen 30 dagen zijn geen gebeurtenissen gevonden.") }}</p>
     {% endif %}
   </section>
 
   <section aria-labelledby="binnenkort">
-    <h2 id="binnenkort">Binnenkort van kracht</h2>
+    <h2 id="binnenkort">{{ _("Binnenkort van kracht") }}</h2>
     {% if upcoming %}
     <ol class="entries">
       {% for item in upcoming %}{{ entry(item) }}{% endfor %}
     </ol>
-    <p class="more"><a href="dossiers.html?lijst=binnenkort">Alles wat binnen 90 dagen ingaat</a></p>
+    <p class="more"><a href="dossiers.html?lijst=binnenkort">{{ _("Alles wat binnen 90 dagen ingaat") }}</a></p>
     {% else %}
-    <p>Er is geen wetgeving met een bekende toekomstige ingangsdatum.</p>
+    <p>{{ _("Er is geen wetgeving met een bekende toekomstige ingangsdatum.") }}</p>
     {% endif %}
   </section>
 
   <section aria-labelledby="behandeling">
-    <h2 id="behandeling">Wetgeving in behandeling</h2>
+    <h2 id="behandeling">{{ _("Wetgeving in behandeling") }}</h2>
     {% for origin, rows in phases %}
     <table>
       <caption>{{ origins[origin] }}</caption>
-      <thead class="visually-hidden"><tr><th scope="col">Fase</th><th scope="col">Dossiers</th></tr></thead>
+      <thead class="visually-hidden"><tr><th scope="col">{{ _("Fase") }}</th><th scope="col">{{ _("Dossiers") }}</th></tr></thead>
       <tbody>
         {% for phase, count in rows %}
-        <tr><th scope="row"><a href="dossiers.html?fase={{ phase|urlencode }}">{{ phase|hoofdletter }}</a></th><td>{{ count }}</td></tr>
+        <tr><th scope="row"><a href="dossiers.html?fase={{ phase|urlencode }}">{{ phase_names[phase]|hoofdletter }}</a></th><td>{{ count }}</td></tr>
         {% endfor %}
       </tbody>
     </table>
-    {% if origin == "nl" and voorhang %}<p class="note">Ontwerpen die de regering aan de Tweede Kamer voorlegt, staan apart bij <a href="voorhang.html">Voorhang</a>.</p>{% endif %}
+    {% if origin == "nl" and voorhang %}<p class="note">{% trans %}Ontwerpen die de regering aan de Tweede Kamer voorlegt, staan apart bij <a href="voorhang.html">Voorhang</a>.{% endtrans %}</p>{% endif %}
     {% endfor %}
   </section>
 
   <section aria-labelledby="vergelijking">
-    <h2 id="vergelijking">Nederland versus Europa</h2>
-    <p class="note">Gepubliceerd in de afgelopen twaalf maanden, per type.</p>
+    <h2 id="vergelijking">{{ _("Nederland versus Europa") }}</h2>
+    <p class="note">{{ _("Gepubliceerd in de afgelopen twaalf maanden, per type.") }}</p>
     <div class="bars" aria-hidden="true">
       {% for row in comparison %}
       <span class="name">{{ row.label }}</span>
       <span class="bar"><svg class="{{ row.origin }}" height="16" width="{{ row.share * 0.85 }}%"><rect width="100%" height="16" rx="4"/>{% if row.published %}<rect width="4" height="16"/>{% endif %}</svg> {{ row.published }}</span>
       {% endfor %}
     </div>
-    <p class="legend" aria-hidden="true"><span class="key nl"></span> Nederland <span class="key eu"></span> Europese Unie</p>
+    <p class="legend" aria-hidden="true"><span class="key nl"></span> {{ origins.nl }} <span class="key eu"></span> {{ origins.eu }}</p>
     {# Bij sterk vergrote tekst past de tabel niet. Dan schuift alleen de tabel. #}
-    <div class="scroll" role="region" aria-label="Tabel per type" tabindex="0">
+    <div class="scroll" role="region" aria-label="{{ _("Tabel per type") }}" tabindex="0">
     <table>
-      <caption class="visually-hidden">Dossiers per type regelgeving</caption>
-      <thead><tr><th scope="col">Type</th><th scope="col">Actief</th><th scope="col">Nieuw, 30 dagen</th><th scope="col">Gepubli&shy;ceerd, 12 maanden</th></tr></thead>
+      <caption class="visually-hidden">{{ _("Dossiers per type regelgeving") }}</caption>
+      <thead><tr><th scope="col">{{ _("Type") }}</th><th scope="col">{{ _("Actief") }}</th><th scope="col">{{ _("Nieuw, 30 dagen") }}</th><th scope="col">{{ _("Gepubli&shy;ceerd, 12 maanden") }}</th></tr></thead>
       <tbody>
         {% for row in comparison %}
         <tr><th scope="row">{{ row.label }} <span class="tag {{ row.origin }}">{{ row.origin|upper }}</span></th><td>{{ row.active }}</td><td>{{ row.new }}</td><td>{{ row.published }}</td></tr>
@@ -97,7 +97,7 @@
       </tbody>
     </table>
     </div>
-    <p class="note">AMvB's staan pas vanaf hun publicatie in de bronnen en tellen daarom niet mee als actief.</p>
+    <p class="note">{{ _("AMvB's staan pas vanaf hun publicatie in de bronnen en tellen daarom niet mee als actief.") }}</p>
   </section>
 </div>
 {% endblock %}

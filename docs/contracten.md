@@ -9,8 +9,8 @@ Dit document legt vast wat Backend en Frontend van elkaar mogen verwachten, zoda
 
 | Bestanden | Eigenaar |
 |---|---|
-| `src/lexscope/site/templates/**`, `site/static/**`, `site/build.py`, `site/figures.py`, `site/search.py` | Frontend |
-| `tests/test_site.py`, `tests/browser/**` | Frontend |
+| `src/lexscope/site/templates/**`, `site/static/**`, `site/build.py`, `site/figures.py`, `site/search.py`, `site/texts.py`, `site/keys.py` | Frontend |
+| `tests/test_site.py`, `tests/test_texts.py`, `tests/browser/**` | Frontend |
 | `src/lexscope/{update,config,ingest,http,xmltools}.py`, `store/`, `monitor/`, `validate/`, `connectors/`, `normalize/` | Backend |
 | `src/lexscope/site/exports.py`, `tests/test_exports.py` | Backend |
 | Overige `tests/test_*.py`, `tests/live/**`, `tests/fixtures/**` | Backend |
@@ -26,7 +26,7 @@ Dit document legt vast wat Backend en Frontend van elkaar mogen verwachten, zoda
 **Bevroren voor de ander.** Deze namen en betekenissen blijven gelijk, omdat de andere kant ze gebruikt:
 
 - `files.read(root) -> Dataset` met `records`, `raw`, `sources`, `meta` en `voorhang`; `files.Dataset`.
-- `build(dataset, out) -> None`, `short_title(record) -> str` en `figures.started`, `figures.published`, `figures.next_start`.
+- `build(dataset, out, translate=str) -> None`, `short_title(record) -> str` en `figures.started`, `figures.published`, `figures.next_start`.
 - De constanten in `lexscope.normalize`, en `run(root, raw, *, days, failing, accept)` in `tests/test_update.py`.
 
 ## 2. Volgorde
@@ -433,6 +433,16 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - Bij een sector staat dat het overzicht niet volledig is, net als bij het filter op `dossiers.html`. Met elke sector én “Geen sector bekend” staat dat er niet. De tip om ook “Geen sector bekend” te kiezen staat er alleen als er dan actieve Nederlandse dossiers bij komen.
 - Onderwerpen zijn niet te kiezen. Nederland en de EU gebruiken elk een eigen lijst, zodat je hetzelfde onderwerp twee keer zou moeten zoeken. De sectoren brengen die lijsten al samen.
 
+### 5.5 Vaste teksten
+
+- **De Nederlandse tekst is de sleutel.** In een sjabloon staat die op zijn plek, in `_("…")` of `{% trans %}`. Alle andere vaste teksten staan in `site/texts.py`, per soort. Hoe je er een toevoegt, staat in [CONTRIBUTING](../CONTRIBUTING.md#een-tekst-toevoegen-of-wijzigen).
+- **Een invulplek is overal `%(naam)s`**, ook in de scripts. Een vertaling houdt dezelfde invulplekken en opmaak.
+- `build(dataset, out, translate)` stuurt elke vaste tekst door `translate`, behalve die van RSS en de exports. Zonder `translate` is de site Nederlands.
+- Filterwaarden, ID's en `zoekindex.json` gaan niet door `translate`. Links met filters blijven dus in elke taal gelijk.
+- **Wat van Backend komt, hoort hier niet bij:** namen van gebeurtenissen, toelichtingen bij een status, naam en inhoud van een bron, en foutmeldingen.
+- `static/teksten-*.js` staat niet in de repository. De build maakt één bestand per deel van `BROWSER` in `texts.py`: `gedeeld` en één per pagina.
+- `python -m lexscope.site.keys` geeft een CSV met `sleutel`, `plek` en `invulplekken`. Dat is de lijst voor een vertaling.
+
 ## 6. Opdrachten en afsluitcodes
 
 Voor elke opdracht geldt: `0` is goed, `3` is een inhoudelijke uitkomst waar de workflow op verdergaat, en elke andere code is een programmafout. Python gebruikt zelf `1` voor een onverwachte fout en `2` voor verkeerde argumenten.
@@ -441,6 +451,7 @@ Voor elke opdracht geldt: `0` is goed, `3` is een inhoudelijke uitkomst waar de 
 |---|---|---|
 | `python -m lexscope.update --data MAP [--config F] [--accept X]… [--signals F]` | Opgeslagen | Geblokkeerd; de dossiers zijn niet bijgewerkt, wel `bronnen.json` en `voorhang.json` |
 | `python -m lexscope.site.build --data MAP --out MAP` | Website gemaakt | – |
+| `python -m lexscope.site.keys` | Lijst van vaste teksten geschreven | – |
 | `python -m lexscope.monitor.dataset --data MAP --signals F` | Dataset in orde | Er is iets gevonden |
 | `python -m lexscope.monitor.links --data MAP --signals F` | Geen dode links gevonden | Dode links gevonden |
 | `python -m lexscope.monitor.incidents --workflow NAAM --result success\|failure --run-url URL [--signals F]… [--dry-run]` | Issues bijgewerkt | – |

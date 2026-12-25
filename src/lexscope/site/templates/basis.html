@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; connect-src 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding.">
+<meta name="description" content="{{ _("LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding.") }}">
 <title>{% block title %}{% endblock %} – LexScope</title>
 <link rel="icon" href="{{ root }}static/icoon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="LexScope: ontwikkelingen in wetgeving" href="{{ root }}rss.xml">
+<link rel="alternate" type="application/rss+xml" title="{{ _("LexScope: ontwikkelingen in wetgeving") }}" href="{{ root }}rss.xml">
 <link rel="stylesheet" href="{{ root }}static/stijl.css?v={{ version }}">
 <script src="{{ root }}static/thema.js?v={{ version }}"></script>
 {% block head %}{% endblock %}
 </head>
 <body>
-<a class="skip" href="#inhoud">Naar de inhoud</a>
+<a class="skip" href="#inhoud">{{ _("Naar de inhoud") }}</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{{ root }}index.html"><strong>LexScope</strong> <span>Wetgevingsmonitor Nederland &amp; Europa</span></a>
-    <nav aria-label="Hoofdmenu">
-      {% for href, label in (("index.html", "Dashboard"), ("nieuw.html", "Nieuw"), ("tijdlijn.html", "Tijdlijn"), ("dossiers.html", "Dossiers"), ("omzetting.html", "Omzetting"), ("bronnen.html", "Bronnen"), ("over.html", "Over LexScope")) %}
+    <a class="brand" href="{{ root }}index.html"><strong>LexScope</strong> <span>{{ _("Wetgevingsmonitor Nederland &amp; Europa") }}</span></a>
+    <nav aria-label="{{ _("Hoofdmenu") }}">
+      {% for href, label in (("index.html", _("Dashboard")), ("nieuw.html", _("Nieuw")), ("tijdlijn.html", _("Tijdlijn")), ("dossiers.html", _("Dossiers")), ("omzetting.html", _("Omzetting")), ("bronnen.html", _("Bronnen")), ("over.html", _("Over LexScope"))) %}
       <a href="{{ root }}{{ href }}"{% if href == page %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
-    <button id="thema" type="button" hidden>Donker thema</button>
+    <button id="thema" type="button" data-licht="{{ _("Licht thema") }}" data-donker="{{ _("Donker thema") }}" hidden>{{ _("Donker thema") }}</button>
   </div>
 </header>
 <main id="inhoud" class="wrap" tabindex="-1">
@@ -31,7 +31,7 @@
 </main>
 <footer>
   <div class="wrap">
-    <p>LexScope is een onafhankelijk informatieplatform. De getoonde informatie is gebaseerd op beschikbare openbare bronnen en vormt geen officiële publicatie of juridisch advies. Raadpleeg altijd de officiële bron voor actuele en juridisch bindende informatie.</p>
+    <p>{{ _("LexScope is een onafhankelijk informatieplatform. De getoonde informatie is gebaseerd op beschikbare openbare bronnen en vormt geen officiële publicatie of juridisch advies. Raadpleeg altijd de officiële bron voor actuele en juridisch bindende informatie.") }}</p>
   </div>
 </footer>
 </body>

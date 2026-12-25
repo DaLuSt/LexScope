@@ -21,6 +21,7 @@ from lexscope.site import size
 from lexscope.site.build import HERE, build, dutch_date
 from lexscope.store import files
 from lexscope.validate import schema
+from tests.test_texts import data_of, forgotten, pseudo
 from tests.test_update import run
 
 pytest.importorskip("playwright", reason="installeer .[browser]")
@@ -1615,6 +1616,18 @@ def test_privacy_noemt_wie_de_keuze_kan_lezen(open_page):
     expect(page.locator("#privacy + p")).to_contain_text(
         "Andere websites op hetzelfde adres (dalust.github.io) kunnen deze keuzes wel lezen."
     )
+
+
+def test_scripts_vergeten_geen_vaste_tekst(open_page, dataset, tmp_path):
+    """Ook wat de scripts neerzetten, komt in een namaaktaal zonder letters op de pagina."""
+    build(dataset, tmp_path / "www/LexScope", pseudo)
+    for name in (*PAGES, "dossiers.html?fase=x", "tijdlijn.html?periode=x"):
+        page = open_page(name)
+        if name == "mijn.html":
+            page.locator("#aanpassen input").first.check()
+            page.locator("#aanpassen input[value=eu]").check()
+            page.locator("#aanpassen input[value=nl]").check()
+        assert forgotten(page.content(), data_of(dataset)) == set(), name
 
 
 def test_maanden_hebben_de_gebruikelijke_afkorting(open_page):

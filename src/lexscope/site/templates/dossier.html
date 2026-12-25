@@ -10,40 +10,46 @@
 <p class="when">{{ tag(record.origin) }} {{ kinds[record.kind] }}</p>
 <h1 class="long"{% if record.language != "nl" %} lang="{{ record.language }}"{% endif %}>{{ name }}</h1>
 {% if name != record.title %}<p class="lead">{{ record.title }}</p>{% endif %}
-{% if record.language != "nl" %}<p class="note">De bron heeft geen Nederlandse titel.</p>{% endif %}
+{% if record.language != "nl" %}<p class="note">{{ _("De bron heeft geen Nederlandse titel.") }}</p>{% endif %}
 
 <div class="status">
-  <p><strong>{{ phase|hoofdletter }}</strong>{% if record.status.date %} {{ "na" if phase == "niet meer geldig" else "op" if phase in moments else "sinds" }} {{ day(record.status.date) }}{% endif %}</p>
+  {% set naam = phase_names[phase]|hoofdletter %}
+  {% if not record.status.date %}
+  <p><strong>{{ naam }}</strong></p>
+  {% else %}
+  {% set datum = day(record.status.date) %}
+  <p>{% if phase == "niet meer geldig" %}{% trans %}<strong>{{ naam }}</strong> na {{ datum }}{% endtrans %}{% elif phase in moments %}{% trans %}<strong>{{ naam }}</strong> op {{ datum }}{% endtrans %}{% else %}{% trans %}<strong>{{ naam }}</strong> sinds {{ datum }}{% endtrans %}{% endif %}</p>
+  {% endif %}
   {% if record.status.uncertainty %}<p>{{ record.status.uncertainty }}</p>{% endif %}
-  {% if mentions and phase in active %}<p>Een publicatie in het Staatsblad noemt dit dossier. Zie <a href="#verwant">Genoemde stukken</a>.</p>{% endif %}
+  {% if mentions and phase in active %}<p>{% trans %}Een publicatie in het Staatsblad noemt dit dossier. Zie <a href="#verwant">Genoemde stukken</a>.{% endtrans %}</p>{% endif %}
   <dl class="steps">
     {% for label, item in steps %}
     <div>
       <dt>{{ label }}</dt>
-      <dd>{% if item %}{{ day(item.day) }}: {{ item.labels|join(" · ") }}{{ certainty(item.day, item.date_status) }}{% else %}Geen datum bekend{% endif %}</dd>
+      <dd>{% if item %}{{ day(item.day) }}: {{ item.labels|join(" · ") }}{{ certainty(item.day, item.date_status) }}{% else %}{{ _("Geen datum bekend") }}{% endif %}</dd>
     </div>
     {% endfor %}
   </dl>
-  <p class="more"><a href="{{ record.url }}">Bekijk bij de officiële bron</a></p>
-  <p class="note">Status afgeleid uit gegevens van {{ source_names[record.status.source] }}</p>
+  <p class="more"><a href="{{ record.url }}">{{ _("Bekijk bij de officiële bron") }}</a></p>
+  <p class="note">{% trans bron=source_names[record.status.source] %}Status afgeleid uit gegevens van {{ bron }}{% endtrans %}</p>
 </div>
 {% if record.quality != "in orde" %}
-<div class="notice"><p><strong>De bron spreekt zichzelf tegen.</strong></p>{% for note in record.quality_notes %}<p>{{ note|datums }}</p>{% endfor %}</div>
+<div class="notice"><p><strong>{{ _("De bron spreekt zichzelf tegen.") }}</strong></p>{% for note in record.quality_notes %}<p>{{ note|datums }}</p>{% endfor %}</div>
 {% elif record.quality_notes %}
 <div class="notice">{% for note in record.quality_notes %}<p>{{ note|datums }}</p>{% endfor %}</div>
 {% endif %}
 {% if record.missing_checks %}
-<p class="notice">Dit dossier ontbrak bij de laatste controle in de bron. Je ziet de laatst bekende gegevens.</p>
+<p class="notice">{{ _("Dit dossier ontbrak bij de laatste controle in de bron. Je ziet de laatst bekende gegevens.") }}</p>
 {% endif %}
-<p class="jump small"><a href="#tijdlijn">Tijdlijn</a> <a href="#gegevens">Gegevens</a> <a href="#documenten">Documenten</a></p>
+<p class="jump small"><a href="#tijdlijn">{{ _("Tijdlijn") }}</a> <a href="#gegevens">{{ _("Gegevens") }}</a> <a href="#documenten">{{ _("Documenten") }}</a></p>
 
 <div class="columns">
 <section aria-labelledby="tijdlijn">
-  <h2 id="tijdlijn">Tijdlijn</h2>
+  <h2 id="tijdlijn">{{ _("Tijdlijn") }}</h2>
   <ol class="entries">
     {% for event in record.events %}
     <li{% if is_ahead(event, today) %} class="ahead"{% endif %}>
-      <p class="when">{% if event.date %}{{ day(event.date) }}{% else %}Datum onbekend{% endif %}{{ certainty(event.date, event.date_status) }}</p>
+      <p class="when">{% if event.date %}{{ day(event.date) }}{% else %}{{ _("Datum onbekend") }}{% endif %}{{ certainty(event.date, event.date_status) }}</p>
       <h3>{{ event.label }}</h3>
       <p class="what">{% if event.note %}{{ event.note }} · {% endif %}{{ source(event) }}</p>
     </li>
@@ -53,20 +59,20 @@
 
 <div>
 <section aria-labelledby="gegevens">
-  <h2 id="gegevens">Gegevens</h2>
+  <h2 id="gegevens">{{ _("Gegevens") }}</h2>
   <dl class="facts">
-    <dt>Herkomst</dt><dd>{{ origins[record.origin] }}</dd>
-    <dt>Type</dt><dd>{{ kinds[record.kind] }}</dd>
-    {% for label, values in (("Verantwoordelijk", record.responsible), ("Betrokken", record.institutions|reject("in", record.responsible)|list), ("Onderwerpen", record.subjects|map("onderwerp")|list)) if values %}
+    <dt>{{ _("Herkomst") }}</dt><dd>{{ origins[record.origin] }}</dd>
+    <dt>{{ _("Type") }}</dt><dd>{{ kinds[record.kind] }}</dd>
+    {% for label, values in ((_("Verantwoordelijk"), record.responsible), (_("Betrokken"), record.institutions|reject("in", record.responsible)|list), (_("Onderwerpen"), record.subjects|map("onderwerp")|list)) if values %}
     <dt>{{ label }}</dt>{% for value in values %}<dd>{{ value|hoofdletter }}</dd>{% endfor %}
     {% endfor %}
-    <dt>Sector</dt>
+    <dt>{{ _("Sector") }}</dt>
     {% for sector in sectors %}
-    <dd>{{ sector.name }} <span class="note">volgens {{ sector.reasons|waaruit }}</span></dd>
+    <dd>{{ sector_names[sector.key] }} <span class="note">{% trans onderwerpen=sector.reasons|waaruit %}volgens {{ onderwerpen }}{% endtrans %}</span></dd>
     {% else %}
-    <dd>Geen sector bekend. <span class="note">{% if record.subjects %}{{ "Het onderwerp van dit dossier past" if record.subjects|length == 1 else "De onderwerpen van dit dossier passen" }} bij geen sector in LexScope.{% elif record.origin == "nl" and "staatsblad" not in record.identifiers %}Het onderwerp van een Nederlands voorstel komt uit het Staatsblad, en LexScope vond daar geen publicatie van dit voorstel.{% else %}De bron gaf geen onderwerp.{% endif %}</span></dd>
+    <dd>{{ _("Geen sector bekend.") }} <span class="note">{% if record.subjects %}{% trans aantal=record.subjects|length %}Het onderwerp van dit dossier past bij geen sector in LexScope.{% pluralize %}De onderwerpen van dit dossier passen bij geen sector in LexScope.{% endtrans %}{% elif record.origin == "nl" and "staatsblad" not in record.identifiers %}{{ _("Het onderwerp van een Nederlands voorstel komt uit het Staatsblad, en LexScope vond daar geen publicatie van dit voorstel.") }}{% else %}{{ _("De bron gaf geen onderwerp.") }}{% endif %}</span></dd>
     {% endfor %}
-    <dd><a class="small" href="{{ root }}sectoren.html">Hoe LexScope een sector bepaalt</a></dd>
+    <dd><a class="small" href="{{ root }}sectoren.html">{{ _("Hoe LexScope een sector bepaalt") }}</a></dd>
     {# Regelingen die de publicatie wijzigt, staan al met hun titel onder "Wijzigt andere regels". #}
     {% set listed = amends|map(attribute="0.target")|list %}
     {% for kind, numbers in record.identifiers.items() %}
@@ -79,61 +85,68 @@
 {% if record.kind == "richtlijn" %}
 {% set notifications = record.relations|selectattr("kind", "equalto", "nederlandse-omzetting")|list %}
 <section aria-labelledby="omzetting">
-  <h2 id="omzetting">Omzetting in Nederland</h2>
+  <h2 id="omzetting">{{ _("Omzetting in Nederland") }}</h2>
   {% if record.transposition_deadlines|length > 1 %}
-  <p>De bron noemt meer dan één uiterste datum:</p>
+  <p>{{ _("De bron noemt meer dan één uiterste datum:") }}</p>
   <ul>{% for value in record.transposition_deadlines %}<li>{{ day(value) }}</li>{% endfor %}</ul>
   {% elif record.transposition_deadlines %}
-  <p>Uiterste datum: {{ day(record.transposition_deadlines[0]) }}.</p>
+  <p>{% trans datum=day(record.transposition_deadlines[0]) %}Uiterste datum: {{ datum }}.{% endtrans %}</p>
   {% else %}
-  <p>De bron vermeldt geen uiterste datum.</p>
+  <p>{{ _("De bron vermeldt geen uiterste datum.") }}</p>
   {% endif %}
   {% if notifications %}
-  <p>Nederland meldde deze regelgeving bij de EU:</p>
+  <p>{{ _("Nederland meldde deze regelgeving bij de EU:") }}</p>
   {{ measures(notifications, root) }}
   {% else %}
-  <p>De bron bevat geen Nederlandse regelgeving die bij deze richtlijn is gemeld. Dat betekent niet dat er geen omzetting is.</p>
+  <p>{{ _("De bron bevat geen Nederlandse regelgeving die bij deze richtlijn is gemeld. Dat betekent niet dat er geen omzetting is.") }}</p>
   {% endif %}
-  <p><a href="{{ root }}omzetting.html">Bekijk de omzetting van alle richtlijnen</a></p>
+  <p><a href="{{ root }}omzetting.html">{{ _("Bekijk de omzetting van alle richtlijnen") }}</a></p>
 </section>
 {% endif %}
 
-{% macro others(number) %}{% if number in shared %}<br><a class="small" href="{{ root }}regeling/{{ number }}.html">Bekijk {{ number }} in {{ shared[number].count }} dossiers</a>{% endif %}{% endmacro %}
+{% macro others(number) %}{% if number in shared %}<br><a class="small" href="{{ root }}regeling/{{ number }}.html">{% trans nummer=number, aantal=shared[number].count %}Bekijk {{ nummer }} in {{ aantal }} dossiers{% endtrans %}</a>{% endif %}{% endmacro %}
 {% macro regulation(relation, target) %}
 {% set name = relation|regelingtitel %}
 <a href="{{ relation.url }}">{{ name or relation.target }}</a>{% if name %} <span class="note">{{ relation.target }}</span>{% endif %}
-{% if target and target.id != record.id %}<br><a class="small" href="{{ root }}dossier/{{ target.id }}.html">Dossier over {{ relation.target }}</a>{% endif %}
+{% if target and target.id != record.id %}<br><a class="small" href="{{ root }}dossier/{{ target.id }}.html">{% trans nummer=relation.target %}Dossier over {{ nummer }}{% endtrans %}</a>{% endif %}
 {{ others(relation.target) }}
 {% endmacro %}
 {% macro named(relation) %}{% set name = relation|regelingtitel %}{{ name ~ " (" ~ relation.target ~ ")" if name else relation.target }}{% endmacro %}
 
 {% if grounds %}
 <section aria-labelledby="grondslag">
-  <h2 id="grondslag">Grondslag</h2>
-  <p>Volgens het Basiswettenbestand rust deze {{ kinds[record.kind] }} op:</p>
+  <h2 id="grondslag">{{ _("Grondslag") }}</h2>
+  <p>{% trans type=kinds[record.kind] %}Volgens het Basiswettenbestand rust deze {{ type }} op:{% endtrans %}</p>
   {% call(relation, target) few(grounds) %}{{ regulation(relation, target) }}{% endcall %}
-  <p class="note">Dit is de grondslag bij de invoering. De lijst kan onvolledig zijn.</p>
+  <p class="note">{{ _("Dit is de grondslag bij de invoering. De lijst kan onvolledig zijn.") }}</p>
 </section>
 {% endif %}
 
 {% if grounded %}
 <section aria-labelledby="rust-hierop">
-  <h2 id="rust-hierop">AMvB's die hierop rusten</h2>
+  <h2 id="rust-hierop">{{ _("AMvB's die hierop rusten") }}</h2>
   {% call(relation, origin) few(grounded) %}
-  {{ title(origin, root) }}<br><span class="note">Rust op {{ named(relation) }}. Bron: {{ source(relation) }}</span>
+  {{ title(origin, root) }}<br><span class="note">{% trans regeling=named(relation), bron=source(relation) %}Rust op {{ regeling }}. Bron: {{ bron }}{% endtrans %}</span>
   {% endcall %}
-  <p class="note">Er kunnen er meer zijn: niet van elke AMvB is de grondslag bekend.</p>
+  <p class="note">{{ _("Er kunnen er meer zijn: niet van elke AMvB is de grondslag bekend.") }}</p>
 </section>
 {% endif %}
 
-{% macro amendment_note() %}<p class="note">Een wijziging of intrekking hoeft nog niet te gelden. De lijst kan onvolledig zijn.</p>{% endmacro %}
+{% macro amendment_note() %}<p class="note">{{ _("Een wijziging of intrekking hoeft nog niet te gelden. De lijst kan onvolledig zijn.") }}</p>{% endmacro %}
 {% if amends %}
 <section aria-labelledby="wijzigt">
-  <h2 id="wijzigt">Wijzigt andere regels</h2>
-  {% for kind, intro in (("wijzigt", "wijzigt de publicatie:" if record.origin == "nl" else "wijzigt of verbetert de publicatie de tekst van:"), ("trekt-in", "trekt de publicatie in:")) %}
+  <h2 id="wijzigt">{{ _("Wijzigt andere regels") }}</h2>
+  {% set intros = (
+    ("wijzigt", _("Volgens het Basiswettenbestand wijzigt de publicatie:")),
+    ("trekt-in", _("Volgens het Basiswettenbestand trekt de publicatie in:")),
+  ) if record.origin == "nl" else (
+    ("wijzigt", _("Volgens EUR-Lex wijzigt of verbetert de publicatie de tekst van:")),
+    ("trekt-in", _("Volgens EUR-Lex trekt de publicatie in:")),
+  ) %}
+  {% for kind, intro in intros %}
   {% set items = amends|selectattr("0.kind", "equalto", kind)|list %}
   {% if items %}
-  <p>Volgens {{ "het Basiswettenbestand" if record.origin == "nl" else "EUR-Lex" }} {{ intro }}</p>
+  <p>{{ intro }}</p>
   {% call(relation, target) few(items) %}{{ regulation(relation, target) }}{% endcall %}
   {% endif %}
   {% endfor %}
@@ -143,25 +156,26 @@
 
 {% if lapses %}
 <section aria-labelledby="vervalt">
-  <h2 id="vervalt">Vervalt vanzelf</h2>
-  <p>Volgens het Basiswettenbestand vervalt dit vanzelf door deze publicatie, meestal omdat de wettelijke grondslag wegvalt. De publicatie trekt dit niet zelf in.</p>
+  <h2 id="vervalt">{{ _("Vervalt vanzelf") }}</h2>
+  <p>{{ _("Volgens het Basiswettenbestand vervalt dit vanzelf door deze publicatie, meestal omdat de wettelijke grondslag wegvalt. De publicatie trekt dit niet zelf in.") }}</p>
   {% call(relation, target) few(lapses) %}
   {{ regulation(relation, target) }}
-  <br><span class="note">{% if relation.date is undefined %}De dag is niet bekend{% else %}{{ "Vervalt" if relation.date >= today else "Vervallen" }} op {{ relation.date|datum }}{% endif %}</span>
+  <br><span class="note">{% if relation.date is undefined %}{{ _("De dag is niet bekend") }}{% elif relation.date >= today %}{% trans datum=relation.date|datum %}Vervalt op {{ datum }}{% endtrans %}{% else %}{% trans datum=relation.date|datum %}Vervallen op {{ datum }}{% endtrans %}{% endif %}</span>
   {% endcall %}
-  <p class="note">{% if lapses|selectattr("0.date", "defined")|selectattr("0.date", "gt", today)|list %}Een dag in de toekomst kan nog veranderen. {% endif %}De lijst kan onvolledig zijn.</p>
+  <p class="note">{% if lapses|selectattr("0.date", "defined")|selectattr("0.date", "gt", today)|list %}{{ _("Een dag in de toekomst kan nog veranderen.") }} {% endif %}{{ _("De lijst kan onvolledig zijn.") }}</p>
 </section>
 {% endif %}
 
 {% if amended_by %}
 <section aria-labelledby="gewijzigd-door">
-  <h2 id="gewijzigd-door">Publicaties die dit wijzigen{% if "trekt-in" in amended_by|map(attribute="0.kind") %} of intrekken{% endif %}</h2>
+  <h2 id="gewijzigd-door">{{ _("Publicaties die dit wijzigen of intrekken") if "trekt-in" in amended_by|map(attribute="0.kind") else _("Publicaties die dit wijzigen") }}</h2>
   {% call(relation, origin) few(amended_by) %}
-  {% set regulation = named(relation) if record.origin == "nl" else relation.target %}
-  {{ title(origin, root) }}<br><span class="note">{% if relation.kind == "trekt-in" %}Trekt {{ regulation }} in{% else %}Wijzigt {% if record.origin == "eu" %}of verbetert de tekst van {% endif %}{{ regulation }}{% endif %}. Bron: {{ source(relation) }}</span>
+  {% set regeling = named(relation) if record.origin == "nl" else relation.target %}
+  {% set bron = source(relation) %}
+  {{ title(origin, root) }}<br><span class="note">{% if relation.kind == "trekt-in" %}{% trans %}Trekt {{ regeling }} in. Bron: {{ bron }}{% endtrans %}{% elif record.origin == "eu" %}{% trans %}Wijzigt of verbetert de tekst van {{ regeling }}. Bron: {{ bron }}{% endtrans %}{% else %}{% trans %}Wijzigt {{ regeling }}. Bron: {{ bron }}{% endtrans %}{% endif %}</span>
   {% endcall %}
   {% for number in amended_by|map(attribute="0.target")|unique if number in shared %}
-  <p class="more"><a href="{{ root }}regeling/{{ number }}.html">Bekijk de datums bij {{ number }}</a></p>
+  <p class="more"><a href="{{ root }}regeling/{{ number }}.html">{% trans nummer=number %}Bekijk de datums bij {{ nummer }}{% endtrans %}</a></p>
   {% endfor %}
   {{ amendment_note() }}
 </section>
@@ -169,13 +183,13 @@
 
 {% if related or mentions %}
 <section aria-labelledby="verwant">
-  <h2 id="verwant">Genoemde stukken</h2>
+  <h2 id="verwant">{{ _("Genoemde stukken") }}</h2>
   <ul>
     {% for relation, target in related %}
-    <li>{{ relation_names[relation.kind] }} {{ relation.target }}{% if target and target.id != record.id %}: {{ title(target, root) }}{% endif %} (bron: {{ source(relation) }})</li>
+    <li>{{ relation_names[relation.kind]|format(nummer=relation.target) }}{% if target and target.id != record.id %}: {{ title(target, root) }}{% endif %} {% trans bron=source(relation) %}(bron: {{ bron }}){% endtrans %}</li>
     {% endfor %}
     {% for relation, origin in mentions %}
-    <li>Genoemd bij de publicatie van {{ title(origin, root) }} (bron: {{ source(relation) }})</li>
+    <li>{% trans dossier=title(origin, root), bron=source(relation) %}Genoemd bij de publicatie van {{ dossier }} (bron: {{ bron }}){% endtrans %}</li>
     {% endfor %}
   </ul>
   {% for note in (related + mentions)|map(attribute="0.note")|select|unique %}<p class="note">{{ note }}</p>{% endfor %}
@@ -183,10 +197,10 @@
 {% endif %}
 
 <section aria-labelledby="documenten">
-  <h2 id="documenten">Documenten</h2>
+  <h2 id="documenten">{{ _("Documenten") }}</h2>
   <ul class="documents">
     {% for document, title in documents %}
-    <li><a href="{{ document.url }}">{{ document_names[document.kind]|default(document.kind) }}</a> <span class="note">{{ document.date|datum if document.date else "datum onbekend" }}, {{ document.id }}</span>
+    <li><a href="{{ document.url }}">{{ document_names[document.kind]|default(document.kind) }}</a> <span class="note">{{ document.date|datum if document.date else _("datum onbekend") }}, {{ document.id }}</span>
       {% if title|length > 180 %}<details class="note"><summary>{{ title|kort }}</summary>{{ title }}</details>
       {% elif title %}<p class="note">{{ title }}</p>{% endif %}
     </li>
@@ -195,6 +209,7 @@
 </section>
 </div>
 </div>
-<p class="note updated">LexScope volgt dit dossier sinds {{ record.first_fetched|datum }}. Laatste wijziging gezien op {{ record.last_changed|datum }}. Laatst bijgewerkt: {{ moment(updated) }}. Bronnen: {% for name in record.sources %}{{ source_names[name] }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+{% macro all_sources() %}{% for name in record.sources %}{{ source_names[name] }}{% if not loop.last %}, {% endif %}{% endfor %}{% endmacro %}
+<p class="note updated">{% trans begin=record.first_fetched|datum, wijziging=record.last_changed|datum, bijgewerkt=moment(updated), bronnen=all_sources() %}LexScope volgt dit dossier sinds {{ begin }}. Laatste wijziging gezien op {{ wijziging }}. Laatst bijgewerkt: {{ bijgewerkt }}. Bronnen: {{ bronnen }}.{% endtrans %}</p>
 </article>
 {% endblock %}

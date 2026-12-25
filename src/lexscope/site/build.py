@@ -19,12 +19,13 @@ from zoneinfo import ZoneInfo
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from lexscope.model import Phase
-from lexscope.normalize import BUDGET, BWB, CELLAR, LAPSES, STAATSBLAD, TWEEDE_KAMER
-from lexscope.site import exports, figures, search
+from lexscope.normalize import BUDGET, LAPSES
+from lexscope.site import exports, figures, search, texts
 from lexscope.site import sectors as sector_table
 from lexscope.site.address import SITE_URL
 from lexscope.site.regulations import AMENDMENTS, GROUNDS, shared
 from lexscope.site.size import IMPORTED
+from lexscope.site.texts import Translate, translated
 from lexscope.store import files
 from lexscope.store.files import Dataset
 
@@ -40,43 +41,12 @@ DAY = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 WORD = re.compile(r"\w+")
 # Een melding die zelf jaar, nummer en datum noemt, zoals "Staatsblad, 2025, 449, 2025-12-23".
 NOTIFIED = re.compile(r"Staatsblad, (?:stb-)?(\d{4})(?:, |-)(\d+), (\d{4}-\d{2}-\d{2})")
-MONTHS = (
-    "januari februari maart april mei juni juli augustus september oktober november december"
-).split()
-ORIGINS = {"nl": "Nederland", "eu": "Europese Unie"}
-KIND_NAMES = {
-    "wet": "Wet",
-    "rijkswet": "Rijkswet",
-    "amvb": "AMvB",
-    "rijks-amvb": "Rijks-AMvB",
-    BUDGET: "Begrotingswet",
-    "verordening": "Verordening",
-    "richtlijn": "Richtlijn",
-}
-IDENTIFIERS = {
-    "kamerstuk": "Kamerstuk",
-    "zaak": "Zaak Tweede Kamer",
-    "staatsblad": "Staatsblad",
-    "bwb": "Regeling in het Basiswettenbestand",
-    "procedure": "Procedure",
-    "com": "COM-nummer",
-    "celex": "CELEX-nummer",
-}
-RELATIONS = {
-    "genoemd-kamerstuk": "Noemt Kamerstuk",
-    "vastgesteld-voorstel": "Komt voort uit voorstel",
-}
 EDITORIAL = " (redactionele titel)"  # Een titel van het BWB zelf, zie contract 4.3.
-# De Tweede Kamer gebruikt een paar soortnamen met alle varianten erin.
-DOCUMENTS = {
-    "Nota n.a.v. het (nader/tweede nader/enz.) verslag": "Nota naar aanleiding van een verslag",
-    "Verslag (initiatief)wetsvoorstel (nader)": "Verslag van een commissie",
-}
 # Woorden die een documenttitel niet anders maken dan de soort en de titel van het dossier.
 FILLER = {
     *"aan bij d de dd den der door een en het houdende in inzake met naar nr of om op".split(),
     *"over s t te ter tot van voor".split(),
-    *MONTHS,
+    *texts.MONTHS.split(),
 }
 # Deze fasen horen bij één moment. Alle andere duren voort "sinds" een datum.
 MOMENTS = {
@@ -84,22 +54,14 @@ MOMENTS = {
     *(Phase.REJECTED, Phase.ENDED),
     *(Phase.ADOPTED, Phase.WITHDRAWN, Phase.PUBLISHED),
 }
-STATUS_NOTES = {
-    "in orde": "Het laatste antwoord was bruikbaar.",
-    "storing": "De bron was niet bereikbaar of gaf een onbruikbaar antwoord.",
-    "afwijking": "Het antwoord week te veel af van de vorige keer en is niet overgenomen.",
-    "overgeslagen": "Niet opgehaald, omdat een andere bron uitviel die hiervoor nodig is.",
-}
-SOURCE_NAMES = {
-    TWEEDE_KAMER: "Tweede Kamer",
-    STAATSBLAD: "Officiële publicaties",
-    BWB: "Basiswettenbestand",
-    CELLAR: "EUR-Lex",
-}
 
 
-def build(dataset: Dataset, out: Path) -> None:
-    """Schrijf de hele website naar `out`. Wat daar stond, verdwijnt."""
+def build(dataset: Dataset, out: Path, translate: Translate = str) -> None:
+    """Schrijf de hele website naar `out`. Wat daar stond, verdwijnt.
+
+    `translate` krijgt elke vaste tekst en geeft wat er op de pagina komt. Gegevens uit de bronnen
+    gaan er niet doorheen, en RSS en de exports blijven Nederlands.
+    """
     moment = _local(dataset.meta["generated"])
     today = moment.date().isoformat()
     records = list(dataset.records.values())
@@ -109,14 +71,16 @@ def build(dataset: Dataset, out: Path) -> None:
     sectors = {record["id"]: table.assign(record) for record in records}
     division = sector_table.overview(figures.counted(records), table)
     rows = search.index(records, today, short_title, list_title, sectors)
-    environment = _environment()
-    environment.globals.update(
+    engine = environment(translate)
+    kinds = translated(texts.KINDS, translate)
+    sector_names = translated(table.names, translate)
+    lists = figures.names(translate)
+    engine.globals.update(
         updated=moment,
         last_run=last_run,
         blocked=last_run > moment,
-        origins=ORIGINS,
-        kinds=KIND_NAMES,
-        source_names=SOURCE_NAMES,
+        kinds=kinds,
+        sector_names=sector_names,
         since=dataset.meta["since"],
         total=_thousands(len(figures.counted(records))),
         today=today,
@@ -126,16 +90,15 @@ def build(dataset: Dataset, out: Path) -> None:
         sector_totals=division["totals"],
         sector_unknown=division["without"],
     )
-    sector_names = table.names | {"onbekend": "Geen sector bekend"}
-    choices = {"phases": list(Phase), "types": KIND_NAMES}
-    countable = {kind: name for kind, name in KIND_NAMES.items() if kind != BUDGET}
+    sector_choices = sector_names | {"onbekend": translate(texts.NO_SECTOR)}
+    countable = {kind: name for kind, name in kinds.items() if kind != BUDGET}
     pages = {
         "index.html": {
-            "figures": figures.key_figures(records, today),
+            "figures": figures.key_figures(records, today, translate),
             "recent": figures.recent(records, today)[:LIST_SIZE],
-            "upcoming": figures.upcoming(records, today)[:LIST_SIZE],
+            "upcoming": figures.upcoming(records, today, translate)[:LIST_SIZE],
             "phases": figures.phases(records),
-            "comparison": figures.kinds(records, today),
+            "comparison": figures.kinds(records, today, translate),
             "failing": [source for source in sources if source["status"] != "in orde"],
         },
         "nieuw.html": {
@@ -143,23 +106,23 @@ def build(dataset: Dataset, out: Path) -> None:
             "recent": figures.recent(records, today, NEWS_DAYS),
             "days": NEWS_DAYS,
         },
-        "tijdlijn.html": choices | {"types": countable},
-        "dossiers.html": choices
-        | {
+        "tijdlijn.html": {"types": countable},
+        "dossiers.html": {
+            "types": kinds,
             "years": sorted({row["jaar"] for row in rows} - {""}, reverse=True),
-            "effects": figures.EFFECTS,
+            "effects": translated(texts.EFFECTS, translate),
             "sectors": division["sectors"],
-            "sector_names": sector_names,
-            "lists": [(key, f"{name}: {note}") for key, (name, note) in figures.FIGURES.items()],
+            "sector_choices": sector_choices,
+            "lists": [(key, f"{name}: {note}") for key, (name, note) in lists.items()],
         },
         "mijn.html": {
             "sectors": division["sectors"],
-            "sector_names": sector_names,
+            "sector_choices": sector_choices,
             "types": countable,
             "days": figures.RECENT_DAYS,
             "from": (moment.date() - timedelta(days=figures.RECENT_DAYS)).isoformat(),
         },
-        "alle-dossiers.html": {"rows": rows, "sector_names": table.names},
+        "alle-dossiers.html": {"rows": rows},
         "omzetting.html": {"groups": figures.transposition(records, today)},
         "voorhang.html": _voorhang(dataset.voorhang),
         "sectoren.html": {
@@ -167,7 +130,7 @@ def build(dataset: Dataset, out: Path) -> None:
             "unmatched": division["unmatched"],
             "by_keyword": [
                 name
-                for key, name in table.names.items()
+                for key, name in sector_names.items()
                 if any(key in rule["sectoren"] for rule in table.keywords.values())
             ],
         },
@@ -176,7 +139,7 @@ def build(dataset: Dataset, out: Path) -> None:
     }
     if out.exists():
         shutil.rmtree(out)
-    environment.globals["version"] = _static(out / "static")
+    engine.globals["version"] = _static(out / "static", translate)
     (out / "dossier").mkdir()
     (out / "regeling").mkdir()
     exports.write(out, dataset, moment=moment, short_title=short_title, sectors=sectors)
@@ -191,7 +154,7 @@ def build(dataset: Dataset, out: Path) -> None:
     def write(path: str, template: str, root: str | None = None, **context) -> None:
         if root is None:
             root = "../" * path.count("/")
-        html = environment.get_template(template).render(page=path, root=root, **context)
+        html = engine.get_template(template).render(page=path, root=root, **context)
         (out / path).write_text(html, "utf-8")
 
     for name, context in pages.items():
@@ -219,7 +182,7 @@ def build(dataset: Dataset, out: Path) -> None:
             related=[
                 (relation, owners.get(relation["target"]))
                 for relation in record["relations"]
-                if relation["kind"] in RELATIONS
+                if relation["kind"] in texts.RELATIONS
             ],
             mentions=mentions[record["id"]],
             grounds=_outgoing(record, regulations, GROUNDS),
@@ -228,7 +191,7 @@ def build(dataset: Dataset, out: Path) -> None:
             amended_by=amended_by[record["id"]],
             lapses=_outgoing(record, regulations, (LAPSES,)),
             shared=pooled,
-            steps=figures.steps(record, today),
+            steps=figures.steps(record, today, translate),
             sectors=sectors[record["id"]],
             documents=[
                 (document, document_title(record, document))
@@ -369,7 +332,7 @@ def _incoming(
 
 def document_title(record: dict, document: dict) -> str:
     """De titel van een document, of leeg als die vooral de soort of het dossier herhaalt."""
-    known = [DOCUMENTS.get(document["kind"], document["kind"]), KIND_NAMES[record["kind"]]]
+    known = [texts.DOCUMENTS.get(document["kind"], document["kind"]), texts.KINDS[record["kind"]]]
     known += [record["title"], *record["alternative_titles"]]
     known += [number for numbers in record["identifiers"].values() for number in numbers]
     title = _clean(document["title"])
@@ -398,9 +361,12 @@ def _mark(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()[:12]
 
 
-def _static(folder: Path) -> str:
+def _static(folder: Path, translate: Translate) -> str:
     """Kopieer de vaste bestanden en geef hun gezamenlijke kenmerk, dat ook in elke import komt."""
     shutil.copytree(HERE / "static", folder)
+    for name, words in translated(texts.BROWSER, translate).items():
+        content = json.dumps(words, ensure_ascii=False, indent=1)
+        (folder / f"teksten-{name}.js").write_text(f"export default {content};\n", "utf-8")
     mark = _mark(b"".join(path.read_bytes() for path in sorted(folder.iterdir())))
     for script in folder.glob("*.js"):
         text = IMPORTED.sub(rf'from "\1?v={mark}"', script.read_text("utf-8"))
@@ -408,18 +374,32 @@ def _static(folder: Path) -> str:
     return mark
 
 
-def _environment() -> Environment:
-    environment = Environment(
+def environment(translate: Translate = str) -> Environment:
+    """In een sjabloon gaat een tekst via `_("…")` of `{% trans %}` langs `translate`."""
+
+    def plural(one: str, many: str, count: int) -> str:
+        return translate(one if count == 1 else many)
+
+    def day(value: str) -> str:
+        return written_date(value, months)
+
+    def moment(value: datetime) -> str:
+        return written % {"dag": day(value.date().isoformat()), "tijd": f"{value:%H:%M}"}
+
+    months, written = translate(texts.MONTHS).split(), translate(texts.MOMENT)
+    engine = Environment(
+        extensions=["jinja2.ext.i18n"],
         loader=FileSystemLoader(HERE / "templates"),
         autoescape=True,
         undefined=StrictUndefined,
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    environment.filters.update(
-        datum=dutch_date,
-        tijdstip=lambda moment: f"{dutch_date(moment.date().isoformat())}, {moment:%H:%M} uur",
-        datums=lambda text: DAY.sub(lambda match: dutch_date(match[0]), text),
+    engine.install_gettext_callables(translate, plural, newstyle=True)
+    engine.filters.update(
+        datum=day,
+        tijdstip=moment,
+        datums=lambda text: DAY.sub(lambda match: day(match[0]), text),
         duizendtallen=_thousands,
         kort=lambda text: textwrap.shorten(text, TITLE_LENGTH, placeholder=" …"),
         korte_titel=short_title,
@@ -427,17 +407,21 @@ def _environment() -> Environment:
         regelingtitel=regulation_title,
         hoofdletter=_capital,
         onderwerp=subject_name,
-        waaruit=origin_of,
+        waaruit=lambda reasons: origin_of(reasons, translate),
     )
-    environment.globals.update(
-        identifier_names=IDENTIFIERS,
-        relation_names=RELATIONS,
-        document_names=DOCUMENTS,
+    engine.globals.update(
         moments=MOMENTS,
         active=figures.ACTIVE,
-        status_notes=STATUS_NOTES,
+        origins=translated(texts.ORIGINS, translate),
+        phase_names=translated(texts.PHASES, translate),
+        identifier_names=translated(texts.IDENTIFIERS, translate),
+        relation_names=translated(texts.RELATIONS, translate),
+        document_names=translated(texts.DOCUMENTS, translate),
+        source_names=translated(texts.SOURCES, translate),
+        statuses=translated(texts.STATUSES, translate),
+        status_notes=translated(texts.STATUS_NOTES, translate),
     )
-    return environment
+    return engine
 
 
 def subject_name(subject: str) -> str:
@@ -445,11 +429,15 @@ def subject_name(subject: str) -> str:
     return subject.replace(sector_table.DIVIDER, ": ")
 
 
-def origin_of(reasons: tuple[sector_table.Reason, ...]) -> str:
+def origin_of(reasons: tuple[sector_table.Reason, ...], translate: Translate = str) -> str:
     """In woorden uit welke officiële onderwerpen een sector volgt."""
-    kinds = {sector_table.SUBJECT: "het onderwerp", sector_table.KEYWORD: "het EuroVoc-trefwoord"}
-    *others, last = [f"{kinds[reason.kind]} “{subject_name(reason.name)}”" for reason in reasons]
-    return " en ".join([", ".join(others), last] if others else [last])
+    *others, last = [
+        translate(texts.SECTOR_REASONS[reason.kind]) % {"naam": subject_name(reason.name)}
+        for reason in reasons
+    ]
+    if not others:
+        return last
+    return translate(texts.LIST_END) % {"eerdere": ", ".join(others), "laatste": last}
 
 
 def _thousands(value: int) -> str:
@@ -461,8 +449,12 @@ def _capital(text: str) -> str:
 
 
 def dutch_date(day: str) -> str:
+    return written_date(day, texts.MONTHS.split())
+
+
+def written_date(day: str, months: list[str]) -> str:
     value = date.fromisoformat(day[:10])
-    return f"{value.day} {MONTHS[value.month - 1]} {value.year}"
+    return f"{value.day} {months[value.month - 1]} {value.year}"
 
 
 def short_title(record: dict) -> str:

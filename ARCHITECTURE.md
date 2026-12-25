@@ -29,6 +29,7 @@ EU (Cellar) ──┘                                                           
 | `validate/` | JSON-schema (`schema.py`), wetgevingslogica (`rules.py`) en afwijkingen (`anomalies.py`) |
 | `update.py` | De keten van ophalen tot opslaan, als opdracht |
 | `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
+| `site/texts.py`, `site/keys.py` | De vaste teksten buiten de sjablonen, en een lijst van alle vaste teksten met hun plek |
 | `site/exports.py` | RSS, JSON en CSV |
 | `site/sectors.py`, `site/sectoren.toml` | Sectoren afleiden uit officiële onderwerpen, met een vaste tabel |
 | `site/size.py` | Meten hoeveel een bezoeker per pagina ophaalt, met een waarschuwing boven de grens in `config.toml` |
@@ -113,7 +114,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `dossier/{id}.html` | Eén dossier, of een verwijzing als het in een ander dossier is opgegaan | Volledig |
 | `regeling/{nummer}.html` | De dossiers die één regeling wijzigen, intrekken of als grondslag noemen, op ingangsdatum. Alleen bij twee of meer dossiers | Volledig |
 | `omzetting.html` | Vastgestelde EU-richtlijnen met uiterste datum en de Nederlandse meldingen | Volledig |
-| `mijn.html` | Recente ontwikkelingen, komende datums en lopende voorstellen bij een eigen keuze, die in de browser blijft | Uitleg |
+| `mijn.html` | Recente ontwikkelingen, komende datums en actieve dossiers bij een eigen keuze, die in de browser blijft | Uitleg |
 | `sectoren.html` | Hoe LexScope een sector bepaalt, en per sector de aantallen, onderwerpen en feed | Volledig |
 | `voorhang.html` | Voorhangzaken van de Tweede Kamer, los van de dossiers | Volledig |
 | `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |
@@ -121,6 +122,8 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `404.html` | Foutpagina voor elk onbekend adres, met links naar zoeken en het dashboard | Volledig |
 
 De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op, en `export/dossiers.csv` als iemand op Dossiers een selectie downloadt. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen, en `404.html` krijgt links met het basispad. Het adres staat op één plek: `site/address.py`.
+
+Elke vaste tekst op de pagina's gaat bij het bouwen langs één functie, `translate`. Die geeft nu de Nederlandse tekst zelf terug. De scripts krijgen hun teksten uit `static/teksten-*.js`, één per pagina en één gedeeld. Die maakt de build. Gegevens uit de bronnen en de vaste zinnen in de dossiers gaan er niet langs. RSS en de exports ook niet.
 
 ## Workflows
 

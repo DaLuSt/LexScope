@@ -1,6 +1,7 @@
 // De getoonde selectie als CSV: de regels uit export/dossiers.csv, ongewijzigd, met de peildatum
 // als laatste kolom, want dit bestand raakt los van de website.
-import { dutchDate, make } from "./gedeeld.js";
+import { dutchDate, fill, make } from "./gedeeld.js";
+import texts from "./teksten-dossiers.js";
 
 const button = document.getElementById("exporteer");
 const notice = document.getElementById("export-melding");
@@ -15,7 +16,7 @@ let busy = false;
 export function offer(rows, total, index) {
   selection = { ids: rows.map((row) => row.id), total, index };
   button.hidden = !rows.length;
-  button.textContent = `Download ${total} (CSV)`;
+  button.textContent = fill(texts.download, { dossiers: total });
   if (!busy) notice.replaceChildren();
 }
 
@@ -58,21 +59,21 @@ button.addEventListener("click", async () => {
   if (busy) return;
   busy = true;
   button.setAttribute("aria-disabled", "true"); // Met `disabled` raakt de knop de focus kwijt.
-  notice.textContent = "Het bestand wordt gemaakt …";
+  notice.textContent = texts.downloadBusy;
   const { ids, total, index } = selection;
   try {
     const file = await create(ids, index);
     if (file) {
       save(file);
-      notice.textContent = `Het bestand bevat ${total}, met de gegevens van ${dutchDate(button.dataset.peildatum)}.`;
+      notice.textContent = fill(texts.downloadDone, { dossiers: total, datum: dutchDate(button.dataset.peildatum) });
     } else {
-      const again = make("button", { type: "button" }, "Laad de pagina opnieuw");
+      const again = make("button", { type: "button" }, texts.reload);
       again.addEventListener("click", reload);
-      notice.replaceChildren("De gegevens zijn intussen bijgewerkt. Er is geen bestand gemaakt. ", again);
+      notice.replaceChildren(`${texts.downloadOutdated} `, again);
     }
   } catch (error) {
     console.error(error);
-    notice.textContent = "Het bestand kon niet worden gemaakt. Probeer het opnieuw.";
+    notice.textContent = texts.downloadFailed;
   }
   busy = false;
   button.removeAttribute("aria-disabled");
