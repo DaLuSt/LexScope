@@ -84,7 +84,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
     bills = [bill for bill in bills if not _is_estimate(bill)]
     dossiers = [_bill(bill, today) for bill in bills]
     proposals = {dossier.id: dossier for dossier in dossiers}
-    budgets = {key: dossier for key, dossier in proposals.items() if dossier.kind == BUDGET}
+    budgets = {key: proposals.pop(key) for key in list(proposals) if proposals[key].kind == BUDGET}
     closed = {_number(bill): bill["Afgedaan"] for bill in bills}
     changes = _changes_by_publication(bwb)
     titles = bwb.get("titles", {})  # Ontbreekt in gegevens van vóór regelversie 7.
@@ -92,21 +92,17 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
     corrections = _corrections(publications)
 
     for item in publications:
-        if item["type"] in LAWS and (
-            (dossier := budgets.get(f"nl-{_budget_number(item)}")) or is_budget(item)
-        ):
-            if not budgets:
-                continue  # Anders krijgen ze eerst een Staatsbladnummer als ID, en later een ander.
-            if dossier is None:
-                dossier = _published(item, BUDGET)
-                if BUDGET_SUBJECT not in item["subjects"]:
-                    dossier.quality_notes.append(ONLY_TITLE)
-                dossiers.append(dossier)
-        elif item["type"] in LAWS:
+        if item["type"] in LAWS:
             number, reason = _own_dossier(item, changes[item["id"]], closed)
-            dossier = proposals.get(f"nl-{number}") if number else None
+            # De soort van de zaak gaat voor: alleen zonder zaak tellen onderwerp en titel.
+            dossier = budgets.get(f"nl-{_budget_number(item)}") or proposals.get(f"nl-{number}")
             if dossier is None:
-                dossier = _published(item, LAWS[item["type"]])
+                budget = is_budget(item)
+                if budget and not budgets:
+                    continue  # Anders krijgt ze eerst een Staatsbladnummer als ID, later een ander.
+                dossier = _published(item, BUDGET if budget else LAWS[item["type"]])
+                if budget and BUDGET_SUBJECT not in item["subjects"]:
+                    dossier.quality_notes.append(ONLY_TITLE)
                 if reason:
                     dossier.quality_notes.append(reason)
                 dossiers.append(dossier)

@@ -257,6 +257,39 @@ def test_begrotingswet_zonder_zaak_zegt_als_alleen_de_titel_het_bewijs_is(budget
     assert dossier.quality_notes == [note][:notes]
 
 
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"subjects": [BUDGET_SUBJECT]},
+        {"title": "Wet tot wijziging van de Comptabiliteitswet over de slotwet"},
+    ],
+)
+def test_soort_van_de_zaak_wint_van_onderwerp_en_titel(bill, budget, changes):
+    """Noemt de Tweede Kamer het wetgeving, dan is het geen begrotingswet."""
+    bill["Afgedaan"] = True
+    dossier = normalize([bill, budget], [law(**changes)])["nl-36932"]
+    assert (dossier.kind, dossier.identifiers["staatsblad"]) == ("wet", ["stb-2026-1"])
+    assert dossier.status.uncertainty == "De ingangsdatum is nog niet bekend."
+
+
+def test_onderwerp_telt_wel_als_de_koppeling_niet_zeker_is(bill, budget):
+    """Zolang de zaak loopt, is niet zeker dat de publicatie daarbij hoort."""
+    published = law(subjects=[BUDGET_SUBJECT])
+    result = normalize([bill, budget], [published])
+    assert "staatsblad" not in result["nl-36932"].identifiers
+    assert result["nl-stb-2026-1"].kind == BUDGET
+    assert result["nl-stb-2026-1"].quality_notes == [
+        "Dossier 36932 loopt volgens de Tweede Kamer nog."
+    ]
+
+
+def test_begroting_koppelt_alleen_op_het_hele_nummer(budget):
+    bill = renumbered(budget, 36757, None)
+    result = normalize([bill], [law(dossiers=["36757-XV"], subjects=[BUDGET_SUBJECT])])
+    assert set(result) == {"nl-36757", "nl-stb-2026-1"}
+    assert "staatsblad" not in result["nl-36757"].identifiers
+
+
 def test_begrotingswet_verandert_andere_dossiers_niet(bill, budget):
     """Zij delen hun nummer met niemand, ook niet als de cijfers gelijk zijn."""
     budget = renumbered(budget, 36932, "XV")
