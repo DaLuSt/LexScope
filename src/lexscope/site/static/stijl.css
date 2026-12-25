@@ -176,6 +176,7 @@ input[type="checkbox"] { width: 1.1rem; height: 1.1rem; min-height: 0; margin: 0
 #gekozen { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 0.1rem 2rem; padding-left: 1.25rem; }
 #keuze details label[for] { margin-top: 0.75rem; }
 input[type="file"] { font-size: 0.875rem; padding: 0.4rem; }
+input[type="file"]::file-selector-button { display: block; margin: 0 0 0.3rem; }
 #keuze details button { margin-top: 0.6rem; }
 .search { max-width: 42rem; margin-top: 1.5rem; }
 .search { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 0.5rem; align-items: end; }

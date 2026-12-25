@@ -68,6 +68,11 @@ READING = {
         " word-spacing: 0.16em !important } p { margin-bottom: 2em !important }",
     ),
     "tekst 200%": (375, "html { font-size: 200% }"),
+    # Niet elke computer heeft hetzelfde lettertype. Dit is breder dan de meeste.
+    "tekst 200% breed": (
+        375,
+        "html { font-size: 200% } * { font-family: 'DejaVu Sans', Verdana !important }",
+    ),
 }
 HOSTILE = '<img src="x" onerror="alert(1)"><b>vet</b>'
 # Hoeveel kB een bezoeker hoogstens ophaalt voordat een pagina klaar is, gecomprimeerd zoals
