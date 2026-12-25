@@ -29,6 +29,12 @@ Dossiers die LexScope al volgt, blijven meekomen als ze zijn afgedaan.
 
 Elke nacht wordt alles volledig opgehaald. Dat is eenvoudiger en betrouwbaarder dan alleen wijzigingen vragen, en het duurt ongeveer tien minuten. Per bron wordt bijgehouden wanneer het ophalen lukte, wat de laatste fout was en van wanneer de gebruikte gegevens zijn.
 
+## Engelse namen en titels
+
+Cellar geeft titels en namen ook in het Engels. De Engelse titels van EU-dossiers komen al mee met de Nederlandse. Voor de titels van gewijzigde handelingen en de namen van gebeurtenissen, instellingen, onderwerpen en twaalf EuroVoc-trefwoorden zijn eigen vragen nodig. LexScope vraagt die maar één keer en bewaart het antwoord.
+
+Op 25 december 2026 ging het om 224 titels en 242 namen. Dat kostte zes vragen en drie seconden, en er ontbrak niets. Een dag zonder nieuwe codes of gewijzigde handelingen kost geen extra vragen; komt er iets bij, dan is het er meestal één of twee. Verandert de bron later een Engelse naam, dan merkt LexScope dat niet.
+
 ## Links naar de bronnen
 
 - Een wetsvoorstel linkt naar het voorstel bij de Tweede Kamer, een vergadering naar haar eigen pagina. De overzichtspagina per wetsvoorstel wordt niet gebruikt: die bestond bij acht van tien gecontroleerde voorstellen niet.

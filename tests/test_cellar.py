@@ -121,6 +121,108 @@ def test_ontbrekende_titel_is_geen_fout(capsys):
     assert "titels van gewijzigde handelingen" in capsys.readouterr().out
 
 
+TITLE = ["celex", "language", "title"]
+LABEL = ["code", "label"]
+
+
+def english(acts=None, codes=(), previous=None, *, get):
+    return cellar.fetch_english(acts or {}, codes, previous or {}, get=get)
+
+
+def in_english(celex):
+    return [celex, f"{cellar.AUTHORITY}/language/ENG", f"Regulation {celex}"]
+
+
+def test_leest_echte_engelse_titel_en_namen(fixture_bytes):
+    answers = {
+        "?title": "\n".join(
+            json.loads(fixture_bytes("eu/koppeling.json"))["amended ?celex ?language ?title"]
+        ).encode(),
+        "?label": fixture_bytes("eu/engelse-namen.csv"),
+    }
+
+    def get(url, params, **options):
+        query = params["query"]
+        assert "?title" in query or "<http://eurovoc.europa.eu/4658>" in query
+        return answers["?title" if "?title" in query else "?label"]
+
+    codes = ["corporate-body/EP", "event/PUB_OJ", "eurovoc/4658"]
+    found = english(amending("32015L0413"), codes, get=get)
+    assert found["amended_en"]["32015L0413"].startswith("Directive (EU) 2015/413 of the European")
+    assert found["labels_en"] == {
+        "corporate-body/EP": "European Parliament",
+        "event/PUB_OJ": "Publication in the Official Journal",
+        "eurovoc/4658": "commercial vehicle",
+    }
+
+
+def test_bekend_engels_wordt_niet_opnieuw_gevraagd():
+    def get(url, params, **options):
+        raise AssertionError("onnodige vraag")
+
+    previous = {
+        "amended_en": {"32020R0001": "Regulation", "32019R0001": "Niet meer nodig"},
+        "labels_en": {"event/A": "Event", "event/B": "Niet meer nodig"},
+    }
+    assert english(amending("32020R0001"), ["event/A"], previous, get=get) == {
+        "amended_en": {"32020R0001": "Regulation"},
+        "labels_en": {"event/A": "Event"},
+    }
+
+
+def test_half_engels_antwoord_wordt_de_volgende_keer_aangevuld():
+    """Wat al bewaard is, blijft. Alleen wat ontbreekt, wordt opnieuw gevraagd."""
+    acts = amending("32020R0001", "32020R0002", "32020R0003")
+    asked = []
+
+    def get(url, params, **options):
+        asked.append(re.findall(r'"(3\d{4}R\d{4})"', params["query"]))
+        return csv_of(TITLE, in_english(asked[-1][0]))
+
+    found = english(acts, previous={"amended_en": {"32020R0001": "Bewaard"}}, get=get)
+    assert found["amended_en"] == {"32020R0001": "Bewaard", "32020R0002": "Regulation 32020R0002"}
+    found = english(acts, previous=found, get=get)
+    assert asked == [["32020R0002", "32020R0003"], ["32020R0003"]]
+    assert len(found["amended_en"]) == 3
+
+
+@pytest.mark.parametrize(
+    "body", [csv_of(TITLE), b"", b"<html>", SourceError("HTTP 202"), KeyError()]
+)
+def test_mislukt_engels_wist_niets_en_houdt_niet_op(monkeypatch, body):
+    """Er zijn geen lange pauzes, want de Nederlandse gegevens wachten hierop."""
+    monkeypatch.setattr(cellar, "PAUSES", (600,))
+    asked = []
+
+    def get(url, params, **options):
+        asked.append(options["attempts"])
+        if isinstance(body, Exception):
+            raise body
+        return body
+
+    previous = {"amended_en": {"32020R0001": "Bewaard"}, "labels_en": {"event/A": "Event"}}
+    found = english(amending("32020R0001", "32020R0002"), ["event/A"], previous, get=get)
+    assert found == previous
+    assert asked == [2]
+
+
+def test_mislukte_engelse_titels_houden_de_rest_niet_tegen(monkeypatch, capsys):
+    """Wat voor de fout kwam, blijft. Na de fout volgt geen vraag om titels meer, wel om namen."""
+    monkeypatch.setattr(cellar, "BATCH", 1)
+    label = csv_of(LABEL, [f"{cellar.AUTHORITY}/event/A", "Event"])
+    answers = [csv_of(TITLE, in_english("32020R0001")), b"", label]
+    found = english(
+        amending("32020R0001", "32020R0002", "32020R0003"),
+        ["event/A"],
+        get=lambda url, params, **options: answers.pop(0),
+    )
+    assert found == {
+        "amended_en": {"32020R0001": "Regulation 32020R0001"},
+        "labels_en": {"event/A": "Event"},
+    }
+    assert "amended_en: geen CSV-antwoord" in capsys.readouterr().out
+
+
 def test_leest_echt_voorstel(fixture_bytes):
     get = replay(json.loads(fixture_bytes("eu/koppeling.json")), "proposal", "52025PC0027")
     proposal = cellar.fetch_proposals(SINCE, runs=1, get=get)["52025PC0027"]

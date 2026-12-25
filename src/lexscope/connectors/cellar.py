@@ -23,6 +23,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from functools import partial
 
 from lexscope.http import SourceError, fetch
 
@@ -36,6 +37,7 @@ PAUSES = (5, 20, 60)  # Seconden wachten na een weigering of een onbruikbaar ant
 KEEP = 3  # Zoveel runs blijft een handeling bewaard die de bron niet meer noemt.
 
 AUTHORITY = "http://publications.europa.eu/resource/authority"
+EUROVOC = "http://eurovoc.europa.eu"
 TYPE = f"{AUTHORITY}/resource-type"
 PREFIXES = """
 PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
@@ -236,16 +238,34 @@ def fetch_amended_titles(
 
 def fetch_labels(codes: Iterable[str], *, runs: int = RUNS, get=fetch_any_server) -> dict[str, str]:
     """Officiële Nederlandse namen voor codes als `event/PUB_OJ` of `corporate-body/EP`."""
-    wanted = sorted(set(codes))
-    queries = [
-        "SELECT DISTINCT ?code ?label WHERE { VALUES ?code { "
-        + " ".join(f"<{AUTHORITY}/{code}>" for code in wanted[i : i + BATCH])
-        + " } ?code <http://www.w3.org/2004/02/skos/core#prefLabel> ?label ."
-        + " FILTER(lang(?label) = 'nl') }"
-        for i in range(0, len(wanted), BATCH)
-    ]
-    rows = _Client(runs, get).select(queries * runs)
-    return {code.removeprefix(f"{AUTHORITY}/"): label for code, label in sorted(rows)}
+    return _Client(runs, get).labels(codes, "nl")
+
+
+def fetch_english(
+    acts: dict[str, dict], codes: Iterable[str], previous: dict, *, get=fetch_any_server
+) -> dict[str, dict[str, str]]:
+    """Engelse titels van gewijzigde handelingen (`amended_en`) en namen bij `codes` (`labels_en`).
+
+    Dit is een aanvulling bij gegevens die al compleet zijn, en die mag ze niet ophouden. Daarom
+    wordt alleen gevraagd wat in `previous` nog ontbreekt, één keer en zonder lange pauzes. Wat
+    dan niet komt, vraagt de volgende run. `codes` mag ook trefwoorden bevatten: `eurovoc/4658`.
+    """
+    client = _Client(1, partial(get, attempts=2), pauses=())
+    amended = {celex for act in acts.values() for celex in act["amends"]}
+    result = {}
+    for field, wanted, load in (
+        ("amended_en", amended, client.english_titles),
+        ("labels_en", set(codes), lambda missing: client.labels(missing, "en")),
+    ):
+        known = previous.get(field, {})
+        result[field] = found = {key: known[key] for key in sorted(wanted) if key in known}
+        missing = sorted(wanted - found.keys())
+        try:
+            for i in range(0, len(missing), BATCH):
+                found.update(load(missing[i : i + BATCH]))
+        except Exception as exc:  # Ook een onverwachte fout mag het Nederlands niet tegenhouden.
+            print(f"{field}: {exc}")
+    return result
 
 
 def fetch_dutch_measures(
@@ -259,10 +279,11 @@ def fetch_dutch_measures(
 
 
 class _Client:
-    def __init__(self, runs: int, get, sleep=time.sleep):
+    def __init__(self, runs: int, get, sleep=time.sleep, pauses: tuple[int, ...] | None = None):
         self.runs = runs
         self.get = get
         self.sleep = sleep
+        self.pauses = PAUSES if pauses is None else pauses
 
     def members(self, scope: str, since: date) -> set[str]:
         scope = scope.replace("SINCE", since.isoformat())
@@ -339,6 +360,23 @@ class _Client:
         for celex, language, title in sorted(self.details(items, ("language", "title"), TITLES)):
             items[celex]["titles"].setdefault(_code(language), title)
 
+    def english_titles(self, numbers: Iterable[str]) -> dict[str, str]:
+        rows = self.details(numbers, ("language", "title"), TITLES)
+        return {celex: title for celex, language, title in sorted(rows) if _code(language) == "ENG"}
+
+    def labels(self, codes: Iterable[str], language: str) -> dict[str, str]:
+        wanted = {_concept(code): code for code in sorted(set(codes))}
+        concepts = list(wanted)
+        queries = [
+            "SELECT DISTINCT ?code ?label WHERE { VALUES ?code { "
+            + " ".join(f"<{concept}>" for concept in concepts[i : i + BATCH])
+            + " } ?code <http://www.w3.org/2004/02/skos/core#prefLabel> ?label ."
+            + f" FILTER(lang(?label) = '{language}') }}"
+            for i in range(0, len(concepts), BATCH)
+        ]
+        rows = sorted(self.select(queries * self.runs))
+        return {wanted[code]: label for code, label in rows if code in wanted}
+
     def details(self, members: Iterable[str], columns: tuple[str, ...], pattern: str) -> set[Row]:
         """Vraag `columns` op voor alle nummers. Geeft rijen die met het nummer beginnen."""
         numbers = sorted(members)
@@ -358,7 +396,7 @@ class _Client:
     def _select(self, query: str) -> set[Row]:
         """Soms weigert de bron even, of geeft een server code 200 met een leeg antwoord."""
         columns = re.findall(r"\?(\w+)", query.partition(" WHERE ")[0])
-        for wait in (*PAUSES, None):
+        for wait in (*self.pauses, None):
             try:
                 body = self.get(URL, {"format": "text/csv", "query": PREFIXES + query})
                 return _rows(body, columns)
@@ -382,6 +420,12 @@ def _holds(item: dict, known: dict[str, dict], *fields: str) -> bool:
     """Staat alles wat de vorige keer in deze velden stond er nog in?"""
     before = known.get(item["celex"], {})
     return all(value in item[field] for field in fields for value in before.get(field, []))
+
+
+def _concept(code: str) -> str:
+    """Het adres van een code als `event/PUB_OJ` of, voor een trefwoord, `eurovoc/4658`."""
+    table, _, name = code.partition("/")
+    return f"{EUROVOC}/{name}" if table == "eurovoc" else f"{AUTHORITY}/{code}"
 
 
 def _code(value: str) -> str:

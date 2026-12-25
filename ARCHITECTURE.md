@@ -80,6 +80,8 @@ Is geen brief te lezen, dan staat bij het wetsvoorstel in `ruw/` ook `Handelinge
 
 `ruw/eu-cellar.json` bevat per handeling de CELEX-nummers die ze wijzigt (`amends`) en één lijst met de Nederlandse titels daarvan (`amended`). Alleen titels die nog ontbreken, worden opgehaald. Lukt dat niet, dan gaat de bron gewoon door.
 
+In hetzelfde bestand staan ook de Engelse titels van die handelingen (`amended_en`) en de Engelse namen bij codes (`labels_en`), zoals `event/PUB_OJ` en `eurovoc/4658`. De trefwoorden zijn alleen die uit `site/sectoren.toml`. Dit is een aanvulling voor een Engelse website; de dossiers en de huidige website gebruiken haar niet. Ze wordt na het Nederlands opgehaald, alleen voor wat nog ontbreekt, met hoogstens één nieuwe poging per vraag en zonder lange pauzes. Mislukt dat of komt er maar een deel, dan blijft bewaard wat er al was, en vraagt de volgende run de rest. Wie deze velden leest, moet er dus op rekenen dat een naam of het hele veld ontbreekt.
+
 De adviezen van de Raad van State staan in `ruw/` bij de Staatsbladpublicatie waar ze bij horen (`advice_documents`). Lukt het ophalen niet, dan blijven de vorige staan en gaat het Staatsblad gewoon door. Ontbreekt het veld, dan is er nog nooit gezocht.
 
 ## Als er iets misgaat
