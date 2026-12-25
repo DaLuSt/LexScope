@@ -58,12 +58,12 @@ Een dossier dat niet meer in de bron voorkomt, blijft staan. Na drie keer ontbre
 
 ## Steekproef
 
-Op 24 december 2026 zijn per primaire bron tien willekeurige dossiers met de officiële bron vergeleken.
+Op 24 en 25 december 2026 zijn per primaire bron tien willekeurige dossiers met de officiële bron vergeleken.
 
 | Bron | Vergeleken | Uitkomst |
 |---|---|---|
 | Tweede Kamer | 10 | Nummers en datums kloppen. Eén titel verschilt van het oorspronkelijke stuk, omdat het voorstel van indiener wisselde |
-| Officiële publicaties | 7 | Titel, nummer, publicatie- en ingangsdatum kloppen. Drie pagina's waren niet op te halen (HTTP 403) |
+| Officiële publicaties | 10 | Titel, nummer en publicatiedatum kloppen, net als de ingangsdatums die in de tekst staan. Bij `stb-2026-275` hangt 1 oktober 2026 af van een andere wet en is die datum niet uit de tekst zelf te bevestigen |
 | EU | 10 | Datums en termijnen kloppen met de officiële notice van dezelfde uitgever |
 
 De steekproef bracht een fout aan het licht: links naar de Tweede Kamer die niet bestonden. Die is hersteld.
