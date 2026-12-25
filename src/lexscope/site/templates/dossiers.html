@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import unknown_notice, choose, search_field, search_hint %}
+{% from "onderdelen.html" import unknown_notice, choose, search_field, search_hint, without_sector, empty_sector with context %}
 {% block title %}Dossiers{% endblock %}
 {% block head %}<script type="module" src="static/dossiers.js?v={{ version }}"></script>{% endblock %}
 {% block content %}
@@ -9,6 +9,7 @@
   <div class="wide">{{ search_field() }}{{ search_hint() }}</div>
   {{ choose("herkomst", "Herkomst", origins.items(), "Alle") }}
   {{ choose("type", "Type", types.items(), "Alle typen") }}
+  {{ choose("sector", "Sector", sector_names.items(), "Alle sectoren") }}
   {{ choose("fase", "Huidige fase", phases, "Alle fasen") }}
   {{ choose("jaar", "Jaar van eerste datum", years, "Alle jaren") }}
   {{ choose("inwerking", "In werking", effects.items(), "Alle") }}
@@ -16,6 +17,19 @@
   <button type="reset">Wis filters</button>
 </form>
 {{ unknown_notice() }}
+{# dossiers.js toont wat bij de gekozen sector en herkomst hoort. Een schermlezer leest alleen wat
+   erbij komt; zonder `aria-atomic` begint hij elke keer opnieuw. #}
+<div id="sector-uitleg" class="narrow" role="status" aria-atomic="false">
+  {% set keys = sectors|map(attribute="key")|join(" ") %}
+  <div class="notice" data-sectoren="{{ keys }} onbekend" hidden>
+    <p data-sectoren="{{ keys }}" hidden><strong>Deze lijst is niet volledig.</strong> {{ without_sector() }}</p>
+    {% for origin, other in (("nl", "eu"), ("eu", "nl")) %}
+    <p data-sectoren="{{ sectors|rejectattr("counts." ~ origin)|map(attribute="key")|join(" ") }}" data-niet-bij="{{ other }}" hidden>{{ empty_sector(origin) }}</p>
+    {% endfor %}
+    <p data-sectoren="onbekend" hidden><strong>Deze dossiers kunnen wel een sector raken.</strong> De bron gaf geen onderwerp, of een onderwerp dat bij geen sector past.</p>
+    <p><a href="sectoren.html">Hoe LexScope een sector bepaalt</a></p>
+  </div>
+</div>
 <section id="resultaten" class="narrow" aria-labelledby="gevonden">
   <h2 id="gevonden" class="visually-hidden">Gevonden dossiers</h2>
   <div class="found">

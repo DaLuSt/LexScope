@@ -29,6 +29,7 @@ EU (Cellar) ──┘                                                           
 | `update.py` | De keten van ophalen tot opslaan, als opdracht |
 | `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
 | `site/exports.py` | RSS, JSON en CSV |
+| `site/sectors.py`, `site/sectoren.toml` | Sectoren afleiden uit officiële onderwerpen, met een vaste tabel |
 | `site/size.py` | Meten hoeveel een bezoeker per pagina ophaalt, met een waarschuwing boven de grens in `config.toml` |
 | `monitor/reachability.py` | Snelle controle of de bronnen met de verwachte structuur antwoorden |
 | `monitor/dataset.py`, `monitor/links.py` | Wekelijkse controle van de opgeslagen dataset en van links naar de bronnen |
@@ -109,6 +110,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `dossier/{id}.html` | Eén dossier, of een verwijzing als het in een ander dossier is opgegaan | Volledig |
 | `regeling/{nummer}.html` | De dossiers die één regeling wijzigen, intrekken of als grondslag noemen, op ingangsdatum. Alleen bij twee of meer dossiers | Volledig |
 | `omzetting.html` | Vastgestelde EU-richtlijnen met uiterste datum en de Nederlandse meldingen | Volledig |
+| `sectoren.html` | Hoe LexScope een sector bepaalt, en per sector de aantallen, onderwerpen en feed | Volledig |
 | `voorhang.html` | Voorhangzaken van de Tweede Kamer, los van de dossiers | Volledig |
 | `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |
 | `bronnen.html` | Toestand per bron | Volledig, behalve de melding dat de controle zelf stilligt |

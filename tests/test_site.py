@@ -1,11 +1,12 @@
 import json
 import re
+from collections import Counter
 from html import escape, unescape
 from urllib.parse import unquote, urlsplit
 
 import pytest
 
-from lexscope.site import figures, search
+from lexscope.site import figures, search, sectors
 from lexscope.site.build import _regulations, build, document_title, dutch_date, short_title
 from lexscope.store import files
 from lexscope.validate import schema
@@ -491,6 +492,113 @@ def test_amvb_zonder_grondslag_zegt_er_niets_over(tmp_path, dataset):
     dataset.records["nl-stb-2026-1"].update(kind="amvb", relations=[])
     html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
     assert "grondslag" not in html and "rust" not in main_part(html).lower()
+
+
+def facts(html):
+    """De tekst onder Gegevens op een dossierpagina."""
+    return section(html, "gegevens")[0]
+
+
+def sector_part(html, key):
+    """De tekst en links van één sector op sectoren.html."""
+    part = html.split(f'<h3 id="{key}">')[1].split("<h3")[0].split("</section>")[0]
+    text = " ".join(re.sub(r"<[^>]+>", " ", part).split())
+    return unescape(text), re.findall(r'href="([^"]+)"', part)
+
+
+def test_dossier_zegt_waaruit_een_sector_volgt(tmp_path, dataset):
+    dataset.records["nl-stb-2026-1"]["subjects"] = [
+        "Natuur en milieu | Energie",
+        "Werk | Werkgelegenheid",
+        "Recht | <b>",
+    ]
+    act = dataset.records["eu-2025-0001-cod"]
+    act["subjects"] = ["Informatica", "Interne markt - Beginselen"]
+    act["eurovoc"] = ["3030", "5188", "3027"]
+    out = tmp_path / "site"
+    html = page(dataset, out, "dossier/nl-stb-2026-1.html")
+    check_links(out)
+    text = facts(html)
+    assert "Energie en nutsvoorzieningen volgens het onderwerp “Natuur en milieu: Energie”" in text
+    assert "Arbeid en sociale zekerheid volgens het onderwerp “Werk: Werkgelegenheid”" in text
+    assert "Natuur en milieu: Energie Werk: Werkgelegenheid Recht: <b>" in text
+    assert "../sectoren.html" in section(html, "gegevens")[1]
+    assert "Geen sector bekend" not in html
+    text = facts((out / "dossier/eu-2025-0001-cod.html").read_text())
+    assert (
+        "ICT en software volgens het onderwerp “Informatica”, het EuroVoc-trefwoord "
+        "“kunstmatige intelligentie” en het EuroVoc-trefwoord “informatietechnologie”"
+    ) in text
+    assert "Cybersecurity volgens het EuroVoc-trefwoord “computercriminaliteit”" in text
+
+
+def test_dossier_zonder_sector_zegt_waarom(tmp_path, dataset):
+    """Het ene onderwerp past nergens bij, de andere dossiers hebben er geen."""
+    dataset.records["nl-stb-2026-1"]["subjects"] = ["Financiën | Belasting"]
+    out = tmp_path / "site"
+    text = facts(page(dataset, out, "dossier/nl-stb-2026-1.html"))
+    assert "Geen sector bekend" in text and "Het onderwerp van dit dossier past bij geen" in text
+    text = facts((out / "dossier/nl-stb-2026-2.html").read_text())
+    assert "De bron gaf geen onderwerp." in text and "voorstel" not in text
+    text = facts((out / "dossier/nl-36777.html").read_text())
+    assert "LexScope vond daar geen publicatie van dit voorstel" in text
+    dataset.records["nl-stb-2026-1"]["subjects"].append("Recht | Strafrecht")
+    text = facts(page(dataset, out, "dossier/nl-stb-2026-1.html"))
+    assert "De onderwerpen van dit dossier passen bij geen sector" in text
+
+
+def test_sectorpagina_noemt_aantallen_onderwerpen_en_wat_ontbreekt(tmp_path, dataset):
+    records = dataset.records
+    for item in records.values():
+        item.update(subjects=[], eurovoc=[])
+    records["nl-stb-2026-1"]["subjects"] = ["Verkeer | Weg", "Recht | <i>Strafrecht</i>"]
+    records["nl-stb-2026-2"]["subjects"] = ["Verkeer | Spoor"]
+    records["eu-2025-0001-cod"]["eurovoc"] = ["4654"]
+    out = tmp_path / "site"
+    html = page(dataset, out, "sectoren.html")
+    check_links(out)
+    text, links = sector_part(html, "mobiliteit")
+    assert "2 Nederlandse dossiers" in text
+    assert "dossiers.html?sector=mobiliteit&amp;herkomst=nl" in links
+    assert "Verkeer: Spoor" in text and "Verkeer: Weg" in text
+    assert "Geen Europese dossiers: LexScope vond daarbij in EUR-Lex geen onderwerp of tref" in text
+    text, links = sector_part(html, "automotive")
+    assert "1 Europees dossier" in text and "motorvoertuig (EuroVoc-trefwoord)" in text
+    assert (
+        "Geen Nederlandse dossiers: LexScope vond daarbij in het Staatsblad geen onderwerp" in text
+    )
+    assert links == ["dossiers.html?sector=automotive&amp;herkomst=eu", "rss/automotive.xml"]
+    assert "Dat betekent niet dat er niets speelt" in sector_part(html, "zorg")[0]
+    assert sector_part(html, "zorg")[1] == []
+    text, _ = section(html, "zonder-sector")
+    assert "Recht: <i>Strafrecht</i>" in text
+    totals = Counter(item["origin"] for item in records.values())
+    missing = f"{totals['nl'] - 2} van de {totals['nl']} Nederlandse"
+    text, links = section(html, "ontbreekt")
+    assert missing in text and f"{totals['eu'] - 1} van de {totals['eu']} Europese" in text
+    assert "dossiers.html?sector=onbekend&amp;herkomst=nl" in links
+    assert missing in (out / "dossiers.html").read_text()
+    assert 'href="sectoren.html"' in (out / "over.html").read_text()
+    # Zonder JavaScript werkt het filter niet; dan is de sector hier te vinden.
+    assert (out / "alle-dossiers.html").read_text().count(", Mobiliteit en transport</span>") == 2
+
+
+def test_onbekend_is_geen_sleutel_van_een_sector():
+    """Het filter op Dossiers gebruikt die waarde voor dossiers zonder sector."""
+    assert "onbekend" not in sectors.load().names
+
+
+def test_sectorpagina_linkt_naar_precies_de_feeds_die_bestaan(tmp_path, dataset):
+    dataset.records["nl-stb-2026-1"]["subjects"] = ["Verkeer | Weg", "Werk | Werkgelegenheid"]
+    out = tmp_path / "site"
+    html = page(dataset, out, "sectoren.html")
+    feeds = re.findall(r'<a href="(rss/[^"]+)">([^<]+)</a>', html)
+    assert {link for link, _ in feeds} == {f"rss/{path.name}" for path in (out / "rss").iterdir()}
+    names = [name for _, name in feeds]
+    assert "RSS-feed Mobiliteit en transport" in names and len(set(names)) == len(names) == 2
+    text, links = section(html, "volgen")
+    assert "Zo'n feed is niet volledig" in text and "rss.xml" in links
+    assert html.count("feed is niet volledig") == 1
 
 
 @pytest.mark.parametrize("kind", ["wijzigt", "grondslag"])

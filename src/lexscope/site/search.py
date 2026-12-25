@@ -2,11 +2,18 @@
 
 from lexscope.model import DateStatus
 from lexscope.site import figures
+from lexscope.site.sectors import Assignment
 
 SEARCHABLE = ("kamerstuk", "staatsblad", "celex", "com", "procedure", "bwb", "zaak")
 
 
-def index(records: list[dict], today: str, short_title, list_title) -> list[dict]:
+def index(
+    records: list[dict],
+    today: str,
+    short_title,
+    list_title,
+    sectors: dict[str, list[Assignment]],
+) -> list[dict]:
     """Eén rij per dossier, met de meest recente bovenaan."""
     rows = []
     for record in records:
@@ -24,6 +31,8 @@ def index(records: list[dict], today: str, short_title, list_title) -> list[dict
             "titel": list_title(record),
             "nummers": sorted(set(numbers)),
         }
+        if keys := [item.key for item in sectors[record["id"]]]:
+            row["sector"] = keys
         # Andere titels zijn wel te vinden, maar staan niet in de lijst. Bij de EU is dat alleen
         # de titel van het voorstel, die bijna gelijk is.
         others = [short_title(record), record["title"]]

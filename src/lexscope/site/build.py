@@ -21,6 +21,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from lexscope.model import Phase
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
 from lexscope.site import exports, figures, search
+from lexscope.site import sectors as sector_table
 from lexscope.site.address import SITE_URL
 from lexscope.site.regulations import AMENDMENTS, GROUNDS, shared
 from lexscope.site.size import IMPORTED
@@ -103,7 +104,10 @@ def build(dataset: Dataset, out: Path) -> None:
     records = list(dataset.records.values())
     sources = _sources(dataset)
     last_run = max((source["last_attempt"] for source in sources), default=moment)
-    rows = search.index(records, today, short_title, list_title)
+    table = sector_table.load()
+    sectors = {record["id"]: table.assign(record) for record in records}
+    division = sector_table.overview(records, table)
+    rows = search.index(records, today, short_title, list_title, sectors)
     environment = _environment()
     environment.globals.update(
         updated=moment,
@@ -118,6 +122,8 @@ def build(dataset: Dataset, out: Path) -> None:
         is_ahead=figures.is_ahead,
         notified=_notified(records),
         voorhang=bool(dataset.voorhang.get("data_from")),
+        sector_totals=division["totals"],
+        sector_unknown=division["without"],
     )
     choices = {"phases": list(Phase), "types": KIND_NAMES}
     pages = {
@@ -139,11 +145,22 @@ def build(dataset: Dataset, out: Path) -> None:
         | {
             "years": sorted({row["jaar"] for row in rows} - {""}, reverse=True),
             "effects": figures.EFFECTS,
+            "sectors": division["sectors"],
+            "sector_names": table.names | {"onbekend": "Geen sector bekend"},
             "lists": [(key, f"{name}: {note}") for key, (name, note) in figures.FIGURES.items()],
         },
-        "alle-dossiers.html": {"rows": rows},
+        "alle-dossiers.html": {"rows": rows, "sector_names": table.names},
         "omzetting.html": {"groups": figures.transposition(records, today)},
         "voorhang.html": _voorhang(dataset.voorhang),
+        "sectoren.html": {
+            "sectors": division["sectors"],
+            "unmatched": division["unmatched"],
+            "by_keyword": [
+                name
+                for key, name in table.names.items()
+                if any(key in rule["sectoren"] for rule in table.keywords.values())
+            ],
+        },
         "bronnen.html": {"sources": sources},
         "over.html": {"sources": sources, "days": figures.RECENT_DAYS},
     }
@@ -152,7 +169,7 @@ def build(dataset: Dataset, out: Path) -> None:
     environment.globals["version"] = _static(out / "static")
     (out / "dossier").mkdir()
     (out / "regeling").mkdir()
-    exports.write(out, dataset, moment=moment, short_title=short_title)
+    exports.write(out, dataset, moment=moment, short_title=short_title, sectors=sectors)
     index = _json(out / "zoekindex.json", rows)
     timeline = _json(out / "tijdlijn.json", search.timeline(records))
     # Hieraan ziet de browser of het bestand bij deze pagina hoort.
@@ -200,6 +217,7 @@ def build(dataset: Dataset, out: Path) -> None:
             amended_by=amended_by[record["id"]],
             shared=pooled,
             steps=figures.steps(record, today),
+            sectors=sectors[record["id"]],
             documents=[
                 (document, document_title(record, document))
                 for document in _newest_first(record["documents"])
@@ -396,6 +414,8 @@ def _environment() -> Environment:
         lijsttitel=list_title,
         regelingtitel=regulation_title,
         hoofdletter=_capital,
+        onderwerp=subject_name,
+        waaruit=origin_of,
     )
     environment.globals.update(
         identifier_names=IDENTIFIERS,
@@ -406,6 +426,18 @@ def _environment() -> Environment:
         status_notes=STATUS_NOTES,
     )
     return environment
+
+
+def subject_name(subject: str) -> str:
+    """Een onderwerp zoals een lezer het verwacht, zoals "Verkeer: Weg"."""
+    return subject.replace(sector_table.DIVIDER, ": ")
+
+
+def origin_of(reasons: tuple[sector_table.Reason, ...]) -> str:
+    """In woorden uit welke officiële onderwerpen een sector volgt."""
+    kinds = {sector_table.SUBJECT: "het onderwerp", sector_table.KEYWORD: "het EuroVoc-trefwoord"}
+    *others, last = [f"{kinds[reason.kind]} “{subject_name(reason.name)}”" for reason in reasons]
+    return " en ".join([", ".join(others), last] if others else [last])
 
 
 def _thousands(value: int) -> str:

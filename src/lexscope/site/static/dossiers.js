@@ -4,6 +4,7 @@ import { dutchDate, entry, failed, filters, load, readUrl, showList, showUnknown
 const form = document.getElementById("filters");
 const count = document.getElementById("aantal");
 const results = document.getElementById("resultaten");
+const sectorNotes = document.querySelectorAll("#sector-uitleg [data-sectoren]");
 
 const plain = (text) =>
   text.replace(/[‘’ʼ´`]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
@@ -35,12 +36,22 @@ function search(row, query) {
   return words.some(Boolean) && words.every((word) => row.text.includes(word));
 }
 
-function matches(row, { q, lijst, ...exact }) {
+function matches(row, { q, lijst, sector, ...exact }) {
   return (
     Object.entries(exact).every(([name, value]) => row[name] === value) &&
     (!lijst || row.lijst.includes(lijst)) &&
+    (!sector || (row.sector ?? ["onbekend"]).includes(sector)) &&
     (!q || search(row, q))
   );
+}
+
+/** Zeg bij een sector dat de lijst niet volledig is, en waarom een herkomst ontbreekt. */
+function explain({ sector, herkomst }) {
+  for (const note of sectorNotes) {
+    const { dataset } = note;
+    const fits = dataset.sectoren.split(" ").includes(sector);
+    note.toggleAttribute("hidden", !fits || Boolean(herkomst && dataset.nietBij === herkomst));
+  }
 }
 
 try {
@@ -54,6 +65,7 @@ try {
   const show = (start) => {
     const wanted = filters(form);
     const found = rows.filter((row) => matches(row, wanted));
+    explain(wanted);
     if (wanted.q) {
       // Wie "stb-2026-3" zoekt, ziet die eerst en stb-2026-30 daarna.
       const number = wantedNumber(wanted.q);

@@ -45,6 +45,16 @@
 <p id="stil" class="notice" data-laatste="{{ last_run.isoformat() }}" hidden><strong>De dagelijkse controle staat stil.</strong> De laatste is langer dan 48 uur geleden. De gegevens kunnen verouderd zijn.</p>
 {% endmacro %}
 
+{# Van hoeveel dossiers de sector niet bekend is. Nodig: `sector_totals` en `sector_unknown`. #}
+{% macro without_sector() %}
+Bij {{ sector_unknown.nl|duizendtallen }} van de {{ sector_totals.nl|duizendtallen }} Nederlandse en {{ sector_unknown.eu|duizendtallen }} van de {{ sector_totals.eu|duizendtallen }} Europese dossiers is geen sector bekend. Ook kan een dossier meer sectoren raken dan uit de bron blijkt.
+{%- endmacro %}
+
+{# Leeg betekent dat een passend onderwerp ontbreekt, niet dat er niets speelt. #}
+{% macro empty_sector(origin) %}
+Geen {{ {"nl": "Nederlandse", "eu": "Europese"}[origin] }} dossiers: LexScope vond daarbij {{ {"nl": "in het Staatsblad geen onderwerp", "eu": "in EUR-Lex geen onderwerp of trefwoord"}[origin] }} dat bij deze sector past. Dat betekent niet dat er niets speelt.
+{%- endmacro %}
+
 {# Voor een filterwaarde in de URL die niet bestaat. #}
 {% macro unknown_notice() %}<p id="onbekend" class="notice" role="alert" hidden></p>{% endmacro %}
 

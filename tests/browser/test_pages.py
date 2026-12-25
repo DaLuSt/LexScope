@@ -36,9 +36,11 @@ PAGES = (
     "tijdlijn.html?periode=2027-01",
     "dossiers.html",
     "dossiers.html?q=bestaat-niet",
+    "dossiers.html?sector=automotive",
     "alle-dossiers.html",
     "omzetting.html",
     "voorhang.html",
+    "sectoren.html",
     "bronnen.html",
     "over.html",
     "404.html",
@@ -162,6 +164,9 @@ def dataset(tmp_path, raw):
     dataset.records["nl-stb-2026-2"]["title"] = HOSTILE
     dataset.records["nl-stb-2026-2"]["alternative_titles"] = []
     add_amendments(dataset.records)
+    dataset.records["nl-stb-2026-1"]["subjects"] = ["Verkeer | Weg", f"Recht | {HOSTILE}"]
+    dataset.records["nl-stb-2026-2"]["subjects"] = ["Verkeer | Spoor", "Bestuur | Gemeenten"]
+    directive.update(subjects=["Vervoer", "Interne markt - Beginselen"], eurovoc=["4654"])
     assert not [error for record in dataset.records.values() for error in schema.errors(record)]
     return dataset
 
@@ -700,6 +705,86 @@ def test_elk_cijfer_op_het_dashboard_klopt_met_de_lijst(open_page):
     assert sum(value for _, value in links) > 0
     for link, value in links:
         assert found(open_page(link)) == value, link
+
+
+def test_elk_aantal_op_de_sectorpagina_klopt_met_de_lijst(open_page):
+    page = open_page("sectoren.html")
+    links = [
+        (link.get_attribute("href"), int(re.match(r"\d+", link.inner_text())[0]))
+        for link in page.locator("main a[href*='sector=']").all()
+    ]
+    # Overheid en mobiliteit (nl), mobiliteit en automotive (eu), en twee keer zonder sector.
+    assert sorted(value for _, value in links)[:4] == [1, 1, 1, 1] and len(links) == 6
+    page = open_page("dossiers.html")
+    for link, value in links:
+        page.goto(page.url.partition("?")[0].replace("dossiers.html", link))
+        expect(page.locator("#aantal")).not_to_be_empty()
+        assert found(page) == value, link
+
+
+def test_sectorfilter_zegt_dat_de_lijst_niet_volledig_is(open_page):
+    page = open_page("dossiers.html", "mobiel")
+    note = page.locator("#sector-uitleg")
+    assert note.inner_text().strip() == ""
+    page.get_by_label("Sector").select_option("Automotive en voertuigindustrie")
+    expect(page).to_have_url(re.compile(r"\?sector=automotive$"))
+    assert found(page) == 1
+    expect(note).to_contain_text("Deze lijst is niet volledig.", use_inner_text=True)
+    expect(note).to_contain_text("Geen Nederlandse dossiers", use_inner_text=True)
+    expect(note).not_to_contain_text("Geen Europese dossiers", use_inner_text=True)
+    check_page(page)
+    # Bij een lege lijst staat meteen waarom die leeg is.
+    page.get_by_label("Herkomst").select_option("nl")
+    expect(page.locator("#aantal")).to_contain_text("Geen dossiers gevonden")
+    expect(note).to_contain_text("Dat betekent niet dat er niets speelt.", use_inner_text=True)
+    page.get_by_label("Herkomst").select_option("eu")
+    expect(note).not_to_contain_text("Geen Nederlandse dossiers", use_inner_text=True)
+    page.get_by_label("Sector").select_option("Geen sector bekend")
+    expect(note).to_contain_text("kunnen wel een sector raken", use_inner_text=True)
+    expect(note).not_to_contain_text("niet volledig", use_inner_text=True)
+    page.get_by_label("Herkomst").select_option("")
+    assert found(page) == 31
+    page.go_back()
+    page.go_back()
+    expect(page.get_by_label("Sector")).to_have_value("automotive")
+    expect(note).to_contain_text("Deze lijst is niet volledig.", use_inner_text=True)
+    page.get_by_role("button", name="Wis filters").click()
+    expect(note).to_have_text(re.compile(r"^\s*$"), use_inner_text=True)
+
+
+def test_uitleg_bij_een_sector_wordt_niet_herhaald(open_page):
+    """Een schermlezer leest alleen wat erbij komt, en niet nog eens na elk ander filter."""
+    page = open_page("dossiers.html?sector=automotive")
+    note = page.locator("#sector-uitleg")
+    expect(note).to_have_attribute("role", "status")
+    expect(note).to_have_attribute("aria-atomic", "false")
+    assert note.inner_text().count("niet volledig") == 1
+    assert "volledig" not in page.locator("#aantal").inner_text()
+    note.evaluate(
+        """item => {
+          window.changed = [];
+          new MutationObserver((all) => changed.push(...all.map(({ target }) => target.innerText)))
+            .observe(item, { subtree: true, childList: true, attributes: true });
+        }"""
+    )
+    page.get_by_label("Zoek op titel").fill("richtlijn")
+    expect(page).to_have_url(re.compile("q=richtlijn"))
+    page.get_by_label("Type").select_option("richtlijn")
+    assert page.evaluate("changed") == []
+    page.get_by_label("Herkomst").select_option("eu")
+    assert len(page.evaluate("changed")) == 1
+
+
+@pytest.mark.parametrize("query", ["?sector=", "?sector=bestaat-niet", "?herkomst=nl"])
+def test_zonder_geldige_sector_staat_er_geen_uitleg(open_page, query):
+    page = open_page(f"dossiers.html{query}")
+    expect(page.locator("#aantal")).to_contain_text("dossiers")
+    assert page.locator("#sector-uitleg").inner_text().strip() == ""
+    expect(page.get_by_label("Sector")).to_have_value("")
+    assert page.locator("#onbekend").is_visible() == ("bestaat-niet" in query)
+    page.get_by_label("Sector").select_option("zorg")
+    expect(page.locator("#onbekend")).to_be_hidden()
+    assert "niet volledig" in page.locator("#sector-uitleg").inner_text()
 
 
 @pytest.mark.parametrize(

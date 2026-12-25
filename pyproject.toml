@@ -18,7 +18,7 @@ browser = ["axe-playwright-python==0.1.10", "playwright==1.66.1"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"lexscope.site" = ["static/*", "templates/*"]
+"lexscope.site" = ["sectoren.toml", "static/*", "templates/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

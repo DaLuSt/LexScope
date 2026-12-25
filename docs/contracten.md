@@ -55,11 +55,12 @@ def write(
     *,
     moment: datetime,                       # met tijdzone Europe/Amsterdam
     short_title: Callable[[dict], str],
+    sectors: dict[str, list[Assignment]],   # per dossier-ID, zie 4.5
     base_url: str = SITE_URL,               # eindigt op "/"
 ) -> None:
 ```
 
-- `out` bestaat al en is leeg wat exports betreft. `write` maakt zelf `out/export/`.
+- `out` bestaat al en is leeg wat exports betreft. `write` maakt zelf `out/export/` en `out/rss/`.
 - "Vandaag" is `moment.date()`. De functie leest geen klok, netwerk of omgeving; dezelfde invoer geeft byte voor byte dezelfde uitvoer.
 - `exports.py` importeert niets uit `build.py`, want dat zou een kring geven. Importeren uit `figures.py` mag.
 - `dataset` wordt niet gewijzigd. Volledige adressen worden altijd `base_url + pad`.
@@ -67,6 +68,7 @@ def write(
 | Bestand | Inhoud | Omvang met de proefdataset |
 |---|---|---|
 | `rss.xml` | Alle ontwikkelingen van de afgelopen 30 dagen | circa 0,5 MB, 719 items |
+| `rss/{sleutel}.xml` | Dezelfde ontwikkelingen, per sector | 18 bestanden, samen 0,6 MB; de grootste 118 kB |
 | `export/dossiers.json` | Alle dossiers, volledig | circa 6 MB |
 | `export/dossiers.csv` | Alle dossiers, één regel per dossier | klein |
 
@@ -96,6 +98,14 @@ Volgorde: datum aflopend, daarna dossier-ID en `kind` aflopend.
 - **Bekende beperking:** gaat een dossier op in een ander dossier, dan verschijnen zijn recente gebeurtenissen eenmalig opnieuw onder het nieuwe ID.
 - **Veilig:** tekens die XML 1.0 verbiedt, gaan eruit. `description` is HTML, dus elke waarde gaat eerst door `html.escape`; daarna escapet ElementTree het geheel.
 
+**Feed per sector** (`rss/{sleutel}.xml`, zoals `rss/zorg.xml`). De sleutel is die uit `sectoren.toml`.
+
+- **Zelfde berichten:** elk bericht is gelijk aan dat in `rss.xml`, met dezelfde `guid`, periode en volgorde. Een dossier met meer sectoren staat in meer feeds. Feedlezers die de `guid` over feeds heen vergelijken, tonen het dan één keer.
+- **Welke feeds bestaan:** elke sector met minstens één dossier heeft een feed, ook als er in de periode geen berichten zijn. Anders verdwijnt in een rustige maand een adres waarop iemand geabonneerd is. In Python: een sector heeft een feed als `sum(sector["counts"].values()) > 0` in `overview()["sectors"]` (zie [4.5](#45-sectoren)). Link alleen naar die feeds.
+- **Kanaal:** `title` is "LexScope: ontwikkelingen in wetgeving ({naam})" en `atom:link` wijst naar de feed zelf. `description` noemt de sector, en zegt dat het een indeling van LexScope is en dat de feed niet volledig is. De rest is gelijk aan `rss.xml`.
+- **Niet volledig:** een dossier zonder sector staat alleen in `rss.xml`. In de gegevens van 25 december 2026 gold dat voor alle 246 lopende Nederlandse voorstellen. Zeg dit ook bij de link.
+- **Vast adres:** een sleutel in `sectoren.toml` hernoemen of weghalen breekt de feed. Dat vraagt eerst een oplossing voor abonnees. Een andere naam bij dezelfde sleutel kan wel.
+
 ### 3.3 JSON
 
 Compact, `ensure_ascii=False`:
@@ -108,13 +118,14 @@ Compact, `ensure_ascii=False`:
   "since": "2024-12-24",
   "count": 1312,
   "disclaimer": "…",
+  "sectors_note": "De sectoren zijn een indeling van LexScope …",
   "licences": [{"applies_to": "nl", "name": "CC0 1.0", "url": "…", "attribution": "…"}],
   "dossiers": []
 }
 ```
 
 - `generated` en `since` komen uit `dataset.meta`. `licences` heeft een regel voor `nl` en een voor `eu`.
-- Elk dossier bevat alle velden van het opgeslagen dossier volgens `validate/schema.py`, plus `page` met het volledige adres op LexScope. Alleen `sectors` valt weg, want dat veld is in de MVP altijd leeg.
+- Elk dossier bevat alle velden van het opgeslagen dossier volgens `validate/schema.py`, plus `page` met het volledige adres op LexScope. Daarbij komt `sectors`: per sector `key`, `name` en `reasons` (zie [4.5](#45-sectoren)).
 - Volgorde: op ID.
 
 ### 3.4 CSV
@@ -134,6 +145,8 @@ UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`
 | `laatste_wijziging` | `last_changed` |
 | `bron`, `lexscope` | `url`, volledig adres van de dossierpagina |
 | `licentie` | `CC0 1.0` bij `nl`, `CC BY 4.0, © Europese Unie` bij `eu` |
+| `sector_volgens_lexscope` | Namen van de sectoren, zie [4.5](#45-sectoren). Achteraan, zodat bestaande kolommen op hun plek blijven |
+| `sector_volgt_uit` | De officiële onderwerpen en trefwoorden waaruit die sectoren volgen, elk één keer |
 
 - Meerdere waarden in één cel worden gescheiden door ` | `. Onbekend is een lege cel. Datums zijn `JJJJ-MM-DD`.
 - **Formules:** voeg in elke cel eerst witruimte samen tot één spatie. Begint de cel dan met `=`, `+`, `-`, `@` of de brede varianten `＝`, `＋`, `－`, `＠`, zet er dan een `'` voor. Dit geldt voor elke kolom, ook als de bron nu geen zulke waarden heeft.
@@ -303,6 +316,18 @@ De relatie `grondslag` noemt een regeling waarop een AMvB rust ("Gelet op …"):
 - **Naast 4.3:** dezelfde regeling kan bij één dossier zowel `grondslag` als `wijzigt` zijn. De volgorde is dezelfde: op `kind`, dan op `target`.
 - `target` staat niet in `identifiers["bwb"]`, tenzij de publicatie die regeling ook wijzigt of intrekt.
 
+### 4.5 Sectoren
+
+`site/sectors.py` leidt sectoren af bij het bouwen. Ze staan niet in de dataset.
+
+- `load()` leest de tabel. `Table.assign(record)` geeft een lijst `Assignment` met `key`, `name` en `reasons`, in de volgorde van de tabel.
+- Een `Reason` heeft een `kind` (`onderwerp` of `trefwoord`) en een `name`, letterlijk zoals de bron die geeft. In het Staatsblad staat ` | ` tussen hoofdonderwerp en onderwerp.
+- **Alleen wat letterlijk in de tabel staat, telt.** Een nieuw onderwerp krijgt pas een sector als een mens het aan de tabel toevoegt. Tot dan staat het bij `unmatched`.
+- **Een sector is een interpretatie.** Toon er altijd bij waaruit hij volgt.
+- **Een lege lijst betekent "geen sector bekend"**, en nooit dat het dossier geen sector raakt. Van de Nederlandse dossiers heeft meer dan de helft er geen, vooral lopende voorstellen.
+- `overview(records, table)` geeft per sector `counts` en `reasons` per herkomst, en daarnaast `totals`, `without` (dossiers zonder sector) en `unmatched` (onderwerpen zonder sector).
+- `zoekindex.json` heeft per dossier `sector` met de sleutels, en laat het veld weg als er geen sector bekend is.
+
 ## 5. Adressen en links
 
 De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg. Eén uitzondering: GitHub Pages toont `404.html` op elk onbekend adres, dus daar is `root` het basispad. Dat volgt uit `SITE_URL` in `site/address.py`, de enige plek met het adres.
@@ -310,13 +335,14 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | Adres | Status | Parameters |
 |---|---|---|
 | `index.html`, `nieuw.html`, `alle-dossiers.html`, `over.html` | bestaand | – |
-| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst` |
+| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `sector` (een sleutel uit `sectoren.toml`, of `onbekend`: geen sector bekend), `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst` |
 | `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode` |
 | `dossier/{id}.html` | bestaand | – |
 | `regeling/{nummer}.html` | bestaand; ankers `komt`, `onbekend`, `voorbij` en `rust-hierop`. Niet in het menu; dossierpagina's linken ernaar. Geen vast adres | – |
 | `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |
 | `bronnen.html` | nieuw (F2) | – |
 | `omzetting.html` | bestaand; ankers `komt`, `voorbij` en `onbekend` | – |
+| `sectoren.html` | bestaand; per sector een anker met de sleutel, en `zonder-sector`. Niet in het menu; `over.html`, `dossiers.html` en elke dossierpagina linken ernaar | – |
 | `voorhang.html` | bestaand; ankers `loopt`, `onbekend` en `voorbij`. Niet in het menu; `index.html` en `over.html` linken ernaar zodra er een lijst is | – |
 | `404.html` | bestaand; niet in het menu, niet in zoekmachines | – |
 | `rss.xml`, `export/dossiers.json`, `export/dossiers.csv` | nieuw (B2, zichtbaar na K) | – |
@@ -345,6 +371,15 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - **Nederland:** de datum komt uit de gebeurtenissen `in-werking` van het BWB waarvan `note` het nummer noemt. **EU:** de datums `in-werking` en `toepassing` van de hele publicatie, met die uitleg erbij.
 - Groepen: de eerste datum die nog komt, anders een onbekende datum, anders de laatste datum die voorbij is. Alle andere datums staan bij hetzelfde dossier.
 - `[page_size]` heeft geen eigen grens voor deze map, dus `other` geldt.
+
+### 5.3 Sectoren (`sectoren.html`)
+
+- De pagina zegt dat een sector een indeling van LexScope is, en toont per sector de aantallen, de onderwerpen en trefwoorden waaruit hij volgt, en de feed. Alles komt uit `overview()` ([4.5](#45-sectoren)); er staat geen vast aantal in de tekst.
+- Elk aantal linkt naar `dossiers.html` met `sector` en `herkomst`, en die lijst heeft precies zoveel dossiers.
+- **Een lege lijst betekent niet dat er niets speelt.** Heeft een sector voor een herkomst geen dossiers, dan staat er waarom. Dat gebeurt hier en bij het filter op `dossiers.html`. Dat filter zegt ook altijd dat de lijst niet volledig is.
+- De tekst noemt geen periode: LexScope volgt ook dossiers van vóór `meta["since"]` die toen nog liepen.
+- `onbekend` is een waarde van het filter en mag dus geen sleutel in `sectoren.toml` zijn.
+- Alleen sectoren met een feed krijgen een feedlink ([3.2](#32-rss)). Dat zo'n feed niet volledig is, staat één keer op de pagina.
 
 ## 6. Opdrachten en afsluitcodes
 

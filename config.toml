@@ -9,7 +9,7 @@ decrease = 0.02        # verdwenen records of dossiers, of EU-voorstellen zonder
 increase = 0.15        # meer records bij een bron
 status_changes = 0.10  # dossiers met een andere fase
 date_changes = 0.05    # dossiers waarvan een vaststaande datum verdwijnt
-title_changes = 0.10   # dossiers met een andere titel, of met een gebeurtenis of relatie zonder naam
+title_changes = 0.10   # dossiers met een andere titel, of met een verdwenen naam, onderwerp of trefwoord
 min_dossiers = 5       # onder dit aantal dossiers is een verschil geen afwijking
 
 # Dossiers die een relatie verliezen, of er een bij krijgen zonder nieuw nummer. Per bron en soort,

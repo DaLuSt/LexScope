@@ -12,7 +12,8 @@ De centrale eenheid is het **dossier**: één wetgevingstraject met zijn gebeurt
 | `title`, `language`, `alternative_titles` | Titel, de taal daarvan (`nl` of `en`) en andere titels |
 | `url` | Belangrijkste officiële bronlink |
 | `identifiers` | Officiële nummers: `kamerstuk`, `zaak`, `staatsblad`, `bwb`, `procedure`, `com`, `celex` |
-| `subjects`, `sectors` | Onderwerpen volgens de bron; sectoren zijn voorbereid en in de MVP leeg |
+| `subjects` | Onderwerpen volgens de bron. Hieruit leidt de website sectoren af, zie [Sectoren](#sectoren) |
+| `eurovoc` | Codes van EuroVoc-trefwoorden, alleen bij de EU: `3030` staat voor `http://eurovoc.europa.eu/3030` |
 | `responsible`, `institutions` | Verantwoordelijke instantie en betrokken instellingen |
 | `status` | Fase, datum, bron en eventuele onzekerheid |
 | `events`, `documents`, `relations` | Zie hieronder |
@@ -35,6 +36,15 @@ De centrale eenheid is het **dossier**: één wetgevingstraject met zijn gebeurt
 Hebben meer EU-voorstellen dezelfde procedure, dan vormen ze samen één dossier. Het meest recente voorstel bepaalt dan de status.
 
 Gaat een dossier op in een ander, of krijgt een wetsvoorstel een nieuw nummer, dan staat het oude ID met zijn vervanger in `meta.json`. Het oude adres verwijst dan door.
+
+## Sectoren
+
+Een sector staat niet in de dataset, want hij is een interpretatie van LexScope en geen gegeven uit een bron. De website leidt hem bij elke publicatie af uit `subjects` en `eurovoc`, met de tabel in [`sectoren.toml`](src/lexscope/site/sectoren.toml).
+
+- Bij elke sector staat welk onderwerp of trefwoord ertoe leidde. Een titel telt nooit mee.
+- Geen sector betekent: niet bekend. Nederlandse voorstellen die niet in het Staatsblad staan, hebben geen onderwerp.
+- De tabel is zonder codewijziging aan te passen. Dat gaat via een pull request en vraagt goedkeuring van een mens. Een volgende publicatie past de nieuwe tabel op alle dossiers toe.
+- De keuzes staan in het [onderzoek](docs/onderzoek/fase-3-sectorindeling.md).
 
 ## Gebeurtenis
 

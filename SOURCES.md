@@ -32,6 +32,7 @@ Elke nacht wordt alles volledig opgehaald. Dat is eenvoudiger en betrouwbaarder 
 
 - Een wetsvoorstel linkt naar het voorstel bij de Tweede Kamer, een vergadering naar haar eigen pagina. De overzichtspagina per wetsvoorstel wordt niet gebruikt: die bestond bij acht van tien gecontroleerde voorstellen niet.
 - Publicaties linken naar officielebekendmakingen.nl, EU-documenten naar EUR-Lex.
+- **Onderwerpen.** Het Staatsblad en EUR-Lex geven zelf een onderwerp aan een publicatie. Van de EU komen daar de codes van EuroVoc-trefwoorden bij, in dezelfde vraag als de andere kenmerken.
 - Een gewijzigde of ingetrokken regeling linkt naar `wetten.overheid.nl/{BWB-nummer}`. Dat adres stuurt door naar een versie met een datum. Op 25 december 2026 werkte dat bij alle vier gecontroleerde regelingen; bij de ingetrokken regeling meldt de pagina dat die niet meer geldig is.
 
 ## Hergebruik van de gegevens

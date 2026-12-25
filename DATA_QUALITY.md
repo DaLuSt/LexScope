@@ -36,6 +36,7 @@ De nieuwe gegevens worden ook tegengehouden als in één keer:
 |---|---|---|
 | Andere fase | 10% | Over alle dossiers |
 | Andere titel | 10% | Over alle dossiers |
+| Verdwenen onderwerp of trefwoord | 10% | Ook per type. Hieruit volgen de sectoren |
 | Gebeurtenis verliest haar naam | 10% | Ook per type regelgeving |
 | Vaststaande datum gewijzigd of verdwenen | 5% | Ook per type regelgeving |
 | Dossier ontbreekt ineens in de bron | 2% | Ook per type regelgeving |

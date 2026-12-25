@@ -70,6 +70,8 @@ def test_echte_gegevens(fixture_bytes):
     proposed, directive = europe.normalize(data, TODAY)
     assert proposed.id == "eu-2025-0012-cod"
     assert proposed.identifiers["com"] == ["COM(2025) 27"]
+    assert len(proposed.eurovoc) == 8
+    assert "c_71b063b1" in directive.eurovoc
     assert proposed.status.phase is Phase.PUBLISHED  # Wel een gebeurtenis, geen handeling.
     assert "niet aan dit voorstel kunnen koppelen" in proposed.status.uncertainty
     assert directive.id == "eu-32024L3237"

@@ -57,9 +57,16 @@
   <dl class="facts">
     <dt>Herkomst</dt><dd>{{ origins[record.origin] }}</dd>
     <dt>Type</dt><dd>{{ kinds[record.kind] }}</dd>
-    {% for label, values in (("Verantwoordelijk", record.responsible), ("Betrokken", record.institutions|reject("in", record.responsible)|list), ("Onderwerpen", record.subjects)) if values %}
+    {% for label, values in (("Verantwoordelijk", record.responsible), ("Betrokken", record.institutions|reject("in", record.responsible)|list), ("Onderwerpen", record.subjects|map("onderwerp")|list)) if values %}
     <dt>{{ label }}</dt>{% for value in values %}<dd>{{ value|hoofdletter }}</dd>{% endfor %}
     {% endfor %}
+    <dt>Sector</dt>
+    {% for sector in sectors %}
+    <dd>{{ sector.name }} <span class="note">volgens {{ sector.reasons|waaruit }}</span></dd>
+    {% else %}
+    <dd>Geen sector bekend. <span class="note">{% if record.subjects %}{{ "Het onderwerp van dit dossier past" if record.subjects|length == 1 else "De onderwerpen van dit dossier passen" }} bij geen sector in LexScope.{% elif record.origin == "nl" and "staatsblad" not in record.identifiers %}Het onderwerp van een Nederlands voorstel komt uit het Staatsblad, en LexScope vond daar geen publicatie van dit voorstel.{% else %}De bron gaf geen onderwerp.{% endif %}</span></dd>
+    {% endfor %}
+    <dd><a class="small" href="{{ root }}sectoren.html">Hoe LexScope een sector bepaalt</a></dd>
     {# Regelingen die de publicatie wijzigt, staan al met hun titel onder "Wijzigt andere regels". #}
     {% set listed = amends|map(attribute="0.target")|list %}
     {% for kind, numbers in record.identifiers.items() %}

@@ -27,7 +27,7 @@ class Dataset:
 def read(root: Path) -> Dataset:
     records: dict[str, dict] = {}
     for path in sorted(root.glob("dossiers/*/*.json")):
-        records.update((item["id"], item) for item in _load(path))
+        records.update((item["id"], _upgrade(item)) for item in _load(path))
     return Dataset(
         records=records,
         raw={path.stem: _load(path) for path in sorted(root.glob("ruw/*.json"))},
@@ -35,6 +35,12 @@ def read(root: Path) -> Dataset:
         meta=_load(root / "meta.json", {}),
         voorhang=read_voorhang(root),
     )
+
+
+def _upgrade(record: dict) -> dict:
+    """Datasets van voor 26 december 2026 hebben een leeg veld `sectors` en geen trefwoorden."""
+    record.pop("sectors", None)
+    return {"eurovoc": [], **record}
 
 
 def write(root: Path, dataset: Dataset, changes: list[dict], today: str) -> None:
