@@ -89,6 +89,13 @@ def test_adviezen_gaan_uit_van_de_vorige_publicaties(sources):
     assert item["advice_documents"] == [{"id": "oud"}]
 
 
+def test_titels_gaan_uit_van_de_vorige_gegevens(sources):
+    sources.setattr(ingest.cellar, "fetch_amended_titles", lambda acts, known: known)
+    assert outcomes()["eu-cellar"].data["amended"] == {}
+    previous = {"eu-cellar": {"proposals": {}, "acts": {}, "amended": {"32020R0001": "Titel"}}}
+    assert outcomes(previous)["eu-cellar"].data["amended"] == {"32020R0001": "Titel"}
+
+
 def test_bekende_dossiers_blijven_gevolgd(sources):
     seen = {}
     sources.setattr(

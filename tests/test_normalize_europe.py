@@ -43,6 +43,7 @@ def act(**changes):
 
 def normalize(proposals=(), acts=(), measures=()):
     data = {
+        "amended": {"32020R0001": "Verordening van toen"},
         "proposals": {item["celex"]: item for item in proposals},
         "acts": {item["celex"]: item for item in acts},
         "measures": list(measures),
@@ -74,7 +75,10 @@ def test_echte_gegevens(fixture_bytes):
     assert directive.id == "eu-32024L3237"
     assert directive.status.phase is Phase.IN_FORCE
     assert directive.transposition_deadlines == ["2027-07-20"]
-    assert [r.target for r in directive.relations] == ["52023PC0126"]
+    assert [(r.kind, r.target) for r in directive.relations] == [
+        ("vastgesteld-voorstel", "52023PC0126"),
+        ("wijzigt", "32015L0413"),
+    ]
 
 
 @pytest.mark.parametrize(
@@ -129,6 +133,16 @@ def test_voorstel_en_handeling_vormen_een_dossier():
 )
 def test_geldigheid_van_handeling(changes, phase):
     assert only([], [act(**changes)]).status.phase is phase
+
+
+def test_gewijzigde_handelingen_zijn_relaties():
+    dossier = only([proposal()], [act(amends=["32020R0001", "32019L0001"])])
+    assert [(r.kind, r.target, r.note) for r in dossier.relations] == [
+        ("wijzigt", "32019L0001", "32019L0001"),  # Geen titel bekend.
+        ("wijzigt", "32020R0001", "Verordening van toen"),
+    ]
+    assert dossier.relations[1].source == "eu-cellar"
+    assert dossier.relations[1].url.endswith("/NL/TXT/?uri=CELEX:32020R0001")
 
 
 def test_twee_procedures_kiest_jaar_van_voorstel_en_meldt_het():

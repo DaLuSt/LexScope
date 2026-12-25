@@ -93,9 +93,12 @@ EFFECTIVE_DATES = """
 ?note owl:annotatedSource ?w ; owl:annotatedTarget ?date ; ann:type_of_date ?kind ;
       owl:annotatedProperty cdm:resource_legal_date_entry-into-force .
 """
-ADOPTS = (
-    "?w cdm:resource_legal_adopts_resource_legal ?p . ?p cdm:resource_legal_id_celex ?proposal ."
-)
+ADOPTS = "resource_legal_adopts_resource_legal"
+AMENDS = "resource_legal_amends_resource_legal"
+RELATIONS = f"""
+VALUES ?relation {{ cdm:{ADOPTS} cdm:{AMENDS} }}
+?w ?relation ?p . ?p cdm:resource_legal_id_celex ?other .
+"""
 MEASURES = f"""
 ?m cdm:measure_national_implementing_implements_resource_legal ?w ;
    cdm:measure_national_implementing_implemented_by_country <{AUTHORITY}/country/NLD> ;
@@ -165,11 +168,33 @@ def fetch_acts(since: date, *, runs: int = RUNS, get=fetch_any_server) -> dict[s
     client = _Client(runs, get)
     items = client.items(client.members(ACTS, since))
     for item in items.values():
-        item.update(adopts=[], in_force=[], application=[])
-    for celex, proposal in sorted(client.details(items, ("proposal",), ADOPTS)):
-        items[celex]["adopts"].append(proposal)
+        item.update(adopts=[], amends=[], in_force=[], application=[])
+    fields = {ADOPTS: "adopts", AMENDS: "amends"}
+    for celex, relation, other in sorted(client.details(items, ("relation", "other"), RELATIONS)):
+        items[celex][fields[relation.rpartition("#")[2]]].append(other)
     client.complete(items, client.add_effective_dates, lambda item: item["in_force"])
     return items
+
+
+def fetch_amended_titles(
+    acts: dict[str, dict], known: dict[str, str], *, runs: int = RUNS, get=fetch_any_server
+) -> dict[str, str]:
+    """Nederlandse titels van de handelingen die `acts` wijzigen. `known` zijn titels van eerder.
+
+    Titels veranderen niet, dus alleen onbekende worden gevraagd. Lukt dat niet, dan houdt dat de
+    bron niet tegen: de volgende run probeert het opnieuw.
+    """
+    amended = {celex for act in acts.values() for celex in act["amends"]}
+    titles = {celex: title for celex, title in known.items() if celex in amended}
+    try:
+        rows = _Client(runs, get).details(amended - titles.keys(), ("language", "title"), TITLES)
+    except SourceError as exc:
+        print(f"titels van gewijzigde handelingen: {exc}")
+        return titles
+    for celex, language, title in sorted(rows):
+        if _code(language) == "NLD":
+            titles.setdefault(celex, title)
+    return titles
 
 
 def fetch_labels(codes: Iterable[str], *, runs: int = RUNS, get=fetch_any_server) -> dict[str, str]:

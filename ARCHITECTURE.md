@@ -76,6 +76,8 @@ Is geen brief te lezen, dan staat bij het wetsvoorstel in `ruw/` ook `Handelinge
 
 `ruw/bwb.json` bevat per gewijzigde regeling ook de citeertitel en haar status (`titles`). Die komen uit hetzelfde bestand als de ingangsdatums en kosten geen extra aanvragen. Ontbreekt een titel, dan toont de relatie het BWB-nummer.
 
+`ruw/eu-cellar.json` bevat per handeling de CELEX-nummers die ze wijzigt (`amends`) en één lijst met de Nederlandse titels daarvan (`amended`). Alleen titels die nog ontbreken, worden opgehaald. Lukt dat niet, dan gaat de bron gewoon door.
+
 De adviezen van de Raad van State staan in `ruw/` bij de Staatsbladpublicatie waar ze bij horen (`advice_documents`). Lukt het ophalen niet, dan blijven de vorige staan en gaat het Staatsblad gewoon door. Ontbreekt het veld, dan is er nog nooit gezocht.
 
 ## Als er iets misgaat

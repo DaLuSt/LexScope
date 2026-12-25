@@ -55,10 +55,10 @@ Een **document** heeft een nummer, titel, soort, datum, taal, bron en link. Bij 
 | `nederlandse-omzetting` | Door Nederland gemelde omzetting van een richtlijn |
 | `genoemd-kamerstuk` | Kamerstuk dat bij een publicatie wordt genoemd. Geen bewijs van een inhoudelijke relatie |
 | `vastgesteld-voorstel` | Voorstel dat met deze EU-handeling is vastgesteld |
-| `wijzigt` | Regeling die deze Nederlandse publicatie wijzigt, volgens het Basiswettenbestand |
+| `wijzigt` | Regeling die deze publicatie of EU-handeling wijzigt, volgens het Basiswettenbestand of Cellar. Bij de EU kan het ook gaan om het verbeteren van de tekst |
 | `trekt-in` | Regeling die deze Nederlandse publicatie intrekt, volgens het Basiswettenbestand |
 
-`wijzigt` en `trekt-in` zeggen niet dat dit al geldt; dat volgt uit de ingangsdatums. Een regeling die de publicatie zelf invoert, staat er niet bij. De vorm staat in [docs/contracten.md](docs/contracten.md#43-wijzigingsrelaties-relations).
+`wijzigt` en `trekt-in` zeggen niet dat dit al geldt; dat volgt uit de ingangsdatums. Een regeling die de publicatie zelf invoert, staat er niet bij. Wat een EU-handeling intrekt, wordt niet opgenomen ([onderzoek](docs/onderzoek/fase-4-wijzigingsrelaties.md)). De vorm staat in [docs/contracten.md](docs/contracten.md#43-wijzigingsrelaties-relations).
 
 Een relatie heeft geen eigen datum. Ze komt uit de publicatie, en de datum daarvan staat in het dossier. Eén publicatie kan dezelfde regeling op meer dan één datum wijzigen. Wanneer LexScope een relatie voor het eerst zag, staat in de [historie](#historie); bij een nieuw dossier is dat de dag waarop het dossier voor het eerst is gezien (`first_fetched`).
 

@@ -28,6 +28,7 @@ UNLINKED = (
 
 def normalize(data: dict, today: str) -> list[Dossier]:
     labels = data["labels"]
+    titles = data.get("amended", {})  # Ontbreekt in gegevens van vóór regelversie 7.
     adopted = defaultdict(list)
     for act in sorted(data["acts"].values(), key=lambda act: (act["published"][0], act["celex"])):
         for proposal in act["adopts"]:
@@ -42,14 +43,14 @@ def normalize(data: dict, today: str) -> list[Dossier]:
         dossier = _procedure_dossier(identity, proposals, labels)
         acts = {act["celex"]: act for item in proposals for act in adopted[item["celex"]]}
         for act in acts.values():
-            _add_act(dossier, act)
+            _add_act(dossier, act, titles)
         dossier.status = _status(dossier, proposals[-1], list(acts.values()), today)
         dossiers.append(dossier)
     for celex, act in data["acts"].items():
         if any(proposal in data["proposals"] for proposal in act["adopts"]):
             continue
         dossier = _start(f"eu-{celex}", act, labels)
-        _add_act(dossier, act)
+        _add_act(dossier, act, titles)
         dossier.status = _status(dossier, {}, [act], today)
         dossiers.append(dossier)
     _add_measures(dossiers, data["measures"])
@@ -152,7 +153,7 @@ def _procedure_dossier(identity: str, proposals: list[dict], labels: dict[str, s
     return dossier
 
 
-def _add_act(dossier: Dossier, act: dict) -> None:
+def _add_act(dossier: Dossier, act: dict, titles: dict[str, str]) -> None:
     published = act["published"][0]
     kind = KINDS[act["type"][0]].capitalize()
     _add_document(dossier, act, f"Vastgestelde {kind.lower()}", published)
@@ -184,6 +185,9 @@ def _add_act(dossier: Dossier, act: dict) -> None:
             dossier.relations.append(
                 Relation("vastgesteld-voorstel", proposal, CELLAR, _link(proposal))
             )
+    for celex in act.get("amends", []):
+        note = titles.get(celex, celex)
+        dossier.relations.append(Relation("wijzigt", celex, CELLAR, _link(celex), note))
 
 
 def _dates(values: list[str]) -> list[str]:

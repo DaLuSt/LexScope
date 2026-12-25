@@ -6,7 +6,7 @@ LexScope gebruikt alleen officiële bronnen met een open koppeling. Er wordt nie
 |---|---|---|---|---|
 | Tweede Kamer | Primair | OData v5, JSON | Wetsvoorstellen, stukken, vergaderingen, besluiten, voorhangzaken | CC0 1.0 |
 | Officiële publicaties | Primair | SRU 2.0, XML | Staatsblad: wetten en AMvB's; Staatscourant: adviezen van de Raad van State; Handelingen: besluiten van de Eerste Kamer | CC0 1.0 |
-| Publicatiebureau van de EU (Cellar) | Primair | SPARQL, CSV | Voorstellen, procedures, verordeningen en richtlijnen | CC BY 4.0 |
+| Publicatiebureau van de EU (Cellar) | Primair | SPARQL, CSV | Voorstellen, procedures, verordeningen en richtlijnen, en welke handelingen die wijzigen | CC BY 4.0 |
 | Basiswettenbestand (BWB) | Aanvullend | SRU 1.2 en XML-bestanden | Ingangsdatums, gewijzigde en ingetrokken regelingen, en het eigen Kamerstukdossier van een wet | CC0 1.0 |
 
 De code staat per bron in [`connectors/`](src/lexscope/connectors).
@@ -19,7 +19,7 @@ De code staat per bron in [`connectors/`](src/lexscope/connectors).
 - **Handelingen van de Eerste Kamer.** Alleen voor voorstellen waarvan geen brief te lezen is. Eén extra aanvraag per run zoekt de stemmingen en hamerstukken bij die dossiers; elk stuk wordt één keer opgehaald. LexScope neemt de uitkomst alleen over als het stuk naar het dossier linkt en een vaste zin bevat. Dat gaf bij 24 van de 26 brieven een uitkomst, waarvan 2 verworpen ([onderzoek](docs/onderzoek/fase-2-uitkomst-eerste-kamer.md)). De Handelingen verschijnen meestal pas na zeven tot negen weken.
 - **Officiële publicaties.** Haalt het Staatsblad op. De dienst negeert een onbruikbaar filter en geeft dan alles terug; de koppeling leest daarom de diagnostische meldingen en stopt als er een is.
 - **Advies van de Raad van State bij een AMvB.** Staat los in de Staatscourant en heeft daar een eigen publicatietype. Eén extra aanvraag per run haalt ze op. De koppeling is het adviesnummer, dat ook bij het Staatsblad staat. Een ministerie vult soms een verkeerd nummer in. Noemen beide publicaties Kamerstukken maar geen enkel gezamenlijk dossier, dan koppelt LexScope daarom niet. Tot en met 24 december 2026 gaf dat 200 adviezen bij 280 AMvB's. Alle 202 koppelingen op nummer zijn op titel gelezen: 2 waren fout, en die vallen door deze regel weg.
-- **EU.** Het adres verdeelt vragen over servers die niet even ver zijn bijgewerkt. Daarom wordt elke vraag meermaals gesteld en worden de antwoorden samengevoegd: ruim driehonderd vragen per run, hoogstens vier per seconde. Weigert de bron, dan wacht LexScope steeds langer.
+- **EU.** Het adres verdeelt vragen over servers die niet even ver zijn bijgewerkt. Daarom wordt elke vraag meermaals gesteld en worden de antwoorden samengevoegd: ruim driehonderd vragen per run, hoogstens vier per seconde. Weigert de bron, dan wacht LexScope steeds langer. De titel van een gewijzigde handeling wordt één keer opgehaald; lukt dat niet, dan staat het CELEX-nummer er en volgt de volgende run een nieuwe poging.
 - **BWB.** Zoekt per Staatsbladnummer de geraakte regelingen en leest daar de ingangsdatums uit, en welke regelingen de publicatie wijzigt of intrekt. De titel van een regeling is `officieel` of `redactioneel`; dat blijft zichtbaar. Het zoekresultaat alleen is geen bewijs van een wijziging. Dit is veruit het langste deel van een run, ongeveer negen minuten. Valt het Staatsblad uit, dan wordt het BWB overgeslagen.
 
 Dossiers die LexScope al volgt, blijven meekomen als ze zijn afgedaan.

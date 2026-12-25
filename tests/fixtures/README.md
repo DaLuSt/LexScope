@@ -22,4 +22,4 @@ Persoonsgegevens zijn niet opgevraagd: `ZaakActor` staat er zonder naam in; `Ste
 | `eu/gebeurtenissen-2021-106.csv` | Cellar SPARQL | Gebeurtenissen van één procedure |
 | `eu/datumannotaties-32024R1689.csv` | Cellar SPARQL | Onderscheid inwerkingtreding en toepassing |
 | `eu/nl-omzetting-32019L1937.csv` | Cellar SPARQL | Door Nederland gemelde omzettingsmaatregelen |
-| `eu/koppeling.json` | Cellar SPARQL | Antwoorden op de vragen van de koppeling, voor één richtlijn en één voorstel (per vraag een lijst CSV-regels) |
+| `eu/koppeling.json` | Cellar SPARQL | Antwoorden op de vragen van de koppeling, voor één richtlijn, de richtlijn die ze wijzigt en één voorstel (per vraag een lijst CSV-regels). Relaties en titel van de gewijzigde richtlijn opgehaald op 25 december 2026 |

@@ -46,8 +46,11 @@ class FakeCellar:
         if "?title" in query:
             language = f"{cellar.AUTHORITY}/language/NLD"
             return csv_of(["celex", "language", "title"], *[[c, language, f"T {c}"] for c in ids])
-        if "?proposal" in query:
-            return csv_of(["celex", "proposal"], *[[c, "52025PC0001"] for c in ids])
+        if "?relation" in query:
+            adopts, amends = f"{CDM}{cellar.ADOPTS}", f"{CDM}{cellar.AMENDS}"
+            rows = [[c, adopts, "52025PC0001"] for c in ids]
+            rows += [[c, amends, "32020R0001"] for c in ids]
+            return csv_of(["celex", "relation", "other"], *rows)
         dates = [("2026-02-01", "EV"), ("2027-01-01", "MA"), ("2028-01-01", "XX")]
         rows = [[c, day, KIND % (code, code)] for c in ids for day, code in dates]
         return csv_of(["celex", "date", "kind"], *rows)
@@ -80,7 +83,38 @@ def test_leest_echte_richtlijn(fixture_bytes):
     assert act["in_force"] == ["2025-01-19"]
     assert act["transposition_deadlines"] == ["2027-07-20"]
     assert act["adopts"] == ["52023PC0126"]
+    assert act["amends"] == ["32015L0413"]
     assert act["titles"]["NLD"].startswith("Richtlijn (EU) 2024/3237")
+
+
+def amending(*numbers):
+    return {OLD: {"amends": list(numbers)}}
+
+
+def test_leest_echte_titel_van_gewijzigde_handeling(fixture_bytes):
+    get = replay(json.loads(fixture_bytes("eu/koppeling.json")), "amended", "")
+    titles = cellar.fetch_amended_titles(amending("32015L0413"), {}, runs=1, get=get)
+    assert list(titles) == ["32015L0413"]
+    assert titles["32015L0413"].startswith("Richtlijn (EU) 2015/413 van het Europees Parlement")
+
+
+def test_bekende_titels_worden_niet_opnieuw_gevraagd():
+    def get(url, params):
+        raise AssertionError("onnodige vraag")
+
+    known = {"32020R0001": "Verordening", "32019R0001": "Niet meer nodig"}
+    titles = cellar.fetch_amended_titles(amending("32020R0001"), known, runs=1, get=get)
+    assert titles == {"32020R0001": "Verordening"}
+
+
+def test_ontbrekende_titel_is_geen_fout(capsys):
+    """Zonder Nederlandse titel, en ook als de vraag mislukt, gaan de handelingen gewoon door."""
+    acts, known = amending("32020R0001", "32020R0002"), {"32020R0001": "Verordening"}
+    english = ["32020R0002", f"{cellar.AUTHORITY}/language/ENG", "Regulation"]
+    for body in (csv_of(["celex", "language", "title"], english), b""):
+        titles = cellar.fetch_amended_titles(acts, known, runs=1, get=lambda url, params, b=body: b)
+        assert titles == known
+    assert "titels van gewijzigde handelingen" in capsys.readouterr().out
 
 
 def test_leest_echt_voorstel(fixture_bytes):
@@ -100,6 +134,7 @@ def test_achterlopende_server_verbergt_niets():
     assert acts[NEW]["titles"] == {"NLD": f"T {NEW}"}
     assert acts[NEW]["type"] == ["REG"]
     assert acts[NEW]["adopts"] == ["52025PC0001"]
+    assert acts[NEW]["amends"] == ["32020R0001"]
 
 
 def test_details_worden_opnieuw_gevraagd_tot_ze_er_zijn():
@@ -130,7 +165,7 @@ def test_inwerkingtreding_en_toepassing_blijven_gescheiden():
 def test_onverwacht_antwoord_is_een_fout(body):
     client = cellar._Client(1, lambda url, params: body)
     with pytest.raises(SourceError):
-        client.details([OLD], ("proposal",), cellar.ADOPTS)
+        client.details([OLD], ("relation", "other"), cellar.RELATIONS)
 
 
 def test_ontbrekende_ingangsdatum_wordt_opnieuw_gevraagd():
