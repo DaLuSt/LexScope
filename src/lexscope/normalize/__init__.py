@@ -2,7 +2,7 @@
 
 # Verhoog dit als een regel verandert. Zo is in de historie te zien of een wijziging uit de bron
 # komt of uit onze eigen normalisatie.
-RULES_VERSION = 10
+RULES_VERSION = 11
 
 TWEEDE_KAMER = "tweede-kamer"
 STAATSBLAD = "officiele-publicaties"
@@ -10,3 +10,7 @@ BWB = "bwb"
 CELLAR = "eu-cellar"
 # Een lijst van de Tweede Kamer die los van de dossiers staat, met een eigen toestand.
 VOORHANG = "voorhang"
+
+# Een relatie met een regeling die vervalt zonder dat de publicatie haar intrekt. Zij zegt niets
+# over het dossier zelf: niet over de status, en niet over de laatste wijziging.
+LAPSES = "vervalt-van-rechtswege"

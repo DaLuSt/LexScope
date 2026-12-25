@@ -8,12 +8,13 @@ from collections.abc import Collection
 from dataclasses import dataclass, field
 
 from lexscope.model import DateStatus
+from lexscope.normalize import LAPSES
 
 TRACKED = ("title", "kind", "status", "transposition_deadlines", "quality")
 ITEMS = {
     "events": ("kind", "label", "date", "date_status", "source"),
     "documents": ("id",),
-    "relations": ("kind", "target"),
+    "relations": ("kind", "target", "date"),
 }
 # Hieraan is een dossier te herkennen als zijn ID verandert.
 STABLE = ("staatsblad", "celex", "zaak")
@@ -51,8 +52,7 @@ def merge(
             found = [{"field": "dossier", "old": None, "new": record["title"], "cause": cause}]
         if found and previous:
             result.changes += [_entry(record, change, today) for change in found]
-        # Relaties die er door een nieuwe regel bijkomen, zijn geen nieuws over het dossier.
-        if any((change["field"], change["cause"]) != ("relations", RULES) for change in found):
+        if any(_is_news(change) for change in found):
             result.records[record["id"]]["last_changed"] = today
 
     owners = {
@@ -90,7 +90,14 @@ def _carry_over(old: dict | None, record: dict, today: str) -> dict:
 
 
 def _key(name: str, item: dict) -> tuple:
-    return tuple(item[part] for part in ITEMS[name])
+    return tuple(item.get(part) for part in ITEMS[name])  # Niet elke relatie heeft een datum.
+
+
+def _is_news(change: dict) -> bool:
+    """Relaties door een nieuwe regel, of met een regeling die vanzelf vervalt, zijn dat niet."""
+    if change["field"] != "relations":
+        return True
+    return change["cause"] != RULES and (change["new"] or change["old"])["kind"] != LAPSES
 
 
 def fixed_dates(record: dict) -> set[tuple[str, str]]:

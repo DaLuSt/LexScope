@@ -423,6 +423,84 @@ def own_regulations(raw):
     }
 
 
+def lapse(raw, day="2028-01-01", publications=slice(None)):
+    """Bij deze publicaties vervalt telkens een regeling van rechtswege."""
+    for number, item in enumerate(raw["bwb"]["changes"]["BWBR0000001"][publications], 2000001):
+        repealed = {**item, "change": "intrekking-regeling", "date": day}
+        raw["bwb"]["changes"][f"BWBR{number}"] = [repealed, {**repealed, "lapsed": True}]
+
+
+def lapses(root, key="nl-stb-2026-1"):
+    relations = files.read(root).records[key]["relations"]
+    return [r.get("date") for r in relations if r["kind"] == "vervalt-van-rechtswege"]
+
+
+def test_verval_van_rechtswege_houdt_met_nieuwe_regels_niets_tegen(tmp_path, raw):
+    """De bron meldde het al. Alleen de regels zijn nieuw."""
+    run(tmp_path, raw)
+    before = files.read(tmp_path).records
+    lapse(raw)
+    previous_rules(tmp_path)
+    run(tmp_path, raw, days=1)
+    assert files.read(tmp_path).sources["bwb"]["status"] == "in orde"
+    assert {c["cause"] for c in changes(tmp_path)} == {"normalisatie"}
+    assert lapses(tmp_path) == ["2028-01-01"]
+    after = files.read(tmp_path).records
+    for record in after.values():
+        kept = [r for r in record["relations"] if r["kind"] != "vervalt-van-rechtswege"]
+        assert {**record, "relations": kept} == before[record["id"]]
+
+    run(tmp_path, raw, days=2)
+    run(tmp_path, raw, days=3, failing=["bwb"])
+    assert files.read(tmp_path).records == after
+    assert {c["discovered"] for c in changes(tmp_path)} == {"2026-12-25"}
+
+
+def test_nieuw_verval_staat_in_de_historie_maar_wijzigt_het_dossier_niet(tmp_path, raw):
+    run(tmp_path, raw)
+    for days, day in enumerate(("2028-01-01", "2028-07-01"), 1):  # De dag kan verschuiven.
+        lapse(raw, day, slice(1))
+        run(tmp_path, raw, days=days)
+        assert lapses(tmp_path) == [day]
+    assert [(c["cause"], c["date"], bool(c["new"])) for c in changes(tmp_path)] == [
+        ("bron", "2028-01-01", True),
+        ("bron", "2028-01-01", False),
+        ("bron", "2028-07-01", True),
+    ]
+    assert files.read(tmp_path).records["nl-stb-2026-1"]["last_changed"] == "2026-12-24"
+    lapse(raw, "2028-07-01", slice(1))
+    raw["officiele-publicaties"][0]["title"] = "Andere titel"
+    run(tmp_path, raw, days=3)
+    assert files.read(tmp_path).records["nl-stb-2026-1"]["last_changed"] == "2026-12-27"
+
+
+def no_remark(raw):
+    for items in raw["bwb"]["changes"].values():
+        for item in items:
+            item.pop("lapsed", None)
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "message"),
+    [
+        (None, lapse, "30 dossiers kregen zonder nieuw nummer een relatie vervalt-van-rechtswege"),
+        (lapse, no_remark, "30 dossiers verloren een relatie vervalt-van-rechtswege"),
+    ],
+    ids=["erbij", "weg"],
+)
+def test_massaal_ander_verval_houdt_alleen_die_bron_tegen(tmp_path, raw, before, after, message):
+    if before:
+        before(raw)
+    run(tmp_path, raw)
+    old = files.read(tmp_path)
+    after(raw)
+    run(tmp_path, raw, days=1)
+    state = files.read(tmp_path)
+    assert state.sources["bwb"]["status"] == "afwijking"
+    assert message in state.sources["bwb"]["last_error"]["message"]
+    assert state.records == old.records
+
+
 def set_change(numbers, value):
     def apply(raw):
         for number, items in raw["bwb"]["changes"].items():

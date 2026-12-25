@@ -625,6 +625,29 @@ def test_regelingrelaties_veranderen_alleen_dossierpagina_en_volledige_export(
     assert changed == {"dossier/nl-stb-2026-1.html", "export/dossiers.json"}
 
 
+def test_verval_van_rechtswege_telt_nergens_als_wijziging(tmp_path, dataset):
+    """Geen pagina per regeling, geen "gewijzigd door" en geen ander dossier dat haar invoerde."""
+    for item in dataset.records.values():
+        item["relations"] = []
+    keys = ("nl-stb-2026-1", "nl-stb-2026-2")
+    dataset.records["nl-36777"]["identifiers"]["bwb"] = ["BWBR0002471"]
+    owners = _regulations(list(dataset.records.values()))
+
+    def contents(out):
+        build(dataset, out)
+        found = {path.relative_to(out).as_posix(): path for path in out.rglob("*")}
+        return {name: path.read_bytes() for name, path in found.items() if path.is_file()}
+
+    before = contents(tmp_path / "voor")
+    for key in keys:
+        lapse = amends("BWBR0002471", "Loonbelasting", kind="vervalt-van-rechtswege")
+        dataset.records[key]["relations"] = [{**lapse, "date": "2028-01-01"}]
+    assert _regulations(list(dataset.records.values())) == owners
+    after = contents(tmp_path / "na")
+    changed = {name for name in before | after if before.get(name) != after.get(name)}
+    assert changed <= {"export/dossiers.json", *(f"dossier/{key}.html" for key in keys)}
+
+
 def takes_effect(number, day, *others):
     """De gebeurtenis waarmee het BWB zegt wanneer een publicatie een regeling wijzigt."""
     label = "Inwerkingtreding" if day else "Inwerkingtreding, datum nog niet bekend"

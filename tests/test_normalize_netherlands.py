@@ -236,6 +236,7 @@ def test_alleen_wat_de_publicatie_zelf_doet_is_een_relatie():
     (dossier,) = normalize([], [law(dossiers=[])], changes).values()
     assert [(r.kind, r.target) for r in dossier.relations] == [
         ("trekt-in", "BWBR0000005"),
+        ("vervalt-van-rechtswege", "BWBR0000004"),
         ("wijzigt", "BWBR0000002"),
         ("wijzigt", "BWBR0000006"),
     ]
@@ -245,6 +246,70 @@ def test_alleen_wat_de_publicatie_zelf_doet_is_een_relatie():
     # we niet kennen telt mee, want de datum klopt dan nog wel.
     (moment,) = [e for e in dossier.events if e.kind == "in-werking"]
     assert moment.note == "Betreft BWBR0000002, BWBR0000005, BWBR0000006, BWBR0000007"
+
+
+def lapsing(*changes, titles=None):
+    """Een publicatie die op 2027-01-01 ingaat en waardoor BWBR0000009 op deze manier vervalt."""
+    data = bwb("2027-01-01")
+    (template,) = data["changes"]["BWBR0000001"]
+    data["changes"]["BWBR0000009"] = [{**template, **change} for change in changes]
+    return data if titles is None else {**data, "titles": titles}
+
+
+LAPSED = {"change": "intrekking-regeling", "date": "2028-01-01", "lapsed": True}
+REPEALED = {"change": "intrekking-regeling", "date": "2028-01-01"}
+
+
+@pytest.mark.parametrize(("day", "expected"), [("2028-01-01", {"date": "2028-01-01"}), (None, {})])
+def test_verval_van_rechtswege_is_een_eigen_soort_relatie(day, expected):
+    titles = {"BWBR0000009": {"text": "Regeling negen", "status": "redactioneel"}}
+    changes = lapsing({**REPEALED, "date": day}, {**LAPSED, "date": day}, titles=titles)
+    (dossier,) = normalize([], [law(dossiers=[])], changes).values()
+    relation, amended = dossier.to_dict()["relations"]
+    # Een onbekende dag staat er niet, net als bij andere soorten.
+    assert relation == {
+        "kind": "vervalt-van-rechtswege",
+        "target": "BWBR0000009",
+        "source": "bwb",
+        "url": "https://wetten.overheid.nl/BWBR0000009",
+        "note": "Regeling negen (redactionele titel)",
+        **expected,
+    }
+    assert amended["kind"] == "wijzigt" and "date" not in amended
+
+
+@pytest.mark.parametrize("day", ["2020-01-01", "2028-01-01", None])
+def test_verval_van_rechtswege_verandert_verder_niets_aan_het_dossier(day):
+    (plain,) = normalize([], [law(dossiers=[])], bwb("2027-01-01")).values()
+    changes = lapsing({**REPEALED, "date": day}, {**LAPSED, "date": day})
+    (dossier,) = normalize([], [law(dossiers=[])], changes).values()
+    assert dossier.relations[0].note == "BWBR0000009"
+    dossier.relations.pop(0)
+    assert dossier == plain
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        [REPEALED],
+        [{**LAPSED, "change": "vervallen"}],
+        [{**LAPSED, "juncto": True}],
+        [LAPSED, REPEALED, {"change": "nieuwe-regeling", "date": "2027-01-01"}],
+    ],
+    ids=["zonder melding", "alleen een artikel", "via een andere wet", "eigen regeling"],
+)
+def test_geen_verval_van_rechtswege(changes):
+    (dossier,) = normalize([], [law(dossiers=[])], lapsing(*changes)).values()
+    assert "vervalt-van-rechtswege" not in [r.kind for r in dossier.relations]
+
+
+def test_verval_op_meer_dan_een_dag_krijgt_geen_datum():
+    changes = lapsing(LAPSED, {**LAPSED, "date": "2029-01-01"})
+    (dossier,) = normalize([], [law(dossiers=[])], changes).values()
+    assert [(r.kind, r.date) for r in dossier.relations] == [
+        ("vervalt-van-rechtswege", None),
+        ("wijzigt", None),
+    ]
 
 
 @pytest.mark.parametrize("other", [None, "2040-01-01"])
