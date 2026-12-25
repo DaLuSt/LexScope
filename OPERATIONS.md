@@ -32,6 +32,7 @@ GitHub kan geplande runs later starten. In een openbare repository zet GitHub ze
 
 - **Issues met het label `storing`.** Er is hoogstens één open issue per bron en soort probleem. Ze sluiten vanzelf bij herstel.
 - **Pull requests van Dependabot.** Merge ze als de controles groen zijn.
+- **De waarschuwing "Pagina te groot"** bij een run van Dagelijks. Zie hieronder.
 
 ## Een grote afwijking accepteren
 
@@ -44,6 +45,17 @@ Een issue "Afwijkende gegevens van bron" of "Nieuwe gegevens zijn niet opgeslage
 Voor de lijst met voorhangzaken werkt het hetzelfde, met de keuze `voorhang`.
 
 Accepteren geldt voor één run. Een leeg of onvolledig antwoord en een ongeldig dossier zijn niet te accepteren. Bij een onvolledig antwoord helpt afwachten; voor een ongeldig dossier is een aanpassing van de code nodig.
+
+## Pagina te groot
+
+De website is dan gewoon gepubliceerd, maar een pagina haalt meer op dan de grens in [`config.toml`](config.toml).
+
+1. Zoek eerst uit wat er groeide. De stap "Omvang van de pagina's meten" toont elke pagina. Vergelijk die met een oudere run. Dossiers en Tijdlijn bestaan bijna helemaal uit `zoekindex.json`.
+2. Komt het door de code of door een veld dat niet nodig is, los dat dan op.
+3. Zijn het alleen meer dossiers, kijk dan of de pagina op een trage verbinding nog snel genoeg is. Zo niet, maak dan een issue om de zoekindex te verkleinen of te splitsen.
+4. Verhoog de grens alleen als de pagina snel genoeg blijft, met de nieuwe meting en de reden in het pull request. Verhoog haar nooit alleen om de waarschuwing kwijt te raken.
+
+Zelf meten kan met `python -m lexscope.site.size --site build/site`.
 
 ## De website opnieuw publiceren
 

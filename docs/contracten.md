@@ -370,7 +370,7 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron. 
 
 | Taak | Rechten | Stappen |
 |---|---|---|
-| `verwerken` | `contents: read` | `data` ophalen, `update`, dataset en signalen als artifact, dan `build` en het Pages-artifact |
+| `verwerken` | `contents: read` | `data` ophalen, `update`, dataset en signalen als artifact, dan `build`, `size` en het Pages-artifact |
 | `opslaan` | `contents: write` | De nieuwe dataset committen op de versie van `data` die is verwerkt, en pushen. Is `data` intussen veranderd, dan mislukt de push. Geen Python, geen pakketten |
 | `publiceren` | `pages: write`, `id-token: write` | Pages-artifact publiceren, omgeving `github-pages` |
 | `storingen` (vanaf B3) | `contents: read`, `issues: write` | `monitor.incidents`, ook als een eerdere taak mislukte |
@@ -387,6 +387,7 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron. 
 - **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen`, de vier bronnen en `voorhang`, en een vinkje `accepteer_dossiers`. Ze zijn te combineren en gaan via omgevingsvariabelen naar `--accept`. Zonder deze keuzes is een terechte grote afwijking op `data` niet door te laten.
 - **Alleen publiceren:** met het vinkje `alleen_publiceren` maakt `verwerken` de site uit de laatste versie op `data`, zonder `update`. `opslaan` en `storingen` worden overgeslagen, dus `data` en de issues veranderen niet.
 - **Opnieuw starten:** de naam van elk artifact eindigt op het nummer van de poging. Latere taken gebruiken de poging waarin `verwerken` slaagde.
+- **Omvang:** `lexscope.site.size` meet na `build` per pagina wat een bezoeker ophaalt, gecomprimeerd en met alles erbij. Van de dossiers telt alleen de grootste. Boven een grens uit `[page_size]` in `config.toml` volgt een `::warning`. De code blijft 0 en de stap heeft `continue-on-error`, dus de publicatie gaat altijd door. De stap staat niet in `afgeschermd.sh`, want dan leest GitHub de waarschuwing niet; de uitvoer bevat daarom geen tekst van bronnen.
 - **Uitvoer van `update`** kan tekst van bronnen bevatten. Zet er `::stop-commands::` met een willekeurige sleutel omheen, zodat GitHub die nooit als opdracht leest.
 - `storingen` geeft `--result success` alleen als geen taak `failure` of `cancelled` is.
 
