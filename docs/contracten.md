@@ -408,13 +408,14 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 
 ### 5.4 Mijn overzicht (`mijn.html`)
 
-- De bezoeker kiest sectoren, herkomst en type. De pagina toont daarbij de datums van de afgelopen 30 dagen, de komende datums en de dossiers van kerncijfer `actief`. Alles komt uit `zoekindex.json` en `tijdlijn.json`; er is geen score en geen oordeel.
+- De bezoeker kiest sectoren, herkomst en type. De pagina toont daarbij de datums van de afgelopen 30 dagen, de komende datums en de dossiers van kerncijfer `actief`, onder de kop “Actieve dossiers”. Die kop zegt niet “voorstellen”: ook een vastgestelde EU-handeling zonder bevestigde publicatie telt mee. Alles komt uit `zoekindex.json` en `tijdlijn.json`; er is geen score en geen oordeel.
 - Binnen een groep hoeft één waarde te passen. Tussen groepen moet alles passen, en een groep zonder keuze telt niet mee.
-- **De keuze blijft in de browser**, in `localStorage` onder `lexscope-overzicht`. Ze staat nooit in een adres, een verwijzer of een aanvraag. De vakjes staan daarom niet in een `form` en hebben geen `name`. De pagina haalt altijd dezelfde bestanden op, ook zonder keuze.
+- **De keuze blijft in de browser**, in `localStorage` onder `lexscope-overzicht`. Ze staat nooit in een adres, een verwijzer of een aanvraag. De vakjes staan daarom niet in een `form` en hebben geen `name`. De pagina haalt altijd dezelfde bestanden op, ook zonder keuze. Andere websites op `dalust.github.io` delen de opslag; dat staat bij Privacy op `over.html`.
+- **Tabbladen volgen elkaar.** Een tabblad neemt over wat een ander bewaart of wist (`storage`), en ook wat veranderde terwijl de browser de pagina bewaarde (`pageshow`). De pagina meldt dat. Overnemen schrijft niets, dus tabbladen blijven niet op elkaar reageren.
 - **Vorm**, ook van het gedownloade bestand: `{"sector": ["energie"], "herkomst": ["nl"], "type": ["wet"]}`. Een lege groep ontbreekt.
 - **Een bestand en de opslag zijn onbetrouwbaar.** Alleen waarden die op de pagina te kiezen zijn, tellen. De pagina noemt hoeveel er zijn weggelaten, maar toont ze niet. Een bestand boven 10.000 bytes of zonder bekende waarde verandert niets.
-- Werkt de opslag niet, dan zegt de pagina dat en werkt ze zonder bewaren.
-- Bij een sector staat dat het overzicht niet volledig is, net als bij het filter op `dossiers.html`.
+- Werkt de opslag niet, dan zegt de pagina dat en werkt ze zonder bewaren. Blijft een oude keuze staan omdat bewaren of wissen mislukt, dan staat er dat die bij een volgend bezoek terugkomt.
+- Bij een sector staat dat het overzicht niet volledig is, net als bij het filter op `dossiers.html`. Met elke sector én “Geen sector bekend” staat dat er niet. De tip om ook “Geen sector bekend” te kiezen staat er alleen als er dan actieve Nederlandse dossiers bij komen.
 - Onderwerpen zijn niet te kiezen. Nederland en de EU gebruiken elk een eigen lijst, zodat je hetzelfde onderwerp twee keer zou moeten zoeken. De sectoren brengen die lijsten al samen.
 
 ## 6. Opdrachten en afsluitcodes

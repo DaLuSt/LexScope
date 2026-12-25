@@ -1306,6 +1306,151 @@ def test_mijn_overzicht_zonder_javascript_en_bij_een_storing(browser, open_page,
     page.close()
 
 
+def test_keuze_gaat_mee_naar_een_ander_tabblad(open_page, site):
+    """Een klik in het ene tabblad mag de keuze uit het andere niet stil weggooien."""
+    first = open_page("mijn.html")
+    first.context.add_init_script(
+        "window.writes = 0; for (const name of ['setItem', 'removeItem', 'clear']) {"
+        " const real = Storage.prototype[name];"
+        " Storage.prototype[name] = function (...all) { writes += 1;"
+        " return real.apply(this, all) } }"
+    )
+    first.reload()
+    second = first.context.new_page()
+    second.goto(f"{site}/mijn.html")
+    choose(first, AUTOMOTIVE)
+    expect(second.locator("#gekozen li")).to_have_text([AUTOMOTIVE])
+    expect(second.locator("#melding")).to_have_text(
+        "Je keuze is elders aangepast en hier overgenomen."
+    )
+    expect(second.locator("#aantal")).to_have_text("1 dossier past bij je keuze.")
+    assert second.evaluate("writes") == 0
+    choose(second, "Nederland")
+    expect(first.locator("#gekozen li")).to_have_text([AUTOMOTIVE, "Nederland"])
+    assert json.loads(kept(first)) == {"sector": ["automotive"], "herkomst": ["nl"]}
+    assert (first.evaluate("writes"), second.evaluate("writes")) == (1, 1)
+    # Een ander onderdeel van de opslag hoort hier niet bij.
+    choose(first, "Wet")
+    second.evaluate("document.getElementById('melding').textContent = ''")
+    first.get_by_role("button", name="thema").click()
+    first.get_by_role("button", name="Wis je keuze").click()
+    expect(second.locator("#melding")).to_have_text("Je keuze is elders gewist.")
+    expect(second.locator("#gekozen li")).to_have_count(0)
+    # Alles wissen heeft geen sleutel.
+    choose(first, "Nederland")
+    expect(second.locator("#gekozen li")).to_have_text(["Nederland"])
+    first.evaluate("localStorage.clear()")
+    expect(second.locator("#gekozen li")).to_have_count(0)
+    assert second.evaluate("writes") == 1
+
+
+def test_teruggehaalde_pagina_toont_de_nieuwste_keuze(open_page):
+    """Met de terugknop kan de browser de pagina laten zien zoals zij was."""
+    page = open_page("mijn.html")
+    choose(page, AUTOMOTIVE)
+    back = "dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))"
+    page.evaluate(back)
+    expect(page.locator("#melding")).to_have_text("")
+    page.evaluate("""localStorage.setItem('lexscope-overzicht', '{"herkomst":["eu"]}')""")
+    page.evaluate(back)
+    expect(page.locator("#gekozen li")).to_have_text(["Europese Unie"])
+    expect(page.locator("#melding")).to_contain_text("elders aangepast")
+
+
+def test_tip_over_voorstellen_alleen_als_die_klopt(open_page):
+    page = open_page("mijn.html")
+    note = page.locator("#sector-uitleg")
+    tip, incomplete = "Kies ook “Geen sector bekend”", "Dit overzicht is niet volledig."
+
+    def shows(text):
+        return text in note.inner_text()
+
+    choose(page, AUTOMOTIVE)
+    assert shows(tip) and shows(incomplete)
+    choose(page, "AMvB")  # Een AMvB staat pas vanaf haar publicatie in de bron.
+    assert not shows(tip)
+    choose(page, "Wet")
+    assert shows(tip)
+    choose(page, "AMvB", "Wet", "Europese Unie")
+    assert not shows(tip)
+    choose(page, "Nederland")
+    assert shows(tip)
+    choose(page, "Geen sector bekend")
+    assert not shows(tip) and shows(incomplete)
+    for box in page.locator("fieldset[data-groep=sector] input").all():
+        box.check()
+    assert not shows(tip) and not shows(incomplete)
+    choose(page, "Geen sector bekend")
+    assert shows(tip) and shows(incomplete)
+
+
+@pytest.mark.parametrize("broken", ["setItem", "removeItem"])
+def test_oude_keuze_die_blijft_staan_wordt_gemeld(open_page, broken):
+    page = open_page("mijn.html")
+    choose(page, "Nederland")
+    page.evaluate(f"() => {{ Storage.prototype.{broken} = () => {{ throw new Error('vol') }} }}")
+    warning = page.locator("#niet-bewaard")
+    if broken == "setItem":
+        choose(page, AUTOMOTIVE)
+        expect(warning).to_have_text(
+            "Je browser kon deze keuze niet bewaren. "
+            "Bij een volgend bezoek staat je vorige keuze er weer."
+        )
+        # De keuze op het scherm blijft staan, ook als de browser de pagina terughaalt.
+        page.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))")
+        expect(page.locator("#gekozen li")).to_have_count(2)
+    else:
+        page.get_by_role("button", name="Wis je keuze").click()
+        expect(warning).to_have_text(
+            "Je browser kon je bewaarde keuze niet wissen. "
+            "Bij een volgend bezoek staat die er weer."
+        )
+        expect(page.locator("#melding")).to_have_text("Alle vinkjes staan uit.")
+    expect(warning).to_be_visible()
+    assert json.loads(kept(page)) == {"herkomst": ["nl"]}
+
+
+def test_onleesbare_keuze_die_blijft_staan_heet_niet_gewist(open_page):
+    page = open_page("mijn.html")
+    page.evaluate("localStorage.setItem('lexscope-overzicht', 'kapot')")
+    page.add_init_script("Storage.prototype.removeItem = () => { throw new Error('vast') }")
+    page.reload()
+    expect(page.locator("#melding")).to_have_text("De bewaarde keuze was niet te lezen.")
+    expect(page.locator("#niet-bewaard")).to_contain_text("niet wissen")
+    assert kept(page) == "kapot"
+
+
+def test_na_wissen_staat_de_keuzelijst_open(open_page):
+    page = open_page("mijn.html")
+    choose(page, "Nederland")
+    page.reload()
+    assert not page.get_by_role("checkbox").count()
+    page.get_by_role("button", name="Wis je keuze").click()
+    expect(page.get_by_role("checkbox", name="Nederland")).to_be_visible()
+
+
+def test_actieve_dossiers_zijn_die_van_het_dashboard(open_page):
+    page = open_page("mijn.html")
+    choose(page, "Nederland", "Europese Unie")
+    active = page.get_by_role("region", name="Actieve dossiers")
+    total = open_page().locator(".figures > div", has_text="Actief").locator(".value").inner_text()
+    expect(active.locator(".note")).to_have_text(
+        f"{total} dossiers, nog zonder bevestigde publicatie."
+    )
+    assert "voorstellen" not in page.locator("#lopend").inner_text().lower()
+
+
+def test_privacy_noemt_wie_de_keuze_kan_lezen(open_page):
+    page = open_page("mijn.html")
+    note = page.locator("#keuze > .note").first
+    expect(note).not_to_contain_text("alleen in deze browser")
+    note.get_by_role("link").click()
+    expect(page).to_have_url(re.compile(r"/over\.html#privacy$"))
+    expect(page.locator("#privacy + p")).to_contain_text(
+        "Andere websites op hetzelfde adres (dalust.github.io) kunnen deze keuzes wel lezen."
+    )
+
+
 def test_maanden_hebben_de_gebruikelijke_afkorting(open_page):
     ticks = open_page("tijdlijn.html").locator("#staven .tick").all_inner_texts()
     assert ticks == "jan feb mrt apr mei jun jul aug sep okt nov dec".split()

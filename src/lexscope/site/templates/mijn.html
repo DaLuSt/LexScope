@@ -24,7 +24,7 @@
 <noscript><p class="notice">Mijn overzicht werkt alleen met JavaScript, omdat je keuze in je eigen browser blijft. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.</p></noscript>
 <section id="keuze" class="narrow" aria-labelledby="keuze-kop" data-index="{{ index }}" data-tijdlijn="{{ timeline }}" data-vandaag="{{ today }}" data-sinds="{{ from }}" data-dagen="{{ days }}" hidden>
   <h2 id="keuze-kop" tabindex="-1">Je keuze</h2>
-  <p class="note">Je keuze staat alleen in deze browser, op dit apparaat. LexScope verstuurt die niet.</p>
+  <p class="note">Je keuze staat in deze browser, op dit apparaat. LexScope verstuurt die niet. Wie die daar kan lezen, staat bij <a href="over.html#privacy">Privacy</a>.</p>
   <ul id="gekozen"></ul>
   <details id="aanpassen">
     <summary>Keuze aanpassen</summary>
@@ -42,13 +42,13 @@
   </details>
   <button type="button" hidden>Wis je keuze</button>
   <p id="melding" class="note" role="status"></p>
-  <p id="niet-bewaard" class="notice" role="alert" hidden><strong>Je browser bewaart je keuze niet.</strong> De pagina werkt wel, maar bij het sluiten verdwijnt je keuze.</p>
+  <p id="niet-bewaard" class="notice" role="alert" hidden></p>
 </section>
 <div id="sector-uitleg" class="narrow" role="status" aria-atomic="false">
   {% set keys = sectors|map(attribute="key")|join(" ") %}
   <div class="notice" data-sectoren="{{ keys }} onbekend" hidden>
     <p data-sectoren="{{ keys }}" hidden><strong>Dit overzicht is niet volledig.</strong> {{ without_sector() }}</p>
-    <p data-sectoren="{{ keys }}" data-niet-bij="eu" hidden>Een Nederlands voorstel krijgt pas een onderwerp als het in het Staatsblad verschijnt. Kies ook “Geen sector bekend” om lopende Nederlandse voorstellen te zien.</p>
+    <p id="tip" hidden>Een Nederlands voorstel krijgt pas een onderwerp als het in het Staatsblad verschijnt. Kies ook “Geen sector bekend” om lopende Nederlandse voorstellen te zien.</p>
     {% for sector in sectors %}
     {% for origin, other in (("nl", "eu"), ("eu", "nl")) if not sector.counts[origin] %}
     <p data-sectoren="{{ sector.key }}" data-niet-bij="{{ other }}" hidden><strong>{{ sector.name }}.</strong> {{ empty_sector(origin) }}</p>
@@ -62,6 +62,6 @@
 <div class="narrow">
 {{ list("recent", "Recente ontwikkelingen") }}
 {{ list("komend", "Komende datums") }}
-{{ list("lopend", "Lopende voorstellen") }}
+{{ list("lopend", "Actieve dossiers") }}
 </div>
 {% endblock %}
