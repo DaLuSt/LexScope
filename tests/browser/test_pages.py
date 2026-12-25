@@ -42,6 +42,7 @@ PAGES = (
     "404.html",
     "dossier/nl-36777.html",
     "dossier/nl-stb-2026-1.html",
+    "dossier/nl-stb-2026-2.html",
     "dossier/eu-2025-0001-cod.html",
     "dossier/eu-2025-0002-cod.html",
 )
@@ -156,7 +157,10 @@ def add_amendments(records):
 
     decree, law = records["nl-stb-2026-1"], records["nl-stb-2026-2"]
     law["identifiers"]["bwb"] = ["BWBR0000100"]
+    decree["kind"] = "amvb"
     decree["relations"] = [
+        amends("BWBR0000100", HOSTILE, kind="grondslag"),
+        amends("BWBR0000101", "Uitvoeringswet" * 6, kind="grondslag"),
         amends("BWBR0000100", HOSTILE),
         amends("BWBR0000002", "Arbeidsomstandighedenbesluit" * 4 + " (redactionele titel)"),
         *(amends(f"BWBR{number:07}", f"BWBR{number:07}") for number in range(3, 55)),
@@ -380,6 +384,21 @@ def test_wijzigingsrelaties_werken_zonder_javascript(open_page):
     other = page.get_by_role("region", name="Publicaties die dit wijzigen")
     other.get_by_role("link").first.click()
     expect(page).to_have_url(re.compile("nl-stb-2026-1"))
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+@pytest.mark.parametrize("size", SIZES)
+def test_grondslag_heen_en_terug_zonder_javascript(open_page, size, scheme):
+    page = open_page("dossier/nl-stb-2026-1.html", size, scheme, java_script_enabled=False)
+    part = page.get_by_role("region", name="Grondslag")
+    expect(part.get_by_role("link", name=HOSTILE)).to_be_visible()
+    part.get_by_role("link", name="Dossier over BWBR0000100").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text(HOSTILE)
+    part = page.get_by_role("region", name="AMvB's die hierop rusten")
+    expect(part).to_contain_text(f"Rust op {HOSTILE} (BWBR0000100).")
+    part.get_by_role("link").first.click()
+    expect(page).to_have_url(re.compile("nl-stb-2026-1"))
+    assert page.locator("main img, main b").count() == 0
 
 
 def test_toetsenbord(open_page):
