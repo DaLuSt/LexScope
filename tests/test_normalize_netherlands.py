@@ -217,6 +217,34 @@ def test_gewijzigde_en_ingetrokken_regelingen_zijn_relaties():
     assert [r.kind for r in dossier.relations[:2]] == ["genoemd-kamerstuk"] * 2
 
 
+def test_alleen_wat_de_publicatie_zelf_doet_is_een_relatie():
+    changes = touching(
+        BWBR0000001=["wijziging"],
+        BWBR0000002=["wijziging", "nieuw"],
+        BWBR0000003=["nieuwe-regeling"],
+        BWBR0000004=["intrekking-regeling", "intrekking-regeling"],
+        BWBR0000005=["intrekking-regeling"],
+        BWBR0000006=["wijziging", "vervallen"],
+        BWBR0000007=["", "iets-nieuws"],
+    )
+    found = changes["changes"]
+    found["BWBR0000001"][0]["juncto"] = True
+    found["BWBR0000002"][0]["juncto"] = True
+    found["BWBR0000003"][0]["juncto"] = True
+    found["BWBR0000004"][1]["lapsed"] = True  # De bron zegt dit alleen bij de artikelen.
+    found["BWBR0000006"][1]["lapsed"] = True
+    (dossier,) = normalize([], [law(dossiers=[])], changes).values()
+    assert [(r.kind, r.target) for r in dossier.relations] == [
+        ("trekt-in", "BWBR0000005"),
+        ("wijzigt", "BWBR0000002"),
+        ("wijzigt", "BWBR0000006"),
+    ]
+    # Anders lijkt het of dit dossier de andere regelingen invoerde.
+    assert dossier.identifiers["bwb"] == ["BWBR0000002", "BWBR0000005", "BWBR0000006"]
+    (moment,) = [e for e in dossier.events if e.kind == "in-werking"]
+    assert "BWBR0000001" in moment.note
+
+
 def founded(*changes, visible="2027-01-01", kind="AMvB"):
     """De grondslagen bij een publicatie die BWBR0000001 raakt met deze (soort, dag, publicatie)."""
     (template,) = bwb("2027-01-01")["changes"]["BWBR0000001"]
@@ -273,6 +301,19 @@ def test_grondslag_van_een_amvb_met_een_eigen_regeling():
 )
 def test_grondslag_die_niet_zeker_bij_deze_publicatie_hoort_valt_weg(changes, options):
     assert founded(*changes, **options) == []
+
+
+def test_dezelfde_grondslag_van_twee_regelingen_staat_er_een_keer():
+    changes = touching(BWBR0000001=["nieuwe-regeling"], BWBR0000002=["nieuwe-regeling"])
+    first = {"visible": "2027-01-01", "publications": ["stb-2026-1"]}
+    changes["grounds"] = {
+        "BWBR0000001": first | {"laws": {"BWBR0000009": "Wet negen"}},
+        "BWBR0000002": first | {"laws": {"BWBR0000009": "Wet  9"}},
+    }
+    (dossier,) = normalize([], [law(type="AMvB", dossiers=[])], changes).values()
+    assert [(r.kind, r.target, r.note) for r in dossier.relations] == [
+        ("grondslag", "BWBR0000009", "Wet negen")
+    ]
 
 
 def test_gegevens_zonder_grondslag_blijven_bruikbaar():

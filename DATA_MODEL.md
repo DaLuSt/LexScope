@@ -59,7 +59,7 @@ Een **document** heeft een nummer, titel, soort, datum, taal, bron en link. Bij 
 | `trekt-in` | Regeling die deze Nederlandse publicatie intrekt, volgens het Basiswettenbestand |
 | `grondslag` | Regeling waarop deze AMvB rust, volgens het Basiswettenbestand |
 
-`wijzigt` en `trekt-in` zeggen niet dat dit al geldt; dat volgt uit de ingangsdatums. Een regeling die de publicatie zelf invoert, staat er niet bij. Wat een EU-handeling intrekt, wordt niet opgenomen ([onderzoek](docs/onderzoek/fase-4-wijzigingsrelaties.md)). De vorm staat in [docs/contracten.md](docs/contracten.md#43-wijzigingsrelaties-relations).
+`wijzigt` en `trekt-in` zeggen niet dat dit al geldt; dat volgt uit de ingangsdatums. Een regeling die de publicatie zelf invoert, staat er niet bij. Een regeling die van rechtswege vervalt of alleen via een novelle is geraakt, ook niet. Wat een EU-handeling intrekt, wordt niet opgenomen ([onderzoek](docs/onderzoek/fase-4-wijzigingsrelaties.md)). De vorm staat in [docs/contracten.md](docs/contracten.md#43-wijzigingsrelaties-relations).
 
 `grondslag` staat er alleen als de AMvB een eigen regeling invoert en het Basiswettenbestand de grondslag met een nummer noemt. Het gaat om de grondslag op de dag van invoering, en alleen als op die dag geen andere publicatie de regeling wijzigde. De vorm staat in [docs/contracten.md](docs/contracten.md#44-grondslag-relations).
 

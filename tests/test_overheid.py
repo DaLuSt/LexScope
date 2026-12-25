@@ -264,6 +264,41 @@ def test_bwb_geeft_dossier_en_onbekende_ingangsdatum():
     ]
 
 
+def test_bwb_houdt_een_novelle_en_verval_van_rechtswege_apart(fixture_bytes):
+    get = answers(fixture_bytes("bwb/BWBR0052753.WTI"))
+    changes = bwb.fetch_regulation("BWBR0052753", get=get)["changes"]
+    # Stb. 2026/155 is een novelle: die voerde de wet niet in, maar wijzigde wel enkele artikelen.
+    flags = {(c["publication"], c["change"], c.get("juncto", False)) for c in changes}
+    assert flags == {
+        ("stb-2026-155", "nieuwe-regeling", True),
+        ("stb-2026-155", "nieuw", False),
+        ("stb-2026-155", "wijziging", False),
+        ("stb-2026-156", "nieuwe-regeling", False),
+        ("stb-2026-156", "wijziging", False),
+    }
+
+    def details(remark=""):
+        return (
+            "<details><betreft>intrekking-regeling</betreft><ontstaansbron><bron>"
+            '<bekendmaking urlidentifier="stb-2025-94"/></bron></ontstaansbron>'
+            f"<opmerkingen><opmerking><al>{remark}</al></opmerking></opmerkingen></details>"
+        )
+
+    remark = "Regeling van\n rechtswege vervallen door het vervallen van de grondslag."
+    body = details() + details(remark) + details("Artikel 7 bevat overgangsrecht.")
+    body = f'<wetstechnische-informatie><datum waarde="2025-07-01">{body}</datum>'
+    body += "</wetstechnische-informatie>"
+    found = bwb.fetch_regulation("BWBR0008713", get=answers(body.encode()))["changes"]
+    assert [c.get("lapsed", False) for c in found] == [False, True]
+
+
+def test_bwb_grondslag_met_een_ongeldig_nummer_telt_niet():
+    body = b"""<wetstechnische-informatie><grondslagen>
+      <grondslag bwb-id="niet een nummer" zichtbaar-van="2026-01-01">Artikel 1</grondslag>
+      </grondslagen></wetstechnische-informatie>"""
+    assert bwb.fetch_regulation("BWBR0000001", get=answers(body))["grounds"]["laws"] == {}
+
+
 def test_bwb_accepteert_verbeterblad():
     assert bwb.fetch_regulations("stb-2025-188-n1", get=answers(sru_page(0))) == []
 

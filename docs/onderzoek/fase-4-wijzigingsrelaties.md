@@ -26,7 +26,7 @@ LexScope leest per regeling al het WTI-bestand van het BWB. Dat noemt bij elke w
 - Gebruik de WTI-bestanden, niet de zoekvraag op Staatsbladnummer. Die zoekvraag geeft ook 1.255 combinaties waarvoor het WTI-bestand geen wijziging door die publicatie noemt.
 - Bij 216 combinaties is een ingangsdatum nog onbekend, en bij 332 ligt er een in de toekomst. "Wijzigt" zegt dus niet dat de wijziging al geldt.
 - **Titel.** Het WTI-bestand geeft een citeertitel met de status `officieel` of `redactioneel`. Van vier bekeken regelingen was die drie keer officieel. Hoe dat voor alle 904 regelingen ligt, is niet geteld. Een redactionele titel moet als zodanig te herkennen zijn.
-- **Randgeval.** Een novelle kan een wet mee invoeren én wijzigen, zoals `stb-2026-155` bij de Wet versterking regie volkshuisvesting. De regel hierboven laat die relatie weg. Dat is een gemiste relatie, geen foute.
+- **Randgeval.** Een novelle kan een wet mee invoeren én wijzigen, zoals `stb-2026-155` bij de Wet versterking regie volkshuisvesting. De regel hierboven liet die relatie weg. Sinds regelversie 9 staat ze er wel, zie [Correctie](#correctie-op-25-december-2026).
 
 ## Europese Unie
 
@@ -117,3 +117,14 @@ Het bestaande model volstaat. De titel van de andere regeling past in `note`.
 - Of `https://wetten.overheid.nl/{BWB-nummer}` voor alle 724 gewijzigde regelingen werkt. Bij de bouw zijn er vier gecontroleerd, waaronder een ingetrokken regeling; die werkten alle vier.
 - Hoeveel wijzigingen in het BWB ontbreken. 52 dossiers met een Staatsbladnummer hebben geen relatie. Bij 19 daarvan voert de publicatie alleen een nieuwe regeling in; de andere 33 zijn niet nagegaan.
 - Ministeriële regelingen en gemeentelijke regels; die vallen buiten LexScope.
+
+## Correctie op 25 december 2026
+
+Een onafhankelijke controle vond na de bouw twee soorten foute relaties. De trekking hierboven had ze niet geraakt: daar zat maar één "trekt in" bij, en geen novelle.
+
+- **Van rechtswege vervallen.** Bij 36 van de 98 regelingen met `intrekking-regeling` staat in de opmerkingen dat de regeling "van rechtswege vervallen" is, meestal "door het vervallen van de grondslag". De publicatie trekt haar dan niet in. De opmerking staat alleen bij de artikelen en niet bij de regeling als geheel. Voorbeeld: `BWBR0008713` bij `stb-2025-94`.
+- **Novelle.** Het BWB noemt een novelle bij een wijziging met `type="juncto"`, naast de publicatie die de regeling echt wijzigt. Voorbeeld: `stb-2025-198` wijzigt voorstel 36372, en niet de Penitentiaire beginselenwet. Dat laatste doet `stb-2025-197`. Een novelle kan een wet daarnaast ook zelf wijzigen; dan staat er `oorspronkelijk`, en blijft de relatie.
+
+Beide vallen sinds regelversie 9 weg. Op de dataset van 25 december verdwenen zo 26 van de 86 relaties `trekt-in` en 27 van de 1.368 relaties `wijzigt`; er kwam er één bij.
+
+Van elf van die 27 is de tekst in het Staatsblad gelezen. In tien staat geen wijziging van die regeling zelf. De elfde, `stb-2025-349` bij de Telecommunicatiewet, wijzigt haar alleen als een andere wet eerder ingaat. Die relatie ontbreekt nu. Van de 26 relaties `trekt-in` zijn er drie in het bronbestand nagelezen; de andere volgen uit dezelfde opmerking.
