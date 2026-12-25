@@ -46,6 +46,15 @@ Voor de lijst met voorhangzaken werkt het hetzelfde, met de keuze `voorhang`.
 
 Accepteren geldt voor één run. Een leeg of onvolledig antwoord en een ongeldig dossier zijn niet te accepteren. Bij een onvolledig antwoord helpt afwachten; voor een ongeldig dossier is een aanpassing van de code nodig.
 
+### Eenmalig: begrotingswetten (#5)
+
+Vanaf regelversie 12 vraagt LexScope de Tweede Kamer ook om begrotingen. De eerste keer zijn dat ongeveer 272 zaken extra op 427, meer dan de grens van 15%. Die grens blijft staan, dus een mens moet dit één keer goedkeuren:
+
+1. Start direct na het samenvoegen **Dagelijks** met de hand, met `accepteer` op `tweede-kamer`. Vink `accepteer_dossiers` niet aan; dat is niet nodig.
+2. Controleer het resultaat: ongeveer 336 dossiers erbij, en dezelfde cijfers op het dashboard.
+
+Zonder goedkeuring weigert elke run het antwoord van de Tweede Kamer en opent er een storingsissue. Ook gewone wetsvoorstellen krijgen dan geen nieuwe stappen. Begrotingswetten uit het Staatsblad wachten zolang.
+
 ## Pagina te groot
 
 De website is dan gewoon gepubliceerd, maar een pagina haalt meer op dan de grens in [`config.toml`](config.toml).

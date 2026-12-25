@@ -893,6 +893,22 @@ def test_onbekend_filter_uit_een_link_wordt_gemeld(open_page):
     expect(page.locator("#onbekend")).to_be_hidden()
 
 
+def test_begrotingswetten_alleen_als_iemand_erom_vraagt(open_page, dataset, site, tmp_path):
+    before = found(open_page("dossiers.html"))
+    budget = dataset.records["nl-stb-2026-1"] | {"id": "nl-36800-XV", "kind": "begrotingswet"}
+    dataset.records["nl-36800-XV"] = budget | {"identifiers": {"kamerstuk": ["36800-XV"]}}
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossiers.html")
+    assert found(page) == before
+    chosen = page.get_by_label("Type", exact=True)
+    assert chosen.locator("option:checked").text_content() == "Alle typen, zonder begrotingswetten"
+    chosen.select_option("Begrotingswet")
+    assert found(page) == 1
+    link = page.locator("#resultaten li a")
+    assert link.get_attribute("href") == "dossier/nl-36800-XV.html"
+    assert found(open_page("dossiers.html?type=begrotingswet&q=36800+XV")) == 1
+
+
 def test_toon_meer(open_page, dataset, site, tmp_path):
     for number in range(100, 130):
         copy = {**dataset.records["nl-stb-2026-1"], "id": f"nl-stb-2026-{number}"}

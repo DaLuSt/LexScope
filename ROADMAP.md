@@ -24,7 +24,6 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
 | [#4 Gedelegeerde en uitvoeringsverordeningen van de EU](https://github.com/DaLuSt/LexScope/issues/4) | medium | Middel | MVP |
-| [#5 Begrotingswetten opnemen als apart type](https://github.com/DaLuSt/LexScope/issues/5) | low | Klein | MVP |
 | [#6 Internetconsultatie: toegestane koppeling onderzoeken](https://github.com/DaLuSt/LexScope/issues/6) | medium | Klein | MVP |
 | [#49 Geplande stemmingen in het Europees Parlement tonen](https://github.com/DaLuSt/LexScope/issues/49) | medium | Middel | #7 (onderzocht) |
 | [#8 Dossiers ouder dan 24 maanden inladen](https://github.com/DaLuSt/LexScope/issues/8) | medium | Middel | MVP |

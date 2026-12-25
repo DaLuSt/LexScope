@@ -8,7 +8,7 @@ De centrale eenheid is het **dossier**: één wetgevingstraject met zijn gebeurt
 |---|---|
 | `id` | Vast intern ID, zie hieronder |
 | `origin` | `nl` of `eu` |
-| `kind` | `wet`, `rijkswet`, `amvb`, `rijks-amvb`, `verordening` of `richtlijn` |
+| `kind` | `wet`, `rijkswet`, `amvb`, `rijks-amvb`, `begrotingswet`, `verordening` of `richtlijn` |
 | `title`, `language`, `alternative_titles` | Titel, de taal daarvan (`nl` of `en`) en andere titels |
 | `url` | Belangrijkste officiële bronlink |
 | `identifiers` | Officiële nummers: `kamerstuk`, `zaak`, `staatsblad`, `bwb`, `procedure`, `com`, `celex` |
@@ -28,6 +28,7 @@ De centrale eenheid is het **dossier**: één wetgevingstraject met zijn gebeurt
 | Vorm | Wanneer |
 |---|---|
 | `nl-36932` | Wetsvoorstel, op Kamerstuknummer |
+| `nl-36800-XV` | Begrotingswet, op Kamerstuknummer met toevoeging. Zonder toevoeging hoort het nummer bij een hele reeks begrotingen |
 | `nl-stb-2026-338` | Staatsbladpublicatie zonder bevestigd wetsvoorstel |
 | `eu-2021-0106-cod` | EU-voorstel, op procedurenummer |
 | `eu-32025R0130` | EU-handeling zonder voorstel in de gegevens, op CELEX-nummer |
@@ -36,6 +37,18 @@ De centrale eenheid is het **dossier**: één wetgevingstraject met zijn gebeurt
 Hebben meer EU-voorstellen dezelfde procedure, dan vormen ze samen één dossier. Het meest recente voorstel bepaalt dan de status.
 
 Gaat een dossier op in een ander, of krijgt een wetsvoorstel een nieuw nummer, dan staat het oude ID met zijn vervanger in `meta.json`. Het oude adres verwijst dan door.
+
+## Begrotingswetten
+
+Begrotings- en slotwetten hebben het type `begrotingswet` ([#5](https://github.com/DaLuSt/LexScope/issues/5)). Ze staan in de exports en hebben een eigen pagina, maar tellen nergens mee: niet in de cijfers, Nieuw, de tijdlijn, de sectoraantallen of de feeds. Bij Dossiers verschijnen ze pas als iemand dat type kiest.
+
+Waar het type op rust, van sterk naar zwak:
+
+1. **De Tweede Kamer** noemt de zaak een begroting en er is een voorstel van wet. Een publicatie die precies dat Kamerstuknummer noemt, hoort bij dat dossier.
+2. **Het Staatsblad** geeft het onderwerp `Financiën | Begroting`, maar er is geen zaak bij, meestal omdat die ouder is dan de begindatum.
+3. **Alleen de titel.** Dan staat dat in `quality_notes`.
+
+Een begrotingswet kan ook een gewone regeling wijzigen. Dat staat dan bij de relaties, net als bij andere wetten.
 
 ## Sectoren
 
