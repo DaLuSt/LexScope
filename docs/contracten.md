@@ -142,7 +142,7 @@ UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`
 
 - De regels zijn ongewijzigd overgenomen, in de getoonde volgorde. Kolommen, BOM, regeleinden en de regel voor formules volgen dus vanzelf uit `exports.py`. Achteraan komt één kolom: `peildatum`, de dag van `moment`.
 - Regels worden gescheiden met oog voor aanhalingstekens. De eerste kolom blijft `id`.
-- `build()` zet de SHA-256 van `dossiers.csv` en die van `zoekindex.json` in `dossiers.html`. Komt er één niet overeen, of ontbreekt een dossier uit de selectie, dan horen pagina, zoekindex en bestand niet bij dezelfde publicatie. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
+- `dossiers.html` noemt het kenmerk van `dossiers.csv` en, in het adres, dat van `zoekindex.json` (zie [5](#5-adressen-en-links)). Komt er één niet overeen met wat de browser kreeg, of ontbreekt een dossier uit de selectie, dan horen pagina, zoekindex en bestand niet bij dezelfde publicatie. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
 
 ### 3.5 Licentie en bronvermelding
 
@@ -323,6 +323,12 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 
 - `dossier/{id}.html` is een vast adres: RSS, exports en links van anderen rekenen erop. Een ID in `meta["replaced"]` krijgt een verwijspagina, **behalve** als dat ID weer als dossier bestaat.
 - Een link mag alleen in de site staan als het doel in dezelfde build bestaat. `test_interne_links_bestaan` bewaakt dat, ook voor dossierpagina's en links met een `?`.
+
+**Kenmerk in het adres.** Een pagina vraagt `zoekindex.json`, `tijdlijn.json`, scripts en stylesheet op met `?v=` en de eerste twaalf tekens van een SHA-256. Zo gebruikt een nieuwe pagina nooit een oude kopie uit de browser.
+
+- `build()` maakt het kenmerk van een gegevensbestand uit zijn inhoud. De bestanden in `static/` delen er één, dat ook in elke `import` komt. Een nieuw script laadt dus geen oude module uit de browser.
+- De adressen zonder kenmerk blijven werken. `rss.xml`, `export/` en `dossier/{id}.html` krijgen er geen.
+- **Grens:** GitHub Pages bewaart bestanden zelf ook, en leek op 25 december 2026 niet naar het deel achter `?` te kijken. Een nieuw adres kan dus kort de oude inhoud geven. De controle bij [Selectie downloaden](#34-csv) blijft daarom nodig.
 
 ### 5.1 Omzetting (`omzetting.html`)
 

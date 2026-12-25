@@ -18,24 +18,24 @@ from lexscope.site.address import SITE_URL
 # Bij het openen haalt de browser niets anders op dan dit; een browsertest vergelijkt dat.
 IN_HTML = re.compile(r'<(?:script|link rel="stylesheet")[^>]* (?:src|href)="([^"]+)"')
 IMPORTED = re.compile(r'\bfrom "([^"]+)"')
-LOADED = re.compile(r'\bload\("([^"]+)"')
+LOADED = re.compile(r'\bdata-\w+="([^"]+[.]json[^"]*)"')
 
 
 def fetched(site: Path, page: str) -> set[str]:
     """De pagina zelf en alles wat ze ophaalt, zonder het pictogram."""
     found = {page}
     start = SITE_URL + page
-    links = [urljoin(start, link) for link in IN_HTML.findall((site / page).read_text("utf-8"))]
+    html = (site / page).read_text("utf-8")
+    links = [urljoin(start, link) for link in (*IN_HTML.findall(html), *LOADED.findall(html))]
     while links:
         link = links.pop()
-        name = link.removeprefix(SITE_URL)
+        name = link.removeprefix(SITE_URL).partition("?")[0]  # Zonder kenmerk van de inhoud.
         if name in found:
             continue
         found.add(name)
         if name.endswith(".js"):
             script = (site / name).read_text("utf-8")
             links += [urljoin(link, other) for other in IMPORTED.findall(script)]
-            links += [urljoin(start, data) for data in LOADED.findall(script)]
     return found
 
 

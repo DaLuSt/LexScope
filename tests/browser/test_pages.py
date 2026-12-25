@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import re
+import shutil
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -17,7 +18,7 @@ from pathlib import Path
 import pytest
 
 from lexscope.site import size
-from lexscope.site.build import build, dutch_date
+from lexscope.site.build import HERE, build, dutch_date
 from lexscope.store import files
 from lexscope.validate import schema
 from tests.test_update import run
@@ -80,7 +81,21 @@ SIZES = {"mobiel": (320, 700), "desktop": (1280, 900)}
 
 
 class Server(SimpleHTTPRequestHandler):
-    """Geeft bij een onbekend adres 404.html, net als GitHub Pages."""
+    """Geeft bij een onbekend adres 404.html, net als GitHub Pages.
+
+    Ook de bewaartijd is die van GitHub Pages, behalve bij de pagina's zelf. Zo krijgt een test een
+    nieuwe pagina naast oude bestanden.
+    """
+
+    def send_head(self):
+        # Python vergelijkt hele seconden en ziet een pagina uit dezelfde seconde als ongewijzigd.
+        del self.headers["If-Modified-Since"]
+        return super().send_head()
+
+    def end_headers(self):
+        kept = re.search(r"[.](json|js|css)\b", self.path)
+        self.send_header("Cache-Control", "max-age=600" if kept else "no-cache")
+        super().end_headers()
 
     def send_error(self, code, message=None, explain=None):
         if code != 404:
@@ -225,6 +240,11 @@ def check_fit(page):
     assert page.evaluate(OVERFLOWING) == []
 
 
+def plain(url, site):
+    """Het bestand achter een adres, zonder het kenmerk van de inhoud."""
+    return url.removeprefix(f"{site}/").partition("?")[0]
+
+
 def found(page):
     """Het aantal gevonden dossiers volgens de pagina."""
     text = page.locator("#aantal").inner_text()
@@ -311,7 +331,7 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
     if name in ("dossiers.html", "tijdlijn.html"):
         expect(page.locator("#aantal")).not_to_be_empty()
     sizes = {
-        response.url.removeprefix(site): len(gzip.compress(response.body(), mtime=0))
+        f"/{plain(response.url, site)}": len(gzip.compress(response.body(), mtime=0))
         for response in responses
     }
     page.close()
@@ -325,7 +345,7 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
 def test_meting_van_de_omvang_telt_wat_de_browser_ophaalt(browser, site, tmp_path, name):
     page = browser.new_page()
     loaded = set()
-    page.on("response", lambda response: loaded.add(response.url.removeprefix(f"{site}/")))
+    page.on("response", lambda response: loaded.add(plain(response.url, site)))
     page.goto(f"{site}/{name}", wait_until="networkidle")
     page.close()
     assert loaded == size.fetched(tmp_path / "www/LexScope", name)
@@ -498,11 +518,14 @@ def test_export_bevat_precies_de_getoonde_selectie(open_page, dataset, tmp_path,
 
 def replace_export(site, content):
     """Zet een ander bestand klaar, alsof het bij deze pagina hoort."""
-    old = hashlib.sha256((site / "export/dossiers.csv").read_bytes()).hexdigest()
+    old, new = (
+        hashlib.sha256(data).hexdigest()[:12]
+        for data in ((site / "export/dossiers.csv").read_bytes(), content)
+    )
     (site / "export/dossiers.csv").write_bytes(content)
     html = (site / "dossiers.html").read_text()
     assert old in html
-    (site / "dossiers.html").write_text(html.replace(old, hashlib.sha256(content).hexdigest()))
+    (site / "dossiers.html").write_text(html.replace(old, new))
 
 
 def test_export_houdt_regels_met_lastige_tekens_heel(open_page, tmp_path):
@@ -625,7 +648,7 @@ def test_export_mist_nooit_stil_een_dossier(browser, site, tmp_path):
     expect(notice).to_be_empty()
     assert "nl-36777" in {row["id"] for row in table(exported(page)[1])}
     # Eerst een verse zoekindex, dan pas de pagina. Anders komt de oude weer uit de cache.
-    assert [url.rpartition("/")[2] for url in fresh[:2]] == ["zoekindex.json", "dossiers.html"]
+    assert [plain(url, site) for url in fresh[:2]] == ["zoekindex.json", "dossiers.html"]
     page.close()
 
 
@@ -884,9 +907,47 @@ def test_verwachte_datum_blijft_verwacht_als_die_voorbij_is(open_page, dataset, 
     expect(page.locator("#verleden li")).to_contain_text("verwachte datum")
 
 
+def test_nieuwe_pagina_gebruikt_geen_oude_zoekindex(open_page, dataset, tmp_path):
+    page = open_page("dossiers.html?q=36777")
+    link = page.locator("#resultaten h3 a")
+    expect(link).not_to_have_text("Nieuwe titel")
+    dataset.records["nl-36777"].update(title="Nieuwe titel", alternative_titles=[])
+    build(dataset, tmp_path / "www/LexScope")
+    page.goto(page.url)
+    expect(link).to_have_text("Nieuwe titel")
+
+
+def test_nieuwe_pagina_gebruikt_geen_oude_tijdlijn(open_page, dataset, tmp_path):
+    page = open_page("tijdlijn.html?periode=2027-01&type=wet")
+    items = page.locator("#toekomst li")
+    expect(items.filter(has_text="Plenair debat")).to_have_count(1)
+    dataset.records["nl-36777"]["events"][-2]["label"] = "Commissiedebat"
+    build(dataset, tmp_path / "www/LexScope")
+    page.goto(page.url)
+    expect(items.filter(has_text="Commissiedebat")).to_have_count(1)
+
+
+def test_nieuwe_scripts_werken_niet_samen_met_oude(open_page, dataset, tmp_path, monkeypatch):
+    """Een vorige versie van gedeeld.js zit nog in de cache en mist wat dossiers.js nu gebruikt."""
+    old = tmp_path / "oud"
+    shutil.copytree(HERE, old)
+    script = old / "static/gedeeld.js"
+    text = script.read_text()
+    script.write_text(text.replace("response[form]()", "response.json()"))
+    assert script.read_text() != text
+    with monkeypatch.context() as patch:
+        patch.setattr("lexscope.site.build.HERE", old)
+        build(dataset, tmp_path / "www/LexScope")
+    page = open_page("tijdlijn.html")
+    expect(page.locator("#aantal")).to_contain_text("datums")
+    build(dataset, tmp_path / "www/LexScope")
+    page.goto(page.url.replace("tijdlijn", "dossiers"))
+    expect(page.locator("#aantal")).to_contain_text(re.compile(r"\d+ dossiers"))
+
+
 def test_storing_bij_het_laden_wordt_gemeld(browser, site):
     page = browser.new_page()
-    page.route("**/zoekindex.json", lambda route: route.abort())
+    page.route("**/zoekindex.json*", lambda route: route.abort())
     page.goto(f"{site}/dossiers.html")
     expect(page.locator("#aantal")).to_contain_text("konden niet worden geladen")
     assert not page.locator("#filters").is_visible()

@@ -23,6 +23,7 @@ from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
 from lexscope.site import exports, figures, search
 from lexscope.site.address import SITE_URL
 from lexscope.site.regulations import AMENDMENTS, GROUNDS, shared
+from lexscope.site.size import IMPORTED
 from lexscope.store import files
 from lexscope.store.files import Dataset
 
@@ -148,16 +149,16 @@ def build(dataset: Dataset, out: Path) -> None:
     }
     if out.exists():
         shutil.rmtree(out)
-    shutil.copytree(HERE / "static", out / "static")
+    environment.globals["version"] = _static(out / "static")
     (out / "dossier").mkdir()
     (out / "regeling").mkdir()
     exports.write(out, dataset, moment=moment, short_title=short_title)
-    _json(out / "zoekindex.json", rows)
-    # Hieraan ziet de browser of deze bestanden bij de pagina horen.
-    pages["dossiers.html"]["hashes"] = {
-        name: hashlib.sha256((out / path).read_bytes()).hexdigest()
-        for name, path in (("export", "export/dossiers.csv"), ("index", "zoekindex.json"))
-    }
+    index = _json(out / "zoekindex.json", rows)
+    timeline = _json(out / "tijdlijn.json", search.timeline(records))
+    # Hieraan ziet de browser of het bestand bij deze pagina hoort.
+    export = _mark((out / "export/dossiers.csv").read_bytes())
+    pages["dossiers.html"] |= {"index": index, "export": export}
+    pages["tijdlijn.html"] |= {"index": index, "timeline": timeline}
 
     def write(path: str, template: str, root: str | None = None, **context) -> None:
         if root is None:
@@ -207,7 +208,6 @@ def build(dataset: Dataset, out: Path) -> None:
     for old, new in dataset.meta["replaced"].items():
         if new in dataset.records and old not in dataset.records:
             write(f"dossier/{old}.html", "verplaatst.html", target=dataset.records[new])
-    _json(out / "tijdlijn.json", search.timeline(records))
 
 
 def _local(moment: str) -> datetime:
@@ -356,8 +356,26 @@ def _newest_first(documents: list[dict]) -> list[dict]:
     return sorted(documents, key=lambda item: (item["date"] or "", item["id"]), reverse=True)
 
 
-def _json(path: Path, data: object) -> None:
-    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
+def _json(path: Path, data: object) -> str:
+    """Schrijf gegevens voor de browser en geef hun adres, met een kenmerk van de inhoud."""
+    content = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
+    path.write_bytes(content)
+    return f"{path.name}?v={_mark(content)}"
+
+
+def _mark(content: bytes) -> str:
+    """Een kort kenmerk. Andere inhoud krijgt een ander adres, dat de browser nog niet bewaarde."""
+    return hashlib.sha256(content).hexdigest()[:12]
+
+
+def _static(folder: Path) -> str:
+    """Kopieer de vaste bestanden en geef hun gezamenlijke kenmerk, dat ook in elke import komt."""
+    shutil.copytree(HERE / "static", folder)
+    mark = _mark(b"".join(path.read_bytes() for path in sorted(folder.iterdir())))
+    for script in folder.glob("*.js"):
+        text = IMPORTED.sub(rf'from "\1?v={mark}"', script.read_text("utf-8"))
+        script.write_text(text, "utf-8")
+    return mark
 
 
 def _environment() -> Environment:

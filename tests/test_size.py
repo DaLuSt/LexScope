@@ -20,14 +20,15 @@ def site(tmp_path):
     style = '<link rel="stylesheet" href="../static/a.css">'
     contents = {
         "index.html": '<link rel="stylesheet" href="static/a.css">',
-        "zoek.html": '<script type="module" src="static/zoek.js"></script>',
+        "zoek.html": '<script type="module" src="static/zoek.js?v=1"></script>'
+        '<form data-index="index.json?v=2">',
         "404.html": '<link rel="stylesheet" href="/LexScope/static/a.css">',
         "dossier/nl-1.html": style,
         "dossier/nl-2.html": style + os.urandom(300).hex(),
         "regeling/A1.html": style,
         "regeling/A2.html": style + os.urandom(200).hex(),
         "static/a.css": "a",
-        "static/zoek.js": 'import { load } from "./deel.js"; await load("index.json");',
+        "static/zoek.js": 'import { load } from "./deel.js?v=1";',
         "static/deel.js": "",
         "index.json": os.urandom(1000).hex(),
         "export/dossiers.csv": os.urandom(9000).hex(),

@@ -44,7 +44,7 @@ function matches(row, { q, lijst, ...exact }) {
 }
 
 try {
-  const index = await load("zoekindex.json", "text");
+  const index = await load(form.dataset.index, "text");
   const rows = JSON.parse(index);
   for (const row of rows) {
     row.codes = row.nummers.map(compact);

@@ -1,7 +1,7 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import blocked_notice, entry, moment, search_field, search_hint, silent_notice with context %}
 {% block title %}Dashboard{% endblock %}
-{% block head %}<script type="module" src="static/bronnen.js"></script>{% endblock %}
+{% block head %}<script type="module" src="static/bronnen.js?v={{ version }}"></script>{% endblock %}
 {% block content %}
 <h1>Dashboard</h1>
 <p class="lead">{{ total }} dossiers, van voorstel tot inwerkingtreding. Bijgewerkt op {{ moment(updated) }}.</p>

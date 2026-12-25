@@ -1,11 +1,11 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import unknown_notice, choose, search_field, search_hint %}
 {% block title %}Dossiers{% endblock %}
-{% block head %}<script type="module" src="static/dossiers.js"></script>{% endblock %}
+{% block head %}<script type="module" src="static/dossiers.js?v={{ version }}"></script>{% endblock %}
 {% block content %}
 <h1>Dossiers</h1>
 <noscript><p class="notice">Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers op één pagina</a> bekijken.</p></noscript>
-<form id="filters" class="filters many" role="search" autocomplete="off" hidden>
+<form id="filters" class="filters many" role="search" autocomplete="off" data-index="{{ index }}" hidden>
   <div class="wide">{{ search_field() }}{{ search_hint() }}</div>
   {{ choose("herkomst", "Herkomst", origins.items(), "Alle") }}
   {{ choose("type", "Type", types.items(), "Alle typen") }}
@@ -20,7 +20,7 @@
   <h2 id="gevonden" class="visually-hidden">Gevonden dossiers</h2>
   <div class="found">
     <p id="aantal" class="count" role="status"></p>
-    <button id="exporteer" type="button" data-peildatum="{{ today }}" data-export="{{ hashes.export }}" data-index="{{ hashes.index }}" hidden></button>
+    <button id="exporteer" type="button" data-peildatum="{{ today }}" data-export="{{ export }}" hidden></button>
   </div>
   <p id="export-melding" class="note" role="status"></p>
   <ol class="entries"></ol>

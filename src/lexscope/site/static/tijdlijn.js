@@ -53,7 +53,7 @@ function drawBar(slot, { nl, eu }, highest, zoom) {
 }
 
 try {
-  const [index, timeline] = await Promise.all([load("zoekindex.json"), load("tijdlijn.json")]);
+  const [index, timeline] = await Promise.all([load(form.dataset.index), load(form.dataset.tijdlijn)]);
   const byId = new Map(index.map((row) => [row.id, row]));
   const events = timeline.gebeurtenissen.map(([day, dossier, name, expected]) => ({
     day,
