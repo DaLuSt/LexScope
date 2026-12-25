@@ -1,6 +1,6 @@
 # Wettelijke grondslag van AMvB's
 
-Onderzoek voor issue [#15](https://github.com/DaLuSt/LexScope/issues/15), uitgevoerd op 25 december 2026. De aantallen gaan over de dataset van die dag (280 AMvB's, waarvan 5 rijks-AMvB's) en zijn momentopnames. Er is niets gebouwd.
+Onderzoek voor issue [#15](https://github.com/DaLuSt/LexScope/issues/15), uitgevoerd op 25 december 2026. De aantallen gaan over de dataset van die dag (280 AMvB's, waarvan 5 rijks-AMvB's) en zijn momentopnames. Bij dit onderzoek is niets gebouwd.
 
 ## Conclusie
 
@@ -47,7 +47,7 @@ Onderzoek voor issue [#15](https://github.com/DaLuSt/LexScope/issues/15), uitgev
 
 - **Bereik.** 85 van de 280 AMvB's voeren zelf een regeling in (samen 86 regelingen). Daar horen ook wijzigingsbesluiten bij: het BWB geeft een deel daarvan een eigen nummer. De andere 195 krijgen op deze manier geen grondslag.
 - **Gebruik de grondslag van een gewijzigde regeling niet.** Bij vijf willekeurige wijzigingsbesluiten zonder eigen regeling noemde de gewijzigde regeling telkens de juiste wet, maar bij één ook een andere: het Besluit advisering beschut werk rust ook op de Wet SUWI, terwijl `stb-2026-210` alleen de Participatiewet noemt. Dat zou een foute relatie geven.
-- **Gebruik de oudste versie.** Een grondslag heeft een geldigheidsperiode. Bij `stb-2025-439` vervalt er op 1 januari 2026 één. De versie met de eerste `geldig-van` hoort bij de publicatie zelf; latere kunnen uit een andere publicatie komen.
+- **Gebruik de oudste versie.** Een grondslag heeft een geldigheidsperiode. Bij `stb-2025-439` vervalt er op 1 januari 2026 één. De eerste versie hoort bij de publicatie zelf; latere kunnen uit een andere publicatie komen. Kijk daarvoor naar `zichtbaar-van`: `geldig-van` ligt bij terugwerkende kracht eerder, zoals bij `stb-2026-338`. Bij alle 63 gelezen regelingen is de eerste `zichtbaar-van` de dag waarop de publicatie de regeling invoerde. Bij `stb-2025-255` wijzigde een ministeriële regeling die op dezelfde dag. Dan is niet zeker van welke van de twee de grondslag is, en hoort er geen relatie te komen.
 
 ## Vraag 3: hoe vaak klopt het
 

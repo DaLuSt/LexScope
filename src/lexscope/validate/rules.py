@@ -103,6 +103,8 @@ def _logic(record: dict, today: str) -> list[str]:
     for relation in record["relations"]:
         if relation["kind"] == "nederlandse-omzetting" and record["kind"] != "richtlijn":
             found.append("Nederlandse omzetting bij iets anders dan een richtlijn")
+        if relation["kind"] == "grondslag" and record["kind"] not in DECREES.values():
+            found.append("wettelijke grondslag bij iets anders dan een AMvB")
     for document in record["documents"]:
         if document["kind"] != GAZETTE_ADVICE:
             continue

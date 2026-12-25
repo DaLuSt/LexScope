@@ -245,7 +245,7 @@ Zaken van de Tweede Kamer met een gevuld veld `Voorhang`: voorhang en nahang, zo
 
 ### 4.3 Wijzigingsrelaties (`relations`)
 
-Twee soorten relaties in een dossier zeggen welke bestaande regeling een publicatie raakt:
+De relaties `wijzigt` en `trekt-in` zeggen welke bestaande regeling een publicatie raakt:
 
 ```json
 {
@@ -274,6 +274,28 @@ Twee soorten relaties in een dossier zeggen welke bestaande regeling een publica
 - **Volgorde:** alle relaties van een dossier staan op `kind` en dan op `target`. Er is geen maximum; op 24 december 2026 had één dossier er 55.
 - **Geen datum in de relatie.** Zie [DATA_MODEL.md](../DATA_MODEL.md#gebeurtenis).
 - **Andere richting.** Wijst `target` naar een dossier in LexScope, dan volgt "gewijzigd door" daaruit. Dat wordt niet opgeslagen.
+
+### 4.4 Wettelijke grondslag (`relations`)
+
+De relatie `grondslag` noemt een regeling waarop een AMvB rust ("Gelet op …"):
+
+```json
+{
+  "kind": "grondslag",
+  "target": "BWBR0004541",
+  "source": "bwb",
+  "url": "https://wetten.overheid.nl/BWBR0004541",
+  "note": "Kadasterwet"
+}
+```
+
+- **Alleen bij `amvb` en `rijks-amvb`,** en alleen als die een eigen regeling in het BWB heeft. Dat is bij 85 van de 280 AMvB's zo.
+- **Ontbreekt de relatie, dan zegt dat niets.** Schrijf nooit dat een AMvB geen grondslag heeft. Ook een lijst kan onvolledig zijn: het BWB noemt een wet soms zonder nummer, en EU-regels staan er niet in ([onderzoek](onderzoek/fase-4-grondslag-amvb.md)).
+- **`note`** is de naam die het BWB bij de grondslag geeft, en is gelijk aan `target` als die ontbreekt. Het BWB zegt hier niet of een naam redactioneel is, dus ` (redactionele titel)` komt niet voor.
+- **Meestal een wet, niet altijd.** `target` kan ook een besluit zijn. Noem het dus "regeling" of alleen de naam.
+- **Stand bij de invoering.** Het gaat om de eerste versie. Latere wijzigingen van de grondslag staan er niet bij. Wijzigde een andere publicatie de regeling op diezelfde dag, dan vervalt de relatie.
+- **Naast 4.3:** dezelfde regeling kan bij één dossier zowel `grondslag` als `wijzigt` zijn. De volgorde is dezelfde: op `kind`, dan op `target`.
+- `target` staat niet in `identifiers["bwb"]`, tenzij de publicatie die regeling ook wijzigt of intrekt.
 
 ## 5. Adressen en links
 

@@ -1,4 +1,4 @@
-"""Inwerkingtredingsdatums, dossiernummers en titels uit het Basiswettenbestand (BWB).
+"""Inwerkingtredingsdatums, dossiernummers, titels en grondslagen uit het Basiswettenbestand (BWB).
 
 Eén publicatie kan regelingen op verschillende datums wijzigen. Voor een volledig beeld
 zijn dus de gegevens van alle geraakte regelingen nodig, niet alleen van de eerste.
@@ -41,6 +41,8 @@ def fetch_regulation(regulation: str, *, get=fetch) -> dict:
     """Geef de citeertitel van deze regeling (`title`) en per publicatie de wijzigingen (`changes`).
 
     `title` is None als de bron geen titel geeft. De status is `officieel` of `redactioneel`.
+    `grounds` is de eerste versie van de wettelijke grondslag, of None als die er niet is.
+    `publications` zijn alle publicaties die de regeling op die dag wijzigden, ook ministeriële.
     `date` is None als de ingangsdatum nog niet bekend is. `dossiers` bevat het Kamerstukdossier
     waaruit de publicatie voortkomt; het Staatsblad noemt soms ook andere dossiers.
     """
@@ -48,7 +50,7 @@ def fetch_regulation(regulation: str, *, get=fetch) -> dict:
         raise ValueError(f"geen BWB-nummer: {regulation}")
     body = get(FILE_URL.format(regulation), None)
     refuse_dtd(body)
-    title = None
+    title = grounds = None
     changes: set[tuple] = set()
     seen_root = False
     try:
@@ -58,6 +60,8 @@ def fetch_regulation(regulation: str, *, get=fetch) -> dict:
                 element.clear()  # Bestanden lopen op tot 59 MB.
             elif local(element) == "algemene-informatie":
                 title = _read_title(element)
+            elif local(element) == "grondslagen":
+                grounds = _read_grounds(element)
             seen_root = local(element) == "wetstechnische-informatie"
     except ElementTree.ParseError as exc:
         raise SourceError(f"ongeldige XML: {exc}") from exc
@@ -73,7 +77,10 @@ def fetch_regulation(regulation: str, *, get=fetch) -> dict:
         }
         for publication, day, change, orders, dossiers in sorted(changes)
     ]
-    return {"title": title, "changes": found}
+    if grounds:
+        same_day = {item["publication"] for item in found if item["date"] == grounds["visible"]}
+        grounds["publications"] = sorted(same_day)
+    return {"title": title, "grounds": grounds, "changes": found}
 
 
 def _read_title(element: ElementTree.Element) -> dict | None:
@@ -82,6 +89,22 @@ def _read_title(element: ElementTree.Element) -> dict | None:
         if local(item) == "citeertitel" and (text := " ".join((item.text or "").split())):
             return {"text": text, "status": item.get("status", "")}
     return None
+
+
+def _read_grounds(element: ElementTree.Element) -> dict | None:
+    """Geef de dag waarop de eerste versie verscheen, met per BWB-nummer de naam van de regeling.
+
+    `geldig-van` kan door terugwerkende kracht eerder liggen; `zichtbaar-van` is de dag zelf.
+    """
+    items = list(find(element, "grondslag"))
+    visible = min((item.get("zichtbaar-van", "") for item in items), default="")
+    laws = {}
+    for item in items:
+        # De bron noemt een regeling soms alleen in tekst. Zonder nummer is die niet zeker.
+        if item.get("zichtbaar-van") == visible and (number := item.get("bwb-id")):
+            names = [e.get("label") for e in find(item, "extref") if e.get("bwb-id") == number]
+            laws[number] = next(filter(None, names), number)
+    return {"visible": visible, "laws": laws} if visible else None
 
 
 def _read_date(element: ElementTree.Element) -> Iterable[tuple]:
@@ -143,4 +166,9 @@ def fetch_all(publications: Iterable[str], *, get=fetch, sleep=time.sleep) -> di
         if (kept := [c for c in item["changes"] if c["publication"] in relevant])
     }
     titles = {key: details[key]["title"] for key in changes if details[key]["title"]}
-    return {"regulations": regulations, "changes": changes, "titles": titles}
+    grounds = {
+        key: details[key]["grounds"]
+        for key, items in changes.items()
+        if details[key]["grounds"] and any(c["change"] == "nieuwe-regeling" for c in items)
+    }
+    return {"regulations": regulations, "changes": changes, "titles": titles, "grounds": grounds}

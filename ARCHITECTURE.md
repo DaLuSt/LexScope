@@ -75,7 +75,7 @@ Velden met namen van personen worden niet opgevraagd en dus ook niet in `ruw/` b
 
 Is geen brief te lezen, dan staat bij het wetsvoorstel in `ruw/` ook `Handelingen`: per stuk van de Eerste Kamer het nummer, de datum, het adres en de uitkomst (`null` als er geen vaste zin is). De tekst zelf, met namen van leden, wordt niet bewaard.
 
-`ruw/bwb.json` bevat per gewijzigde regeling ook de citeertitel en haar status (`titles`). Die komen uit hetzelfde bestand als de ingangsdatums en kosten geen extra aanvragen. Ontbreekt een titel, dan toont de relatie het BWB-nummer.
+`ruw/bwb.json` bevat per gewijzigde regeling ook de citeertitel en haar status (`titles`). Die komen uit hetzelfde bestand als de ingangsdatums en kosten geen extra aanvragen. Ontbreekt een titel, dan toont de relatie het BWB-nummer. Van een regeling die een publicatie invoert, staat er ook de eerste versie van de wettelijke grondslag (`grounds`): de dag waarop die verscheen, de publicaties die de regeling op die dag wijzigden, en per BWB-nummer de naam.
 
 `ruw/eu-cellar.json` bevat per handeling de CELEX-nummers die ze wijzigt (`amends`) en één lijst met de Nederlandse titels daarvan (`amended`). Alleen titels die nog ontbreken, worden opgehaald. Lukt dat niet, dan gaat de bron gewoon door.
 

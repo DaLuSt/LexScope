@@ -197,7 +197,53 @@ def test_bwb_neemt_alleen_de_huidige_titel_van_de_regeling_zelf():
       <citeertitel status="officieel">Oude titel</citeertitel></citeertitels></algemene-informatie>
       <gerelateerde-regelgeving><citeertitel status="officieel">Andere regeling</citeertitel>
       </gerelateerde-regelgeving></wetstechnische-informatie>"""
-    assert bwb.fetch_regulation("BWBR0000001", get=answers(body)) == {"title": None, "changes": []}
+    assert bwb.fetch_regulation("BWBR0000001", get=answers(body)) == {
+        "title": None,
+        "grounds": None,
+        "changes": [],
+    }
+
+
+@pytest.mark.parametrize(
+    ("name", "grounds"),
+    [
+        (
+            "BWBR0052660",
+            {
+                "visible": "2026-07-01",
+                "publications": ["stb-2026-123"],
+                "laws": {"BWBR0001876": "Schepenwet"},
+            },
+        ),
+        (
+            "BWBR0052001",  # De tweede versie, van 1 januari 2026, mist het Besluit.
+            {
+                "visible": "2025-12-20",
+                "publications": ["stb-2025-439"],
+                "laws": {
+                    "BWBR0020871": "Besluit financieel toetsingskader pensioenfondsen",
+                    "BWBR0020809": "Pensioenwet",
+                    "BWBR0018831": "Wet verplichte beroepspensioenregeling",
+                    "BWBR0002368": "Algemene Kinderbijslagwet",
+                },
+            },
+        ),
+        # Zonder BWB-nummer.
+        ("BWBR0052870-ingekort", {"visible": "2026-09-22", "publications": [], "laws": {}}),
+        ("BWBR0052753", None),  # Een wet.
+    ],
+)
+def test_bwb_leest_de_eerste_versie_van_de_grondslag(fixture_bytes, name, grounds):
+    get = answers(fixture_bytes(f"bwb/{name}.WTI"))
+    assert bwb.fetch_regulation(name.partition("-")[0], get=get)["grounds"] == grounds
+
+
+def test_bwb_grondslag_zonder_naam_houdt_het_nummer():
+    body = b"""<wetstechnische-informatie><gerelateerde-regelgeving><grondslagen>
+      <grondslag bwb-id="BWBR0000002" zichtbaar-van="2026-01-01">Artikel 1</grondslag>
+      </grondslagen></gerelateerde-regelgeving></wetstechnische-informatie>"""
+    found = bwb.fetch_regulation("BWBR0000001", get=answers(body))["grounds"]
+    assert found["laws"] == {"BWBR0000002": "BWBR0000002"}
 
 
 def test_bwb_geeft_dossier_en_onbekende_ingangsdatum():
@@ -242,6 +288,18 @@ def test_bwb_leest_elke_regeling_een_keer(fixture_bytes):
     assert result["regulations"]["stb-2026-999"] == ["BWBR0052660"]
     assert {d["publication"] for d in result["changes"]["BWBR0052660"]} == {"stb-2026-123"}
     assert result["titles"]["BWBR0052660"]["status"] == "redactioneel"
+    assert result["grounds"]["BWBR0052660"]["laws"] == {"BWBR0001876": "Schepenwet"}
+
+
+def test_bwb_bewaart_alleen_de_grondslag_van_nieuwe_regelingen(fixture_bytes):
+    def get(url, params):
+        if url == bwb.SEARCH_URL:
+            return sru_page(1, "BWBR0052660")
+        return fixture_bytes("bwb/BWBR0052660.WTI").replace(b"nieuwe-regeling", b"wijziging")
+
+    result = bwb.fetch_all(["stb-2026-123"], get=get)
+    assert result["changes"].keys() == {"BWBR0052660"}
+    assert result["grounds"] == {}
 
 
 def flaky(fixture_bytes, failing):
