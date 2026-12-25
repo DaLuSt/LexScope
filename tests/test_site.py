@@ -625,6 +625,39 @@ def test_regelingrelaties_veranderen_alleen_dossierpagina_en_volledige_export(
     assert changed == {"dossier/nl-stb-2026-1.html", "export/dossiers.json"}
 
 
+def test_dossier_toont_wat_vanzelf_vervalt(tmp_path, dataset):
+    lapses = {
+        "BWBR0000901": ("Regeling heffing", "2026-07-17"),
+        "BWBR0000902": ("Regeling <b>warmte</b> (redactionele titel)", "2027-01-01"),
+        "BWBR0000903": ("", None),
+        "BWBR0000904": ("Regeling vandaag", TODAY),
+    }
+    dataset.records["nl-stb-2026-1"]["relations"] = [
+        amends(number, title, kind="vervalt-van-rechtswege") | ({"date": day} if day else {})
+        for number, (title, day) in lapses.items()
+    ]
+    html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
+    text, links = section(html, "vervalt")
+    assert sorted(links) == [f"https://wetten.overheid.nl/{number}" for number in lapses]
+    assert "Regeling heffing BWBR0000901 Vervallen op 17 juli 2026" in text
+    assert (
+        "Regeling <b>warmte</b> (redactionele titel) BWBR0000902 Vervalt op 1 januari 2027" in text
+    )
+    assert "BWBR0000903 De dag is niet bekend" in text
+    assert "Regeling vandaag BWBR0000904 Vervalt op" in text
+    assert "Een dag in de toekomst kan nog veranderen." in text
+    assert "De lijst kan onvolledig zijn." in text
+    assert not re.search("trekt in|ingetrokken|wijzig", text, re.IGNORECASE)
+    assert 'id="wijzigt"' not in html
+
+    dataset.records["nl-stb-2026-1"]["relations"].pop(1)
+    dataset.records["nl-stb-2026-1"]["relations"].pop()
+    text, _ = section(page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html"), "vervalt")
+    assert "toekomst" not in text
+    dataset.records["nl-stb-2026-1"]["relations"] = []
+    assert 'id="vervalt"' not in page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
+
+
 def test_verval_van_rechtswege_telt_nergens_als_wijziging(tmp_path, dataset):
     """Geen pagina per regeling, geen "gewijzigd door" en geen ander dossier dat haar invoerde."""
     for item in dataset.records.values():

@@ -40,9 +40,7 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 
 ## Phase 4 – Legislative relationships
 
-| Issue | Prioriteit | Omvang | Afhankelijk van |
-|---|---|---|---|
-| [#66 Regelingen tonen die van rechtswege vervallen](https://github.com/DaLuSt/LexScope/issues/66) | low | Klein | MVP |
+Alles wat hier gepland was, is gebouwd.
 
 ## Phase 5 – Personal monitoring
 

@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from lexscope.model import Phase
-from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
+from lexscope.normalize import BWB, CELLAR, LAPSES, STAATSBLAD, TWEEDE_KAMER
 from lexscope.site import exports, figures, search
 from lexscope.site import sectors as sector_table
 from lexscope.site.address import SITE_URL
@@ -215,6 +215,7 @@ def build(dataset: Dataset, out: Path) -> None:
             grounded=grounded[record["id"]],
             amends=_outgoing(record, regulations, AMENDMENTS),
             amended_by=amended_by[record["id"]],
+            lapses=_outgoing(record, regulations, (LAPSES,)),
             shared=pooled,
             steps=figures.steps(record, today),
             sectors=sectors[record["id"]],

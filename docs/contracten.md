@@ -372,6 +372,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 
 - `dossier/{id}.html` is een vast adres: RSS, exports en links van anderen rekenen erop. Een ID in `meta["replaced"]` krijgt een verwijspagina, **behalve** als dat ID weer als dossier bestaat.
 - Een link mag alleen in de site staan als het doel in dezelfde build bestaat. `test_interne_links_bestaan` bewaakt dat, ook voor dossierpagina's en links met een `?`.
+- [Verval van rechtswege](#46-verval-van-rechtswege-relations) staat alleen op de dossierpagina, in een eigen blok met anker `vervalt`. Een dag vanaf vandaag heet "Vervalt op", een eerdere "Vervallen op", en een ontbrekende dag staat er in woorden.
 
 **Kenmerk in het adres.** Een pagina vraagt `zoekindex.json`, `tijdlijn.json`, scripts en stylesheet op met `?v=` en de eerste twaalf tekens van een SHA-256. Zo gebruikt een nieuwe pagina nooit een oude kopie uit de browser.
 
