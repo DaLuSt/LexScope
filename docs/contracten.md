@@ -55,11 +55,12 @@ def write(
     *,
     moment: datetime,                       # met tijdzone Europe/Amsterdam
     short_title: Callable[[dict], str],
+    sectors: dict[str, list[Assignment]],   # per dossier-ID, zie 4.5
     base_url: str = SITE_URL,               # eindigt op "/"
 ) -> None:
 ```
 
-- `out` bestaat al en is leeg wat exports betreft. `write` maakt zelf `out/export/`.
+- `out` bestaat al en is leeg wat exports betreft. `write` maakt zelf `out/export/` en `out/rss/`.
 - "Vandaag" is `moment.date()`. De functie leest geen klok, netwerk of omgeving; dezelfde invoer geeft byte voor byte dezelfde uitvoer.
 - `exports.py` importeert niets uit `build.py`, want dat zou een kring geven. Importeren uit `figures.py` mag.
 - `dataset` wordt niet gewijzigd. Volledige adressen worden altijd `base_url + pad`.
@@ -67,6 +68,7 @@ def write(
 | Bestand | Inhoud | Omvang met de proefdataset |
 |---|---|---|
 | `rss.xml` | Alle ontwikkelingen van de afgelopen 30 dagen | circa 0,5 MB, 719 items |
+| `rss/{sleutel}.xml` | Dezelfde ontwikkelingen, per sector | 18 bestanden, samen 0,6 MB; de grootste 118 kB |
 | `export/dossiers.json` | Alle dossiers, volledig | circa 6 MB |
 | `export/dossiers.csv` | Alle dossiers, één regel per dossier | klein |
 
@@ -95,6 +97,14 @@ Volgorde: datum aflopend, daarna dossier-ID en `kind` aflopend.
 - **Stabiel:** `guid` hangt niet af van titel, label, `base_url` of volgorde. De vaste tekst `tag:…LexScope/` verandert nooit, ook niet als de site verhuist.
 - **Bekende beperking:** gaat een dossier op in een ander dossier, dan verschijnen zijn recente gebeurtenissen eenmalig opnieuw onder het nieuwe ID.
 - **Veilig:** tekens die XML 1.0 verbiedt, gaan eruit. `description` is HTML, dus elke waarde gaat eerst door `html.escape`; daarna escapet ElementTree het geheel.
+
+**Feed per sector** (`rss/{sleutel}.xml`, zoals `rss/zorg.xml`). De sleutel is die uit `sectoren.toml`.
+
+- **Zelfde berichten:** elk bericht is gelijk aan dat in `rss.xml`, met dezelfde `guid`, periode en volgorde. Een dossier met meer sectoren staat in meer feeds. Feedlezers die de `guid` over feeds heen vergelijken, tonen het dan één keer.
+- **Welke feeds bestaan:** elke sector met minstens één dossier heeft een feed, ook als er in de periode geen berichten zijn. Anders verdwijnt in een rustige maand een adres waarop iemand geabonneerd is. In Python: een sector heeft een feed als `sum(sector["counts"].values()) > 0` in `overview()["sectors"]` (zie [4.5](#45-sectoren)). Link alleen naar die feeds.
+- **Kanaal:** `title` is "LexScope: ontwikkelingen in wetgeving ({naam})" en `atom:link` wijst naar de feed zelf. `description` noemt de sector, en zegt dat het een indeling van LexScope is en dat de feed niet volledig is. De rest is gelijk aan `rss.xml`.
+- **Niet volledig:** een dossier zonder sector staat alleen in `rss.xml`. In de gegevens van 25 december 2026 gold dat voor alle 246 lopende Nederlandse voorstellen. Zeg dit ook bij de link.
+- **Vast adres:** een sleutel in `sectoren.toml` hernoemen of weghalen breekt de feed. Dat vraagt eerst een oplossing voor abonnees. Een andere naam bij dezelfde sleutel kan wel.
 
 ### 3.3 JSON
 

@@ -4,6 +4,7 @@ import copy
 import csv
 import io
 import json
+import re
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -11,7 +12,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from lexscope.site import exports
-from lexscope.site.sectors import Assignment, Reason
+from lexscope.site.sectors import Assignment, Reason, load
 from lexscope.store import files
 from tests.test_update import run
 
@@ -68,8 +69,13 @@ def export(tmp_path, dataset):
     return make
 
 
-def feed(out):
-    return ET.parse(out / "rss.xml").getroot().find("channel")
+def feed(out, name="rss.xml"):
+    return ET.parse(out / name).getroot().find("channel")
+
+
+def content(channel):
+    """Alle berichten, elk met al hun velden."""
+    return [[(field.tag, field.text) for field in item] for item in channel.iter("item")]
 
 
 def own_items(out):
@@ -149,6 +155,62 @@ def test_vijandige_tekst_in_rss(export, dataset):
     assert '"onclick' not in description
 
 
+def test_feed_per_sector_met_minstens_een_dossier(export, dataset):
+    """Ook zonder berichten, anders verdwijnt een adres waarop iemand geabonneerd is."""
+    dataset.records["nl-36932"]["events"] = []
+    sectors = {key: [] for key in dataset.records}
+    sectors |= {"nl-stb-2026-1": SECTORS, "nl-36932": [Assignment("ict", "ICT", ())]}
+    out = export(sectors=sectors)
+    assert sorted(path.name for path in (out / "rss").iterdir()) == [
+        "arbeid.xml",
+        "ict.xml",
+        "zorg.xml",
+    ]
+    quiet = feed(out, "rss/ict.xml")
+    assert content(quiet) == []
+    assert quiet.findtext("title") == "LexScope: ontwikkelingen in wetgeving (ICT)"
+
+
+def test_sectorfeed_heeft_dezelfde_berichten_als_rss(export, dataset):
+    """Een bericht in twee feeds is voor een feedlezer hetzelfde bericht."""
+    other = dataset.records["nl-stb-2026-2"]
+    other["events"] = copy.deepcopy(dataset.records["nl-stb-2026-1"]["events"])
+    sectors = {key: [] for key in dataset.records}
+    sectors |= {"nl-stb-2026-1": SECTORS, other["id"]: SECTORS[:1]}
+    out = export(sectors=sectors)
+    everything = content(feed(out))
+    found = {name: content(feed(out, f"rss/{name}.xml")) for name in ("zorg", "arbeid")}
+    assert {name: len(items) for name, items in found.items()} == {"zorg": 4, "arbeid": 2}
+    for items in found.values():
+        assert items == [item for item in everything if item in items]
+
+
+def test_sectorfeed_noemt_de_sector_en_de_beperking(export):
+    channel = feed(export(), "rss/zorg.xml")
+    assert channel.findtext("title") == "LexScope: ontwikkelingen in wetgeving (Zorg)"
+    description = channel.findtext("description")
+    for part in ("Zorg", "30 dagen", "indeling van LexScope", "niet volledig"):
+        assert part in description
+    link = channel.find("{http://www.w3.org/2005/Atom}link")
+    assert link.attrib["href"] == "https://dalust.github.io/LexScope/rss/zorg.xml"
+    everything = feed(export("twee"))
+    for name in ("link", "language", "copyright", "lastBuildDate", "ttl"):
+        assert channel.findtext(name) == everything.findtext(name)
+
+
+def test_vijandige_tekst_in_sectorfeed(export, dataset):
+    record = dataset.records["nl-stb-2026-1"]
+    record["title"] = "a\x00\uffff]]><script>alert(1)</script>"
+    record["events"][0]["label"] = "<img src=x onerror=alert(1)>"
+    item = feed(export(), "rss/zorg.xml").find("item")
+    assert item.findtext("title").endswith(": a]]><script>alert(1)</script>")
+    assert "<img" not in item.findtext("description")
+
+
+def test_sleutels_van_sectoren_zijn_bruikbaar_als_bestandsnaam():
+    assert all(re.fullmatch("[a-z]+", key) for key in load().names)
+
+
 def test_json(export, dataset):
     data = json.loads((export() / "export/dossiers.json").read_text("utf-8"))
     assert data["generated"] == dataset.meta["generated"]
@@ -203,6 +265,7 @@ def test_csv_bevat_geen_formules(export, dataset, sign):
 def test_zelfde_invoer_geeft_zelfde_uitvoer(export, dataset):
     before = copy.deepcopy(dataset)
     first, second = export("een"), export("twee")
-    for name in ("rss.xml", "export/dossiers.json", "export/dossiers.csv"):
+    names = ("rss.xml", "rss/zorg.xml", "export/dossiers.json", "export/dossiers.csv")
+    for name in names:
         assert (first / name).read_bytes() == (second / name).read_bytes()
     assert dataset == before

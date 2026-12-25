@@ -47,6 +47,7 @@ LICENCE_DETAILS = [
 ]
 IDENTIFIERS = ("kamerstuk", "zaak", "staatsblad", "bwb", "procedure", "com", "celex")
 
+FEED_TITLE = "LexScope: ontwikkelingen in wetgeving"
 FORBIDDEN = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")  # In XML 1.0
 FORMULA = tuple("=+-@＝＋－＠")
 
@@ -60,10 +61,10 @@ def write(
     sectors: dict[str, list[Assignment]],
     base_url: str = SITE_URL,
 ) -> None:
-    """Schrijf `rss.xml` en de map `export`. `moment` is het moment van de dataset."""
+    """Schrijf de RSS-feeds en de map `export`. `moment` is het moment van de dataset."""
     records = sorted(dataset.records.values(), key=lambda record: record["id"])
     (out / "export").mkdir()
-    _rss(out / "rss.xml", records, moment, short_title, base_url)
+    _feeds(out, records, moment, short_title, sectors, base_url)
     _json(out / "export/dossiers.json", records, dataset.meta, sectors, base_url)
     _csv(out / "export/dossiers.csv", records, moment, short_title, sectors, base_url)
 
@@ -72,8 +73,41 @@ def _page(record: dict, base_url: str) -> str:
     return f"{base_url}dossier/{record['id']}.html"
 
 
+def _feeds(
+    out: Path,
+    records: list[dict],
+    moment: datetime,
+    short_title: Callable[[dict], str],
+    sectors: dict[str, list[Assignment]],
+    base_url: str,
+) -> None:
+    """Eén feed met alles, en een per sector met minstens één dossier.
+
+    Een sectorfeed blijft bestaan als er in de periode niets gebeurde: iemand kan erop geabonneerd
+    zijn.
+    """
+    period = f"ontwikkelingen van de afgelopen {figures.RECENT_DAYS} dagen"
+    description = f"Nederlandse en Europese wetgeving: {period}"
+    _rss(out, "rss.xml", FEED_TITLE, description, records, moment, short_title, base_url)
+    (out / "rss").mkdir()
+    names = {item.key: item.name for record in records for item in sectors[record["id"]]}
+    for key, name in names.items():
+        own = [r for r in records if key in {item.key for item in sectors[r["id"]]}]
+        description = (
+            f"{name}: {period} in Nederlandse en Europese wetgeving. "
+            "De sector is een indeling van LexScope op basis van officiële onderwerpen. "
+            "Niet elk dossier heeft een sector, en lopende Nederlandse voorstellen meestal nog "
+            "niet. Deze feed is dus niet volledig."
+        )
+        title = f"{FEED_TITLE} ({name})"
+        _rss(out, f"rss/{key}.xml", title, description, own, moment, short_title, base_url)
+
+
 def _rss(
-    path: Path,
+    out: Path,
+    path: str,
+    title: str,
+    description: str,
     records: list[dict],
     moment: datetime,
     short_title: Callable[[dict], str],
@@ -82,14 +116,9 @@ def _rss(
     ET.register_namespace("atom", ATOM)
     root = ET.Element("rss", version="2.0")
     channel = ET.SubElement(root, "channel")
-    _add(channel, "title", "LexScope: ontwikkelingen in wetgeving")
+    _add(channel, "title", title)
     _add(channel, "link", base_url)
-    _add(
-        channel,
-        "description",
-        f"Nederlandse en Europese wetgeving: ontwikkelingen van de afgelopen "
-        f"{figures.RECENT_DAYS} dagen",
-    )
+    _add(channel, "description", description)
     _add(channel, "language", "nl")
     _add(channel, "copyright", COPYRIGHT)
     _add(channel, "lastBuildDate", format_datetime(moment))
@@ -97,7 +126,7 @@ def _rss(
     ET.SubElement(
         channel,
         f"{{{ATOM}}}link",
-        href=f"{base_url}rss.xml",
+        href=base_url + path,
         rel="self",
         type="application/rss+xml",
     )
@@ -110,7 +139,7 @@ def _rss(
         _add(item, "guid", f"{GUID}{record['id']}/{kind}/{day}", isPermaLink="false")
         _add(item, "pubDate", format_datetime(published))
         _add(item, "description", _description(record, label))
-    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(root).write(out / path, encoding="utf-8", xml_declaration=True)
 
 
 def _add(parent: ET.Element, name: str, text: str, **attributes: str) -> None:
