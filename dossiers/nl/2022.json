@@ -1583,7 +1583,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-172.html",
-    "note": "Betreft BWBR0002471, BWBR0011353, BWBR0018831, BWBR0020368, BWBR0020809, BWBR0044727",
+    "note": "Betreft BWBR0002471, BWBR0044727",
     "discovered": "2026-12-25"
    }
   ],
@@ -2909,16 +2909,6 @@
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-154.html",
     "note": "Betreft BWBR0001860, BWBR0004581, BWBR0006368, BWBR0006622, BWBR0011823, BWBR0014194, BWBR0019468, BWBR0020078, BWBR0020368, BWBR0022463, BWBR0032573, BWBR0040940, BWBR0052755",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2027-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-154.html",
-    "note": "Betreft BWBR0040940",
     "discovered": "2026-12-25"
    },
    {

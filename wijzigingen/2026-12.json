@@ -55405,5 +55405,865 @@
   "date": null,
   "source": "bwb",
   "source_modified": "2026-04-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36667",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-08-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-210.html",
+   "note": "Betreft BWBR0007625"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2027-08-01",
+  "source": "bwb",
+  "source_modified": "2025-07-09T11:27:04.97+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36264",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-154.html",
+   "note": "Betreft BWBR0040940"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-06-10T16:47:10.11+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36581",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-85.html",
+   "note": "Betreft BWBR0005555"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-02-05T09:51:56.237+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36581",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2025-04-04",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2025-04-04",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-04",
+  "source": "bwb",
+  "source_modified": "2025-02-05T09:51:56.237+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-62.html",
+   "note": "Betreft BWBR0043252"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36566",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2025-03-14",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-01-22",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-22",
+  "source": "bwb",
+  "source_modified": "2025-02-20T10:05:08.127+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36643",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-03-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-181.html",
+   "note": "Betreft BWBR0003052, BWBR0003738, BWBR0005212, BWBR0028570"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2027-03-01",
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:26:41.533+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36643",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-181.html",
+   "note": "Betreft BWBR0005212, BWBR0006297"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:26:41.533+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36643",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-10-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-10-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-01",
+  "source": "bwb",
+  "source_modified": "2026-06-18T10:26:41.533+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36583",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-198.html",
+   "note": "Betreft BWBR0009709"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-11-11T16:38:12.003+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36583",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2025-11-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2025-11-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-01",
+  "source": "bwb",
+  "source_modified": "2025-11-11T16:38:12.003+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36735",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2026-10-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-431.html",
+   "note": "Betreft BWBR0002320, BWBR0004770, BWBR0018472"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-10-01",
+  "source": "bwb",
+  "source_modified": "2026-09-15T16:54:32.673+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36735",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2030-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-431.html",
+   "note": "Betreft BWBR0005645"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2030-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-15T16:54:32.673+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36743",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-86.html",
+   "note": "Betreft BWBR0005034"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-03-31T16:19:56.917+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36743",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-07-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-07-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-01",
+  "source": "bwb",
+  "source_modified": "2026-03-31T16:19:56.917+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36546",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-274.html",
+   "note": "Betreft BWBR0034925, BWBR0043208"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-10-09T11:18:10.61+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36670",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-177.html",
+   "note": "Betreft BWBR0007625"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-01T12:38:18.77+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-165",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-165.html",
+   "note": "Betreft BWBR0041313"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-06-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-165",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2025-07-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2025-07-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-01",
+  "source": "bwb",
+  "source_modified": "2025-06-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-243",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-243.html",
+   "note": "Betreft BWBR0006517, BWBR0049291"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-09-22"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-243",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2025-09-23",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2025-11-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-01",
+  "source": "bwb",
+  "source_modified": "2025-09-22"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2028-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2028-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2029-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2029-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2030-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2030-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2031-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2031-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2032-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2032-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2033-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2033-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2034-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2034-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2035-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2035-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2036-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2036-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2037-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2037-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2038-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2038-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2039-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2039-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2040-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
+   "note": "Betreft BWBR0018451"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2040-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-423",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-423.html",
+   "note": "Betreft BWBR0012066"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-423",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-426",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2028-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-426.html",
+   "note": "Betreft BWBR0013267, BWBR0033471"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2028-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-426",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2025-12-12",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-222",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2029-09-22",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-222.html",
+   "note": "Betreft BWBR0052870"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2029-09-22",
+  "source": "bwb",
+  "source_modified": "2026-07-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-222",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-09-22",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-09-22",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-22",
+  "source": "bwb",
+  "source_modified": "2026-07-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-274",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-274.html",
+   "note": "Betreft BWBR0005264"
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-09-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-274",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-10-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-10-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-01",
+  "source": "bwb",
+  "source_modified": "2026-09-23"
  }
 ]

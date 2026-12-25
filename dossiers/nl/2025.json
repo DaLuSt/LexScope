@@ -3498,7 +3498,7 @@
     "date_status": "onbekend",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-138.html",
-    "note": "Betreft BWBR0002628, BWBR0003420, BWBR0003549, BWBR0027679, BWBR0030280",
+    "note": "Betreft BWBR0003549, BWBR0027679, BWBR0030280",
     "discovered": "2026-12-25"
    }
   ],
@@ -5640,7 +5640,7 @@
     "date_status": "onbekend",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-280.html",
-    "note": "Betreft BWBR0003549, BWBR0044212, BWBR0051640",
+    "note": "Betreft BWBR0003549, BWBR0051640",
     "discovered": "2026-12-25"
    }
   ],
@@ -7597,17 +7597,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-431.html",
-    "note": "Betreft BWBR0005645, BWBR0006324, BWBR0040467, BWBR0050620, BWBR0052046",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2026-10-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-431.html",
-    "note": "Betreft BWBR0002320, BWBR0004770, BWBR0018472",
+    "note": "Betreft BWBR0040467, BWBR0050620, BWBR0052046",
     "discovered": "2026-12-25"
    },
    {
@@ -7622,22 +7612,12 @@
    },
    {
     "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2030-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-431.html",
-    "note": "Betreft BWBR0005645",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
     "label": "Inwerkingtreding, datum nog niet bekend",
     "date": null,
     "date_status": "onbekend",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-431.html",
-    "note": "Betreft BWBR0004770, BWBR0006324, BWBR0011353, BWBR0052046",
+    "note": "Betreft BWBR0011353, BWBR0052046",
     "discovered": "2026-12-25"
    }
   ],
@@ -8235,7 +8215,7 @@
    "Vaste commissie voor Justitie en Veiligheid"
   ],
   "status": {
-   "phase": "gedeeltelijk in werking",
+   "phase": "in werking",
    "date": "2026-07-01",
    "source": "bwb",
    "uncertainty": ""
@@ -8329,16 +8309,6 @@
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-86.html",
     "note": "Betreft BWBR0005034, BWBR0030068, BWBR0052567",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding, datum nog niet bekend",
-    "date": null,
-    "date_status": "onbekend",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-86.html",
-    "note": "Betreft BWBR0005034",
     "discovered": "2026-12-25"
    }
   ],
@@ -9332,7 +9302,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-205.html",
-    "note": "Betreft BWBR0002565, BWBR0005290, BWBR0017745, BWBR0042352",
+    "note": "Betreft BWBR0002565, BWBR0005290, BWBR0017745",
     "discovered": "2026-12-25"
    }
   ],
@@ -11000,7 +10970,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-187.html",
-    "note": "Betreft BWBR0005537, BWBR0009950, BWBR0020368, BWBR0041503, BWBR0041515, BWBR0041524, BWBR0041548, BWBR0045754, BWBR0047530, BWBR0049262, BWBR0050130, BWBR0052872",
+    "note": "Betreft BWBR0005537, BWBR0009950, BWBR0020368, BWBR0041515, BWBR0041548, BWBR0045754, BWBR0049262, BWBR0050130, BWBR0052872",
     "discovered": "2026-12-25"
    }
   ],
@@ -12311,7 +12281,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-349.html",
-    "note": "Betreft BWBR0009950, BWBR0050714",
+    "note": "Betreft BWBR0050714",
     "discovered": "2026-12-25"
    },
    {
@@ -12321,7 +12291,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-349.html",
-    "note": "Betreft BWBR0003245, BWBR0005537, BWBR0014168, BWBR0050714, BWBR0050721",
+    "note": "Betreft BWBR0003245, BWBR0005537, BWBR0014168, BWBR0050721",
     "discovered": "2026-12-25"
    },
    {
@@ -15926,7 +15896,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-18.html",
-    "note": "Betreft BWBR0004044, BWBR0004163, BWBR0015703, BWBR0051679, BWBR0052272",
+    "note": "Betreft BWBR0051679, BWBR0052272",
     "discovered": "2026-12-25"
    },
    {
@@ -15956,7 +15926,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-18.html",
-    "note": "Betreft BWBR0004044, BWBR0004163, BWBR0015703, BWBR0051018",
+    "note": "Betreft BWBR0051018",
     "discovered": "2026-12-25"
    },
    {
@@ -15966,7 +15936,7 @@
     "date_status": "onbekend",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-18.html",
-    "note": "Betreft BWBR0004044, BWBR0015703, BWBR0051018",
+    "note": "Betreft BWBR0051018",
     "discovered": "2026-12-25"
    }
   ],
@@ -17625,7 +17595,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-444.html",
-    "note": "Betreft BWBR0005645, BWBR0006324, BWBR0040467, BWBR0052094",
+    "note": "Betreft BWBR0006324, BWBR0040467, BWBR0052094",
     "discovered": "2026-12-25"
    },
    {
@@ -17635,7 +17605,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-444.html",
-    "note": "Betreft BWBR0002471, BWBR0005251, BWBR0005802, BWBR0005806, BWBR0006324, BWBR0007168, BWBR0011353",
+    "note": "Betreft BWBR0002471, BWBR0005802, BWBR0005806, BWBR0006324, BWBR0007168, BWBR0011353",
     "discovered": "2026-12-25"
    },
    {
@@ -17725,7 +17695,7 @@
     "date_status": "onbekend",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-444.html",
-    "note": "Betreft BWBR0002226, BWBR0002471, BWBR0005802, BWBR0006324, BWBR0011353, BWBR0047735",
+    "note": "Betreft BWBR0002471, BWBR0047735",
     "discovered": "2026-12-25"
    }
   ],
@@ -18214,7 +18184,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-445.html",
-    "note": "Betreft BWBR0002226, BWBR0002471, BWBR0002672, BWBR0002740, BWBR0004770, BWBR0005806, BWBR0007168, BWBR0007678, BWBR0011353, BWBR0023746, BWBR0029281, BWBR0042952, BWBR0049131, BWBR0050614, BWBR0050620, BWBR0052047",
+    "note": "Betreft BWBR0002471, BWBR0002672, BWBR0002740, BWBR0004770, BWBR0005806, BWBR0007168, BWBR0007678, BWBR0011353, BWBR0023746, BWBR0029281, BWBR0042952, BWBR0049131, BWBR0050614, BWBR0050620, BWBR0052047",
     "discovered": "2026-12-25"
    },
    {
@@ -18628,7 +18598,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-339.html",
-    "note": "Betreft BWBR0002629, BWBR0050620, BWBR0051729",
+    "note": "Betreft BWBR0050620, BWBR0051729",
     "discovered": "2026-12-25"
    }
   ],
@@ -20701,7 +20671,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-94.html",
-    "note": "Betreft BWBR0001827, BWBR0002393, BWBR0002412, BWBR0002565, BWBR0003245, BWBR0003386, BWBR0004364, BWBR0005034, BWBR0005181, BWBR0005416, BWBR0005537, BWBR0005645, BWBR0006685, BWBR0007168, BWBR0007791, BWBR0009810, BWBR0011919, BWBR0014168, BWBR0014315, BWBR0015007, BWBR0016876, BWBR0019388, BWBR0020027, BWBR0028455, BWBR0035167, BWBR0035303, BWBR0037095, BWBR0037162, BWBR0037885, BWBR0039169, BWBR0039429, BWBR0043247, BWBR0043660, BWBR0045019, BWBR0045754, BWBR0048028, BWBR0049266",
+    "note": "Betreft BWBR0001827, BWBR0002393, BWBR0002412, BWBR0002565, BWBR0003245, BWBR0003386, BWBR0004364, BWBR0005034, BWBR0005181, BWBR0005416, BWBR0005537, BWBR0005645, BWBR0006685, BWBR0007168, BWBR0007791, BWBR0009810, BWBR0011919, BWBR0014168, BWBR0014315, BWBR0015007, BWBR0016876, BWBR0019388, BWBR0020027, BWBR0028455, BWBR0035303, BWBR0037095, BWBR0037162, BWBR0037885, BWBR0039169, BWBR0039429, BWBR0043247, BWBR0043660, BWBR0045019, BWBR0045754, BWBR0048028, BWBR0049266",
     "discovered": "2026-12-25"
    },
    {
@@ -20721,7 +20691,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-94.html",
-    "note": "Betreft BWBR0014315, BWBR0045063, BWBR0048028",
+    "note": "Betreft BWBR0045063",
     "discovered": "2026-12-25"
    },
    {
@@ -20731,7 +20701,7 @@
     "date_status": "onbekend",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-94.html",
-    "note": "Betreft BWBR0002691, BWBR0005181, BWBR0005555, BWBR0007168, BWBR0014168, BWBR0014315, BWBR0023913, BWBR0035303",
+    "note": "Betreft BWBR0002691, BWBR0005555, BWBR0007168, BWBR0014168",
     "discovered": "2026-12-25"
    }
   ],
@@ -30635,7 +30605,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-161.html",
-    "note": "Betreft BWBR0009386, BWBR0011982, BWBR0018667, BWBR0030525",
+    "note": "Betreft BWBR0009386, BWBR0011982",
     "discovered": "2026-12-25"
    }
   ],
@@ -30833,7 +30803,7 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gedeeltelijk in werking",
+   "phase": "in werking",
    "date": "2025-07-01",
    "source": "bwb",
    "uncertainty": ""
@@ -30867,16 +30837,6 @@
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-165.html",
     "note": "Betreft BWBR0041278, BWBR0041313, BWBR0044730",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding, datum nog niet bekend",
-    "date": null,
-    "date_status": "onbekend",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-165.html",
-    "note": "Betreft BWBR0041313",
     "discovered": "2026-12-25"
    }
   ],
@@ -32735,7 +32695,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-21.html",
-    "note": "Betreft BWBR0001827, BWBR0050710",
+    "note": "Betreft BWBR0050710",
     "discovered": "2026-12-25"
    }
   ],
@@ -34076,8 +34036,8 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gedeeltelijk in werking",
-   "date": "2025-09-23",
+   "phase": "in werking",
+   "date": "2025-11-01",
    "source": "bwb",
    "uncertainty": ""
   },
@@ -34120,16 +34080,6 @@
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-243.html",
     "note": "Betreft BWBR0006516, BWBR0006517",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding, datum nog niet bekend",
-    "date": null,
-    "date_status": "onbekend",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-243.html",
-    "note": "Betreft BWBR0006517, BWBR0049291",
     "discovered": "2026-12-25"
    }
   ],
@@ -37022,7 +36972,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-317.html",
-    "note": "Betreft BWBR0023086, BWBR0051701",
+    "note": "Betreft BWBR0051701",
     "discovered": "2026-12-25"
    },
    {
@@ -37764,7 +37714,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-347.html",
-    "note": "Betreft BWBR0007178, BWBR0007230, BWBR0008498, BWBR0012292, BWBR0012621, BWBR0013503, BWBR0013990, BWBR0014394, BWBR0015051, BWBR0015154, BWBR0016060, BWBR0016605, BWBR0019316, BWBR0019567, BWBR0020184, BWBR0022735, BWBR0023086, BWBR0024376, BWBR0030517, BWBR0030605, BWBR0031810, BWBR0033945, BWBR0035712, BWBR0036385, BWBR0036498, BWBR0036646, BWBR0037775, BWBR0037776, BWBR0038456, BWBR0039567, BWBR0040922, BWBR0041278, BWBR0041297, BWBR0041330, BWBR0041451, BWBR0041487, BWBR0041520, BWBR0041759, BWBR0042110, BWBR0043850, BWBR0044086, BWBR0051745",
+    "note": "Betreft BWBR0007178, BWBR0007230, BWBR0008498, BWBR0012292, BWBR0012621, BWBR0013503, BWBR0013990, BWBR0014394, BWBR0015051, BWBR0015154, BWBR0016060, BWBR0016605, BWBR0019316, BWBR0019567, BWBR0020184, BWBR0022735, BWBR0023086, BWBR0024376, BWBR0030517, BWBR0030605, BWBR0031810, BWBR0033945, BWBR0035712, BWBR0036385, BWBR0036646, BWBR0037775, BWBR0038456, BWBR0039567, BWBR0040922, BWBR0041278, BWBR0041297, BWBR0041330, BWBR0041451, BWBR0041487, BWBR0041520, BWBR0041759, BWBR0042110, BWBR0043850, BWBR0044086, BWBR0051745",
     "discovered": "2026-12-25"
    },
    {
@@ -40797,7 +40747,7 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gedeeltelijk in werking",
+   "phase": "in werking",
    "date": "2026-01-01",
    "source": "bwb",
    "uncertainty": ""
@@ -40830,147 +40780,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451, BWBR0030989",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2027-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2028-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2029-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2030-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2031-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2032-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2033-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2034-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2035-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2036-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2037-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2038-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2039-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2040-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-412.html",
-    "note": "Betreft BWBR0018451",
+    "note": "Betreft BWBR0030989",
     "discovered": "2026-12-25"
    }
   ],
@@ -41681,7 +41491,7 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gedeeltelijk in werking",
+   "phase": "in werking",
    "date": "2026-01-01",
    "source": "bwb",
    "uncertainty": ""
@@ -41715,16 +41525,6 @@
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-423.html",
     "note": "Betreft BWBR0012094, BWBR0020871, BWBR0020892, BWBR0048326",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding, datum nog niet bekend",
-    "date": null,
-    "date_status": "onbekend",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-423.html",
-    "note": "Betreft BWBR0012066",
     "discovered": "2026-12-25"
    }
   ],
@@ -42181,8 +41981,8 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gedeeltelijk in werking",
-   "date": "2025-12-12",
+   "phase": "in werking",
+   "date": "2026-01-01",
    "source": "bwb",
    "uncertainty": ""
   },
@@ -42225,16 +42025,6 @@
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-426.html",
     "note": "Betreft BWBR0013267, BWBR0019070",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "in-werking",
-    "label": "Inwerkingtreding",
-    "date": "2028-01-01",
-    "date_status": "vastgesteld",
-    "source": "bwb",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-426.html",
-    "note": "Betreft BWBR0013267, BWBR0033471",
     "discovered": "2026-12-25"
    }
   ],
@@ -45969,7 +45759,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-94.html",
-    "note": "Betreft BWBR0001985, BWBR0008498, BWBR0008713, BWBR0009386, BWBR0012778, BWBR0023123, BWBR0034471, BWBR0042639, BWBR0050941",
+    "note": "Betreft BWBR0001985, BWBR0008498, BWBR0009386, BWBR0012778, BWBR0023123, BWBR0034471, BWBR0042639, BWBR0050941",
     "discovered": "2026-12-25"
    }
   ],
