@@ -60660,5 +60660,236 @@
   "date": "2026-12-16",
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0395-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "gepubliceerd",
+   "label": "Gepubliceerd in het Publicatieblad",
+   "date": "2026-12-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2859",
+   "note": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0395-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2026-12-26",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2859",
+   "note": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-26",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0395-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "vastgesteld",
+   "label": "Datum van de handeling",
+   "date": "2026-12-18",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2859",
+   "note": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-18",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0395-cod",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "32026R2859",
+   "title": "Verordening (EU) 2026/2859 van het Europees Parlement en de Raad van 18 december 2026 tot opschorting van de toepassing van de regels inzake de aanstelling van een gemachtigd vertegenwoordiger voor de uitgebreide producentenverantwoordelijkheid voor verpakkingen en verpakkingsafval uit hoofde van Verordening (EU) 2025/40 (Voor de EER relevante tekst)",
+   "kind": "Vastgestelde verordening",
+   "date": "2026-12-23",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2859"
+  },
+  "cause": "bron",
+  "date": "2026-12-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0395-cod",
+  "field": "title",
+  "old": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot opschorting van de toepassing van de regels inzake de aanstelling van een gemachtigde voor de uitgebreide producentenverantwoordelijkheid voor batterijen en afgedankte batterijen en verpakkingen en verpakkingsafval",
+  "new": "Verordening (EU) 2026/2859 van het Europees Parlement en de Raad van 18 december 2026 tot opschorting van de toepassing van de regels inzake de aanstelling van een gemachtigd vertegenwoordiger voor de uitgebreide producentenverantwoordelijkheid voor verpakkingen en verpakkingsafval uit hoofde van Verordening (EU) 2025/40 (Voor de EER relevante tekst)",
+  "cause": "bron",
+  "date": null,
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2025-0395-cod",
+  "field": "status",
+  "old": {
+   "phase": "vastgesteld",
+   "date": "2026-12-18",
+   "source": "eu-cellar",
+   "uncertainty": "Publicatie nog niet gevonden."
+  },
+  "new": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-23",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2026-0044-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "gepubliceerd",
+   "label": "Gepubliceerd in het Publicatieblad",
+   "date": "2026-12-23",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2817",
+   "note": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2026-0044-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2026-12-24",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2817",
+   "note": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-24",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2026-0044-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "vastgesteld",
+   "label": "Datum van de handeling",
+   "date": "2026-12-16",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2817",
+   "note": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-16",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2026-0044-cod",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "32026R2817",
+   "title": "Verordening (EU) 2026/2817 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van Verordening (EU) 2019/1753 wat betreft de wijzigingen van de gemeenschappelijke regels van de Overeenkomst van Lissabon tot bescherming van oorsprongsbenamingen en de internationale inschrijving ervan en de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen",
+   "kind": "Vastgestelde verordening",
+   "date": "2026-12-23",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2817"
+  },
+  "cause": "bron",
+  "date": "2026-12-23",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2026-0044-cod",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "32019R1753",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32019R1753",
+   "note": "Verordening (EU) 2019/1753 van het Europees Parlement en de Raad van 23 oktober 2019 inzake de maatregelen van de Unie ingevolge haar toetreding tot de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2026-0044-cod",
+  "field": "title",
+  "old": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2019/1753 wat betreft de door de Algemene Vergadering van de Unie van Lissabon op 14 juli 2025 aangenomen wijzigingen in de gemeenschappelijke regels van de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen",
+  "new": "Verordening (EU) 2026/2817 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van Verordening (EU) 2019/1753 wat betreft de wijzigingen van de gemeenschappelijke regels van de Overeenkomst van Lissabon tot bescherming van oorsprongsbenamingen en de internationale inschrijving ervan en de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen",
+  "cause": "bron",
+  "date": null,
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2026-0044-cod",
+  "field": "status",
+  "old": {
+   "phase": "vastgesteld",
+   "date": "2026-12-16",
+   "source": "eu-cellar",
+   "uncertainty": "Publicatie nog niet gevonden."
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-12-24",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-24",
+  "source": "eu-cellar",
+  "source_modified": null
  }
 ]

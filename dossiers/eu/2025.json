@@ -35856,16 +35856,19 @@
   "id": "eu-2025-0395-cod",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot opschorting van de toepassing van de regels inzake de aanstelling van een gemachtigde voor de uitgebreide producentenverantwoordelijkheid voor batterijen en afgedankte batterijen en verpakkingen en verpakkingsafval",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0982",
+  "title": "Verordening (EU) 2026/2859 van het Europees Parlement en de Raad van 18 december 2026 tot opschorting van de toepassing van de regels inzake de aanstelling van een gemachtigd vertegenwoordiger voor de uitgebreide producentenverantwoordelijkheid voor verpakkingen en verpakkingsafval uit hoofde van Verordening (EU) 2025/40 (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2859",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot opschorting van de toepassing van de regels inzake de aanstelling van een gemachtigde voor de uitgebreide producentenverantwoordelijkheid voor batterijen en afgedankte batterijen en verpakkingen en verpakkingsafval"
+  ],
   "identifiers": {
    "procedure": [
     "2025/0395/COD"
    ],
    "celex": [
-    "52025PC0982"
+    "52025PC0982",
+    "32026R2859"
    ],
    "com": [
     "COM(2025) 982"
@@ -35896,10 +35899,10 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "vastgesteld",
-   "date": "2026-12-18",
+   "phase": "gepubliceerd",
+   "date": "2026-12-23",
    "source": "eu-cellar",
-   "uncertainty": "Publicatie nog niet gevonden."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -36381,6 +36384,36 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0982",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2859",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2859",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-12-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2859",
+    "note": "",
+    "discovered": "2026-12-25"
    }
   ],
   "documents": [
@@ -36391,6 +36424,15 @@
     "date": "2025-12-10",
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0982",
+    "language": "nl"
+   },
+   {
+    "id": "32026R2859",
+    "title": "Verordening (EU) 2026/2859 van het Europees Parlement en de Raad van 18 december 2026 tot opschorting van de toepassing van de regels inzake de aanstelling van een gemachtigd vertegenwoordiger voor de uitgebreide producentenverantwoordelijkheid voor verpakkingen en verpakkingsafval uit hoofde van Verordening (EU) 2025/40 (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-23",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2859",
     "language": "nl"
    }
   ],
