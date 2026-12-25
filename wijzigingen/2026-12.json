@@ -60891,5 +60891,24 @@
   "date": "2026-12-24",
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "eu-2026-0059-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "NGT_INST_byEP_CONSIL_COM",
+   "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+   "date": "2026-12-17",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0102",
+   "note": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-17",
+  "source": "eu-cellar",
+  "source_modified": null
  }
 ]

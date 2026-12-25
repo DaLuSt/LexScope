@@ -2441,6 +2441,16 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0102",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-12-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0102",
+    "note": "",
+    "discovered": "2026-12-25"
    }
   ],
   "documents": [
