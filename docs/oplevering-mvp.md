@@ -17,7 +17,7 @@ De dagelijkse run is op 25 december voor het eerst vanzelf gestart en geslaagd. 
 - Een dagelijkse run die bij een fout de laatste goede gegevens laat staan, en een wekelijkse controle.
 - Storingsissues die vanzelf openen en sluiten.
 
-Na de MVP kwamen erbij: de uitkomst van besluiten van de Eerste Kamer, adviezen van de Raad van State bij AMvB's, de pagina's Omzetting en Voorhang, de regelingen die een publicatie wijzigt, de grondslag van AMvB's, een download van de gekozen selectie, en een eigen foutpagina.
+Na de MVP kwamen erbij: de uitkomst van besluiten van de Eerste Kamer, adviezen van de Raad van State bij AMvB's, de pagina's Omzetting en Voorhang, de regelingen die een publicatie wijzigt, de grondslag van AMvB's, een pagina per regeling die meer dossiers raken, een download van de gekozen selectie, en een eigen foutpagina.
 
 ## Acceptatiecriteria
 
