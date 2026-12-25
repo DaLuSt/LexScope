@@ -25,7 +25,7 @@ Dit document legt vast wat Backend en Frontend van elkaar mogen verwachten, zoda
 
 **Bevroren voor de ander.** Deze namen en betekenissen blijven gelijk, omdat de andere kant ze gebruikt:
 
-- `files.read(root) -> Dataset` met `records`, `raw`, `sources` en `meta`; `files.Dataset`.
+- `files.read(root) -> Dataset` met `records`, `raw`, `sources`, `meta` en `voorhang`; `files.Dataset`.
 - `build(dataset, out) -> None`, `short_title(record) -> str` en `figures.started`, `figures.published`, `figures.next_start`.
 - De constanten in `lexscope.normalize`, en `run(root, raw, *, days, failing, accept)` in `tests/test_update.py`.
 
@@ -198,6 +198,45 @@ Menunaam "Bronnen", tussen "Omzetting" en "Over LexScope". De pagina toont:
 
 Een statische pagina merkt niet dat de dagelijkse run zelf stilligt. Daarom toont `static/bronnen.js` een verborgen melding als de laatste run langer dan 48 uur geleden is. Zonder JavaScript blijft de datum zichtbaar.
 
+### 4.2 Voorhangzaken (`voorhang.json`)
+
+Zaken van de Tweede Kamer met een gevuld veld `Voorhang`: voorhang en nahang, zonder verdragen. Lezen kan met `dataset.voorhang`, dat `files.read(root)` vult, of los met `files.read_voorhang(root) -> dict`.
+
+```json
+{
+  "status": "in orde",
+  "last_attempt": "2026-12-25T04:00:00+00:00",
+  "data_from": "2026-12-25T04:00:00+00:00",
+  "last_error": null,
+  "items": [
+    {
+      "id": "2025Z12170",
+      "subject": "Ontwerpbesluit tot wijziging van het Besluit kinderopvangtoeslag in verband met …",
+      "article": "Artikel 3.4 van de Wet kinderopvang (lichte voorhang)",
+      "date": "2025-06-13",
+      "end_date": "2025-07-11",
+      "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D27800&did=2025D27800"
+    }
+  ]
+}
+```
+
+| Veld | Betekenis |
+|---|---|
+| `status` | `in orde`, `storing` of `afwijking` |
+| `last_attempt` | Moment van de laatste run |
+| `data_from` | Moment waarop `items` is opgehaald, of `null` als dat nog nooit lukte |
+| `last_error` | `null` of `{"time", "kind", "message"}`. Blijft na herstel staan, net als bij een bron |
+| `items` | De zaken, nieuwste brief eerst. De velden staan in [DATA_MODEL.md](../DATA_MODEL.md#voorhangzaak) |
+
+- **Nog nooit opgehaald:** `dataset.voorhang` is `{}` (een oudere dataset), of `data_from` is `null`. Toon dan geen lege lijst, want die zou zeggen dat er niets voorligt.
+- **Eigen datum:** toon bij de lijst altijd `data_from`, niet `meta["generated"]`. Bij een storing blijft de vorige lijst staan, en bij geblokkeerde dossiers is de lijst juist nieuwer.
+- **Lopend of voorbij:** de lijst bevat alle zaken sinds de begindatum. Of een termijn nog loopt, volgt uit `end_date` en de dag van `data_from`. Op 25 december 2026 liepen er 8 van de 250.
+- `end_date` is `null` als de bron er geen geeft. Zeg dan dat de einddatum onbekend is; reken er geen uit.
+- Noem een zaak voorhang en geen AMvB, en leg geen verband met een dossier. De bron doet dat ook niet.
+- De lijst telt niet mee in cijfers, exports en de zoekindex, en staat niet in `bronnen.json`.
+- `last_error.message` is tekst van buiten: alleen tonen via autoescaping.
+
 ## 5. Adressen en links
 
 De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg. Eén uitzondering: GitHub Pages toont `404.html` op elk onbekend adres, dus daar is `root` het basispad. Dat volgt uit `SITE_URL` in `site/address.py`, de enige plek met het adres.
@@ -231,7 +270,7 @@ Voor elke opdracht geldt: `0` is goed, `3` is een inhoudelijke uitkomst waar de 
 
 | Opdracht | 0 | 3 |
 |---|---|---|
-| `python -m lexscope.update --data MAP [--config F] [--accept X]… [--signals F]` | Opgeslagen | Geblokkeerd; alleen `bronnen.json` is bijgewerkt |
+| `python -m lexscope.update --data MAP [--config F] [--accept X]… [--signals F]` | Opgeslagen | Geblokkeerd; de dossiers zijn niet bijgewerkt, wel `bronnen.json` en `voorhang.json` |
 | `python -m lexscope.site.build --data MAP --out MAP` | Website gemaakt | – |
 | `python -m lexscope.monitor.dataset --data MAP --signals F` | Dataset in orde | Er is iets gevonden |
 | `python -m lexscope.monitor.links --data MAP --signals F` | Geen dode links gevonden | Dode links gevonden |
@@ -273,7 +312,7 @@ De workflow roept `build` alleen aan als `MAP/meta.json` bestaat. Dat bestand on
 | elke bron | `links` | dode links bij die bron | een hele ronde zonder dode links, met minstens één goede |
 | `dagelijks`, `wekelijks` | `workflow` | `--result failure` | `--result success` |
 
-Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron.
+Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron. Voor `storing` en `afwijking` telt `voorhang` als bron.
 
 ### 6.4 Storingsissues (`monitor.incidents`)
 
@@ -306,13 +345,13 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron.
 | `update` | `opslaan` | `publiceren` | Uitkomst van de workflow |
 |---|---|---|---|
 | 0 | Hele dataset | Nieuwe site | Groen |
-| 3, met `meta.json` | Alleen `bronnen.json` verschilt | Site uit de laatst goede dossiers, met de nieuwe bronstatus | Groen, met issue |
-| 3, zonder `meta.json` | `bronnen.json` | Overgeslagen | Groen, met issue |
+| 3, met `meta.json` | Alleen `bronnen.json` en `voorhang.json` verschillen | Site uit de laatst goede dossiers, met de nieuwe bronstatus | Groen, met issue |
+| 3, zonder `meta.json` | `bronnen.json` en `voorhang.json` | Overgeslagen | Groen, met issue |
 | Anders, of `build` mislukt | Overgeslagen | Overgeslagen; de site blijft staan | Rood, met issue |
 
 - **Branch `data` ophalen:** controleer eerst met `git ls-remote --exit-code`. Alleen code `2` betekent dat de branch niet bestaat; dan begint een lege. Elke andere fout stopt de run. Anders zou een netwerkfout de historie kunnen vervangen.
 - **Pushen** gebeurt nooit met `--force`. Verwijderde bestanden worden ook op `data` verwijderd. De committekst bevat alleen vaste tekst en de datum.
-- **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen` en de vier bronnen, en een vinkje `accepteer_dossiers`. Ze zijn te combineren en gaan via omgevingsvariabelen naar `--accept`. Zonder deze keuzes is een terechte grote afwijking op `data` niet door te laten.
+- **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen`, de vier bronnen en `voorhang`, en een vinkje `accepteer_dossiers`. Ze zijn te combineren en gaan via omgevingsvariabelen naar `--accept`. Zonder deze keuzes is een terechte grote afwijking op `data` niet door te laten.
 - **Alleen publiceren:** met het vinkje `alleen_publiceren` maakt `verwerken` de site uit de laatste versie op `data`, zonder `update`. `opslaan` en `storingen` worden overgeslagen, dus `data` en de issues veranderen niet.
 - **Opnieuw starten:** de naam van elk artifact eindigt op het nummer van de poging. Latere taken gebruiken de poging waarin `verwerken` slaagde.
 - **Uitvoer van `update`** kan tekst van bronnen bevatten. Zet er `::stop-commands::` met een willekeurige sleutel omheen, zodat GitHub die nooit als opdracht leest.

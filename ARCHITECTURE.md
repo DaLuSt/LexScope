@@ -9,7 +9,7 @@ De keuzes zijn onderbouwd in het [bronnenonderzoek](docs/onderzoek/fase-1-bronne
 ```
 Tweede Kamer ─┐
 Staatsblad ───┤ connectors → normalize → history → validate ─┬─ goed ──→ dataset (JSON)
-BWB ──────────┤  + ingest                                    └─ fout ──→ alleen bronnen.json
+BWB ──────────┤  + ingest                                    └─ fout ──→ geen nieuwe dossiers
 EU (Cellar) ──┘                                                              │
                                                  dataset (nieuw of vorige) ──┴→ site.build → HTML
 ```
@@ -49,6 +49,8 @@ De keten draait op Python 3.13 met drie afhankelijkheden: Jinja2, jsonschema en 
 7. **Oorzaak zoeken** als er iets blokkeert. Lukt het met de vorige gegevens van precies één bron wel, dan gelden die en krijgt die bron de status `afwijking`.
 8. **Opslaan**, alleen als niets blokkeert. Anders wordt alleen `bronnen.json` bijgewerkt.
 
+De **voorhangzaken** van de Tweede Kamer staan hier los van. Het zijn geen dossiers, dus ze gaan niet door deze stappen: ze worden omgezet, gecontroleerd en meteen opgeslagen in `voorhang.json`. Een probleem met die lijst houdt de dossiers niet tegen, en een blokkade van de dossiers houdt de lijst niet tegen. Bij een probleem blijft de vorige lijst staan, met haar eigen datum.
+
 De grenzen voor afwijkingen staan in [`config.toml`](config.toml). Een mens kan een nagekeken afwijking eenmalig accepteren met `--accept`.
 
 ## Opslag
@@ -60,6 +62,7 @@ De grenzen voor afwijkingen staan in [`config.toml`](config.toml). Een mens kan 
 | `dossiers/{nl,eu}/JJJJ.json` | Dossiers, per herkomst en jaar van de eerste bekende datum |
 | `wijzigingen/JJJJ-MM.json` | Waargenomen wijzigingen per maand, met oude en nieuwe waarde en oorzaak |
 | `ruw/{bron}.json` | Laatst goede ruwe gegevens per bron |
+| `voorhang.json` | Voorhangzaken van de Tweede Kamer, met hun eigen toestand |
 | `bronnen.json` | Toestand van elke bron, ook na een geblokkeerde run |
 | `meta.json` | Moment van publicatie, begindatum, regelversie, aantal dossiers en vervangen dossier-ID's |
 
@@ -69,6 +72,8 @@ Drie datums blijven gescheiden: wanneer iets gebeurde (`date`), wanneer de bron 
 
 Velden met namen van personen worden niet opgevraagd en dus ook niet in `ruw/` bewaard. Een naam kan wel voorkomen in de officiële titel van een Kamerstuk, zoals "Brief van het lid …". Van een brief van de Eerste Kamer wordt alleen de uitkomst bewaard (`Uitkomst` bij het document; `null` als die niet te lezen is), niet de brief met handtekening. Zo hoeft geen brief twee keer te worden opgehaald. Een mislukte brief houdt de bron niet tegen en komt de volgende run weer aan de beurt.
 
+De adviezen van de Raad van State staan in `ruw/` bij de Staatsbladpublicatie waar ze bij horen (`advice_documents`). Lukt het ophalen niet, dan blijven de vorige staan en gaat het Staatsblad gewoon door. Ontbreekt het veld, dan is er nog nooit gezocht.
+
 ## Als er iets misgaat
 
 | Situatie | Dossiers | Bronstatus | Website |
@@ -77,6 +82,7 @@ Velden met namen van personen worden niet opgevraagd en dus ook niet in `ruw/` b
 | Bron levert leeg of sterk afwijkend antwoord | Als hierboven | `afwijking` | Als hierboven |
 | Fout, ongeldig dossier of te veel gewijzigde dossiers door één bron | Vorige gegevens van die bron, andere bronnen gaan door | `afwijking` | Bijgewerkt, met melding op het dashboard |
 | Hetzelfde, maar niet aan één bron toe te schrijven | Niets opgeslagen | Wel bijgewerkt | Laatst goede versie, met de nieuwe bronstatus |
+| Voorhangzaken vallen uit of wijken sterk af | Bijgewerkt | Niet in `bronnen.json`, wel in `voorhang.json` | Bijgewerkt; de vorige lijst blijft staan |
 | Allereerste run mist een bron | Niets opgeslagen | Wel bijgewerkt | Geen |
 | Programmafout buiten de verwerking | Niets opgeslagen | Niet bijgewerkt | Ongewijzigd |
 
@@ -124,7 +130,7 @@ bijwerken+bouwen  commit op `data`   GitHub Pages        draait ook na een fout
 - De taak die gegevens van buiten verwerkt, heeft geen schrijfrechten. De taak die schrijft, voert geen Python of pakketten uit.
 - De website wordt pas gepubliceerd als de dataset op `data` staat. Elke versie van de site is zo te herleiden tot een commit.
 - Een nieuwe commit volgt altijd op de versie die is verwerkt. Is `data` intussen veranderd, dan mislukt de push en blijft alles zoals het was.
-- Een geblokkeerde run doorloopt dezelfde keten: `bronnen.json` komt op `data` en de site wordt opnieuw gemaakt uit de laatst goede dossiers.
+- Een geblokkeerde run doorloopt dezelfde keten: `bronnen.json` en `voorhang.json` komen op `data` en de site wordt opnieuw gemaakt uit de laatst goede dossiers.
 - Per probleem is er hoogstens één open issue met label `storing`. Het wordt bijgewerkt zolang het duurt en gesloten bij herstel. Ook een mislukte workflow krijgt zo'n issue.
 - Er draait één publicatie tegelijk; een lopende run wordt niet afgebroken.
 

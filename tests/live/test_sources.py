@@ -5,6 +5,8 @@ from datetime import date, timedelta
 import pytest
 
 from lexscope.connectors import bwb, cellar, eerste_kamer, staatsblad, tweede_kamer
+from lexscope.normalize import voorhang
+from lexscope.validate import rules
 
 pytestmark = pytest.mark.live
 SINCE = date.today() - timedelta(days=120)
@@ -14,6 +16,13 @@ def test_tweede_kamer():
     bills = tweede_kamer.fetch_bills(SINCE)
     assert len(bills) > 50
     assert all(len(bill["Kamerstukdossier"]) == 1 for bill in bills)
+
+
+def test_voorhang():
+    items, left_out = voorhang.normalize(tweede_kamer.fetch_voorhang(SINCE))
+    assert len(items) > 10
+    assert len(left_out) < 5
+    assert rules.check_voorhang(items, date.today().isoformat()) == []
 
 
 def test_brief_van_de_eerste_kamer():
@@ -28,6 +37,12 @@ def test_staatsblad_met_en_zonder_kleine_paginas():
     assert len(publications) > 20
     paged = staatsblad.fetch_publications(SINCE, page_size=25)
     assert {p["id"] for p in paged} == {p["id"] for p in publications}
+
+
+def test_adviezen_van_de_raad_van_state():
+    decree = {"id": "stb-2025-388", "advice": ["W13.25.00174/III"], "dossiers": ["29515;397"]}
+    staatsblad.add_advice([decree], [], date(2025, 12, 1))
+    assert [item["id"] for item in decree["advice_documents"]] == ["stcrt-2025-41036"]
 
 
 def test_eu_voorstellen_en_handelingen():

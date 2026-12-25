@@ -185,6 +185,36 @@ def test_amvb_blijft_los_van_genoemd_kamerstuk(bill):
     assert "staatsblad" not in result["nl-36932"].identifiers
 
 
+def advice(identifier="stcrt-2026-1", day="2026-10-26"):
+    return {
+        "id": identifier,
+        "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur",
+        "published": day,
+        "url": f"https://zoek.officielebekendmakingen.nl/{identifier}.html",
+    }
+
+
+@pytest.mark.parametrize("day", ["2026-09-01", "2026-10-26"], ids=["eerder", "later"])
+def test_advies_is_een_document_en_verandert_verder_niets(day):
+    decree = law(type="AMvB", dossiers=[])
+    (without,) = normalize(publications=[decree]).values()
+    decree["advice_documents"] = [advice(day=day)]
+    (dossier,) = normalize(publications=[decree]).values()
+    found = next(d for d in dossier.documents if d.id == "stcrt-2026-1")
+    assert found.kind == "Advies Raad van State (Staatscourant)"
+    assert (found.date, found.source) == (day, "officiele-publicaties")
+    assert found.url.endswith("/stcrt-2026-1.html")
+    # De datum is die van de publicatie, niet die van het advies. Er is dus geen gebeurtenis.
+    dossier.documents.remove(found)
+    assert dossier == without
+
+
+def test_advies_staat_alleen_bij_amvbs():
+    """Bij een wetsvoorstel komt het advies al uit de stukken van de Tweede Kamer."""
+    (dossier,) = normalize(publications=[law(advice_documents=[advice()])]).values()
+    assert [d.id for d in dossier.documents] == ["stb-2026-1"]
+
+
 def test_verbeterblad_hoort_bij_de_publicatie():
     correction = law("stb-2026-1-n1", type="Verbeterblad")
     result = normalize([], [law(type="AMvB"), correction])

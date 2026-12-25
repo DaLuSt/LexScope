@@ -3,7 +3,7 @@
 from collections.abc import Callable
 
 from lexscope.config import Limits
-from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
+from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
 from lexscope.store.history import date_reached, fixed_dates
 
 # Zo herkennen we losse records in de ruwe gegevens van elke bron.
@@ -11,6 +11,7 @@ RECORD_IDS: dict[str, Callable[[object], set[str]]] = {
     TWEEDE_KAMER: lambda data: {item["Id"] for item in data},
     STAATSBLAD: lambda data: {item["id"] for item in data},
     CELLAR: lambda data: data["proposals"].keys() | data["acts"].keys(),
+    VOORHANG: lambda data: {item["id"] for item in data},
     BWB: lambda data: {key for key, regulations in data["regulations"].items() if regulations},
 }
 

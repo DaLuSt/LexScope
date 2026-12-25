@@ -1,4 +1,4 @@
-"""Wetsvoorstellen uit het Gegevensmagazijn van de Tweede Kamer (OData v5)."""
+"""Wetsvoorstellen en voorhangzaken uit het Gegevensmagazijn van de Tweede Kamer (OData v5)."""
 
 import json
 import re
@@ -33,6 +33,12 @@ EXPAND = (
 ).format(**FIELDS)
 
 
+BILL_PARTS = ("Kamerstukdossier", "Document", "Besluit", "ZaakActor")
+VOORHANG_FIELDS = "Id,Nummer,Onderwerp,Voorhang,Termijn"
+TREATY_ACT = "Rijkswet goedkeuring en bekendmaking verdragen"
+VOORHANG_EXPAND = "Document($select=Soort,Nummer,Datum;$filter=Verwijderd eq false)"
+
+
 def bills_filter(since: date) -> str:
     """Nieuw sinds `since`, nog open, of met een document sinds `since`."""
     moment = f"{since.isoformat()}T00:00:00Z"
@@ -56,7 +62,24 @@ def fetch_bills(since: date, *, known: Iterable[str] = (), get=fetch) -> list[di
     return [bills[key] for key in sorted(bills)]
 
 
-def _fetch(selection: str, get) -> dict[str, dict]:
+def fetch_voorhang(since: date, *, get=fetch) -> list[dict]:
+    """Haal de zaken sinds `since` op waarbij de bron een voorhang of nahang noemt.
+
+    Verdragen vallen af op hun soort, of op de verdragenwet als de brief een andere soort heeft.
+    """
+    selection = (
+        "Voorhang ne null and Soort ne 'Verdrag' and Verwijderd eq false "
+        f"and not contains(Voorhang,'{TREATY_ACT}') "
+        f"and Datum ge {since.isoformat()}T00:00:00Z"
+    )
+    cases = _fetch(selection, get, VOORHANG_FIELDS, VOORHANG_EXPAND, ["Document"])
+    return [cases[key] for key in sorted(cases)]
+
+
+def _fetch(
+    selection: str, get, select: str = FIELDS["Zaak"], expand: str = EXPAND, parts=BILL_PARTS
+) -> dict[str, dict]:
+    expected = {*select.split(","), *parts}
     bills: dict[str, dict] = {}
     skip = 0
     while True:
@@ -64,15 +87,15 @@ def _fetch(selection: str, get) -> dict[str, dict]:
             URL,
             {
                 "$filter": selection,
-                "$select": FIELDS["Zaak"],
-                "$expand": EXPAND,
+                "$select": select,
+                "$expand": expand,
                 "$orderby": "Id",
                 "$count": "true",
                 "$top": str(PAGE_SIZE),
                 "$skip": str(skip),
             },
         )
-        rows, total = _read_page(body)
+        rows, total = _read_page(body, expected)
         bills.update((row["Id"], row) for row in rows)
         skip += len(rows)
         if skip >= total or not rows:
@@ -82,7 +105,7 @@ def _fetch(selection: str, get) -> dict[str, dict]:
     return bills
 
 
-def _read_page(body: bytes) -> tuple[list[dict], int]:
+def _read_page(body: bytes, expected: set[str]) -> tuple[list[dict], int]:
     try:
         # Een los surrogaat, zoals \ud800, is geen geldige tekst en is niet op te slaan.
         text = json.dumps(json.loads(body), ensure_ascii=False)
@@ -90,7 +113,6 @@ def _read_page(body: bytes) -> tuple[list[dict], int]:
         rows, total = page["value"], page["@odata.count"]
     except (ValueError, KeyError, TypeError) as exc:
         raise SourceError("geen OData-antwoord") from exc
-    expected = {*FIELDS["Zaak"].split(","), "Kamerstukdossier", "Document", "Besluit", "ZaakActor"}
     for row in rows:
         if missing := expected - row.keys():
             raise SourceError(f"velden ontbreken: {', '.join(sorted(missing))}")

@@ -26,6 +26,7 @@ SOURCES = {
     "officiele-publicaties": "Officiële publicaties",
     "bwb": "Basiswettenbestand",
     "eu-cellar": "Publicatiebureau van de EU",
+    "voorhang": "voorhangzaken van de Tweede Kamer",
 }
 KINDS = {
     "storing": "Storing bij bron",

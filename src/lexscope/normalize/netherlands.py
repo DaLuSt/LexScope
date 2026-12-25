@@ -39,6 +39,8 @@ PROPOSALS = (
     "Voorstel van wet (tweede lezing)",
 )
 ADVICE = "Advies Afdeling advisering Raad van State"
+# Het advies bij een AMvB. De datum is die van de Staatscourant, niet die van het advies.
+GAZETTE_ADVICE = "Advies Raad van State (Staatscourant)"
 # Werkt voor elke soort vergadering, ook plenair.
 MEETING = "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id="
 SENATE_LETTER = "Brief Eerste Kamer"
@@ -80,6 +82,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
         elif item["type"] in DECREES and not _is_appendix(item["id"]):
             dossier = _published(item, DECREES[item["type"]])
             dossiers.append(dossier)
+            _add_advice(dossier, item)
         else:
             continue
         _add_publication(dossier, item, changes[item["id"]], corrections[item["id"]])
@@ -122,8 +125,7 @@ def _bill(bill: dict, today: str) -> Dossier:
                 kind=item["Soort"],
                 date=item["Datum"][:10],
                 source=TWEEDE_KAMER,
-                url="https://www.tweedekamer.nl/kamerstukken/detail?"
-                + urlencode({"id": item["Nummer"], "did": item["Nummer"]}),
+                url=document_url(item["Nummer"]),
             )
         )
     # De Kamer heeft lang niet voor elk wetsvoorstel een eigen pagina; elk stuk heeft die wel.
@@ -133,6 +135,11 @@ def _bill(bill: dict, today: str) -> Dossier:
     dossier.events += _document_events(dossier.documents, outcomes, bill["Datum"][:10], dossier.url)
     dossier.events += _meeting_events(bill["Besluit"], today)
     return dossier
+
+
+def document_url(number: str) -> str:
+    query = urlencode({"id": number, "did": number})
+    return f"https://www.tweedekamer.nl/kamerstukken/detail?{query}"
 
 
 def _role(function: str | None) -> str:
@@ -304,6 +311,21 @@ def _add_publication(
                 STAATSBLAD,
                 item["url"],
                 "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie.",
+            )
+        )
+
+
+def _add_advice(dossier: Dossier, item: dict) -> None:
+    """Alleen als document: van het advies zelf is geen datum bekend, dus ook geen gebeurtenis."""
+    for advice in item.get("advice_documents", []):
+        dossier.documents.append(
+            Document(
+                id=advice["id"],
+                title=advice["title"],
+                kind=GAZETTE_ADVICE,
+                date=advice["published"],
+                source=STAATSBLAD,
+                url=advice["url"],
             )
         )
 

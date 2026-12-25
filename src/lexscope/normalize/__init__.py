@@ -2,9 +2,11 @@
 
 # Verhoog dit als een regel verandert. Zo is in de historie te zien of een wijziging uit de bron
 # komt of uit onze eigen normalisatie.
-RULES_VERSION = 4
+RULES_VERSION = 5
 
 TWEEDE_KAMER = "tweede-kamer"
 STAATSBLAD = "officiele-publicaties"
 BWB = "bwb"
 CELLAR = "eu-cellar"
+# Een lijst van de Tweede Kamer die los van de dossiers staat, met een eigen toestand.
+VOORHANG = "voorhang"

@@ -9,7 +9,7 @@ from datetime import date
 
 from lexscope.connectors import bwb, cellar, eerste_kamer, staatsblad, tweede_kamer
 from lexscope.http import SourceError
-from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
+from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
 
 
 @dataclass(frozen=True)
@@ -39,6 +39,12 @@ def _load_bills(since: date, previous: list[dict]) -> list[dict]:
     return bills
 
 
+def _load_publications(since: date, previous: list[dict]) -> list[dict]:
+    publications = staatsblad.fetch_publications(since)
+    staatsblad.add_advice(publications, previous, since)
+    return publications
+
+
 def _load_eu(since: date, known: list[str]) -> dict:
     proposals = cellar.fetch_proposals(since, known=known)
     acts = cellar.fetch_acts(since)
@@ -56,6 +62,14 @@ def _load_eu(since: date, known: list[str]) -> dict:
     }
 
 
+def _run_chamber(since: date, previous: list[dict]) -> list[Outcome]:
+    """Na elkaar, want beide vragen dezelfde dienst."""
+    return [
+        _run(TWEEDE_KAMER, lambda: _load_bills(since, previous)),
+        _run(VOORHANG, lambda: tweede_kamer.fetch_voorhang(since)),
+    ]
+
+
 def _run_bwb(publications: Outcome) -> Outcome:
     if publications.error:
         reason = "overgeslagen: Staatsblad is niet opgehaald"
@@ -66,13 +80,12 @@ def _run_bwb(publications: Outcome) -> Outcome:
 def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
     """Haal alles op. `previous` zijn de vorige ruwe gegevens; die dossiers blijven gevolgd."""
     bills = previous.get(TWEEDE_KAMER, [])
+    decrees = previous.get(STAATSBLAD, [])
     proposals = list(previous.get(CELLAR, {}).get("proposals", {}))
     with ThreadPoolExecutor() as pool:
-        futures = [
-            pool.submit(_run, TWEEDE_KAMER, lambda: _load_bills(since, bills)),
-            pool.submit(_run, CELLAR, lambda: _load_eu(since, proposals)),
-        ]
-        publications = _run(STAATSBLAD, lambda: staatsblad.fetch_publications(since))
+        chamber = pool.submit(_run_chamber, since, bills)
+        union = pool.submit(_run, CELLAR, lambda: _load_eu(since, proposals))
+        publications = _run(STAATSBLAD, lambda: _load_publications(since, decrees))
         regulations = _run_bwb(publications)
-        outcomes = [*(future.result() for future in futures), publications, regulations]
+        outcomes = [*chamber.result(), union.result(), publications, regulations]
     return {outcome.source: outcome for outcome in outcomes}

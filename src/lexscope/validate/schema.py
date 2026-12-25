@@ -87,8 +87,17 @@ DOSSIER = _object(
     last_changed=DAY,
     missing_checks={"type": "integer", "minimum": 0},
 )
+VOORHANG = _object(
+    id={"type": "string", "pattern": r"^\d{4}Z\d+$"},
+    subject=TEXT,
+    article=TEXT,
+    date=DAY,
+    end_date=MAYBE_DAY,
+    url=URL,
+)
 VALIDATOR = Draft202012Validator(DOSSIER)
+VOORHANG_VALIDATOR = Draft202012Validator(VOORHANG)
 
 
-def errors(record: dict) -> list[str]:
-    return [f"{error.json_path}: {error.message[:200]}" for error in VALIDATOR.iter_errors(record)]
+def errors(record: dict, validator: Draft202012Validator = VALIDATOR) -> list[str]:
+    return [f"{error.json_path}: {error.message[:200]}" for error in validator.iter_errors(record)]

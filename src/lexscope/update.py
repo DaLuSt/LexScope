@@ -25,8 +25,10 @@ from lexscope.normalize import (
     RULES_VERSION,
     STAATSBLAD,
     TWEEDE_KAMER,
+    VOORHANG,
     europe,
     netherlands,
+    voorhang,
 )
 from lexscope.store import files, history
 from lexscope.store.files import Dataset
@@ -64,7 +66,7 @@ def update(
     accept: Collection[str] = (),
     fetch_all=ingest,
 ) -> Report:
-    """Werk `root` bij. Bij een blokkade verandert alleen de toestand van de bronnen.
+    """Werk `root` bij. Bij een blokkade blijven de dossiers zoals ze waren.
 
     `accept` noemt bronnen (of "dossiers") waarvan een mens een grote afwijking heeft nagekeken.
     """
@@ -72,6 +74,10 @@ def update(
     old = files.read(root)
     outcomes = fetch_all(settings.since, old.raw)
     raw, sources, lines = _accept_sources(old, outcomes, settings.limits, now, accept)
+    # Los van de dossiers: een probleem hier houdt die niet tegen, en andersom.
+    listed, notes = _voorhang(old.voorhang, outcomes[VOORHANG], settings.limits, now, accept)
+    files.write_voorhang(root, listed)
+    lines += notes
 
     if missing := [name for name in SOURCES if name not in raw]:
         merged, notes = Merge({}), []
@@ -103,7 +109,7 @@ def update(
         if record["missing_checks"] >= settings.limits.missing_checks
     ]
     lines += notes + [f"let op: {line}" for line in gone]
-    found = _source_signals(sources)
+    found = _source_signals(sources | {VOORHANG: listed})
     found.append(Signal("dossiers", "publicatie", bool(blocking), "\n".join(blocking)))
     if blocking:
         files.write_sources(root, sources)
@@ -126,6 +132,39 @@ def update(
     files.write(root, Dataset(merged.records, raw, sources, meta), merged.changes, today)
     lines.append(f"opgeslagen: {len(merged.records)} dossiers, {len(merged.changes)} wijzigingen")
     return Report(True, lines, found)
+
+
+def _voorhang(
+    known: dict, outcome: Outcome, limits: Limits, now: datetime, accept: Collection[str]
+) -> tuple[dict, list[str]]:
+    """De nieuwe lijst met voorhangzaken, of bij een probleem de vorige, met haar eigen datum."""
+    status, reason, items, left_out = "storing", outcome.error, [], []
+    if not reason:
+        try:
+            items, left_out = voorhang.normalize(outcome.data)
+            reason = anomalies.check_complete(VOORHANG, items, limits)
+            if not reason and VOORHANG not in accept:
+                reason = anomalies.check_source(VOORHANG, known.get("items", []), items, limits)
+            reason = reason or _summary(rules.check_voorhang(items, _day(now)))
+        except Exception as exc:  # Ook een fout in deze lijst mag de dossiers niet tegenhouden.
+            traceback.print_exc()
+            reason = f"verwerking mislukt: {type(exc).__name__}: {exc}"
+        status = "afwijking" if reason else "in orde"
+    moment = now.isoformat(timespec="seconds")
+    error = {"time": moment, "kind": status, "message": reason}
+    state = {
+        "status": status,
+        "last_attempt": moment,
+        "data_from": known.get("data_from") if reason else moment,
+        "last_error": error if reason else known.get("last_error"),
+        "items": known.get("items", []) if reason else items,
+    }
+    lines = [f"{VOORHANG}: {reason or status} ({outcome.seconds:.0f} s)"]
+    lines += [
+        f"let op: {VOORHANG}: {number} heeft niet precies één brief en is weggelaten"
+        for number in left_out
+    ]
+    return state, lines
 
 
 def _source_signals(sources: dict[str, dict]) -> list[Signal]:
@@ -250,7 +289,7 @@ def main() -> int:
         "--accept",
         action="append",
         default=[],
-        choices=[*SOURCES, "dossiers"],
+        choices=[*SOURCES, VOORHANG, "dossiers"],
         help="accepteer eenmalig een grote afwijking die je hebt nagekeken",
     )
     parser.add_argument("--signals", type=Path, help="bestand voor de signalen")

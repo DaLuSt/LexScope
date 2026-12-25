@@ -11,7 +11,7 @@ on:
         description: Accepteer eenmalig een grote afwijking bij deze bron, die je hebt nagekeken
         type: choice
         default: geen
-        options: [geen, tweede-kamer, officiele-publicaties, bwb, eu-cellar]
+        options: [geen, tweede-kamer, officiele-publicaties, bwb, eu-cellar, voorhang]
       accepteer_dossiers:
         description: Accepteer ook dat veel dossiers tegelijk wijzigen of verdwijnen
         type: boolean
@@ -64,7 +64,7 @@ jobs:
           set -- --data dataset --signals signalen/update.json
           if [ "${ACCEPTEER:-geen}" != geen ]; then set -- "$@" --accept "$ACCEPTEER"; fi
           if [ "$ACCEPTEER_DOSSIERS" = true ]; then set -- "$@" --accept dossiers; fi
-          # Code 3 is een blokkade: dan is alleen de toestand van de bronnen bijgewerkt.
+          # Code 3 is een blokkade: dan blijven de dossiers zoals ze waren.
           bash .github/afgeschermd.sh python -m lexscope.update "$@" || [ "$?" -eq 3 ]
       - name: Nagaan of er een dataset is
         id: site

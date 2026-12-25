@@ -72,6 +72,60 @@ def test_staatsblad_wijzigingsfilter():
     assert get.requests[0]["query"].endswith("dt.date>=2024-12-24 AND dt.modified>=2026-12-15")
 
 
+ADVICE = "overheid/staatscourant-adviezen.xml"
+
+
+def test_advies_hoort_bij_de_publicatie_met_hetzelfde_adviesnummer(fixture_bytes):
+    get = answers(fixture_bytes(ADVICE))
+    decree = {"id": "stb-2025-388", "advice": ["W13.25.00174/III"], "dossiers": []}
+    other = {"id": "stb-2026-338", "advice": ["W04.25.00375/I"], "dossiers": []}
+    bare = {"id": "stb-2026-1", "advice": [], "dossiers": []}
+    staatsblad.add_advice([decree, other, bare], [], SINCE, get=get)
+    assert [(a["id"], a["published"]) for a in decree["advice_documents"]] == [
+        ("stcrt-2025-41036", "2025-12-02"),
+        ("stcrt-2026-24869", "2026-07-13"),
+    ]
+    assert all(a["title"].startswith("Advies Raad van State") for a in decree["advice_documents"])
+    assert decree["advice_documents"][0]["url"].endswith("/stcrt-2025-41036.html")
+    # Het advies zonder nummer in de fixture hoort nergens bij, ook niet bij `bare`.
+    assert other["advice_documents"] == bare["advice_documents"] == []
+    (request,) = get.requests
+    assert request["query"].endswith('dt.type=="advies Raad van State" AND dt.date>=2024-12-24')
+
+
+@pytest.mark.parametrize(
+    ("dossiers", "expected"),
+    [
+        (["29515;397"], ["stcrt-2025-41036"]),
+        (["25295;1"], ["stcrt-2026-24869"]),
+        ([], ["stcrt-2025-41036", "stcrt-2026-24869"]),
+    ],
+)
+def test_advies_over_andere_kamerstukken_hoort_er_niet_bij(fixture_bytes, dossiers, expected):
+    """Een echte fout in de bron: stcrt-2026-24869 draagt het nummer van een ander advies."""
+    decree = {"id": "stb-2025-388", "advice": ["W13.25.00174/III"], "dossiers": dossiers}
+    staatsblad.add_advice([decree], [], SINCE, get=answers(fixture_bytes(ADVICE)))
+    assert [item["id"] for item in decree["advice_documents"]] == expected
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        sru_page(0),
+        sru_page(1, "stcrt-2025-1"),
+        sru_page(1, "a", extra="<diagnostic><message>SEARCH-IGNOREDQTEXT</message></diagnostic>"),
+    ],
+    ids=["leeg", "veld-ontbreekt", "genegeerd-filter"],
+)
+def test_mislukte_adviezen_houden_het_staatsblad_niet_tegen(body, capsys):
+    known = {"id": "stb-2025-388", "advice": ["W1"], "advice_documents": [{"id": "stcrt-2025-1"}]}
+    fresh = [{"id": "stb-2025-388", "advice": ["W1"]}, {"id": "stb-2026-1", "advice": ["W2"]}]
+    staatsblad.add_advice(fresh, [known], SINCE, get=answers(body))
+    # Zonder veld is er niets bekend. Een lege lijst zou zeggen dat er wel is gezocht.
+    assert fresh == [known, {"id": "stb-2026-1", "advice": ["W2"]}]
+    assert "adviezen van de Raad van State" in capsys.readouterr().out
+
+
 def test_bwb_vindt_regeling_een_keer(fixture_bytes):
     body = fixture_bytes("bwb/sru-stb-2026-27.xml").replace(
         b"<numberOfRecords>20<", b"<numberOfRecords>2<"

@@ -1,12 +1,13 @@
 """Regels voor een geloofwaardige levensloop van een dossier."""
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date
 
 from lexscope.model import DateStatus, Phase
 from lexscope.normalize.europe import ADOPTION, COUNCIL_APPROVES, PROVISIONAL
+from lexscope.normalize.netherlands import DECREES, GAZETTE_ADVICE
 from lexscope.validate import schema
 
 UNIQUE = ("staatsblad", "zaak", "celex", "kamerstuk")
@@ -33,6 +34,31 @@ def check(records: list[dict], today: str) -> list[Problem]:
         if not found:
             problems += [Problem(record["id"], m, blocking=False) for m in _order(record)]
     return problems + _duplicates(records)
+
+
+def check_voorhang(items: list[dict], today: str) -> list[str]:
+    """Controleer de lijst met voorhangzaken. Elke melding houdt de nieuwe lijst tegen."""
+    found = []
+    count = Counter(item["id"] for item in items)
+    found += [f"{key} komt vaker voor" for key, number in count.items() if number > 1]
+    for item in items:
+        problems = schema.errors(item, schema.VOORHANG_VALIDATOR) or _voorhang_logic(item, today)
+        found += [f"{item['id']}: {problem}" for problem in problems]
+    return found
+
+
+def _voorhang_logic(item: dict, today: str) -> list[str]:
+    try:
+        for day in filter(None, (item["date"], item["end_date"])):
+            date.fromisoformat(day)
+    except ValueError as exc:
+        return [f"ongeldige datum: {exc}"]
+    found = []
+    if item["date"] > today:
+        found.append("brief ligt in de toekomst")
+    if item["end_date"] and item["end_date"] < item["date"]:
+        found.append("einddatum ligt vóór de brief")
+    return found
 
 
 def _logic(record: dict, today: str) -> list[str]:
@@ -77,6 +103,15 @@ def _logic(record: dict, today: str) -> list[str]:
     for relation in record["relations"]:
         if relation["kind"] == "nederlandse-omzetting" and record["kind"] != "richtlijn":
             found.append("Nederlandse omzetting bij iets anders dan een richtlijn")
+    for document in record["documents"]:
+        if document["kind"] != GAZETTE_ADVICE:
+            continue
+        if record["kind"] not in DECREES.values():
+            found.append("advies uit de Staatscourant bij iets anders dan een AMvB")
+        if not document["id"].startswith("stcrt-"):
+            found.append(
+                f"advies uit de Staatscourant zonder Staatscourantnummer: {document['id']}"
+            )
     if not record["id"].startswith(record["origin"]):
         found.append("herkomst past niet bij het ID")
     return found

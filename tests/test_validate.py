@@ -81,6 +81,18 @@ def test_omzetting_alleen_bij_richtlijn(record):
     assert messages(record) == ["Nederlandse omzetting bij iets anders dan een richtlijn"]
 
 
+@pytest.mark.parametrize(
+    ("identifier", "message"),
+    [
+        ("stcrt-2026-1", "advies uit de Staatscourant bij iets anders dan een AMvB"),
+        ("36932-4", "advies uit de Staatscourant zonder Staatscourantnummer: 36932-4"),
+    ],
+)
+def test_advies_uit_de_staatscourant_hoort_bij_een_amvb(record, identifier, message):
+    record["documents"][0].update(id=identifier, kind="Advies Raad van State (Staatscourant)")
+    assert message in messages(record)
+
+
 def test_dubbele_nummers(record):
     other = {**copy.deepcopy(record), "id": "eu-2025-0009-cod"}
     assert any("celex 32026R0001 komt vaker voor" in m for m in messages(record, other))
