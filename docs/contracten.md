@@ -200,7 +200,7 @@ Een statische pagina merkt niet dat de dagelijkse run zelf stilligt. Daarom toon
 
 ### 4.2 Voorhangzaken (`voorhang.json`)
 
-Zaken van de Tweede Kamer met een gevuld veld `Voorhang`: voorhang en nahang, zonder zaken van de soort `Verdrag`. Lezen kan met `dataset.voorhang`, dat `files.read(root)` vult, of los met `files.read_voorhang(root) -> dict`.
+Zaken van de Tweede Kamer met een gevuld veld `Voorhang`: voorhang en nahang, zonder verdragen. Lezen kan met `dataset.voorhang`, dat `files.read(root)` vult, of los met `files.read_voorhang(root) -> dict`.
 
 ```json
 {
@@ -231,7 +231,7 @@ Zaken van de Tweede Kamer met een gevuld veld `Voorhang`: voorhang en nahang, zo
 
 - **Nog nooit opgehaald:** `dataset.voorhang` is `{}` (een oudere dataset), of `data_from` is `null`. Toon dan geen lege lijst, want die zou zeggen dat er niets voorligt.
 - **Eigen datum:** toon bij de lijst altijd `data_from`, niet `meta["generated"]`. Bij een storing blijft de vorige lijst staan, en bij geblokkeerde dossiers is de lijst juist nieuwer.
-- **Lopend of voorbij:** de lijst bevat alle zaken sinds de begindatum. Of een termijn nog loopt, volgt uit `end_date` en de dag van `data_from`. Op 25 december 2026 liepen er 8 van de 263.
+- **Lopend of voorbij:** de lijst bevat alle zaken sinds de begindatum. Of een termijn nog loopt, volgt uit `end_date` en de dag van `data_from`. Op 25 december 2026 liepen er 8 van de 250.
 - `end_date` is `null` als de bron er geen geeft. Zeg dan dat de einddatum onbekend is; reken er geen uit.
 - Noem een zaak voorhang en geen AMvB, en leg geen verband met een dossier. De bron doet dat ook niet.
 - De lijst telt niet mee in cijfers, exports en de zoekindex, en staat niet in `bronnen.json`.

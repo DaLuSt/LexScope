@@ -35,6 +35,7 @@ EXPAND = (
 
 BILL_PARTS = ("Kamerstukdossier", "Document", "Besluit", "ZaakActor")
 VOORHANG_FIELDS = "Id,Nummer,Onderwerp,Voorhang,Termijn"
+TREATY_ACT = "Rijkswet goedkeuring en bekendmaking verdragen"
 VOORHANG_EXPAND = "Document($select=Soort,Nummer,Datum;$filter=Verwijderd eq false)"
 
 
@@ -64,10 +65,11 @@ def fetch_bills(since: date, *, known: Iterable[str] = (), get=fetch) -> list[di
 def fetch_voorhang(since: date, *, get=fetch) -> list[dict]:
     """Haal de zaken sinds `since` op waarbij de bron een voorhang of nahang noemt.
 
-    Verdragen vallen af op hun soort. Enkele brieven over een verdrag hebben een andere soort.
+    Verdragen vallen af op hun soort, of op de verdragenwet als de brief een andere soort heeft.
     """
     selection = (
         "Voorhang ne null and Soort ne 'Verdrag' and Verwijderd eq false "
+        f"and not contains(Voorhang,'{TREATY_ACT}') "
         f"and Datum ge {since.isoformat()}T00:00:00Z"
     )
     cases = _fetch(selection, get, VOORHANG_FIELDS, VOORHANG_EXPAND, ["Document"])

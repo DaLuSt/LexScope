@@ -34,6 +34,7 @@ def test_vraagt_voorhang_zonder_verdragen_en_zonder_namen(fixture_bytes):
     (request,) = requests
     assert request["$filter"] == (
         "Voorhang ne null and Soort ne 'Verdrag' and Verwijderd eq false "
+        "and not contains(Voorhang,'Rijkswet goedkeuring en bekendmaking verdragen') "
         "and Datum ge 2024-12-24T00:00:00Z"
     )
     assert "Actor" not in request["$expand"]

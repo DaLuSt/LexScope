@@ -14,7 +14,7 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 
 - **De uitkomst in de Eerste Kamer** komt uit een gescande brief. Bij ongeveer een op de vijf brieven is de tekst niet automatisch te lezen. Dan toont LexScope alleen dat er een besluit of een brief is, ook als het voorstel is verworpen. Is het aangenomen, dan blijkt dat bij publicatie in het Staatsblad ([#45](https://github.com/DaLuSt/LexScope/issues/45)).
 - **Nederlandse ingangsdatums** komen uit het Basiswettenbestand. Nieuwe publicaties staan daar soms nog niet in; dan toont LexScope dat de datum onbekend is of ontbreekt.
-- **Voorhang:** de Tweede Kamer zegt niet of een ontwerp een AMvB, een ministeriële regeling of iets anders is, en ook niet welke publicatie eruit volgde. Ongeveer één op de twintig zaken is een brief over een verdrag. Of de einddatum wordt bijgewerkt na een verlenging, is niet vastgesteld.
+- **Voorhang:** de Tweede Kamer zegt niet of een ontwerp een AMvB, een ministeriële regeling of iets anders is, en ook niet welke publicatie eruit volgde. Of de einddatum wordt bijgewerkt na een verlenging, is niet vastgesteld.
 - **De koppeling van een wet aan haar wetsvoorstel** wacht soms op bevestiging. Tot die tijd staan het voorstel en de publicatie als twee dossiers in LexScope.
 - **Het advies van de Raad van State bij een AMvB** staat er alleen als het adviesnummer bij beide publicaties klopt. Bij ongeveer drie op de tien AMvB's staat er geen. Dat betekent niet dat er geen advies is: het verschijnt vaak later dan het Staatsblad, en soms ontbreekt het nummer of is het verkeerd.
 - **Nederlandse omzetting van richtlijnen** toont alleen wat Nederland bij de EU heeft gemeld. Geen vermelding betekent niet dat er geen omzetting is.
