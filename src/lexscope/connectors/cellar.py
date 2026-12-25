@@ -16,6 +16,8 @@ dan één waarde hebben; de normalisatie beslist wat dat betekent.
 
 import csv
 import io
+import re
+import time
 from collections import defaultdict
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
@@ -29,6 +31,7 @@ RUNS = 8
 EXTRA_ROUNDS = 3
 WORKERS = 4
 BATCH = 100
+PAUSES = (5, 20, 60)  # Seconden wachten na een onbruikbaar antwoord
 
 AUTHORITY = "http://publications.europa.eu/resource/authority"
 TYPE = f"{AUTHORITY}/resource-type"
@@ -155,7 +158,7 @@ def fetch_labels(codes: Iterable[str], *, runs: int = RUNS, get=fetch_any_server
         + " FILTER(lang(?label) = 'nl') }"
         for i in range(0, len(wanted), BATCH)
     ]
-    rows = _Client(runs, get).select(queries * runs, 2)
+    rows = _Client(runs, get).select(queries * runs)
     return {code.removeprefix(f"{AUTHORITY}/"): label for code, label in sorted(rows)}
 
 
@@ -170,14 +173,15 @@ def fetch_dutch_measures(
 
 
 class _Client:
-    def __init__(self, runs: int, get):
+    def __init__(self, runs: int, get, sleep=time.sleep):
         self.runs = runs
         self.get = get
+        self.sleep = sleep
 
     def members(self, scope: str, since: date) -> set[str]:
         scope = scope.replace("SINCE", since.isoformat())
         query = f"SELECT DISTINCT ?celex WHERE {{ {scope} }}"
-        return {celex for (celex,) in self.select([query] * self.runs, 1)}
+        return {celex for (celex,) in self.select([query] * self.runs)}
 
     def existing(self, numbers: Iterable[str]) -> set[str]:
         """Welke van deze nummers de bron (nog) kent."""
@@ -242,21 +246,33 @@ class _Client:
             + f" }} ?w cdm:resource_legal_id_celex ?celex . {pattern} }}"
             for i in range(0, len(numbers), BATCH)
         ]
-        return self.select(queries * self.runs, 1 + len(columns))
+        return self.select(queries * self.runs)
 
-    def select(self, queries: list[str], width: int) -> set[Row]:
+    def select(self, queries: list[str]) -> set[Row]:
         with ThreadPoolExecutor(WORKERS) as pool:
-            return set().union(*pool.map(lambda query: self._select(query, width), queries))
+            return set().union(*pool.map(self._select, queries))
 
-    def _select(self, query: str, width: int) -> set[Row]:
-        body = self.get(URL, {"format": "text/csv", "query": PREFIXES + query})
-        try:
-            header, *rows = csv.reader(io.StringIO(body.decode("utf-8")))
-        except (ValueError, csv.Error) as exc:
-            raise SourceError("geen CSV-antwoord") from exc
-        if len(header) != width or any(len(row) != width for row in rows):
-            raise SourceError("onverwachte kolommen")
-        return {tuple(row) for row in rows}
+    def _select(self, query: str) -> set[Row]:
+        """Een server geeft soms code 200 met een leeg antwoord. Dan proberen we het opnieuw."""
+        columns = re.findall(r"\?(\w+)", query.partition(" WHERE ")[0])
+        for wait in (*PAUSES, None):
+            body = self.get(URL, {"format": "text/csv", "query": PREFIXES + query})
+            try:
+                return _rows(body, columns)
+            except SourceError:
+                if wait is None:
+                    raise
+            self.sleep(wait)
+
+
+def _rows(body: bytes, columns: list[str]) -> set[Row]:
+    try:
+        header, *rows = csv.reader(io.StringIO(body.decode("utf-8")))
+    except (ValueError, csv.Error) as exc:
+        raise SourceError(f"geen CSV-antwoord ({len(body)} bytes)") from exc
+    if header != columns or any(len(row) != len(columns) for row in rows):
+        raise SourceError("onverwachte kolommen")
+    return {tuple(row) for row in rows}
 
 
 def _code(value: str) -> str:

@@ -1,6 +1,7 @@
 """Staatsbladpublicaties uit de officiële publicaties van overheid.nl."""
 
 from datetime import date
+from functools import partial
 from xml.etree import ElementTree
 
 from lexscope.connectors.sru import search
@@ -28,9 +29,12 @@ REPEATED = {
     "replaces": "replaces",
 }
 
+# Het gaat om weinig aanvragen, en de bron reageert soms een paar minuten niet.
+fetch_patiently = partial(fetch, attempts=6)
+
 
 def fetch_publications(
-    since: date, *, modified_since: date | None = None, page_size: int = 1000, get=fetch
+    since: date, *, modified_since: date | None = None, page_size: int = 1000, get=fetch_patiently
 ) -> list[dict]:
     """Haal publicaties sinds `since` op, eventueel alleen wat sinds `modified_since` wijzigde."""
     query = (

@@ -10,6 +10,7 @@ Bij twijfel hoef je niets te doen: de website blijft staan met de laatst goede g
 | Issue "Dossiers ontbreken in de bron" | Een dossier ontbreekt minstens drie keer op rij | Opzoeken bij de bron. Het dossier blijft op de website staan, zie [#28](https://github.com/DaLuSt/LexScope/issues/28) |
 | Issue "Dode links naar bron" | Een officiële pagina bestaat niet meer | Link opzoeken; bij veel dode links is het adres van de bron veranderd |
 | Issue "Dagelijkse workflow mislukt" | Fout in de code, op GitHub of in de instellingen | Logboek van de run openen en kijken welke taak rood is |
+| De eerste run is groen, maar `publiceren` is overgeslagen en de site geeft een 404 | Een bron gaf geen bruikbaar antwoord. Een eerste dataset heeft alle vier de bronnen nodig | Bekijk de stap "Dataset bijwerken" voor de bron, en start **Dagelijks** later opnieuw |
 | Taak `publiceren` mislukt direct | GitHub Pages staat niet op "GitHub Actions" | [Instelling aanpassen](OPERATIONS.md#eenmalig-instellen) en de run opnieuw starten |
 | Taak `opslaan` weigert te pushen | `data` is intussen veranderd, of een regel houdt de bot tegen | Een nieuwe run starten; blijft het misgaan, dan de regels voor `data` nakijken |
 | De website is ouder dan twee dagen | De dagelijkse workflow draait niet | Onder Actions kijken of de workflow is uitgezet |

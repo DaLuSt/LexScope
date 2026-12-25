@@ -6,7 +6,8 @@ zijn dus de gegevens van alle geraakte regelingen nodig, niet alleen van de eers
 
 import io
 import re
-from collections.abc import Iterable
+import time
+from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from xml.etree import ElementTree
 
@@ -17,6 +18,8 @@ from lexscope.xmltools import find, local, refuse_dtd, texts
 SEARCH_URL = "https://zoekservice.overheid.nl/sru/Search"
 FILE_URL = "https://repository.officiele-overheidspublicaties.nl/bwb/{0}/{0}.WTI"
 WORKERS = 4
+PAUSES = (30, 120)  # Seconden wachten voor een nieuwe ronde met mislukte aanvragen
+MAX_FAILURES = 25
 
 
 def fetch_regulations(publication: str, *, page_size: int = 1000, get=fetch) -> list[str]:
@@ -89,16 +92,37 @@ def _publications(element: ElementTree.Element, role: str) -> dict[str, tuple[st
     return {identifier: tuple(sorted(dossiers)) for identifier, dossiers in found.items()}
 
 
-def fetch_all(publications: Iterable[str], *, get=fetch) -> dict:
+def _load_each(load: Callable[[str], list], items: Iterable[str], sleep) -> dict[str, list]:
+    """Haal alles op. Wat mislukt, volgt later opnieuw: bij ruim tweeduizend aanvragen hapert er
+    vaak wel een. Mislukt er te veel, dan is het een storing en stoppen we meteen."""
+    items = list(items)
+    found: dict[str, list] = {}
+    left = items
+    for wait in (*PAUSES, None):
+        failed = []
+        with ThreadPoolExecutor(WORKERS) as pool:
+            jobs = {item: pool.submit(load, item) for item in left}
+            for item, job in jobs.items():
+                try:
+                    found[item] = job.result()
+                except SourceError:
+                    failed.append(item)
+                    if wait is None or len(failed) > MAX_FAILURES:
+                        pool.shutdown(wait=False, cancel_futures=True)
+                        raise
+        if not failed:
+            break
+        left = failed
+        sleep(wait)
+    return {item: found[item] for item in items}
+
+
+def fetch_all(publications: Iterable[str], *, get=fetch, sleep=time.sleep) -> dict:
     """Zoek de regelingen bij alle publicaties en lees elke regeling één keer."""
     wanted = sorted(set(publications))
-    with ThreadPoolExecutor(WORKERS) as pool:
-        found = pool.map(lambda item: fetch_regulations(item, get=get), wanted)
-        regulations = dict(zip(wanted, found, strict=True))
-        unique = sorted({item for items in regulations.values() for item in items})
-        changes = dict(
-            zip(unique, pool.map(lambda x: fetch_changes(x, get=get), unique), strict=True)
-        )
+    regulations = _load_each(lambda item: fetch_regulations(item, get=get), wanted, sleep)
+    unique = sorted({item for items in regulations.values() for item in items})
+    changes = _load_each(lambda item: fetch_changes(item, get=get), unique, sleep)
     relevant = set(wanted)
     return {
         "regulations": regulations,
