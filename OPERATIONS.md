@@ -43,6 +43,10 @@ Een issue "Afwijkende gegevens van bron" of "Nieuwe gegevens zijn niet opgeslage
 
 Accepteren geldt voor één run. Een ongeldig dossier is niet te accepteren; daar is een aanpassing van de code voor nodig.
 
+## De website opnieuw publiceren
+
+Na een verbetering aan de website hoef je niet op de nachtelijke run te wachten. Start **Dagelijks** met de hand en vink `alleen_publiceren` aan. De site wordt dan opnieuw gemaakt uit de opgeslagen gegevens. Er wordt geen bron bevraagd en er verandert niets op branch `data`. Dit werkt ook als een bron uitvalt.
+
 ## Publicatie
 
 Elke versie van de website hoort bij één commit op `data`. De website wordt pas gepubliceerd als die commit is opgeslagen. Een wijziging aan de code komt online bij de volgende dagelijkse run, of direct als je die met de hand start.

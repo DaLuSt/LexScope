@@ -303,6 +303,7 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron.
 - **Branch `data` ophalen:** controleer eerst met `git ls-remote --exit-code`. Alleen code `2` betekent dat de branch niet bestaat; dan begint een lege. Elke andere fout stopt de run. Anders zou een netwerkfout de historie kunnen vervangen.
 - **Pushen** gebeurt nooit met `--force`. Verwijderde bestanden worden ook op `data` verwijderd. De committekst bevat alleen vaste tekst en de datum.
 - **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen` en de vier bronnen, en een vinkje `accepteer_dossiers`. Ze zijn te combineren en gaan via omgevingsvariabelen naar `--accept`. Zonder deze keuzes is een terechte grote afwijking op `data` niet door te laten.
+- **Alleen publiceren:** met het vinkje `alleen_publiceren` maakt `verwerken` de site uit de laatste versie op `data`, zonder `update`. `opslaan` en `storingen` worden overgeslagen, dus `data` en de issues veranderen niet.
 - **Opnieuw starten:** de naam van elk artifact eindigt op het nummer van de poging. Latere taken gebruiken de poging waarin `verwerken` slaagde.
 - **Uitvoer van `update`** kan tekst van bronnen bevatten. Zet er `::stop-commands::` met een willekeurige sleutel omheen, zodat GitHub die nooit als opdracht leest.
 - `storingen` geeft `--result success` alleen als geen taak `failure` of `cancelled` is.

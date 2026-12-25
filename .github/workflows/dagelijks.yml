@@ -16,6 +16,10 @@ on:
         description: Accepteer ook dat veel dossiers tegelijk wijzigen of verdwijnen
         type: boolean
         default: false
+      alleen_publiceren:
+        description: Maak alleen de website opnieuw, uit de opgeslagen gegevens. De keuzes hierboven tellen dan niet
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -36,7 +40,7 @@ jobs:
       contents: read
     outputs:
       basis: ${{ steps.data.outputs.basis }}
-      site: ${{ steps.update.outputs.site }}
+      site: ${{ steps.site.outputs.site }}
       # Bij opnieuw starten bestaan de artifacts van de vorige poging nog. Elke poging krijgt eigen
       # namen, en een latere taak gebruikt de namen van de poging waarin deze taak slaagde.
       poging: ${{ github.run_attempt }}
@@ -52,7 +56,7 @@ jobs:
         id: data
         run: bash .github/data-ophalen.sh
       - name: Dataset bijwerken
-        id: update
+        if: ${{ !inputs.alleen_publiceren }}
         env:
           ACCEPTEER: ${{ inputs.accepteer }}
           ACCEPTEER_DOSSIERS: ${{ inputs.accepteer_dossiers }}
@@ -62,24 +66,36 @@ jobs:
           if [ "$ACCEPTEER_DOSSIERS" = true ]; then set -- "$@" --accept dossiers; fi
           # Code 3 is een blokkade: dan is alleen de toestand van de bronnen bijgewerkt.
           bash .github/afgeschermd.sh python -m lexscope.update "$@" || [ "$?" -eq 3 ]
-          if [ -f dataset/meta.json ]; then echo "site=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Nagaan of er een dataset is
+        id: site
+        env:
+          ALLEEN_PUBLICEREN: ${{ inputs.alleen_publiceren }}
+        run: |
+          if [ -f dataset/meta.json ]; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          elif [ "$ALLEEN_PUBLICEREN" = true ]; then
+            echo "::error::Er zijn nog geen opgeslagen gegevens om te publiceren."
+            exit 1
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !inputs.alleen_publiceren }}
         with:
           name: signalen-${{ github.run_attempt }}
           path: signalen
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !inputs.alleen_publiceren }}
         with:
           name: dataset-${{ github.run_attempt }}
           path: dataset
           if-no-files-found: error
           retention-days: 7
       - name: Website maken
-        if: steps.update.outputs.site == 'true'
+        if: steps.site.outputs.site == 'true'
         run: bash .github/afgeschermd.sh python -m lexscope.site.build --data dataset --out build/site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        if: steps.update.outputs.site == 'true'
+        if: steps.site.outputs.site == 'true'
         with:
           name: github-pages-${{ github.run_attempt }}
           path: build/site
@@ -87,6 +103,7 @@ jobs:
   # Deze taak mag schrijven en voert daarom geen Python of pakketten uit.
   opslaan:
     needs: verwerken
+    if: ${{ !inputs.alleen_publiceren }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -120,7 +137,10 @@ jobs:
 
   publiceren:
     needs: [verwerken, opslaan]
-    if: needs.verwerken.outputs.site == 'true'
+    # Bij alleen publiceren is `opslaan` overgeslagen. Zonder !cancelled() slaat GitHub deze taak dan ook over.
+    if: >-
+      !cancelled() && needs.verwerken.result == 'success' && needs.verwerken.outputs.site == 'true'
+      && (needs.opslaan.result == 'success' || inputs.alleen_publiceren)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -136,9 +156,10 @@ jobs:
           artifact_name: github-pages-${{ needs.verwerken.outputs.poging }}
 
   # Draait ook na een fout. Gebruikt alleen eigen code, geen pakketten.
+  # Niet bij alleen publiceren: dat zegt niets over de bronnen of de dagelijkse run.
   storingen:
     needs: [verwerken, opslaan, publiceren]
-    if: always() && github.repository == 'DaLuSt/LexScope' && github.ref == 'refs/heads/main'
+    if: always() && github.repository == 'DaLuSt/LexScope' && github.ref == 'refs/heads/main' && !inputs.alleen_publiceren
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
