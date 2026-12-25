@@ -30,21 +30,21 @@ export function entry(row, when, what, ...badges) {
   );
 }
 
-/** Toon een lange lijst in stukken. */
-export function showList(section, items, size, render) {
+/** Toon een lange lijst in stukken. Het eerste stuk kan groter zijn. */
+export function showList(section, items, size, render, start = size) {
   const list = section.querySelector("ol");
   const more = section.querySelector("button");
   let shown = 0;
-  const next = () => {
+  const next = (count) => {
     const first = shown;
-    list.append(...items.slice(shown, shown + size).map(render));
-    shown += size;
+    list.append(...items.slice(shown, shown + count).map(render));
+    shown += count;
     more.hidden = shown >= items.length;
     return list.children[first];
   };
   list.replaceChildren();
-  next();
-  more.onclick = () => next().querySelector("a").focus();
+  next(start);
+  more.onclick = () => next(size).querySelector("a").focus();
 }
 
 export async function load(name) {

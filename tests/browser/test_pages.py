@@ -3,6 +3,7 @@
 Een lokale webserver biedt de site aan onder /LexScope/, net als GitHub Pages.
 """
 
+import gzip
 import re
 import threading
 from functools import partial
@@ -55,6 +56,16 @@ READING = {
     "tekst 200%": (375, "html { font-size: 200% }"),
 }
 HOSTILE = '<img src="x" onerror="alert(1)"><b>vet</b>'
+# Hoeveel kB een bezoeker hoogstens ophaalt voordat een pagina klaar is, gecomprimeerd zoals
+# GitHub Pages doet. Dit is de enige plek met deze grenzen. Ze gelden voor de proefgegevens en
+# bewaken dus de code en opmaak; hoe de echte gegevens groeien, ziet deze test niet.
+BUDGET = {
+    "index.html": 10,
+    "dossiers.html": 16,
+    "tijdlijn.html": 17,
+    "omzetting.html": 8,
+    "dossier/nl-36777.html": 9,
+}
 SIZES = {"mobiel": (320, 700), "desktop": (1280, 900)}
 
 
@@ -248,6 +259,25 @@ def test_focus_huidige_pagina_en_resultaat_zijn_waarneembaar(open_page):
         assert style[0] == "solid" and style[1] >= 2
 
 
+@pytest.mark.parametrize("name", BUDGET)
+def test_pagina_blijft_binnen_het_budget(browser, site, name):
+    page = browser.new_page()
+    responses = []
+    page.on("response", lambda response: responses.append(response))
+    page.goto(f"{site}/{name}")
+    if name in ("dossiers.html", "tijdlijn.html"):
+        expect(page.locator("#aantal")).not_to_be_empty()
+    sizes = {
+        response.url.removeprefix(site): len(gzip.compress(response.body(), mtime=0))
+        for response in responses
+    }
+    page.close()
+    assert {f"/{name}", "/static/stijl.css", "/static/thema.js"} <= set(sizes)
+    if name in ("dossiers.html", "tijdlijn.html"):
+        assert "/zoekindex.json" in sizes
+    assert sum(sizes.values()) <= BUDGET[name] * 1000, sizes
+
+
 def test_themakeuze_blijft_bewaard(open_page):
     page = open_page(scheme="light")
     background = "getComputedStyle(document.body).backgroundColor"
@@ -255,6 +285,7 @@ def test_themakeuze_blijft_bewaard(open_page):
     page.get_by_role("button", name="Donker thema").click()
     assert page.evaluate(background) != light
     page.get_by_role("link", name="Over LexScope").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Over LexScope")
     assert page.evaluate("document.documentElement.dataset.theme") == "dark"
     page.get_by_role("button", name="Licht thema").click()
     assert page.evaluate(background) == light
@@ -325,7 +356,7 @@ def test_elk_cijfer_op_het_dashboard_klopt_met_de_lijst(open_page):
         ("bbb's", "nl-36777"),
     ],
 )
-def test_zoeken(open_page, query, record):
+def test_zoeken(open_page, site, query, record):
     page = open_page()
     page.get_by_role("searchbox").fill(query)
     page.get_by_role("button", name="Zoek").click()
@@ -333,7 +364,7 @@ def test_zoeken(open_page, query, record):
     link = page.locator("#resultaten li a")
     assert link.get_attribute("href") == f"dossier/{record}.html"
     link.click()
-    assert page.url.endswith(f"/LexScope/dossier/{record}.html")
+    expect(page).to_have_url(f"{site}/dossier/{record}.html")
 
 
 def test_zoeken_op_documentnummer(open_page, dataset):
@@ -349,7 +380,7 @@ def test_het_exacte_nummer_staat_bovenaan(open_page):
     assert links == ["dossier/nl-stb-2026-3.html", "dossier/nl-stb-2026-30.html"]
 
 
-def test_filters_staan_in_de_url(open_page):
+def test_filters_staan_in_de_url(open_page, site):
     page = open_page("dossiers.html")
     everything = found(page)
     page.get_by_label("Herkomst").select_option("nl")
@@ -359,7 +390,7 @@ def test_filters_staan_in_de_url(open_page):
     assert everything > dutch > decrees == 30
     page.get_by_role("searchbox").fill("stb-2026-7")
     expect(page.locator("#aantal")).to_have_text("1 dossier")
-    assert page.url.endswith("dossiers.html?q=stb-2026-7&herkomst=nl&type=amvb")
+    expect(page).to_have_url(f"{site}/dossiers.html?q=stb-2026-7&herkomst=nl&type=amvb")
 
     page.reload()
     expect(page.locator("#aantal")).to_have_text("1 dossier")
@@ -372,7 +403,7 @@ def test_filters_staan_in_de_url(open_page):
     expect(page.locator("#aantal")).to_have_text("1 dossier")
     page.get_by_role("button", name="Wis filters").click()
     expect(page.locator("#aantal")).to_have_text(f"{everything} dossiers")
-    assert page.url.endswith("/dossiers.html")
+    expect(page).to_have_url(f"{site}/dossiers.html")
 
 
 @pytest.mark.parametrize(
@@ -412,7 +443,33 @@ def test_toon_meer(open_page, dataset, site, tmp_path):
     assert items.nth(50).locator("a").evaluate("link => link === document.activeElement")
 
 
-def test_tijdlijn_in_en_uitzoomen(open_page):
+def test_terug_van_een_dossier_naar_dezelfde_plek(open_page, dataset, site, tmp_path):
+    for number in range(100, 230):
+        copy = {**dataset.records["nl-stb-2026-1"], "id": f"nl-stb-2026-{number}"}
+        dataset.records[copy["id"]] = copy
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossiers.html?herkomst=nl")
+    items = page.locator("#resultaten li")
+    page.get_by_role("button", name="Toon meer").click()
+    link = items.nth(80).locator("a")
+    link.scroll_into_view_if_needed()
+    position = page.evaluate("scrollY")
+    assert position > 1000
+    link.click()
+    expect(page).to_have_url(re.compile("/dossier/"))
+    page.go_back()
+    expect(items).to_have_count(100)
+    expect(page).to_have_url(f"{site}/dossiers.html?herkomst=nl")
+    assert page.evaluate("scrollY") == pytest.approx(position, abs=2)
+    expect(link).to_be_in_viewport()
+    # Een andere keuze begint weer bovenaan de lijst, en terug toont weer honderd rijen.
+    page.get_by_label("Type").select_option("amvb")
+    expect(items).to_have_count(50)
+    page.go_back()
+    expect(items).to_have_count(100)
+
+
+def test_tijdlijn_in_en_uitzoomen(open_page, site):
     page = open_page("tijdlijn.html")
     heading = page.locator("#periode")
     expect(heading).to_have_text("2026")
@@ -423,7 +480,7 @@ def test_tijdlijn_in_en_uitzoomen(open_page):
     assert page.get_by_label("Jaar").input_value() == "2027"
     page.get_by_role("button", name=re.compile("^januari 2027: ")).click()
     expect(heading).to_have_text("januari 2027")
-    assert page.url.endswith("tijdlijn.html?periode=2027-01")
+    expect(page).to_have_url(f"{site}/tijdlijn.html?periode=2027-01")
     assert found(page) == 31
 
     page.get_by_label("Herkomst").select_option("eu")
@@ -438,7 +495,7 @@ def test_tijdlijn_in_en_uitzoomen(open_page):
     item = page.locator("#toekomst li")
     expect(item).to_have_count(1)
     item.get_by_role("link").click()
-    assert page.url.endswith("/dossier/nl-36777.html")
+    expect(page).to_have_url(f"{site}/dossier/nl-36777.html")
 
 
 @pytest.mark.parametrize("period", ["alles", "2026", "2027-01"])
@@ -509,6 +566,7 @@ def test_meldingen_bij_een_geblokkeerde_run(open_page, dataset, site, tmp_path, 
     assert page.get_by_text("Je ziet de vorige versie").is_visible()
     check_page(page)
     page.get_by_role("link", name="Bekijk de toestand van de bronnen").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Bronnen")
     assert page.get_by_text("Je ziet de vorige versie").is_visible()
     check_page(page)
 
