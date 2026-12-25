@@ -17,7 +17,7 @@ Een fase start pas na een expliciete opdracht.
 | 8 | RSS, JSON en CSV |
 | 9 | Storingsissues, statuspagina, documentatie en beveiliging |
 
-De website komt op `https://dalust.github.io/LexScope/`. Pull request 5 en 6 bouwen de pagina's; vanaf pull request 7 staan ze online en worden ze dagelijks bijgewerkt. Daarvoor moet de eigenaar eenmalig onder Settings → Pages de bron op "GitHub Actions" zetten.
+De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull request 7 dagelijks bijgewerkt.
 
 ## Phase 2 – Data enrichment
 

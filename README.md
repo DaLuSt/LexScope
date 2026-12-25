@@ -2,7 +2,9 @@
 
 Wetgevingsmonitor Nederland & Europa.
 
-LexScope wordt een openbare website die Nederlandse en Europese wetgeving volgt, van het eerste voorstel tot en met de inwerkingtreding. Het project is in opbouw. Zodra de eigenaar GitHub Pages aanzet, staat de website op https://dalust.github.io/LexScope/.
+**Bekijk de website: [dalust.github.io/LexScope](https://dalust.github.io/LexScope/)**
+
+LexScope is een openbare website die Nederlandse en Europese wetgeving volgt, van het eerste voorstel tot en met de inwerkingtreding. De gegevens worden elke nacht bijgewerkt. Het project is nog in opbouw.
 
 > LexScope is een onafhankelijk informatieplatform. De getoonde informatie is gebaseerd op beschikbare openbare bronnen en vormt geen officiële publicatie of juridisch advies. Raadpleeg altijd de officiële bron voor actuele en juridisch bindende informatie.
 
@@ -36,7 +38,8 @@ playwright install chromium
 | `pytest -m live` | Contracttests tegen de echte bronnen |
 | `python -m lexscope.monitor.reachability` | Snelle controle of de bronnen antwoorden |
 | `python -m lexscope.update --data dataset` | Alles ophalen, controleren en opslaan in de map `dataset` (ongeveer tien minuten) |
-| `python -m lexscope.site.build --data dataset --out build/site` | De website maken; open daarna `build/site/index.html` |
+| `python -m lexscope.site.build --data dataset --out build/site` | De website maken |
+| `python -m http.server -d build/site` | De website bekijken op http://localhost:8000 |
 | `python -m lexscope.monitor.dataset --data dataset --signals build/dataset.json` | De opgeslagen dataset nakijken |
 | `python -m lexscope.monitor.links --data dataset --signals build/links.json` | Dode links naar de bronnen zoeken (tien minuten of langer) |
 
