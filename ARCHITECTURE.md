@@ -45,8 +45,9 @@ De keten draait op Python 3.13 met twee afhankelijkheden: Jinja2 en jsonschema. 
 3. **Per bron beoordelen.** Een storing, een leeg antwoord of een te groot verschil met de vorige keer betekent: de vorige ruwe gegevens van die bron blijven gelden.
 4. **Normaliseren** van alle bronnen samen, dus ook van de vorige gegevens van een bron die uitviel.
 5. **Samenvoegen** met de vorige dossiers. Verdwenen dossiers blijven staan, met een teller.
-6. **Valideren** van elk dossier en vergelijken van het geheel met de vorige versie.
-7. **Opslaan**, alleen als niets blokkeert. Anders wordt alleen `bronnen.json` bijgewerkt.
+6. **Valideren** van elk dossier en vergelijken met de vorige versie: fasen over het geheel, verdwenen dossiers, vaststaande datums en Nederlandse omzettingen ook per type. Een fase die verandert doordat een bekende datum is bereikt, telt niet mee.
+7. **Oorzaak zoeken** als er iets blokkeert. Lukt het met de vorige gegevens van precies één bron wel, dan gelden die en krijgt die bron de status `afwijking`.
+8. **Opslaan**, alleen als niets blokkeert. Anders wordt alleen `bronnen.json` bijgewerkt.
 
 De grenzen voor afwijkingen staan in [`config.toml`](config.toml). Een mens kan een nagekeken afwijking eenmalig accepteren met `--accept`.
 
@@ -74,11 +75,12 @@ Namen van personen worden niet opgevraagd en dus ook niet in `ruw/` bewaard.
 |---|---|---|---|
 | Eén bron valt uit | Vorige gegevens van die bron, andere bronnen gaan door | `storing` | Bijgewerkt, met melding op het dashboard |
 | Bron levert leeg of sterk afwijkend antwoord | Als hierboven | `afwijking` | Als hierboven |
-| Ongeldig dossier of te veel gewijzigde dossiers | Niets opgeslagen | Wel bijgewerkt | Laatst goede versie *(gepland, PR 7)* |
+| Fout, ongeldig dossier of te veel gewijzigde dossiers door één bron | Vorige gegevens van die bron, andere bronnen gaan door | `afwijking` | Bijgewerkt, met melding op het dashboard |
+| Hetzelfde, maar niet aan één bron toe te schrijven | Niets opgeslagen | Wel bijgewerkt | Laatst goede versie *(gepland, PR 7)* |
 | Allereerste run mist een bron | Niets opgeslagen | Wel bijgewerkt | Geen |
-| Programmafout | Niets opgeslagen | Niet bijgewerkt | Ongewijzigd *(gepland, PR 7)* |
+| Programmafout buiten de verwerking | Niets opgeslagen | Niet bijgewerkt | Ongewijzigd *(gepland, PR 7)* |
 
-Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou één verouderd dossier alle andere tegenhouden.
+Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou één verouderd dossier alle andere tegenhouden. Hetzelfde geldt voor een officieel nummer dat zo'n dossier deelt met een ander.
 
 ## Website
 

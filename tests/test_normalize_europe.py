@@ -170,3 +170,35 @@ def test_nieuw_voorstel_zonder_gebeurtenissen_heeft_een_begin():
     dossier = only([proposal()])
     assert [(event.kind, event.date) for event in dossier.events] == [("voorstel", "2025-01-10")]
     assert dossier.status.phase == Phase.PROPOSED
+
+
+def test_voorstellen_met_dezelfde_procedure_worden_een_dossier():
+    step = ("2025-01-10", "ADP_PROPLEG_byCOM")
+    first = proposal(step)
+    second = proposal(
+        step,
+        ("2025-05-01", "DELIB_WP_byCONSIL"),
+        celex="52025PC0099",
+        document_date=["2025-04-01"],
+        titles={"NLD": "Gewijzigd voorstel"},
+    )
+    dossier = only([second, first])
+    assert dossier.id == "eu-2025-0001-cod"
+    assert dossier.title == "Gewijzigd voorstel"
+    assert dossier.identifiers["celex"] == ["52025PC0001", "52025PC0099"]
+    assert [document.id for document in dossier.documents] == ["52025PC0001", "52025PC0099"]
+    assert [event.kind for event in dossier.events] == ["ADP_PROPLEG_byCOM", "DELIB_WP_byCONSIL"]
+    assert dossier.status.phase is Phase.EU_PENDING
+    assert "52025PC0001, 52025PC0099" in dossier.quality_notes[0]
+
+    withdrawn = {"flag_withdrawn": ["1"], "flag_pending": ["0"]}
+    assert only([first | withdrawn, second]).status.phase is Phase.EU_PENDING
+    assert only([first, second | withdrawn]).status.phase is Phase.WITHDRAWN
+
+
+def test_twee_handelingen_uit_een_procedure_blijven_allebei_zichtbaar():
+    later = act(celex="32026R0002", published=["2026-03-10"], in_force=["2027-01-01"])
+    dossier = only([proposal()], [later, act()])
+    assert dossier.identifiers["celex"] == ["52025PC0001", "32026R0001", "32026R0002"]
+    assert dossier.status.phase is Phase.PARTLY_IN_FORCE
+    assert dossier.status.date == "2026-02-01"

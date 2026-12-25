@@ -177,6 +177,7 @@ Tijdstippen zijn ISO 8601 in UTC, op de seconde.
 **Nieuw voor Backend**
 
 - `data_from` is het moment van de run waarvan de gegevens echt zijn opgeslagen. Bij een geblokkeerde run of een bron zonder nieuwe gegevens houdt het zijn vorige waarde. Ontbreekt het in een oudere dataset, neem dan de vorige `last_success`. Dit is nodig omdat `last_success` ook bij een geblokkeerde run vooruitgaat.
+- `afwijking` geldt ook als de verwerking alleen lukt met de vorige gegevens van precies één bron. `last_success`, `last_structure_check`, `records` en `data_from` blijven dan zoals ze waren.
 - `overgeslagen` geldt als het BWB niet is opgehaald omdat het Staatsblad uitviel. `Outcome` krijgt daarvoor `skipped: bool = False`. De andere velden werken als bij een storing.
 
 **Afleiden door Frontend**
@@ -232,6 +233,8 @@ Voor elke opdracht geldt: `0` is goed, `3` is een inhoudelijke uitkomst waar de 
 
 - Geblokkeerd geeft `3` in plaats van `1`. Nu is een blokkade niet te onderscheiden van een programmafout.
 - Een onverwachte fout bij normaliseren, samenvoegen of valideren wordt een blokkade met reden "verwerking mislukt: …" en een traceback op stderr. Nu gaat dan ook de bronstatus verloren.
+- Bij een blokkade wordt per bron met nieuwe gegevens geprobeerd of het met haar vorige gegevens wel lukt. Is dat bij precies één bron zo, dan wordt dat opgeslagen en krijgt die bron de status `afwijking`. Anders blijft het een blokkade. Een bron die met `--accept` is geaccepteerd, wordt nooit teruggezet.
+- Hetzelfde dossier-ID twee keer in één run is een blokkade.
 - `meta["replaced"]` bevat geen ID's die weer als dossier bestaan.
 - Een dossier zonder enige datum mag `files.write` niet laten stoppen.
 - Elke afgedrukte regel is één regel: vervang witruimte door een spatie.

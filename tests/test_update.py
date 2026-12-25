@@ -38,6 +38,12 @@ def snapshot(root):
     }
 
 
+def spoil(raw):
+    """Gebreken bij twee bronnen tegelijk. Dan is er niet één aan te wijzen als oorzaak."""
+    raw["officiele-publicaties"][0]["url"] = "javascript:alert(1)"
+    raw["eu-cellar"]["acts"]["32026R0001"]["in_force"] = ["2026-02-30"]
+
+
 def changes(root):
     return [item for path in sorted(root.glob("wijzigingen/*.json")) for item in files._load(path)]
 
@@ -106,7 +112,7 @@ def test_nagekeken_afwijking_kan_worden_geaccepteerd(tmp_path, raw):
 def test_ongeldig_dossier_blokkeert_publicatie(tmp_path, raw):
     run(tmp_path, raw)
     before = snapshot(tmp_path)
-    raw["officiele-publicaties"][0]["url"] = "javascript:alert(1)"
+    spoil(raw)
     report = run(tmp_path, raw, days=1)
     assert not report.published
     assert any("nl-stb-2026-1: $" in line for line in report.lines)
@@ -114,14 +120,76 @@ def test_ongeldig_dossier_blokkeert_publicatie(tmp_path, raw):
     assert files.read(tmp_path).sources["bwb"]["last_success"].startswith("2026-12-25")
 
 
-def test_massale_statuswijziging_blokkeert(tmp_path, raw):
+def test_massale_statuswijziging_is_een_afwijking(tmp_path, raw):
     run(tmp_path, raw)
+    before = files.read(tmp_path)
     for change in raw["bwb"]["changes"]["BWBR0000001"]:
         change["date"] = "2026-12-01"
-    report = run(tmp_path, raw, days=1)
-    assert not report.published
-    assert any("30 van de 34 dossiers kregen een andere fase" in line for line in report.lines)
-    assert run(tmp_path, raw, days=2, accept=["dossiers"]).published
+    assert run(tmp_path, raw, days=1).published
+    after = files.read(tmp_path)
+    assert after.records == before.records
+    assert after.raw["bwb"] == before.raw["bwb"]
+    state = after.sources["bwb"]
+    assert (state["status"], state["failures"]) == ("afwijking", 1)
+    assert "30 van de 34 dossiers kregen een andere fase" in state["last_error"]["message"]
+    for name in ("last_success", "data_from"):
+        assert state[name] == before.sources["bwb"][name]
+    assert after.sources["tweede-kamer"]["data_from"].startswith("2026-12-25")
+
+    # Een geaccepteerde bron wordt niet teruggezet; de dossiers vragen een eigen akkoord.
+    assert not run(tmp_path, raw, days=2, accept=["bwb"]).published
+    assert run(tmp_path, raw, days=3, accept=["dossiers"]).published
+    assert files.read(tmp_path).raw["bwb"] == raw["bwb"]
+
+
+def test_statuswijziging_zonder_nieuwe_gebeurtenis_telt_mee(tmp_path, raw):
+    """Zonder bereikte datum komt een nieuwe fase uit de bron, niet door de kalender."""
+    template = raw["tweede-kamer"][0] | {"Besluit": [], "Afgedaan": False}
+    template["Document"] = [d for d in template["Document"] if d["Soort"] == "Voorstel van wet"]
+    raw["tweede-kamer"] = [
+        copy.deepcopy(template)
+        | {
+            "Id": str(n),
+            "Nummer": f"Z{n}",
+            "Kamerstukdossier": [template["Kamerstukdossier"][0] | {"Nummer": n}],
+        }
+        for n in range(40001, 40021)
+    ]
+    assert run(tmp_path, raw).published
+    for bill in raw["tweede-kamer"]:
+        bill["Afgedaan"] = True
+    run(tmp_path, raw, days=1)
+    state = files.read(tmp_path).sources["tweede-kamer"]
+    assert "20 van de 52 dossiers kregen een andere fase" in state["last_error"]["message"]
+    run(tmp_path, raw, days=2, accept=["dossiers"])
+    causes = {item["cause"] for item in changes(tmp_path) if item["field"] == "status"}
+    assert causes == {"bron"}
+
+
+def test_type_dat_ineens_verdwijnt_is_een_afwijking(tmp_path, raw):
+    run(tmp_path, raw)
+    for item in raw["officiele-publicaties"][:5]:
+        item["type"] = "Onbekend"
+    run(tmp_path, raw, days=1)
+    after = files.read(tmp_path)
+    assert after.sources["officiele-publicaties"]["status"] == "afwijking"
+    assert not any(record["missing_checks"] for record in after.records.values())
+
+
+def test_dubbel_id_blokkeert(tmp_path, raw):
+    raw["tweede-kamer"][1]["Kamerstukdossier"] = raw["tweede-kamer"][0]["Kamerstukdossier"]
+    report = run(tmp_path, raw)
+    assert "geblokkeerd: nl-36932: ID komt 2 keer voor" in report.lines
+
+
+def test_hernummerd_voorstel_houdt_zijn_historie(tmp_path, raw):
+    run(tmp_path, raw)
+    raw["tweede-kamer"][1]["Kamerstukdossier"][0]["Nummer"] = 99999
+    assert run(tmp_path, raw, days=1).published
+    dataset = files.read(tmp_path)
+    assert dataset.sources["tweede-kamer"]["status"] == "in orde"
+    assert "nl-36777" not in dataset.records
+    assert dataset.meta["replaced"] == {"nl-36777": "nl-99999"}
 
 
 def test_nieuwjaar_is_geen_afwijking(tmp_path, raw):
@@ -216,9 +284,30 @@ def test_afsluitcode_en_uitvoer_op_een_regel(tmp_path, monkeypatch, capsys, publ
     assert capsys.readouterr().out == "let op: titel ::error::nep\nklaar\n"
 
 
+def test_fout_bij_een_bron_houdt_andere_niet_tegen(tmp_path, raw, capsys):
+    run(tmp_path, raw)
+    before = files.read(tmp_path)
+    broken = copy.deepcopy(raw)
+    del broken["tweede-kamer"][0]["Titel"]
+    broken["officiele-publicaties"].append(law("stb-2026-99", type="AMvB", dossiers=[]))
+    report = run(tmp_path, broken, days=1)
+    assert report.published
+    assert "Traceback" in capsys.readouterr().err
+    after = files.read(tmp_path)
+    assert "nl-stb-2026-99" in after.records
+    assert after.raw["tweede-kamer"] == before.raw["tweede-kamer"]
+    state = after.sources["tweede-kamer"]
+    assert state["status"] == "afwijking"
+    assert state["last_error"]["message"] == "verwerking mislukt: KeyError: 'Titel'"
+    # Het geweigerde antwoord telt nergens als goed.
+    for name in ("last_success", "last_structure_check", "data_from", "records"):
+        assert state[name] == before.sources["tweede-kamer"][name]
+
+
 def test_fout_bij_verwerken_blokkeert_en_bewaart_de_bronstatus(tmp_path, raw, capsys):
     run(tmp_path, raw)
     before = snapshot(tmp_path)
+    spoil(raw)
     del raw["tweede-kamer"][0]["Titel"]
     report = run(tmp_path, raw, days=1, failing=["bwb"])
     assert not report.published
@@ -242,10 +331,10 @@ def test_moment_van_de_gebruikte_gegevens(tmp_path, raw):
     run(tmp_path, raw, days=1, failing=["bwb"])
     assert moments() == {**dict.fromkeys(SOURCES, second), "bwb": first}
 
-    title = raw["tweede-kamer"][0].pop("Titel")
-    assert not run(tmp_path, raw, days=2).published
+    broken = copy.deepcopy(raw)
+    spoil(broken)
+    assert not run(tmp_path, broken, days=2).published
     assert moments() == {**dict.fromkeys(SOURCES, second), "bwb": first}
-    raw["tweede-kamer"][0]["Titel"] = title
     run(tmp_path, raw, days=3)
     assert moments() == dict.fromkeys(SOURCES, fourth)
 

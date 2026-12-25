@@ -51,7 +51,8 @@ def is_budget(publication: dict) -> bool:
 
 
 def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str) -> list[Dossier]:
-    dossiers = {dossier.id: dossier for dossier in (_bill(bill, today) for bill in bills)}
+    dossiers = [_bill(bill, today) for bill in bills]
+    proposals = {dossier.id: dossier for dossier in dossiers}
     closed = {_number(bill): bill["Afgedaan"] for bill in bills}
     changes = _changes_by_publication(bwb)
     corrections = _corrections(publications)
@@ -59,23 +60,23 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
     for item in publications:
         if item["type"] in LAWS and not is_budget(item):
             number, reason = _own_dossier(item, changes[item["id"]], closed)
-            dossier = dossiers.get(f"nl-{number}") if number else None
+            dossier = proposals.get(f"nl-{number}") if number else None
             if dossier is None:
                 dossier = _published(item, LAWS[item["type"]])
                 if reason:
                     dossier.quality_notes.append(reason)
-                dossiers[dossier.id] = dossier
+                dossiers.append(dossier)
         elif item["type"] in DECREES and not _is_appendix(item["id"]):
             dossier = _published(item, DECREES[item["type"]])
-            dossiers[dossier.id] = dossier
+            dossiers.append(dossier)
         else:
             continue
         _add_publication(dossier, item, changes[item["id"]], corrections[item["id"]])
 
-    for dossier in dossiers.values():
+    for dossier in dossiers:
         dossier.status = _status(dossier, closed, today)
         dossier.finish()
-    return list(dossiers.values())
+    return dossiers
 
 
 def _number(bill: dict) -> str:

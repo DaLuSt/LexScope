@@ -1,6 +1,7 @@
 """EU-dossiers uit Cellar: voorstel, procedure en vastgestelde handeling."""
 
 import re
+from collections import defaultdict
 from urllib.parse import quote
 
 from lexscope.model import DateStatus, Document, Dossier, Event, Phase, Relation, Status
@@ -23,21 +24,29 @@ NOT_A_DATE = {"1001-01-01", "9999-12-31"}  # Opvulwaarden van de bron.
 
 def normalize(data: dict, today: str) -> list[Dossier]:
     labels = data["labels"]
-    adopted = {proposal: celex for celex, act in data["acts"].items() for proposal in act["adopts"]}
+    adopted = defaultdict(list)
+    for act in sorted(data["acts"].values(), key=lambda act: (act["published"][0], act["celex"])):
+        for proposal in act["adopts"]:
+            adopted[proposal].append(act)
+    procedures = defaultdict(list)
+    for proposal in sorted(
+        data["proposals"].values(), key=lambda item: (item["document_date"][0], item["celex"])
+    ):
+        procedures[_identity(proposal)].append(proposal)
     dossiers = []
-    for celex, proposal in data["proposals"].items():
-        dossier = _proposal(proposal, labels)
-        act = data["acts"].get(adopted.get(celex, ""))
-        if act:
+    for identity, proposals in procedures.items():
+        dossier = _procedure_dossier(identity, proposals, labels)
+        acts = {act["celex"]: act for item in proposals for act in adopted[item["celex"]]}
+        for act in acts.values():
             _add_act(dossier, act)
-        dossier.status = _status(dossier, proposal, act, today)
+        dossier.status = _status(dossier, proposals[-1], list(acts.values()), today)
         dossiers.append(dossier)
     for celex, act in data["acts"].items():
         if any(proposal in data["proposals"] for proposal in act["adopts"]):
             continue
         dossier = _start(f"eu-{celex}", act, labels)
         _add_act(dossier, act)
-        dossier.status = _status(dossier, {}, act, today)
+        dossier.status = _status(dossier, {}, [act], today)
         dossiers.append(dossier)
     _add_measures(dossiers, data["measures"])
     for dossier in dossiers:
@@ -86,25 +95,34 @@ def _add_document(dossier: Dossier, item: dict, kind: str, day: str) -> None:
     )
 
 
-def _procedure(proposal: dict) -> str:
-    """Kies bij meer dan één procedure die uit het jaar van het voorstel.
+def _identity(proposal: dict) -> str:
+    """Het dossier-ID. Kies bij meer dan één procedure die uit het jaar van het voorstel.
 
     Een nieuw voorstel heeft soms nog geen procedure. Dan geldt voorlopig het CELEX-nummer.
     """
-    codes = proposal.get("procedure") or [proposal["celex"]]
+    codes = proposal.get("procedure")
+    if not codes:
+        return f"eu-{proposal['celex']}"
     year = proposal["celex"][1:5]
-    return next((code for code in codes if code.startswith(year)), codes[0])
+    code = next((code for code in codes if code.startswith(year)), codes[0])
+    return f"eu-{code.replace('/', '-').lower()}"
 
 
-def _proposal(proposal: dict, labels: dict[str, str]) -> Dossier:
-    procedure = _procedure(proposal)
-    known = proposal.get("procedure", [])
-    slug = procedure.replace("/", "-").lower() if known else procedure
-    dossier = _start(f"eu-{slug}", proposal, labels)
+def _procedure_dossier(identity: str, proposals: list[dict], labels: dict[str, str]) -> Dossier:
+    """Eén dossier per procedure. Het meest recente voorstel staat achteraan en is leidend."""
+    dossier = _start(identity, proposals[-1], labels)
+    known = list(dict.fromkeys(code for item in proposals for code in item.get("procedure", [])))
     if known:
         dossier.identifiers["procedure"] = known
-    _add_document(dossier, proposal, "Voorstel van de Commissie", proposal["document_date"][0])
-    for event in proposal["events"]:
+    for proposal in proposals:
+        _add_document(dossier, proposal, "Voorstel van de Commissie", proposal["document_date"][0])
+    if len(proposals) > 1:
+        numbers = ", ".join(proposal["celex"] for proposal in proposals)
+        dossier.quality_notes.append(
+            f"Deze procedure heeft meer dan één voorstel: {numbers}. "
+            "De status volgt uit het meest recente voorstel."
+        )
+    for event in (event for proposal in proposals for event in proposal["events"]):
         dossier.events.append(
             Event(
                 event["type"],
@@ -117,7 +135,7 @@ def _proposal(proposal: dict, labels: dict[str, str]) -> Dossier:
         )
     # De stap van de Commissie volgt in de bron soms later dan het voorstel zelf.
     if not any(event.kind.endswith("byCOM") for event in dossier.events):
-        day, state = proposal["document_date"][0], DateStatus.ESTABLISHED
+        day, state = proposals[0]["document_date"][0], DateStatus.ESTABLISHED
         dossier.events.append(
             Event("voorstel", "Datum van het voorstel", day, state, CELLAR, dossier.url)
         )
@@ -153,8 +171,9 @@ def _add_act(dossier: Dossier, act: dict) -> None:
     for day in _dates(ends):
         partly = " van een deel" if day < max(ends) else ""
         event("einde-geldigheid", f"Einde van de geldigheid{partly}", day)
-    dossier.transposition_deadlines = _dates(act.get("transposition_deadlines", []))
-    for day in dossier.transposition_deadlines:
+    deadlines = _dates(act.get("transposition_deadlines", []))
+    dossier.transposition_deadlines = sorted({*dossier.transposition_deadlines, *deadlines})
+    for day in deadlines:
         event("omzettingstermijn", "Uiterste datum voor omzetting in nationaal recht", day)
     for proposal in act["adopts"]:
         if proposal not in dossier.identifiers["celex"]:
@@ -167,16 +186,17 @@ def _dates(values: list[str]) -> list[str]:
     return [value for value in values if value not in NOT_A_DATE]
 
 
-def _status(dossier: Dossier, proposal: dict, act: dict | None, today: str) -> Status:
+def _status(dossier: Dossier, proposal: dict, acts: list[dict], today: str) -> Status:
     flags = {name: proposal.get(f"flag_{name}", []) for name in ("pending", "adopted", "withdrawn")}
-    if act:
+    if acts:
         # Onderdelen kunnen eerder vervallen; pas na de laatste einddatum is de handeling ongeldig.
-        end = max(act.get("end_of_validity", []), default="")
+        end = max((day for act in acts for day in act.get("end_of_validity", [])), default="")
         if end not in {"", *NOT_A_DATE} and end < today:
             return Status(Phase.EXPIRED, end, CELLAR)
-        if found := phase_in_force(_dates(act["in_force"]), today):
+        started = [day for act in acts for day in _dates(act["in_force"]) or [None]]
+        if found := phase_in_force(started, today):
             return Status(*found, CELLAR)
-        return Status(Phase.PUBLISHED, act["published"][0], CELLAR)
+        return Status(Phase.PUBLISHED, acts[-1]["published"][0], CELLAR)
 
     past = [event for event in dossier.events if event.date and event.date <= today]
     adoption = _adoption(dossier, past)

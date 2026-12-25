@@ -5,10 +5,11 @@ since = 2024-12-24
 
 # Grenzen waarboven niet gepubliceerd wordt, als aandeel (0.02 = 2%).
 [limits]
-decrease = 0.02        # minder records bij een bron, of verdwenen records
+decrease = 0.02        # minder records bij een bron, of verdwenen records of dossiers
 increase = 0.15        # meer records bij een bron
 status_changes = 0.10  # dossiers met een andere fase
-date_changes = 0.05    # dossiers waarvan een al vaststaande datum wijzigt of verdwijnt
+date_changes = 0.05    # dossiers waarvan een vaststaande datum of Nederlandse omzetting verdwijnt
+min_dossiers = 5       # onder dit aantal dossiers is een verschil geen afwijking
 
 # Zo vaak achter elkaar mag een dossier ontbreken voordat er een melding komt.
 missing_checks = 3

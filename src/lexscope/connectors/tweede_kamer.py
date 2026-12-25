@@ -1,6 +1,7 @@
 """Wetsvoorstellen uit het Gegevensmagazijn van de Tweede Kamer (OData v5)."""
 
 import json
+import re
 from collections.abc import Iterable
 from datetime import date
 from uuid import UUID
@@ -83,7 +84,9 @@ def _fetch(selection: str, get) -> dict[str, dict]:
 
 def _read_page(body: bytes) -> tuple[list[dict], int]:
     try:
-        page = json.loads(body)
+        # Een los surrogaat, zoals \ud800, is geen geldige tekst en is niet op te slaan.
+        text = json.dumps(json.loads(body), ensure_ascii=False)
+        page = json.loads(re.sub("[\ud800-\udfff]", "\ufffd", text))
         rows, total = page["value"], page["@odata.count"]
     except (ValueError, KeyError, TypeError) as exc:
         raise SourceError("geen OData-antwoord") from exc
