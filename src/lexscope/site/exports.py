@@ -6,7 +6,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
-from dataclasses import asdict
+from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, time, timedelta
 from email.utils import format_datetime
 from pathlib import Path
@@ -15,7 +15,7 @@ from lexscope.model import DateStatus
 from lexscope.site import figures
 from lexscope.site.address import SITE_URL
 from lexscope.site.sectors import DIVIDER, Assignment
-from lexscope.site.texts import FEED, ORIGINS
+from lexscope.site.texts import FEED, KINDS, ORIGINS, Translate, translated
 from lexscope.store.files import Dataset
 
 # Hieraan herkent een RSS-lezer een bericht. Verandert nooit, ook niet als de website verhuist.
@@ -51,6 +51,20 @@ FORBIDDEN = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
 FORMULA = tuple("=+-@＝＋－＠")
 
 
+@dataclass(frozen=True)
+class Edition:
+    """Wat alle feeds in één taal gemeen hebben."""
+
+    moment: datetime
+    short_title: Callable[[dict], str]
+    sectors: dict[str, list[Assignment]]
+    base_url: str
+    language: str = "nl"
+    guid: str = GUID
+    translate: Translate = str
+    kinds: dict[str, str] = field(default_factory=dict)  # Leeg: de soort zoals in de gegevens.
+
+
 def write(
     out: Path,
     dataset: Dataset,
@@ -63,38 +77,58 @@ def write(
     """Schrijf de RSS-feeds en de map `export`. `moment` is het moment van de dataset."""
     records = sorted(dataset.records.values(), key=lambda record: record["id"])
     (out / "export").mkdir()
-    _feeds(out, figures.counted(records), moment, short_title, sectors, base_url)
+    _feeds(out, records, Edition(moment, short_title, sectors, base_url))
     _json(out / "export/dossiers.json", records, dataset.meta, sectors, base_url)
     _csv(out / "export/dossiers.csv", records, moment, short_title, sectors, base_url)
+
+
+def write_feeds(
+    out: Path,
+    records: list[dict],
+    *,
+    moment: datetime,
+    short_title: Callable[[dict], str],
+    sectors: dict[str, list[Assignment]],
+    translate: Translate,
+) -> None:
+    """Schrijf de Engelse feeds in `out`, de map `en`. `records` zijn de Engelse dossiers.
+
+    Een bericht heeft een andere guid dan het Nederlandse. Anders laat een feedlezer met beide
+    feeds er maar één zien.
+    """
+    english = Edition(
+        moment,
+        short_title,
+        sectors,
+        f"{SITE_URL}en/",
+        "en",
+        f"{GUID}en/",
+        translate,
+        translated(KINDS, translate),
+    )
+    _feeds(out, records, english)
 
 
 def _page(record: dict, base_url: str) -> str:
     return f"{base_url}dossier/{record['id']}.html"
 
 
-def _feeds(
-    out: Path,
-    records: list[dict],
-    moment: datetime,
-    short_title: Callable[[dict], str],
-    sectors: dict[str, list[Assignment]],
-    base_url: str,
-) -> None:
+def _feeds(out: Path, records: list[dict], edition: Edition) -> None:
     """Eén feed met alles, en een per sector met minstens één dossier.
 
     Een sectorfeed blijft bestaan als er in de periode niets gebeurde: iemand kan erop geabonneerd
     zijn.
     """
-    title, days = FEED["title"], {"dagen": figures.RECENT_DAYS}
-    description = FEED["description"] % days
-    _rss(out, "rss.xml", title, description, records, moment, short_title, base_url)
+    records, sectors, translate = figures.counted(records), edition.sectors, edition.translate
+    title, days = translate(FEED["title"]), {"dagen": figures.RECENT_DAYS}
+    _rss(out, "rss.xml", title, translate(FEED["description"]) % days, records, edition)
     (out / "rss").mkdir()
     names = {item.key: item.name for record in records for item in sectors[record["id"]]}
     for key, name in names.items():
         own = [r for r in records if key in {item.key for item in sectors[r["id"]]}]
-        description = FEED["sector"] % (days | {"sector": name})
-        own_title = f"{title} ({name})"
-        _rss(out, f"rss/{key}.xml", own_title, description, own, moment, short_title, base_url)
+        name = translate(name)
+        description = translate(FEED["sector"]) % (days | {"sector": name})
+        _rss(out, f"rss/{key}.xml", f"{title} ({name})", description, own, edition)
 
 
 def _rss(
@@ -103,24 +137,23 @@ def _rss(
     title: str,
     description: str,
     records: list[dict],
-    moment: datetime,
-    short_title: Callable[[dict], str],
-    base_url: str,
+    edition: Edition,
 ) -> None:
+    moment = edition.moment
     ET.register_namespace("atom", ATOM)
     root = ET.Element("rss", version="2.0")
     channel = ET.SubElement(root, "channel")
     _add(channel, "title", title)
-    _add(channel, "link", base_url)
+    _add(channel, "link", edition.base_url)
     _add(channel, "description", description)
-    _add(channel, "language", "nl")
-    _add(channel, "copyright", FEED["copyright"])
+    _add(channel, "language", edition.language)
+    _add(channel, "copyright", edition.translate(FEED["copyright"]))
     _add(channel, "lastBuildDate", format_datetime(moment))
     _add(channel, "ttl", "1440")
     ET.SubElement(
         channel,
         f"{{{ATOM}}}link",
-        href=base_url + path,
+        href=edition.base_url + path,
         rel="self",
         type="application/rss+xml",
     )
@@ -128,11 +161,11 @@ def _rss(
         label = " · ".join(labels)
         published = datetime.combine(date.fromisoformat(day), time(), moment.tzinfo)
         item = ET.SubElement(channel, "item")
-        _add(item, "title", f"{label}: {short_title(record)}")
-        _add(item, "link", _page(record, base_url))
-        _add(item, "guid", f"{GUID}{record['id']}/{kind}/{day}", isPermaLink="false")
+        _add(item, "title", f"{label}: {edition.short_title(record)}")
+        _add(item, "link", _page(record, edition.base_url))
+        _add(item, "guid", f"{edition.guid}{record['id']}/{kind}/{day}", isPermaLink="false")
         _add(item, "pubDate", format_datetime(published))
-        _add(item, "description", _description(record, label))
+        _add(item, "description", _description(record, label, edition))
     ET.ElementTree(root).write(out / path, encoding="utf-8", xml_declaration=True)
 
 
@@ -157,16 +190,17 @@ def _developments(records: list[dict], today: date) -> list[tuple[str, dict, str
     return sorted(found, key=lambda item: (item[0], item[1]["id"], item[2]), reverse=True)
 
 
-def _description(record: dict, label: str) -> str:
+def _description(record: dict, label: str, edition: Edition) -> str:
     """HTML, want zo lezen RSS-lezers dit veld. Alle tekst wordt dus eerst onschadelijk gemaakt."""
+    translate, kind = edition.translate, record["kind"]
     lines = [
         label,
-        FEED["kind"] % {"soort": record["kind"]},
-        FEED["origin"] % {"herkomst": ORIGINS[record["origin"]]},
-        FEED["phase"] % {"fase": record["status"]["phase"]},
+        translate(FEED["kind"]) % {"soort": edition.kinds.get(kind, kind)},
+        translate(FEED["origin"]) % {"herkomst": translate(ORIGINS[record["origin"]])},
+        translate(FEED["phase"]) % {"fase": translate(record["status"]["phase"])},
     ]
     lines = [html.escape(line) for line in lines]
-    link = f'<a href="{html.escape(record["url"])}">{html.escape(FEED["source"])}</a>'
+    link = f'<a href="{html.escape(record["url"])}">{html.escape(translate(FEED["source"]))}</a>'
     return f"<p>{'<br>'.join(lines)}</p><p>{link}</p>"
 
 

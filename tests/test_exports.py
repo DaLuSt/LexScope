@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from lexscope.site import exports
+from lexscope.site import english, exports
 from lexscope.site.sectors import Assignment, Reason, load
 from lexscope.site.texts import FEED
 from lexscope.store import files
@@ -290,3 +290,87 @@ def test_zelfde_invoer_geeft_zelfde_uitvoer(export, dataset):
     for name in names:
         assert (first / name).read_bytes() == (second / name).read_bytes()
     assert dataset == before
+
+
+@pytest.fixture
+def english_feeds(tmp_path, dataset):
+    """Maak de Engelse feeds en geef de map."""
+
+    def make():
+        out = tmp_path / "en"
+        out.mkdir()
+        shown, _ = english.localize(dataset)
+        names = load().names
+        own = [Assignment(key, names[key], ()) for key in ("zorg", "energie")]
+        sectors = {key: [] for key in dataset.records} | {"nl-stb-2026-1": own}
+        exports.write_feeds(
+            out,
+            list(shown.records.values()),
+            moment=NOW,
+            short_title=lambda record: record["title"],
+            sectors=sectors,
+            translate=english.translate,
+        )
+        return out
+
+    return make
+
+
+def test_engelse_feed(english_feeds):
+    out = english_feeds()
+    assert sorted(str(p.relative_to(out)) for p in out.rglob("*.*")) == [
+        "rss.xml",
+        "rss/energie.xml",
+        "rss/zorg.xml",
+    ]
+    channel = feed(out)
+    assert channel.findtext("title") == "LexScope: developments in legislation"
+    assert channel.findtext("link") == "https://dalust.github.io/LexScope/en/"
+    assert channel.findtext("language") == "en"
+    assert channel.findtext("copyright").startswith("Dutch data: CC0 1.0.")
+    assert "past 30 days" in channel.findtext("description")
+    link = channel.find("{http://www.w3.org/2005/Atom}link")
+    assert link.attrib["href"] == "https://dalust.github.io/LexScope/en/rss.xml"
+
+
+def test_engels_bericht(english_feeds, dataset):
+    dataset.records["nl-stb-2026-1"]["events"][0]["label"] = "Ondertekend"
+    item = own_items(english_feeds())[0]
+    assert item.findtext("title").startswith("Signed: ")
+    assert item.findtext("link") == (
+        "https://dalust.github.io/LexScope/en/dossier/nl-stb-2026-1.html"
+    )
+    assert item.findtext("guid") == (
+        "tag:dalust.github.io,2026:LexScope/en/nl-stb-2026-1/gepubliceerd/2026-12-24"
+    )
+    lines = item.findtext("description").removeprefix("<p>").partition("</p>")[0].split("<br>")
+    assert lines == [
+        "Signed",
+        "Type: Order in council",
+        "Origin: The Netherlands",
+        "Current stage: published",
+    ]
+    assert ">Official source</a>" in item.findtext("description")
+
+
+def test_engelse_sectorfeed(english_feeds):
+    channel = feed(english_feeds(), "rss/zorg.xml")
+    name = "Health and social care"
+    assert channel.findtext("title") == f"LexScope: developments in legislation ({name})"
+    assert channel.findtext("description").startswith(f"{name}: developments in the past 30 days")
+
+
+def test_engelse_feeds_hebben_dezelfde_berichten_en_nooit_dezelfde_guid(
+    english_feeds, export, dataset
+):
+    budget = dataset.records["nl-stb-2026-1"] | {"id": "nl-36800-XV", "kind": "begrotingswet"}
+    dataset.records = {"nl-36800-XV": budget, **dict(reversed(dataset.records.items()))}
+    dutch, shown = export(), english_feeds()
+    for name in ("rss.xml", "rss/zorg.xml"):
+        guids = [
+            [item.findtext("guid") for item in feed(out, name).iter("item")]
+            for out in (dutch, shown)
+        ]
+        assert guids[0]
+        assert guids[1] == [guid.replace("LexScope/", "LexScope/en/") for guid in guids[0]]
+        assert not set(guids[0]) & set(guids[1])
