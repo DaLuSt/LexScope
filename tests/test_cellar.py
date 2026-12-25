@@ -27,23 +27,36 @@ def csv_of(header, *rows):
 class FakeCellar:
     """Twee servers om en om; de tweede kent `NEW` nog niet."""
 
-    def __init__(self, stale=(False, True), without_details=()):
+    def __init__(self, stale=(False, True), without_details=(), changed=None):
         self.stale = stale
+        self.changed = changed or {}  # Per nummer andere kenmerken; None laat er een weg.
         self.without_details = without_details
         self.turn = count()
 
     def __call__(self, url, params):
         query = params["query"]
         known = {OLD} if self.stale[next(self.turn) % len(self.stale)] else {OLD, NEW}
-        if "VALUES ?celex" not in query:
-            return csv_of(["celex"], *[[c] for c in known])
+        facts = {
+            c: {"type": "REG", "published": "2026-01-03"} | self.changed.get(c, {}) for c in known
+        }
+        # De selectie van handelingen, of die uit een lijst met nummers.
+        if "VALUES ?celex" not in query or "act_date_publication ?day" in query:
+            asked = set(re.findall(r'"(3\d{4}[RL]\d{4})"', query)) or known
+            chosen = [
+                c for c in asked & known if facts[c]["type"] == "REG" and facts[c]["published"]
+            ]
+            return csv_of(["celex"], *[[c] for c in chosen])
         asked = set(re.findall(r'"(3\d{4}[RL]\d{4})"', query))
         ids = sorted((asked & known) - set(self.without_details))
-        if "?celex ?w WHERE" in query:
-            return csv_of(["celex", "w"], *[[c, f"http://bron/{c}"] for c in ids])
         if "?name ?value" in query:
             rows = [[c, f"{CDM}work_date_document", "2026-01-02"] for c in ids]
-            rows += [[c, f"{CDM}work_has_resource-type", f"{cellar.TYPE}/REG"] for c in ids]
+            for c in ids:
+                rows.append(
+                    [c, f"{CDM}work_has_resource-type", f"{cellar.TYPE}/{facts[c]['type']}"]
+                )
+                if facts[c]["published"]:
+                    name = f"{CDM}official-journal-act_date_publication"
+                    rows.append([c, name, facts[c]["published"]])
             return csv_of(["celex", "name", "value"], *rows)
         if "?title" in query:
             language = f"{cellar.AUTHORITY}/language/NLD"
@@ -311,6 +324,33 @@ def test_procedure_en_status_worden_opnieuw_gevraagd(fixture_bytes):
     proposals = cellar.fetch_proposals(SINCE, runs=1, get=get)
     assert proposals == cellar.fetch_proposals(SINCE, runs=1, get=full)
     assert len(asked) == 2
+
+
+@pytest.mark.parametrize("change", [{"type": "REG_IMPL"}, {"published": None}])
+def test_handeling_die_niet_meer_past_houdt_de_rest_niet_tegen(change):
+    """Zo'n handeling telt als ontbrekend. Zonder soort of datum loopt de verwerking vast."""
+    get = FakeCellar(stale=(False,), changed={NEW: change})
+    acts = known_acts()
+    for times in (1, 2, 3):
+        acts = cellar.fetch_acts(SINCE, known=acts, runs=1, get=get)
+        assert acts[NEW] == known_acts()[NEW] | {"missing": times}
+        assert acts[OLD] == known_acts()[OLD]
+    assert set(cellar.fetch_acts(SINCE, known=acts, runs=1, get=get)) == {OLD}
+
+
+@pytest.mark.parametrize("known", [{}, {NEW: {"celex": NEW, "amends": []}}])
+def test_handeling_met_onvolledige_kenmerken_wacht(known):
+    """De lijst noemt haar, maar de server met de kenmerken kent de publicatiedatum nog niet."""
+    whole = FakeCellar(stale=(False,))
+    part = FakeCellar(stale=(False,), changed={NEW: {"published": None}})
+
+    def get(url, params):
+        return (part if "?name ?value" in params["query"] else whole)(url, params)
+
+    acts = cellar.fetch_acts(SINCE, known=known, runs=1, get=get)
+    assert acts[OLD] == known_acts()[OLD]
+    assert acts.get(NEW, {}).get("missing") == (1 if known else None)
+    assert (NEW in acts) == bool(known)
 
 
 def test_echt_verdwenen_gegevens_worden_overgenomen():

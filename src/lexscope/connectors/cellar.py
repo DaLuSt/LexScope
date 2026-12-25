@@ -186,17 +186,21 @@ def fetch_acts(
     `known` zijn de handelingen van de vorige keer. Noemt de bron er een niet, dan wordt ernaar
     gevraagd: een server die achterloopt, kent de nieuwste nog niet. Blijft ze weg, dan blijft het
     vorige record een paar runs staan, met in `missing` hoe vaak. Anders lijkt een wet die al in
-    werking is ineens weer ongepubliceerd.
+    werking is ineens weer ongepubliceerd. Een handeling waarvan de soort of de publicatiedatum
+    niet meer past, geldt ook als weggebleven.
     """
     known = known or {}
     client = _Client(runs, get)
-    found = client.members(ACTS, since)
+    acts = ACTS.replace("SINCE", since.isoformat())
+    found = client.members(acts, since)
     for wait in PAUSES:
         if not (missing := known.keys() - found):
             break
         client.sleep(wait)
-        found |= client.existing(missing)
+        found |= {celex for (celex,) in client.details(missing, (), acts)}
     items = client.items(found)
+    client.complete(items, client.add_work_facts, _usable)
+    items = {celex: item for celex, item in items.items() if _usable(item)}
     for item in items.values():
         item.update(adopts=[], amends=[], in_force=[], application=[])
     client.complete(
@@ -207,9 +211,12 @@ def fetch_acts(
         client.add_effective_dates,
         lambda item: item["in_force"] and _holds(item, known, "in_force", "application"),
     )
-    for celex in sorted(known.keys() - found):
+    for celex in sorted(found - known.keys() - items.keys()):
+        print(f"let op: handeling {celex} is nog onvolledig en wacht op de volgende run")
+    for celex in sorted(known.keys() - items.keys()):
         times = known[celex].get("missing", 0) + 1
-        print(f"handeling {celex} ontbreekt voor de {times}e keer in het antwoord")
+        kept = "de vorige gegevens blijven staan" if times <= KEEP else "ze vervalt"
+        print(f"let op: handeling {celex} ontbreekt voor de {times}e keer; {kept}")
         if times <= KEEP:
             items[celex] = known[celex] | {"missing": times}
     return dict(sorted(items.items()))
@@ -420,6 +427,11 @@ def _holds(item: dict, known: dict[str, dict], *fields: str) -> bool:
     """Staat alles wat de vorige keer in deze velden stond er nog in?"""
     before = known.get(item["celex"], {})
     return all(value in item[field] for field in fields for value in before.get(field, []))
+
+
+def _usable(act: dict) -> bool:
+    """Heeft deze handeling een soort en datum waar de verwerking mee uit de voeten kan?"""
+    return bool({"REG", "DIR"} & set(act.get("type", [])) and act.get("published"))
 
 
 def _concept(code: str) -> str:
