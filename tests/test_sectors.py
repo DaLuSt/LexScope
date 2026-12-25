@@ -1,6 +1,8 @@
 """Sectoren volgen alleen uit onderwerpen die een officiële bron zelf gaf."""
 
 import json
+import re
+from pathlib import Path
 
 import pytest
 
@@ -22,18 +24,24 @@ def names(item):
 
 
 def test_elke_sector_vermeldt_het_officiele_onderwerp():
-    found = names(record(subjects=["Zorg en gezondheid | Voeding", "Werk | Ontslag"]))
+    found = names(record(subjects=["Zorg en gezondheid | Voeding", "Werk | Werkgelegenheid"]))
     assert found == {
         "Landbouw en voedselvoorziening": (Reason(SUBJECT, "Zorg en gezondheid | Voeding"),),
-        "Arbeid en sociale zekerheid": (Reason(SUBJECT, "Werk | Ontslag"),),
+        "Arbeid en sociale zekerheid": (Reason(SUBJECT, "Werk | Werkgelegenheid"),),
     }
 
 
-def test_specifiek_onderwerp_gaat_voor_het_hoofdonderwerp():
-    found = names(record(subjects=["Natuur en milieu | Energie"]))
-    assert list(found) == ["Energie en nutsvoorzieningen"]
-    found = names(record(subjects=["Natuur en milieu | Iets nieuws"]))
-    assert list(found) == ["Milieu en duurzaamheid"]
+def test_tabel_is_precies_de_goedgekeurde_tabel():
+    """Een nieuw onderwerp krijgt pas een sector als een mens dat heeft goedgekeurd."""
+    text = Path("docs/onderzoek/fase-3-sectorindeling.md").read_text("utf-8")
+    part = text.split("## Tabel: Nederland")[1].split("**Zonder sector")[0]
+    approved = dict(re.findall(r"^\| (.+?) \| \d+ \| (.+?) \|$", part, re.MULTILINE))
+    table = {
+        subject.replace(" | ", ": "): "; ".join(TABLE.names[key] for key in keys)
+        for subject, keys in TABLE.subjects["nl"].items()
+    }
+    assert table == approved
+    assert len(table) == 56
 
 
 @pytest.mark.parametrize(
@@ -41,6 +49,8 @@ def test_specifiek_onderwerp_gaat_voor_het_hoofdonderwerp():
     [
         record(),
         record(subjects=["Financiën | Belasting"]),
+        record(subjects=["Werk"]),
+        record(subjects=["Werk | Iets nieuws"]),
         record(subjects=["Energie"]),  # Een onderwerp van de EU bij een Nederlands dossier
         record("eu", subjects=["Werk"]),
         record("eu", eurovoc=["1"]),
@@ -64,7 +74,7 @@ def test_trefwoorden_vullen_onderwerpen_aan():
 
 def test_overzicht_telt_ook_wat_ontbreekt():
     items = [
-        record(subjects=["Werk | Ontslag"]),
+        record(subjects=["Werk | Werkgelegenheid"]),
         record(subjects=["Financiën | Belasting"]),
         record(),
         record("eu", subjects=["Vervoer", "Interne markt - Beginselen"]),
@@ -79,7 +89,10 @@ def test_overzicht_telt_ook_wat_ontbreekt():
     assert len(found["sectors"]) == 18
     by_key = {item["key"]: item for item in found["sectors"]}
     assert by_key["arbeid"]["counts"] == {"nl": 1, "eu": 0}
-    assert by_key["arbeid"]["reasons"] == {"nl": [Reason(SUBJECT, "Werk | Ontslag")], "eu": []}
+    assert by_key["arbeid"]["reasons"] == {
+        "nl": [Reason(SUBJECT, "Werk | Werkgelegenheid")],
+        "eu": [],
+    }
 
 
 def test_tabel_met_onbekende_sector_is_een_fout(tmp_path):

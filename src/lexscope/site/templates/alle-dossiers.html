@@ -3,9 +3,10 @@
 {% block content %}
 <h1>Alle dossiers</h1>
 <p class="lead">{{ total }} dossiers, met de meest recente bovenaan. <a href="dossiers.html">Zoeken en filteren</a></p>
+<p>Achter elk dossier staan de herkomst, de fase en, als die bekend is, de sector. <a href="sectoren.html">Hoe LexScope een sector bepaalt</a></p>
 <ul class="plain">
   {% for row in rows %}
-  <li><a href="dossier/{{ row.id }}.html"{% if row.taal is defined %} lang="{{ row.taal }}"{% endif %}>{{ row.titel }}</a> <span class="note">{{ row.herkomst|upper }}, {{ row.fase }}</span></li>
+  <li><a href="dossier/{{ row.id }}.html"{% if row.taal is defined %} lang="{{ row.taal }}"{% endif %}>{{ row.titel }}</a> <span class="note">{{ row.herkomst|upper }}, {{ row.fase }}{% for key in row.sector|default([]) %}, {{ sector_names[key] }}{% endfor %}</span></li>
   {% endfor %}
 </ul>
 {% endblock %}

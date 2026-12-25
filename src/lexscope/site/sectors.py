@@ -53,10 +53,7 @@ class Table:
         ]
 
     def for_subject(self, origin: str, subject: str) -> list[str]:
-        rules = self.subjects[origin]
-        if subject in rules or origin == "eu":
-            return rules.get(subject, [])
-        return rules.get(subject.partition(DIVIDER)[0], [])
+        return self.subjects[origin].get(subject, [])
 
 
 def load(path: Path = RULES) -> Table:

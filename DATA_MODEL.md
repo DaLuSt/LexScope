@@ -42,7 +42,7 @@ Gaat een dossier op in een ander, of krijgt een wetsvoorstel een nieuw nummer, d
 Een sector staat niet in de dataset, want hij is een interpretatie van LexScope en geen gegeven uit een bron. De website leidt hem bij elke publicatie af uit `subjects` en `eurovoc`, met de tabel in [`sectoren.toml`](src/lexscope/site/sectoren.toml).
 
 - Bij elke sector staat welk onderwerp of trefwoord ertoe leidde. Een titel telt nooit mee.
-- Geen sector betekent: nog niet bekend. Lopende Nederlandse voorstellen hebben nog geen onderwerp.
+- Geen sector betekent: niet bekend. Nederlandse voorstellen die niet in het Staatsblad staan, hebben geen onderwerp.
 - De tabel is zonder codewijziging aan te passen. Dat gaat via een pull request en vraagt goedkeuring van een mens. Een volgende publicatie past de nieuwe tabel op alle dossiers toe.
 - De keuzes staan in het [onderzoek](docs/onderzoek/fase-3-sectorindeling.md).
 

@@ -507,7 +507,11 @@ def sector_part(html, key):
 
 
 def test_dossier_zegt_waaruit_een_sector_volgt(tmp_path, dataset):
-    dataset.records["nl-stb-2026-1"]["subjects"] = ["Natuur en milieu | Energie", "Werk | <b>"]
+    dataset.records["nl-stb-2026-1"]["subjects"] = [
+        "Natuur en milieu | Energie",
+        "Werk | Werkgelegenheid",
+        "Recht | <b>",
+    ]
     act = dataset.records["eu-2025-0001-cod"]
     act["subjects"] = ["Informatica", "Interne markt - Beginselen"]
     act["eurovoc"] = ["3030", "5188", "3027"]
@@ -516,10 +520,10 @@ def test_dossier_zegt_waaruit_een_sector_volgt(tmp_path, dataset):
     check_links(out)
     text = facts(html)
     assert "Energie en nutsvoorzieningen volgens het onderwerp “Natuur en milieu: Energie”" in text
-    assert "Arbeid en sociale zekerheid volgens het onderwerp “Werk: <b>”" in text
-    assert "Onderwerpen Natuur en milieu: Energie Werk: <b>" in text
+    assert "Arbeid en sociale zekerheid volgens het onderwerp “Werk: Werkgelegenheid”" in text
+    assert "Natuur en milieu: Energie Werk: Werkgelegenheid Recht: <b>" in text
     assert "../sectoren.html" in section(html, "gegevens")[1]
-    assert "Nog geen sector" not in html
+    assert "Geen sector bekend" not in html
     text = facts((out / "dossier/eu-2025-0001-cod.html").read_text())
     assert (
         "ICT en software volgens het onderwerp “Informatica”, het EuroVoc-trefwoord "
@@ -533,13 +537,11 @@ def test_dossier_zonder_sector_zegt_waarom(tmp_path, dataset):
     dataset.records["nl-stb-2026-1"]["subjects"] = ["Financiën | Belasting"]
     out = tmp_path / "site"
     text = facts(page(dataset, out, "dossier/nl-stb-2026-1.html"))
-    assert (
-        "Nog geen sector bekend" in text and "Het onderwerp van dit dossier past bij geen" in text
-    )
+    assert "Geen sector bekend" in text and "Het onderwerp van dit dossier past bij geen" in text
     text = facts((out / "dossier/nl-stb-2026-2.html").read_text())
-    assert "De bron gaf nog geen onderwerp." in text and "voorstel" not in text
+    assert "De bron gaf geen onderwerp." in text and "voorstel" not in text
     text = facts((out / "dossier/nl-36777.html").read_text())
-    assert "krijgt pas een onderwerp als het in het Staatsblad verschijnt" in text
+    assert "LexScope vond daar geen publicatie van dit voorstel" in text
     dataset.records["nl-stb-2026-1"]["subjects"].append("Recht | Strafrecht")
     text = facts(page(dataset, out, "dossier/nl-stb-2026-1.html"))
     assert "De onderwerpen van dit dossier passen bij geen sector" in text
@@ -559,10 +561,12 @@ def test_sectorpagina_noemt_aantallen_onderwerpen_en_wat_ontbreekt(tmp_path, dat
     assert "2 Nederlandse dossiers" in text
     assert "dossiers.html?sector=mobiliteit&amp;herkomst=nl" in links
     assert "Verkeer: Spoor" in text and "Verkeer: Weg" in text
-    assert "Geen Europese dossiers: LexScope vond daarbij geen onderwerp in EUR-Lex" in text
+    assert "Geen Europese dossiers: LexScope vond daarbij in EUR-Lex geen onderwerp of tref" in text
     text, links = sector_part(html, "automotive")
     assert "1 Europees dossier" in text and "motorvoertuig (EuroVoc-trefwoord)" in text
-    assert "Geen Nederlandse dossiers: LexScope vond daarbij geen onderwerp in het Staats" in text
+    assert (
+        "Geen Nederlandse dossiers: LexScope vond daarbij in het Staatsblad geen onderwerp" in text
+    )
     assert links == ["dossiers.html?sector=automotive&amp;herkomst=eu", "rss/automotive.xml"]
     assert "Dat betekent niet dat er niets speelt" in sector_part(html, "zorg")[0]
     assert sector_part(html, "zorg")[1] == []
@@ -575,6 +579,8 @@ def test_sectorpagina_noemt_aantallen_onderwerpen_en_wat_ontbreekt(tmp_path, dat
     assert "dossiers.html?sector=onbekend&amp;herkomst=nl" in links
     assert missing in (out / "dossiers.html").read_text()
     assert 'href="sectoren.html"' in (out / "over.html").read_text()
+    # Zonder JavaScript werkt het filter niet; dan is de sector hier te vinden.
+    assert (out / "alle-dossiers.html").read_text().count(", Mobiliteit en transport</span>") == 2
 
 
 def test_onbekend_is_geen_sleutel_van_een_sector():
@@ -583,7 +589,7 @@ def test_onbekend_is_geen_sleutel_van_een_sector():
 
 
 def test_sectorpagina_linkt_naar_precies_de_feeds_die_bestaan(tmp_path, dataset):
-    dataset.records["nl-stb-2026-1"]["subjects"] = ["Verkeer | Weg", "Werk | Ontslag"]
+    dataset.records["nl-stb-2026-1"]["subjects"] = ["Verkeer | Weg", "Werk | Werkgelegenheid"]
     out = tmp_path / "site"
     html = page(dataset, out, "sectoren.html")
     feeds = re.findall(r'<a href="(rss/[^"]+)">([^<]+)</a>', html)

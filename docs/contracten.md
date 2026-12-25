@@ -118,6 +118,7 @@ Compact, `ensure_ascii=False`:
   "since": "2024-12-24",
   "count": 1312,
   "disclaimer": "…",
+  "sectors_note": "De sectoren zijn een indeling van LexScope …",
   "licences": [{"applies_to": "nl", "name": "CC0 1.0", "url": "…", "attribution": "…"}],
   "dossiers": []
 }
@@ -144,7 +145,8 @@ UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`
 | `laatste_wijziging` | `last_changed` |
 | `bron`, `lexscope` | `url`, volledig adres van de dossierpagina |
 | `licentie` | `CC0 1.0` bij `nl`, `CC BY 4.0, © Europese Unie` bij `eu` |
-| `sector` | Namen van de sectoren, zie [4.5](#45-sectoren). Achteraan, zodat bestaande kolommen op hun plek blijven |
+| `sector_volgens_lexscope` | Namen van de sectoren, zie [4.5](#45-sectoren). Achteraan, zodat bestaande kolommen op hun plek blijven |
+| `sector_volgt_uit` | De officiële onderwerpen en trefwoorden waaruit die sectoren volgen, elk één keer |
 
 - Meerdere waarden in één cel worden gescheiden door ` | `. Onbekend is een lege cel. Datums zijn `JJJJ-MM-DD`.
 - **Formules:** voeg in elke cel eerst witruimte samen tot één spatie. Begint de cel dan met `=`, `+`, `-`, `@` of de brede varianten `＝`, `＋`, `－`, `＠`, zet er dan een `'` voor. Dit geldt voor elke kolom, ook als de bron nu geen zulke waarden heeft.
@@ -320,8 +322,9 @@ De relatie `grondslag` noemt een regeling waarop een AMvB rust ("Gelet op …"):
 
 - `load()` leest de tabel. `Table.assign(record)` geeft een lijst `Assignment` met `key`, `name` en `reasons`, in de volgorde van de tabel.
 - Een `Reason` heeft een `kind` (`onderwerp` of `trefwoord`) en een `name`, letterlijk zoals de bron die geeft. In het Staatsblad staat ` | ` tussen hoofdonderwerp en onderwerp.
+- **Alleen wat letterlijk in de tabel staat, telt.** Een nieuw onderwerp krijgt pas een sector als een mens het aan de tabel toevoegt. Tot dan staat het bij `unmatched`.
 - **Een sector is een interpretatie.** Toon er altijd bij waaruit hij volgt.
-- **Een lege lijst betekent "nog geen sector bekend"**, en nooit dat het dossier geen sector raakt. Van de Nederlandse dossiers heeft meer dan de helft er geen, vooral lopende voorstellen.
+- **Een lege lijst betekent "geen sector bekend"**, en nooit dat het dossier geen sector raakt. Van de Nederlandse dossiers heeft meer dan de helft er geen, vooral lopende voorstellen.
 - `overview(records, table)` geeft per sector `counts` en `reasons` per herkomst, en daarnaast `totals`, `without` (dossiers zonder sector) en `unmatched` (onderwerpen zonder sector).
 - `zoekindex.json` heeft per dossier `sector` met de sleutels, en laat het veld weg als er geen sector bekend is.
 
@@ -332,7 +335,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | Adres | Status | Parameters |
 |---|---|---|
 | `index.html`, `nieuw.html`, `alle-dossiers.html`, `over.html` | bestaand | – |
-| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `sector` (een sleutel uit `sectoren.toml`, of `onbekend`: nog geen sector bekend), `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst` |
+| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `sector` (een sleutel uit `sectoren.toml`, of `onbekend`: geen sector bekend), `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst` |
 | `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode` |
 | `dossier/{id}.html` | bestaand | – |
 | `regeling/{nummer}.html` | bestaand; ankers `komt`, `onbekend`, `voorbij` en `rust-hierop`. Niet in het menu; dossierpagina's linken ernaar. Geen vast adres | – |

@@ -16,14 +16,14 @@
     <li>De onderwerpen in EUR-Lex zijn soms te grof. Bij deze sectoren tellen daarom ook trefwoorden mee uit EuroVoc, de trefwoordenlijst van de EU:
       <ul>{% for name in by_keyword %}<li>{{ name }}</li>{% endfor %}</ul>
     </li>
-    <li>Een vaste tabel zegt welk onderwerp bij welke sector hoort. De titel van een dossier telt nooit mee.</li>
+    <li>Een vaste tabel zegt welk onderwerp bij welke sector hoort. Een nieuw onderwerp telt pas mee als een mens het aan de tabel heeft toegevoegd. De titel van een dossier telt nooit mee.</li>
     <li>Een dossier kan bij meer sectoren horen.</li>
   </ul>
 </section>
 
 <section class="narrow" aria-labelledby="ontbreekt">
   <h2 id="ontbreekt">Wat ontbreekt</h2>
-  <p>{{ without_sector() }} Zo'n dossier kan wel een sector raken.</p>
+  <p>{{ without_sector() }}</p>
   <ul>
     <li>Een Nederlands voorstel krijgt pas een onderwerp als het in het Staatsblad verschijnt.</li>
     <li>Sommige onderwerpen passen bij geen sector. Ze staan <a href="#zonder-sector">onder aan deze pagina</a>.</li>
@@ -33,7 +33,7 @@
 
 <section class="narrow" aria-labelledby="volgen">
   <h2 id="volgen">Een sector volgen</h2>
-  <p>Bij elke sector met dossiers staat een RSS-feed voor een feedlezer. Zo'n feed is niet volledig: dossiers zonder sector ontbreken, zoals lopende Nederlandse voorstellen. In de <a href="rss.xml">feed van LexScope als geheel</a> staan die wel.</p>
+  <p>Bij elke sector met dossiers staat een RSS-feed voor een feedlezer. Zo'n feed is niet volledig: dossiers waarvan de sector niet bekend is, ontbreken, zoals lopende Nederlandse voorstellen. In de <a href="rss.xml">feed van LexScope als geheel</a> staan die wel.</p>
 </section>
 
 <section class="narrow" aria-labelledby="alle">

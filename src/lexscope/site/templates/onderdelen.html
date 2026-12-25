@@ -47,12 +47,12 @@
 
 {# Van hoeveel dossiers de sector niet bekend is. Nodig: `sector_totals` en `sector_unknown`. #}
 {% macro without_sector() %}
-Bij {{ sector_unknown.nl|duizendtallen }} van de {{ sector_totals.nl|duizendtallen }} Nederlandse en {{ sector_unknown.eu|duizendtallen }} van de {{ sector_totals.eu|duizendtallen }} Europese dossiers is nog geen sector bekend.
+Bij {{ sector_unknown.nl|duizendtallen }} van de {{ sector_totals.nl|duizendtallen }} Nederlandse en {{ sector_unknown.eu|duizendtallen }} van de {{ sector_totals.eu|duizendtallen }} Europese dossiers is geen sector bekend. Ook kan een dossier meer sectoren raken dan uit de bron blijkt.
 {%- endmacro %}
 
 {# Leeg betekent dat een passend onderwerp ontbreekt, niet dat er niets speelt. #}
 {% macro empty_sector(origin) %}
-Geen {{ {"nl": "Nederlandse", "eu": "Europese"}[origin] }} dossiers: LexScope vond daarbij geen onderwerp in {{ {"nl": "het Staatsblad", "eu": "EUR-Lex"}[origin] }} dat bij deze sector past. Dat betekent niet dat er niets speelt.
+Geen {{ {"nl": "Nederlandse", "eu": "Europese"}[origin] }} dossiers: LexScope vond daarbij {{ {"nl": "in het Staatsblad geen onderwerp", "eu": "in EUR-Lex geen onderwerp of trefwoord"}[origin] }} dat bij deze sector past. Dat betekent niet dat er niets speelt.
 {%- endmacro %}
 
 {# Voor een filterwaarde in de URL die niet bestaat. #}

@@ -739,7 +739,7 @@ def test_sectorfilter_zegt_dat_de_lijst_niet_volledig_is(open_page):
     expect(note).to_contain_text("Dat betekent niet dat er niets speelt.", use_inner_text=True)
     page.get_by_label("Herkomst").select_option("eu")
     expect(note).not_to_contain_text("Geen Nederlandse dossiers", use_inner_text=True)
-    page.get_by_label("Sector").select_option("Nog geen sector bekend")
+    page.get_by_label("Sector").select_option("Geen sector bekend")
     expect(note).to_contain_text("kunnen wel een sector raken", use_inner_text=True)
     expect(note).not_to_contain_text("niet volledig", use_inner_text=True)
     page.get_by_label("Herkomst").select_option("")

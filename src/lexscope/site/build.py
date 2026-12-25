@@ -146,10 +146,10 @@ def build(dataset: Dataset, out: Path) -> None:
             "years": sorted({row["jaar"] for row in rows} - {""}, reverse=True),
             "effects": figures.EFFECTS,
             "sectors": division["sectors"],
-            "sector_names": table.names | {"onbekend": "Nog geen sector bekend"},
+            "sector_names": table.names | {"onbekend": "Geen sector bekend"},
             "lists": [(key, f"{name}: {note}") for key, (name, note) in figures.FIGURES.items()],
         },
-        "alle-dossiers.html": {"rows": rows},
+        "alle-dossiers.html": {"rows": rows, "sector_names": table.names},
         "omzetting.html": {"groups": figures.transposition(records, today)},
         "voorhang.html": _voorhang(dataset.voorhang),
         "sectoren.html": {

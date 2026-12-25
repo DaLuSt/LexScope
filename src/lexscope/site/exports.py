@@ -14,7 +14,7 @@ from pathlib import Path
 from lexscope.model import DateStatus
 from lexscope.site import figures
 from lexscope.site.address import SITE_URL
-from lexscope.site.sectors import Assignment
+from lexscope.site.sectors import DIVIDER, Assignment
 from lexscope.store.files import Dataset
 
 # Hieraan herkent een RSS-lezer een bericht. Verandert nooit, ook niet als de website verhuist.
@@ -28,6 +28,10 @@ COPYRIGHT = (
 DISCLAIMER = (
     "Samengevoegd en bewerkt door LexScope, een onafhankelijk informatieplatform. "
     "Geen officiële publicatie of juridisch advies. Raadpleeg altijd de officiële bron."
+)
+SECTOR_NOTE = (
+    "De sectoren zijn een indeling van LexScope op basis van officiële onderwerpen, en geen "
+    "gegeven uit een bron. Een lege lijst betekent dat er geen sector bekend is."
 )
 ORIGINS = {"nl": "Nederland", "eu": "Europese Unie"}
 LICENCES = {"nl": "CC0 1.0", "eu": "CC BY 4.0, © Europese Unie"}
@@ -189,6 +193,7 @@ def _json(
         "since": meta["since"],
         "count": len(records),
         "disclaimer": DISCLAIMER,
+        "sectors_note": SECTOR_NOTE,
         "licences": LICENCE_DETAILS,
         "dossiers": [
             record
@@ -234,7 +239,8 @@ def _csv(
             "bron": record["url"],
             "lexscope": _page(record, base_url),
             "licentie": LICENCES[record["origin"]],
-            "sector": [item.name for item in sectors[record["id"]]],
+            "sector_volgens_lexscope": [item.name for item in sectors[record["id"]]],
+            "sector_volgt_uit": _origins(sectors[record["id"]]),
         }
         for record in records
     ]
@@ -242,6 +248,12 @@ def _csv(
         writer = csv.writer(file, delimiter=";", lineterminator="\r\n")
         writer.writerows(rows[:1])  # De kolomnamen
         writer.writerows([_cell(value) for value in row.values()] for row in rows)
+
+
+def _origins(sectors: list[Assignment]) -> list[str]:
+    """De officiële onderwerpen en trefwoorden waaruit de sectoren volgen, elk één keer."""
+    names = [reason.name.replace(DIVIDER, ": ") for item in sectors for reason in item.reasons]
+    return list(dict.fromkeys(names))
 
 
 def _cell(value: str | list[str] | None) -> str:

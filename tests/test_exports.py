@@ -20,7 +20,8 @@ NOW = datetime(2026, 12, 24, 5, tzinfo=ZoneInfo("Europe/Amsterdam"))
 COLUMNS = (
     "id herkomst type titel taal korte_titel fase fase_sinds fase_toelichting kwaliteit begonnen "
     "gepubliceerd volgende_ingangsdatum omzettingstermijnen kamerstuk zaak staatsblad bwb "
-    "procedure com celex verantwoordelijk laatste_wijziging bron lexscope licentie sector"
+    "procedure com celex verantwoordelijk laatste_wijziging bron lexscope licentie "
+    "sector_volgens_lexscope sector_volgt_uit"
 ).split()
 
 SECTORS = [
@@ -217,6 +218,7 @@ def test_json(export, dataset):
     assert (data["since"], data["count"]) == ("2024-12-24", 34)
     assert [licence["applies_to"] for licence in data["licences"]] == ["nl", "eu"]
     assert "© Europese Unie" in data["licences"][1]["attribution"]
+    assert "indeling van LexScope" in data["sectors_note"]
     assert [item["id"] for item in data["dossiers"]] == sorted(dataset.records)
     for item in data["dossiers"]:
         assert item.pop("page") == f"https://dalust.github.io/LexScope/dossier/{item['id']}.html"
@@ -243,6 +245,9 @@ def test_csv(export, dataset):
     assert row["verantwoordelijk"] == "Minister van Financiën | Minister van Justitie"
     assert row["kamerstuk"] == "36932"
     assert row["celex"] == ""
+    assert row["sector_volgens_lexscope"] == row["sector_volgt_uit"] == ""
+    assert found["nl-stb-2026-1"]["sector_volgens_lexscope"] == "Zorg | Arbeid"
+    assert found["nl-stb-2026-1"]["sector_volgt_uit"] == "Zorg: Ziekte | Werk"
     assert row["fase_sinds"] == record["status"]["date"]
     assert row["licentie"] == "CC0 1.0"
     assert found["nl-stb-2026-2"]["volgende_ingangsdatum"] == "2027-01-01"
