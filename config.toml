@@ -23,11 +23,12 @@ missing_checks = 3
 
 # Zoveel kB mag een bezoeker per pagina ophalen, gecomprimeerd en met alles erbij. Daarboven volgt
 # een waarschuwing in de dagelijkse run; de publicatie gaat door. Achter elke grens staat de omvang
-# op 25 december 2026, met 1.312 dossiers. De zoekindex groeit ongeveer 0,1 kB per dossier.
+# op 25 december 2026, met 1.648 dossiers. De zoekindex groeit ongeveer 0,1 kB per dossier.
 [page_size]
-dossiers = 250       # 162
-tijdlijn = 280       # 181
-alle-dossiers = 90   # 56
+dossiers = 250       # 188
+tijdlijn = 280       # 204
+mijn = 280           # 205, met dezelfde gegevens als de tijdlijn
+alle-dossiers = 90   # 67
 voorhang = 40        # 24
 dossier = 15         # 9, het grootste dossier
 other = 20           # 11, de grootste van de overige pagina's
