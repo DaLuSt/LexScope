@@ -21,7 +21,7 @@ Start daarna onder Actions de workflow **Dagelijks** één keer met de hand. De 
 
 | Workflow | Wanneer (UTC) | Wat |
 |---|---|---|
-| Dagelijks | Elke nacht, 03:23 | Bronnen ophalen, controleren, opslaan op `data`, website publiceren, storingsissues bijwerken |
+| Dagelijks | Elke dag vanaf 03:23 UTC. GitHub kan een geplande run uren later starten; op 25 december 2026 was dat om 10:48 | Bronnen ophalen, controleren, opslaan op `data`, website publiceren, storingsissues bijwerken |
 | Wekelijks | Zondag, 06:41 | Contracttests tegen de bronnen, opgeslagen dataset en bronlinks nakijken |
 | CodeQL | Elk pull request, `main` en woensdag | Beveiligingsanalyse |
 | Controle | Elk pull request en `main` | Tests, browsertests en nieuwe afhankelijkheden |

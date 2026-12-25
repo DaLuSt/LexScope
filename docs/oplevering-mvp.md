@@ -4,7 +4,9 @@ Stand van 25 december 2026. De website staat op https://dalust.github.io/LexScop
 
 ## Conclusie
 
-De MVP werkt met echte gegevens uit vier officiële bronnen en staat online. **Eén criterium is nog niet aangetoond:** dat de dagelijkse run vanzelf start. Alle runs tot nu toe zijn met de hand gestart. De eerste geplande run, op 25 december om 03:23 UTC, bleef uit.
+De MVP werkt met echte gegevens uit vier officiële bronnen en staat online. Aan alle acceptatiecriteria is voldaan, met de kanttekeningen hieronder.
+
+De dagelijkse run is op 25 december voor het eerst vanzelf gestart en geslaagd. Dat gebeurde om 10:48 UTC, ruim zeven uur na het ingestelde tijdstip van 03:23. Dit is één geslaagde nacht; of het elke dag goed gaat, moet nog blijken.
 
 ## Wat er is gebouwd
 
@@ -15,7 +17,7 @@ De MVP werkt met echte gegevens uit vier officiële bronnen en staat online. **E
 - Een dagelijkse run die bij een fout de laatste goede gegevens laat staan, en een wekelijkse controle.
 - Storingsissues die vanzelf openen en sluiten.
 
-Na de MVP kwamen erbij: de uitkomst van besluiten van de Eerste Kamer, de pagina Omzetting en een eigen foutpagina.
+Na de MVP kwamen erbij: de uitkomst van besluiten van de Eerste Kamer, adviezen van de Raad van State bij AMvB's, de pagina's Omzetting en Voorhang, en een eigen foutpagina.
 
 ## Acceptatiecriteria
 
@@ -27,7 +29,7 @@ Na de MVP kwamen erbij: de uitkomst van besluiten van de Eerste Kamer, de pagina
 | Zoeken, filters, dossierpagina's en tijdlijn | Ja, getest in Chromium op mobiel en desktop |
 | RSS, JSON en CSV | Ja, ook op de gepubliceerde site opgehaald |
 | Publicatie werkt automatisch | Ja, binnen een run zonder tussenstap |
-| Dagelijkse synchronisatie zonder tussenkomst | **Nog niet aangetoond** |
+| Dagelijkse synchronisatie zonder tussenkomst | Ja, één keer gezien, ruim zeven uur later dan gepland |
 | Bronstoring beschadigt de website niet | Ja, nagebootst en in het echt gezien |
 | Herstel na een storing | Ja, zie hieronder |
 | Tien dossiers per primaire bron vergeleken | Ja, zie [DATA_QUALITY.md](../DATA_QUALITY.md#steekproef) |
@@ -39,15 +41,16 @@ Na de MVP kwamen erbij: de uitkomst van besluiten van de Eerste Kamer, de pagina
 
 - **Geen bruikbaar antwoord.** Bij twee runs waren het Basiswettenbestand en de EU-bron vanaf GitHub niet bruikbaar. LexScope publiceerde niets en opende issues. Na aanpassing van de koppelingen lukten de runs; de issues sloten vanzelf. Of de aanpassing of de bronnen zelf het verschil maakten, is niet vastgesteld.
 - **Onvolledig antwoord.** De eerste gepubliceerde versie miste 25 dossiers, omdat de EU-bron bij 161 van de 268 voorstellen velden wegliet. Dit werd niet tegengehouden: er was nog geen vorige versie om mee te vergelijken. Een kwartier later stonden alle dossiers er weer. LexScope weigert zo'n antwoord nu ook bij een eerste run.
+- **EU-bron verwerkte de aanvraag niet (HTTP 202).** In de run van 09:04 UTC kwamen er geen EU-gegevens. De vorige bleven op de site staan en er kwam een storingsissue. LexScope vraagt sindsdien rustiger, en de twee runs daarna lukten. Dat het tempo de oorzaak was, is een vermoeden.
 
 ## Tests
 
 | Uitgevoerd | Uitkomst |
 |---|---|
-| Tests zonder netwerk | 350 geslaagd |
-| Browsertests, met toegankelijkheid, licht en donker | 113 geslaagd. In één eerdere ronde faalden er drie. Dat was in ongeveer vijftien nieuwe rondes niet te herhalen; de oorzaak is onbekend |
+| Tests zonder netwerk | 419 geslaagd |
+| Browsertests, met toegankelijkheid, licht en donker | 123 geslaagd. In één eerdere ronde faalden er drie. Dat was in ongeveer vijftien nieuwe rondes niet te herhalen; de oorzaak is onbekend |
 | Contracttests tegen de echte bronnen | Geslaagd, ook vanaf GitHub |
-| Wekelijkse controle, voor het eerst met de hand gestart | Contracttests en controle van de dataset geslaagd. De linkcontrole liep nog bij het schrijven |
+| Wekelijkse controle, voor het eerst met de hand gestart | Geslaagd. De linkcontrole vond geen dode links: 470 van 470 vastgesteld bij de officiële bekendmakingen en 242 van 262 bij de Tweede Kamer. De 580 links naar EUR-Lex zijn niet te controleren, want die site geeft een programma geen bruikbaar antwoord |
 | Onafhankelijke controle door een QA-agent | Twee rondes. De belangrijke bevindingen zijn hersteld |
 | Laadtijd van de echte site op traag 4G | Inhoud zichtbaar binnen 2,3 seconden, eenmalig gemeten |
 
@@ -64,6 +67,5 @@ Op 25 december stond dit nog open. De volledige lijst staat in [OPERATIONS.md](.
 
 De bekende beperkingen staan in [LIMITATIONS.md](../LIMITATIONS.md). De uitbreidingen staan met prioriteit en afhankelijkheden in [ROADMAP.md](../ROADMAP.md). Hoge prioriteit hebben:
 
-- [#52 Lijst met voorhang bij de Tweede Kamer](https://github.com/DaLuSt/LexScope/issues/52)
 - [#11 Configureerbare sectorindeling](https://github.com/DaLuSt/LexScope/issues/11)
 - [#14 Wijzigingsrelaties tussen wetten](https://github.com/DaLuSt/LexScope/issues/14)
