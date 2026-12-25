@@ -9,7 +9,7 @@ from datetime import date
 
 from lexscope.connectors import bwb, cellar, eerste_kamer, staatsblad, tweede_kamer
 from lexscope.http import SourceError
-from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
+from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
 
 
 @dataclass(frozen=True)
@@ -62,6 +62,14 @@ def _load_eu(since: date, known: list[str]) -> dict:
     }
 
 
+def _run_chamber(since: date, previous: list[dict]) -> list[Outcome]:
+    """Na elkaar, want beide vragen dezelfde dienst."""
+    return [
+        _run(TWEEDE_KAMER, lambda: _load_bills(since, previous)),
+        _run(VOORHANG, lambda: tweede_kamer.fetch_voorhang(since)),
+    ]
+
+
 def _run_bwb(publications: Outcome) -> Outcome:
     if publications.error:
         reason = "overgeslagen: Staatsblad is niet opgehaald"
@@ -75,11 +83,9 @@ def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
     decrees = previous.get(STAATSBLAD, [])
     proposals = list(previous.get(CELLAR, {}).get("proposals", {}))
     with ThreadPoolExecutor() as pool:
-        futures = [
-            pool.submit(_run, TWEEDE_KAMER, lambda: _load_bills(since, bills)),
-            pool.submit(_run, CELLAR, lambda: _load_eu(since, proposals)),
-        ]
+        chamber = pool.submit(_run_chamber, since, bills)
+        union = pool.submit(_run, CELLAR, lambda: _load_eu(since, proposals))
         publications = _run(STAATSBLAD, lambda: _load_publications(since, decrees))
         regulations = _run_bwb(publications)
-        outcomes = [*(future.result() for future in futures), publications, regulations]
+        outcomes = [*chamber.result(), union.result(), publications, regulations]
     return {outcome.source: outcome for outcome in outcomes}

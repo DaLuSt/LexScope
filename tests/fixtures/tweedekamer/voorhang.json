@@ -1,0 +1,58 @@
+{
+ "@odata.context": "https://gegevensmagazijn.tweedekamer.nl/OData/v5/$metadata#Zaak(Id,Nummer,Onderwerp,Voorhang,Termijn,Document(Soort,Nummer,Datum))",
+ "@odata.count": 3,
+ "value": [
+  {
+   "Id": "09bb4118-9c5a-4fa9-bb05-01a780709197",
+   "Nummer": "2025Z12170",
+   "Onderwerp": "Ontwerpbesluit tot wijziging van het Besluit kinderopvangtoeslag in verband met de indexatie per 1 januari 2026 van de toetsingsinkomens en de maximum uurprijzen en een verhoging van de toeslagpercentages",
+   "Voorhang": "Artikel 3.4 van de Wet kinderopvang (lichte voorhang)",
+   "Termijn": "2025-07-11T00:00:00+02:00",
+   "Document": [
+    {
+     "Soort": "Brief regering",
+     "Nummer": "2025D27800",
+     "Datum": "2025-06-13T00:00:00+02:00"
+    }
+   ]
+  },
+  {
+   "Id": "4594daaf-f5de-491f-8775-2bfa182694eb",
+   "Nummer": "2026Z18173",
+   "Onderwerp": "Voorhang van het ontwerp van het Tijdelijk besluit peuter-kleutergroepen",
+   "Voorhang": "Artikel 180, achtste lid, van de Wet op het primair onderwijs en artikel 3.4 van de Wet kinderopvang (lichte voorhang)",
+   "Termijn": "2026-10-05T00:00:00+02:00",
+   "Document": [
+    {
+     "Soort": "Inbreng verslag schriftelijk overleg",
+     "Nummer": "2026D47555",
+     "Datum": "2026-09-30T00:00:00+02:00"
+    },
+    {
+     "Soort": "Brief commissie aan bewindspersoon",
+     "Nummer": "2026D45915",
+     "Datum": "2026-09-24T00:00:00+02:00"
+    },
+    {
+     "Soort": "Brief regering",
+     "Nummer": "2026D41534",
+     "Datum": "2026-09-07T00:00:00+02:00"
+    }
+   ]
+  },
+  {
+   "Id": "1cccea9d-49e9-4f1d-ae6f-9c646960e040",
+   "Nummer": "2026Z11610",
+   "Onderwerp": "Beantwoording vragen commissie, gesteld aan de regering, over het rapport Staat van de rijksverantwoording 2025 (Kamerstuk 36945-3)",
+   "Voorhang": "Artikel 2, vijfde lid, van de Wet administratiefrechtelijke handhaving verkeersvoorschriften (voorhang)",
+   "Termijn": "2026-06-29T00:00:00+02:00",
+   "Document": [
+    {
+     "Soort": "Lijst van vragen en antwoorden",
+     "Nummer": "2026D26489",
+     "Datum": "2026-06-01T00:00:00+02:00"
+    }
+   ]
+  }
+ ]
+}

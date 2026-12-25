@@ -41,6 +41,8 @@ Een issue "Afwijkende gegevens van bron" of "Nieuwe gegevens zijn niet opgeslage
 2. Klopt de afwijking, start dan **Dagelijks** met de hand en kies bij `accepteer` de bron. Vink ook `accepteer_dossiers` aan als de melding over aantallen dossiers gaat; na het accepteren van een bron is dat vaak nodig.
 3. Klopt ze niet, doe dan niets. De vorige gegevens blijven staan tot de bron is hersteld.
 
+Voor de lijst met voorhangzaken werkt het hetzelfde, met de keuze `voorhang`.
+
 Accepteren geldt voor één run. Een leeg of onvolledig antwoord en een ongeldig dossier zijn niet te accepteren. Bij een onvolledig antwoord helpt afwachten; voor een ongeldig dossier is een aanpassing van de code nodig.
 
 ## De website opnieuw publiceren

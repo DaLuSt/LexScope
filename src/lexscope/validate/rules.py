@@ -1,7 +1,7 @@
 """Regels voor een geloofwaardige levensloop van een dossier."""
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date
 
@@ -34,6 +34,31 @@ def check(records: list[dict], today: str) -> list[Problem]:
         if not found:
             problems += [Problem(record["id"], m, blocking=False) for m in _order(record)]
     return problems + _duplicates(records)
+
+
+def check_voorhang(items: list[dict], today: str) -> list[str]:
+    """Controleer de lijst met voorhangzaken. Elke melding houdt de nieuwe lijst tegen."""
+    found = []
+    count = Counter(item["id"] for item in items)
+    found += [f"{key} komt vaker voor" for key, number in count.items() if number > 1]
+    for item in items:
+        problems = schema.errors(item, schema.VOORHANG_VALIDATOR) or _voorhang_logic(item, today)
+        found += [f"{item['id']}: {problem}" for problem in problems]
+    return found
+
+
+def _voorhang_logic(item: dict, today: str) -> list[str]:
+    try:
+        for day in filter(None, (item["date"], item["end_date"])):
+            date.fromisoformat(day)
+    except ValueError as exc:
+        return [f"ongeldige datum: {exc}"]
+    found = []
+    if item["date"] > today:
+        found.append("brief ligt in de toekomst")
+    if item["end_date"] and item["end_date"] < item["date"]:
+        found.append("einddatum ligt vóór de brief")
+    return found
 
 
 def _logic(record: dict, today: str) -> list[str]:

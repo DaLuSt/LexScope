@@ -58,6 +58,19 @@ Een **document** heeft een nummer, titel, soort, datum, taal, bron en link. Bij 
 
 LexScope legt nooit een relatie op basis van een gelijke titel.
 
+## Voorhangzaak
+
+Een voorhangzaak is geen dossier. Ze telt niet mee in cijfers, exports en zoeken, en verwijst niet naar een dossier. De lijst staat in `voorhang.json`; de vorm staat in [docs/contracten.md](docs/contracten.md#42-voorhangzaken-voorhangjson).
+
+| Veld | Betekenis |
+|---|---|
+| `id` | Zaaknummer van de Tweede Kamer |
+| `subject` | Onderwerp volgens de bron |
+| `article` | Wetsartikel en soort, precies zoals de bron het geeft, zoals "(lichte voorhang)" |
+| `date` | Datum van de brief van de regering |
+| `end_date` | Einddatum volgens de bron (`Termijn`), of `null`. LexScope rekent die nooit uit |
+| `url` | De brief bij de Tweede Kamer |
+
 ## Fasen
 
 | Nederland | Europese Unie | Beide |

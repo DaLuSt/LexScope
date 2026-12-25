@@ -49,6 +49,12 @@ LexScope zoekt eerst de oorzaak. Lukt het met de vorige gegevens van precies é�
 
 De grenzen staan in [`config.toml`](config.toml). Hoe je een terechte afwijking doorlaat, staat in [OPERATIONS.md](OPERATIONS.md#een-grote-afwijking-accepteren).
 
+## Voorhangzaken
+
+De lijst met voorhangzaken heeft eigen controles en een eigen toestand. De nieuwe lijst wordt geweigerd als er niets is ontvangen, als meer dan 2% van de bekende zaken ontbreekt of er meer dan 15% bij komt, en als een zaak ongeldig is: een verkeerd nummer of adres, een leeg veld, een onmogelijke datum, een brief in de toekomst of een einddatum vóór de brief. Dan blijft de vorige lijst staan. De dossiers merken daar niets van.
+
+Een zaak zonder precies één brief van de regering heeft geen betrouwbare datum en link. Die wordt weggelaten en in de uitvoer van de run gemeld.
+
 ## Tegenstrijdige bronnen
 
 Spreekt een bron zichzelf tegen, dan krijgt het dossier de kwaliteit `tegenstrijdig` met uitleg, en kiest LexScope de voorzichtigste status. Weet LexScope iets niet, dan staat dat er in woorden bij.

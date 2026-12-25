@@ -8,3 +8,5 @@ TWEEDE_KAMER = "tweede-kamer"
 STAATSBLAD = "officiele-publicaties"
 BWB = "bwb"
 CELLAR = "eu-cellar"
+# Een lijst van de Tweede Kamer die los van de dossiers staat, met een eigen toestand.
+VOORHANG = "voorhang"

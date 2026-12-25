@@ -14,6 +14,7 @@ def sources(monkeypatch):
     monkeypatch.setattr(
         ingest.staatsblad, "fetch_publications", lambda since: [{"id": "stb-2026-1"}]
     )
+    monkeypatch.setattr(ingest.tweede_kamer, "fetch_voorhang", lambda since: [])
     monkeypatch.setattr(ingest.staatsblad, "add_advice", lambda items, previous, since: None)
     monkeypatch.setattr(ingest.cellar, "fetch_proposals", lambda since, known: {})
     monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since: {})
@@ -32,7 +33,7 @@ def outcomes(previous=None):
 def test_alle_bronnen(sources):
     result = outcomes()
     assert {name: o.error for name, o in result.items()} == dict.fromkeys(
-        ["tweede-kamer", "officiele-publicaties", "eu-cellar", "bwb"]
+        ["tweede-kamer", "voorhang", "officiele-publicaties", "eu-cellar", "bwb"]
     )
     assert result["bwb"].data == {"ids": ["stb-2026-1"]}
 
@@ -43,6 +44,14 @@ def test_storing_bij_een_bron_raakt_andere_niet(sources):
     assert result["eu-cellar"].error == "HTTP 503"
     assert result["eu-cellar"].data is None
     assert all(o.error is None for name, o in result.items() if name != "eu-cellar")
+
+
+@pytest.mark.parametrize(
+    ("function", "source"), [("fetch_voorhang", "voorhang"), ("fetch_bills", "tweede-kamer")]
+)
+def test_voorhang_en_wetsvoorstellen_raken_elkaar_niet(sources, function, source):
+    sources.setattr(ingest.tweede_kamer, function, fail)
+    assert [name for name, outcome in outcomes().items() if outcome.error] == [source]
 
 
 def test_onverwachte_fout_raakt_andere_niet(sources):

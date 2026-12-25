@@ -9,6 +9,7 @@ import pytest
 
 from lexscope.monitor import incidents
 from lexscope.monitor.signals import Signal, write
+from lexscope.normalize import VOORHANG
 from lexscope.update import SOURCES
 
 RUN = "https://github.com/DaLuSt/LexScope/actions/runs/1"
@@ -161,7 +162,7 @@ def test_hooguit_een_reactie_als_sluiten_mislukt(github):
 
 
 def test_elke_bron_heeft_een_titel():
-    assert list(incidents.SOURCES) == list(SOURCES)
+    assert list(incidents.SOURCES) == [*SOURCES, VOORHANG]
 
 
 @pytest.fixture

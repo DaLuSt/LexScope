@@ -125,8 +125,7 @@ def _bill(bill: dict, today: str) -> Dossier:
                 kind=item["Soort"],
                 date=item["Datum"][:10],
                 source=TWEEDE_KAMER,
-                url="https://www.tweedekamer.nl/kamerstukken/detail?"
-                + urlencode({"id": item["Nummer"], "did": item["Nummer"]}),
+                url=document_url(item["Nummer"]),
             )
         )
     # De Kamer heeft lang niet voor elk wetsvoorstel een eigen pagina; elk stuk heeft die wel.
@@ -136,6 +135,11 @@ def _bill(bill: dict, today: str) -> Dossier:
     dossier.events += _document_events(dossier.documents, outcomes, bill["Datum"][:10], dossier.url)
     dossier.events += _meeting_events(bill["Besluit"], today)
     return dossier
+
+
+def document_url(number: str) -> str:
+    query = urlencode({"id": number, "did": number})
+    return f"https://www.tweedekamer.nl/kamerstukken/detail?{query}"
 
 
 def _role(function: str | None) -> str:

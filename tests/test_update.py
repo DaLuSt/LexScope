@@ -11,6 +11,7 @@ from lexscope import config
 from lexscope import update as pipeline
 from lexscope.ingest import Outcome
 from lexscope.monitor.signals import Signal
+from lexscope.normalize import VOORHANG
 from lexscope.store import files
 from lexscope.update import SOURCES, update
 from tests.test_normalize_netherlands import law
@@ -19,24 +20,37 @@ START = datetime(2026, 12, 24, 4, tzinfo=UTC)
 SETTINGS = config.load(Path(__file__).parent.parent / "config.toml")
 
 
+CASE = {
+    "Nummer": "2026Z00001",
+    "Onderwerp": "Ontwerpbesluit",
+    "Voorhang": "Artikel 1 van de Wet (lichte voorhang)",
+    "Termijn": "2027-01-20T00:00:00+01:00",
+    "Document": [
+        {"Soort": "Brief regering", "Nummer": "2026D00001", "Datum": "2026-12-20T00:00:00+01:00"}
+    ],
+}
+
+
 def run(root, raw, *, days=0, failing=(), accept=()):
+    raw = {VOORHANG: [CASE], **raw}
+
     def fetch_all(since, previous):
         return {
             name: Outcome(name, None, "HTTP 503", 0)
             if name in failing
             else Outcome(name, copy.deepcopy(raw[name]), None, 0)
-            for name in SOURCES
+            for name in (*SOURCES, VOORHANG)
         }
 
     return update(root, SETTINGS, START + timedelta(days=days), accept=accept, fetch_all=fetch_all)
 
 
 def snapshot(root):
-    """Alles behalve de toestand van de bronnen."""
+    """Alles behalve de toestand van de bronnen en de lijst met voorhangzaken."""
     return {
         path.relative_to(root).as_posix(): path.read_text()
         for path in root.rglob("*.json")
-        if path.name != "bronnen.json"
+        if path.name not in ("bronnen.json", "voorhang.json")
     }
 
 
@@ -403,6 +417,7 @@ def test_overgeslagen_bron_heeft_een_eigen_status(tmp_path, raw):
 
     def fetch_all(since, previous):
         result = {name: Outcome(name, raw[name], None, 0) for name in SOURCES}
+        result[VOORHANG] = Outcome(VOORHANG, [CASE], None, 0)
         result["bwb"] = Outcome("bwb", None, "Staatsblad is niet opgehaald", 0, skipped=True)
         return result
 
@@ -431,7 +446,8 @@ def active(report):
 
 
 def test_signalen_van_bronnen(tmp_path, raw):
-    healthy = {(name, kind): False for name in SOURCES for kind in ("storing", "afwijking")}
+    names = (*SOURCES, VOORHANG)
+    healthy = {(name, kind): False for name in names for kind in ("storing", "afwijking")}
     saved = {("dossiers", "publicatie"): False, ("dossiers", "verdwenen"): False}
     assert active(run(tmp_path, raw)) == healthy | saved
 
