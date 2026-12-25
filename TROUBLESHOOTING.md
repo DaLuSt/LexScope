@@ -6,6 +6,7 @@ Bij twijfel hoef je niets te doen: de website blijft staan met de laatst goede g
 |---|---|---|
 | Issue "Storing bij bron" | De bron antwoordt niet, of met een andere structuur | Eén of twee dagen afwachten. Noemt de melding een ontbrekend veld, dan is de bron veranderd en moet de koppeling worden aangepast |
 | Issue "Afwijkende gegevens van bron" | Veel records ontbreken of zijn nieuw, of de gegevens geven een fout of te veel wijzigingen. De andere bronnen gaan door | [Afwijking nakijken](OPERATIONS.md#een-grote-afwijking-accepteren) |
+| Dezelfde melding noemt voorstellen die "hun procedurenummer of status" missen | Het EU-endpoint is zelf onvolledig, zoals op 25 december 2026 | Afwachten. De vorige gegevens blijven staan en een volgende run herstelt het vanzelf |
 | Issue "Nieuwe gegevens zijn niet opgeslagen" | Er is een fout of er veranderde te veel tegelijk, en dat ligt niet duidelijk aan één bron | De reden staat in het issue. Bij "verwerking mislukt" staat de volledige fout in het logboek van de run |
 | Issue "Dossiers ontbreken in de bron" | Een dossier ontbreekt minstens drie keer op rij | Opzoeken bij de bron. Het dossier blijft op de website staan, zie [#28](https://github.com/DaLuSt/LexScope/issues/28) |
 | Issue "Dode links naar bron" | Een officiële pagina bestaat niet meer | Link opzoeken; bij veel dode links is het adres van de bron veranderd |

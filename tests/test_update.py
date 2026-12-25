@@ -100,6 +100,39 @@ def test_halve_of_lege_bron_vervangt_niets(tmp_path, raw, size, message):
     assert message in after.sources["officiele-publicaties"]["last_error"]["message"]
 
 
+def without_dossier_facts(raw):
+    """Op 25 december 2026 miste het EU-endpoint bij de helft van de voorstellen deze velden."""
+    proposals = raw["eu-cellar"]["proposals"]
+    example = proposals["52025PC0002"]
+    for n in range(100, 106):
+        proposals[f"52025PC0{n}"] = copy.deepcopy(example) | {"celex": f"52025PC0{n}"}
+        for field in ("procedure", "flag_pending", "flag_withdrawn"):
+            proposals[f"52025PC0{n}"].pop(field, None)
+
+
+def test_onvolledige_voorstellen_worden_geweigerd(tmp_path, raw):
+    without_dossier_facts(raw)
+    message = "van de 8 voorstellen missen hun procedurenummer of status"
+    # Ook de eerste keer, want zonder procedurenummer krijgen dossiers een verkeerd adres.
+    report = run(tmp_path, raw)
+    assert not report.published
+    source = files.read(tmp_path).sources["eu-cellar"]
+    assert source["status"] == "afwijking"
+    assert message in source["last_error"]["message"]
+
+
+def test_onvolledige_voorstellen_houden_andere_bronnen_niet_tegen(tmp_path, raw):
+    run(tmp_path, raw)
+    before = files.read(tmp_path)
+    without_dossier_facts(raw)
+    assert run(tmp_path, raw, days=1).published
+    after = files.read(tmp_path)
+    assert after.raw["eu-cellar"] == before.raw["eu-cellar"]
+    assert "procedurenummer" in after.sources["eu-cellar"]["last_error"]["message"]
+    assert after.sources["eu-cellar"]["status"] == "afwijking"
+    assert after.sources["tweede-kamer"]["status"] == "in orde"
+
+
 def test_nagekeken_afwijking_kan_worden_geaccepteerd(tmp_path, raw):
     run(tmp_path, raw)
     raw["officiele-publicaties"] += [
