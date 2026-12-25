@@ -359,6 +359,8 @@ Het type `begrotingswet` heeft de weergave "Begrotingswet" en een ID als `nl-368
 
 - **Ze tellen nergens mee.** `figures.counted(records)` geeft alle dossiers zonder begrotingswetten. De functies in `figures.py`, `search.timeline` en de feeds doen dat zelf. `build.py` gebruikt `counted` voor `total` en de sectoraantallen.
 - **`zoekindex.json` bevat ze wel,** met `type` `begrotingswet` en een lege `lijst`. Dossiers toont ze alleen als dat type is gekozen, en de keuze "Alle typen" zegt dat ze ontbreken. Toon je ergens anders rijen uit de index, laat ze dan zelf weg.
+- **Zoeken meldt ze wel.** Is er een zoekterm en geen type gekozen, dan zegt `#begrotingen` op Dossiers hoeveel begrotingswetten er bij de zoekterm en de andere filters horen. De knop kiest het type, zet dat in de URL en verplaatst de focus naar de eerste treffer. Zonder treffers staat er niets. De melding verandert alleen als haar tekst verandert, zodat een schermlezer haar niet herhaalt.
+- **Sectoren.** Een begrotingswet kan een sector hebben, op dezelfde manier als andere dossiers. De aantallen uit `overview()` op de website gaan over `counted`, en de lijst van een sector zonder gekozen type dus ook. In `export/`, op `alle-dossiers.html` en met het type `begrotingswet` staan ze er wel bij. Tel je per sector uit een export, laat dan type `begrotingswet` weg om op het aantal van `sectoren.html` te komen.
 - **`alle-dossiers.html` toont ze ook** en noemt hun aantal apart. Zonder JavaScript is dit de enige lijst.
 - **De ingangsdatum is meestal onbekend, maar de wet geldt vaak al.** Schrijf niet "nog niet in werking". `figures.effect` is dan leeg, en `figures.steps` heeft geen stap "Hierna".
 
