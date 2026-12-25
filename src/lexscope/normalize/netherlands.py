@@ -313,24 +313,32 @@ def _published(item: dict, kind: str) -> Dossier:
     )
 
 
-def _touched(changes: list[dict]) -> dict[str, set[str]]:
-    """Per regeling wat één publicatie er zelf mee doet.
+def _own(changes: list[dict]) -> list[dict]:
+    """Wat één publicatie zelf doet, van alles waarbij de bron haar noemt.
 
     Een novelle wijzigt een voorstel en niet de regeling zelf. En een regeling die van rechtswege
     vervalt, wordt niet door de publicatie ingetrokken; de bron zegt dat soms alleen per artikel.
     """
-    kinds: dict[str, set[str]] = defaultdict(set)
     lapsed = {
         change["regulation"]
         for change in changes
         if change.get("lapsed") and change["change"] == REPEALED
     }
-    for change in changes:
-        regulation, kind = change["regulation"], change["change"]
-        if change.get("juncto") or change.get("lapsed"):
-            continue
-        if kind in AMENDED | {INTRODUCED} or kind == REPEALED and regulation not in lapsed:
-            kinds[regulation].add(kind)
+    return [
+        change
+        for change in changes
+        if not change.get("juncto")
+        and not change.get("lapsed")
+        and not (change["change"] == REPEALED and change["regulation"] in lapsed)
+    ]
+
+
+def _touched(changes: list[dict]) -> dict[str, set[str]]:
+    """Per regeling wat één publicatie er zelf mee doet."""
+    kinds: dict[str, set[str]] = defaultdict(set)
+    for change in _own(changes):
+        if change["change"] in AMENDED | {INTRODUCED, REPEALED}:
+            kinds[change["regulation"]].add(change["change"])
     return kinds
 
 
@@ -383,7 +391,7 @@ def _add_publication(
         event("ondertekend", "Ondertekend", item["signed"])
     event("gepubliceerd", f"Gepubliceerd in het Staatsblad ({item['id']})", item["published"])
     regulations: dict[str | None, set[str]] = defaultdict(set)
-    for change in changes:
+    for change in _own(changes):  # De datum van een andere wet zegt niets over deze publicatie.
         regulations[change["date"]].add(change["regulation"])
     for day, touched in regulations.items():
         label = "Inwerkingtreding" if day else "Inwerkingtreding, datum nog niet bekend"

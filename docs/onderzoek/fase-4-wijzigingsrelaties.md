@@ -125,6 +125,8 @@ Een onafhankelijke controle vond na de bouw twee soorten foute relaties. De trek
 - **Van rechtswege vervallen.** Bij 36 van de 98 regelingen met `intrekking-regeling` staat in de opmerkingen dat de regeling "van rechtswege vervallen" is, meestal "door het vervallen van de grondslag". De publicatie trekt haar dan niet in. De opmerking staat alleen bij de artikelen en niet bij de regeling als geheel. Voorbeeld: `BWBR0008713` bij `stb-2025-94`.
 - **Novelle.** Het BWB noemt een novelle bij een wijziging met `type="juncto"`, naast de publicatie die de regeling echt wijzigt. Voorbeeld: `stb-2025-198` wijzigt voorstel 36372, en niet de Penitentiaire beginselenwet. Dat laatste doet `stb-2025-197`. Een novelle kan een wet daarnaast ook zelf wijzigen; dan staat er `oorspronkelijk`, en blijft de relatie.
 
-Beide vallen sinds regelversie 9 weg. Op de dataset van 25 december verdwenen zo 26 van de 86 relaties `trekt-in` en 27 van de 1.368 relaties `wijzigt`; er kwam er één bij.
+**Ook de datums waren fout, en daardoor de status.** Bij `juncto` hoort de datum van de andere wet. Zo stond `stb-2025-412` tot 2040 op "gedeeltelijk in werking", terwijl dat besluit volgens zijn slotartikel in zijn geheel op 1 januari 2026 inging. Regelversie 10 telt deze datums niet meer. Twaalf dossiers gaan daardoor van "gedeeltelijk in werking" naar "in werking".
+
+Beide relaties vallen sinds regelversie 9 weg. Op de dataset van 25 december verdwenen zo 26 van de 86 relaties `trekt-in` en 27 van de 1.368 relaties `wijzigt`; er kwam er één bij.
 
 Van elf van die 27 is de tekst in het Staatsblad gelezen. In tien staat geen wijziging van die regeling zelf. De elfde, `stb-2025-349` bij de Telecommunicatiewet, wijzigt haar alleen als een andere wet eerder ingaat. Die relatie ontbreekt nu. Van de 26 relaties `trekt-in` zijn er drie in het bronbestand nagelezen; de andere volgen uit dezelfde opmerking.

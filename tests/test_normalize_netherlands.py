@@ -241,8 +241,19 @@ def test_alleen_wat_de_publicatie_zelf_doet_is_een_relatie():
     ]
     # Anders lijkt het of dit dossier de andere regelingen invoerde.
     assert dossier.identifiers["bwb"] == ["BWBR0000002", "BWBR0000005", "BWBR0000006"]
+    # Ook de datum zegt alleen iets over de regelingen die de publicatie zelf raakt. Een soort die
+    # we niet kennen telt mee, want de datum klopt dan nog wel.
     (moment,) = [e for e in dossier.events if e.kind == "in-werking"]
-    assert "BWBR0000001" in moment.note
+    assert moment.note == "Betreft BWBR0000002, BWBR0000005, BWBR0000006, BWBR0000007"
+
+
+@pytest.mark.parametrize("other", [None, "2040-01-01"])
+def test_datum_van_een_andere_wet_maakt_een_novelle_niet_gedeeltelijk_van_kracht(other):
+    changes = bwb("2026-11-01", other)
+    changes["changes"]["BWBR0000001"][1]["juncto"] = True
+    (dossier,) = normalize([], [law(dossiers=[])], changes).values()
+    assert [e.date for e in dossier.events if e.kind == "in-werking"] == ["2026-11-01"]
+    assert dossier.status.phase == Phase.IN_FORCE
 
 
 def founded(*changes, visible="2027-01-01", kind="AMvB"):
