@@ -48,9 +48,13 @@ Verschillen bij minder dan vijf dossiers tellen niet. Een fase die verandert doo
 
 Bij relaties gaat het om het aandeel van de dossiers die zo'n relatie van die bron hadden. Een verzamelwet telt dus als één dossier. Een nieuwe publicatie of regeling geeft het dossier ook een nieuw nummer, en dan horen er relaties bij te komen. Daarom houdt herstel na een storing de publicatie niet tegen.
 
+Bij een nieuwe `RULES_VERSION` vergelijkt LexScope de relaties met wat de nieuwe regels van de vorige brongegevens maken. Wat dan nog wegvalt, komt van de bron en wordt dus gewoon tegengehouden. Eén uitzondering vraagt een mens: als een nieuwe regel relaties weghaalt op grond van een veld dat eerder niet werd opgehaald, lijkt ook dat op verlies in de bron.
+
+Een regeling die eerst van rechtswege verviel en nu ingetrokken lijkt, geeft een opmerking in de run. De bron noemt dat verschil alleen in een losse opmerking.
+
 **Niet bewaakt:**
 
-- **Relaties op een dag met nieuwe regels.** Verandert `RULES_VERSION`, dan kan een groot verschil van LexScope zelf komen. De drie controles op relaties, ook die op Nederlandse omzettingen, gelden dan niet. Een fout in een bron op die dag valt dus niet op. Viel een bron die dag uit, dan geldt dit voor haar op de dag van herstel. Vergelijk daarom na een nieuwe regelversie de aantallen relaties met de hand.
+- **Nieuwe relaties op een dag met nieuwe regels.** Verandert `RULES_VERSION`, dan kan LexScope zelf veel relaties toevoegen, ook uit iets wat eerder niet werd opgehaald. Die controle geldt dan niet. Viel een bron die dag uit, dan geldt dit voor haar op de dag van herstel. Vergelijk daarom na een nieuwe regelversie de aantallen relaties met de hand.
 - **Te veel relaties bij dossiers die tegelijk een nieuw nummer krijgen,** en verschillen onder de grens.
 - **De inhoud van een naam.** Een andere naam telt niet, alleen een naam die wegvalt.
 

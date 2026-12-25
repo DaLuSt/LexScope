@@ -227,8 +227,9 @@ def test_massaal_andere_relaties(change, most, message):
     reason = f"{most + 1} dossiers {message} wijzigt uit eu-cellar, van de 100 met zo'n relatie"
     assert compare_relations(100, most + 1, change) == [reason]
     assert compare_relations(4, 4, change) == []
-    # Onder andere regels verwerkt: dan kan het verschil van onszelf komen.
-    assert compare_relations(100, 100, change, new_rules=["eu-cellar"]) == []
+    # Onder andere regels opgehaald: dan kan een nieuwe relatie van onszelf komen, een verlies niet.
+    same = compare_relations(100, 100, change, new_rules=["eu-cellar"])
+    assert bool(same) == (change is not add_relation)
     assert compare_relations(100, 100, change, new_rules=["bwb"]) != []
 
 

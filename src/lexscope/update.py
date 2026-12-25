@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 from lexscope import config
 from lexscope.config import Config, Limits
 from lexscope.ingest import Outcome, ingest
+from lexscope.model import Dossier
 from lexscope.monitor import signals
 from lexscope.monitor.signals import Signal
 from lexscope.normalize import (
@@ -207,9 +208,7 @@ def _process(
     old: Dataset, raw: dict[str, object], limits: Limits, today: str, accept: Collection[str]
 ) -> tuple[Merge, list[str], list[str]]:
     """Maak en controleer de dossiers. Geeft ook opmerkingen en redenen om niet op te slaan."""
-    dossiers = netherlands.normalize(
-        raw[TWEEDE_KAMER], raw[STAATSBLAD], raw[BWB], today
-    ) + europe.normalize(raw[CELLAR], today)
+    dossiers = _normalize(raw, today)
     # Bij het samenvoegen zou een van beide dossiers ongemerkt verdwijnen.
     count = Counter(dossier.id for dossier in dossiers)
     blocking = [f"{key}: ID komt {n} keer voor" for key, n in count.items() if n > 1]
@@ -222,14 +221,44 @@ def _process(
         since=since,
         new_rules=new_rules,
     )
+    previous = _under_new_rules(old, new_rules, today)
     problems = rules.check(list(merged.records.values()), today)
     blocking += [f"{p.dossier}: {p.message}" for p in problems if p.blocking]
     if "dossiers" not in accept:
         blocking += anomalies.check_dossiers(
-            old.records, merged.records, limits, since, today, new_rules
+            previous, merged.records, limits, since, today, new_rules
         )
     notes = [f"let op: {p.dossier}: {p.message}" for p in problems if not p.blocking]
+    notes += [f"let op: {line}" for line in anomalies.lapse_notes(previous, merged.records)]
     return merged, notes, blocking
+
+
+def _normalize(raw: dict[str, object], today: str) -> list[Dossier]:
+    return netherlands.normalize(
+        raw[TWEEDE_KAMER], raw[STAATSBLAD], raw[BWB], today
+    ) + europe.normalize(raw[CELLAR], today)
+
+
+def _under_new_rules(old: Dataset, new_rules: Collection[str], today: str) -> dict[str, dict]:
+    """De vorige dossiers, met de relaties zoals de nieuwe regels ze uit de vorige gegevens halen.
+
+    Wat dan nog wegvalt, komt niet door onze regels maar door de bron.
+    """
+    if not (new_rules and old.records):
+        return old.records
+    renewed = {dossier.id: dossier.to_dict() for dossier in _normalize(old.raw, today)}
+    return {
+        key: {
+            **record,
+            "relations": [
+                relation
+                for origin, wanted in ((record, False), (renewed.get(key, {}), True))
+                for relation in origin.get("relations", [])
+                if (relation["source"] in new_rules) == wanted
+            ],
+        }
+        for key, record in old.records.items()
+    }
 
 
 def _new_rules(old: Dataset, raw: dict[str, object]) -> set[str]:
