@@ -269,8 +269,9 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron.
 
 - Gebruikt de GitHub-API via `urllib`, los van `http.py`, met `GITHUB_TOKEN` en `GITHUB_REPOSITORY` uit de omgeving.
 - Herkent een issue aan het label `storing`, de maker `github-actions[bot]` en de regel `<!-- lexscope: {source}/{kind} -->` in de tekst. Alle drie moeten kloppen, want iedereen kan een issue openen.
-- Hoogstens één open issue per `source` en `kind`. Zolang het duurt, wordt de tekst bijgewerkt, zonder nieuwe reacties. Bij herstel volgt één reactie en gaat het dicht. Een latere storing krijgt een nieuw issue.
+- Hoogstens één open issue per `source` en `kind`. Zolang het duurt, wordt de tekst bijgewerkt, zonder nieuwe reacties. Bij herstel gaat het dicht, met daarna één reactie. Zijn er toch twee, dan blijft het oudste open. Een latere storing krijgt een nieuw issue.
 - De titel komt uit een vaste lijst. `message` staat in een codeblok, ingekort en zonder backticks, zodat er geen vermeldingen of opmaak ontstaan.
+- Een fout bij één signaal houdt de andere niet tegen. De opdracht eindigt dan met code `1`.
 - Een ontbrekend signaalbestand mag alleen bij `--result failure`.
 
 ### 6.5 Wekelijkse controles

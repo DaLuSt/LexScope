@@ -220,6 +220,87 @@ def test_storing_staat_op_het_dashboard(tmp_path, raw):
     assert "24 december 2026" in html
 
 
+def details(html, name):
+    """De gegevens van één bron op de statuspagina, als term en waarde."""
+    part = html[html.index(f">{name}</a>") :].partition("</section>")[0]
+    pairs = re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", part, re.DOTALL)
+    return {term: re.sub(r"<[^>]+>", "", value).strip() for term, value in pairs}
+
+
+def test_statuspagina_bij_een_goede_run(tmp_path, dataset):
+    html = page(dataset, tmp_path / "site", "bronnen.html")
+    assert "niet verwerkt" not in html
+    assert details(html, "Tweede Kamer") == {
+        "Status": "In orde. Het laatste antwoord was bruikbaar.",
+        "Laatste poging": "24 december 2026, 05:00 uur",
+        "Laatste succes": "24 december 2026, 05:00 uur",
+        "Gebruikte gegevens van": "24 december 2026, 05:00 uur",
+        "Structuur laatst goed": "24 december 2026, 05:00 uur",
+        "Aantal records": "2",
+    }
+    assert "niet verwerkt" not in (tmp_path / "site/index.html").read_text()
+
+
+def test_statuspagina_bij_storing_en_herstel(tmp_path, raw):
+    data, out = tmp_path / "data", tmp_path / "site"
+    run(data, raw)
+    run(data, raw, days=1, failing=["bwb"])
+    found = details(page(files.read(data), out, "bronnen.html"), "Basiswettenbestand")
+    assert found["Status"].startswith("Storing. ")
+    assert found["Laatste poging"].startswith("25 december")
+    assert found["Gebruikte gegevens van"].startswith("24 december")
+    assert found["Fout"] == "25 december 2026, 05:00 uur: HTTP 503"
+    run(data, raw, days=2)
+    found = details(page(files.read(data), out, "bronnen.html"), "Basiswettenbestand")
+    assert found["Status"].startswith("In orde. ")
+    assert "Fout" not in found
+    assert found["Laatste storing"].startswith("25 december")
+
+
+def test_geblokkeerde_run_meldt_dat_de_vorige_versie_zichtbaar_blijft(tmp_path, raw):
+    data, out = tmp_path / "data", tmp_path / "site"
+    run(data, raw)
+    # Eén foute bron houdt de andere niet tegen; twee wel.
+    raw["officiele-publicaties"][0]["url"] = "javascript:alert(1)"
+    raw["tweede-kamer"][0]["Kamerstukdossier"] = []
+    assert not run(data, raw, days=1).published
+    dataset = files.read(data)
+    for name in ("index.html", "bronnen.html"):
+        html = page(dataset, out, name)
+        assert "De laatste controle, op 25 december 2026, 05:00 uur, is niet verwerkt." in html
+        assert "Je ziet de vorige versie, van 24 december 2026, 05:00 uur." in html
+    # Een nieuwere datum dan de dossiers zelf kan niet kloppen.
+    dataset.sources["bwb"].pop("data_from", None)
+    found = details(page(dataset, out, "bronnen.html"), "Basiswettenbestand")
+    assert found["Gebruikte gegevens van"] == "Onbekend"
+    dataset.sources["bwb"]["data_from"] = "2026-12-24T04:00:00+00:00"
+    found = details(page(dataset, out, "bronnen.html"), "Basiswettenbestand")
+    assert found["Gebruikte gegevens van"].startswith("24 december")
+
+
+def test_overgeslagen_bron_en_vijandige_foutmelding(tmp_path, dataset):
+    dataset.sources["bwb"].update(
+        status="overgeslagen",
+        last_success=None,
+        last_structure_check=None,
+        last_error={
+            "time": "2026-12-24T04:00:00+00:00",
+            "kind": "overgeslagen",
+            "message": "<img src=x onerror=alert(1)>",
+        },
+    )
+    dataset.sources["bwb"]["data_from"] = None
+    html = page(dataset, tmp_path / "site", "bronnen.html")
+    found = details(html, "Basiswettenbestand")
+    assert found["Status"].startswith("Overgeslagen. ")
+    assert found["Laatste succes"] == "Nog niet"
+    assert found["Gebruikte gegevens van"] == "Onbekend"
+    assert "&lt;img src=x" in found["Fout"]
+    assert "<img" not in html
+    index = (tmp_path / "site/index.html").read_text()
+    assert "Basiswettenbestand: overgeslagen." in index
+
+
 def check_links(out):
     """Elke interne link moet in deze build bestaan, ook op dossierpagina's en met een `?`."""
     pages = {path.resolve(): path.read_text() for path in out.rglob("*.html")}

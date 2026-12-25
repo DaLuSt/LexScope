@@ -1,0 +1,42 @@
+# Bronnen
+
+LexScope gebruikt alleen officiële bronnen met een open koppeling. Er wordt niets van webpagina's gelezen. De metingen en vondsten per bron staan in het [bronnenonderzoek](docs/onderzoek/fase-1-bronnenonderzoek.md).
+
+| Bron | Rol | Koppeling | Levert | Licentie |
+|---|---|---|---|---|
+| Tweede Kamer | Primair | OData v5, JSON | Wetsvoorstellen, stukken, vergaderingen, besluiten | CC0 1.0 |
+| Officiële publicaties | Primair | SRU 2.0, XML | Staatsblad: wetten en AMvB's | CC0 1.0 |
+| Publicatiebureau van de EU (Cellar) | Primair | SPARQL, CSV | Voorstellen, procedures, verordeningen en richtlijnen | CC BY 4.0 |
+| Basiswettenbestand (BWB) | Aanvullend | SRU 1.2 en XML-bestanden | Ingangsdatums en het eigen Kamerstukdossier van een wet | CC0 1.0 |
+
+De code staat per bron in [`connectors/`](src/lexscope/connectors).
+
+## Wat elke koppeling doet
+
+- **Tweede Kamer.** Haalt voorstellen op die na de begindatum zijn gestart, nog open zijn of na de begindatum een document kregen. Het adres `v4/2.0` is uitgefaseerd; LexScope gebruikt `v5`.
+- **Officiële publicaties.** Haalt het Staatsblad op. De dienst negeert een onbruikbaar filter en geeft dan alles terug; de koppeling leest daarom de diagnostische meldingen en stopt als er een is.
+- **EU.** Het adres verdeelt vragen over servers die niet even ver zijn bijgewerkt. Daarom wordt elke vraag meermaals gesteld en worden de antwoorden samengevoegd.
+- **BWB.** Zoekt per Staatsbladnummer de geraakte regelingen en leest daar de ingangsdatums uit. Dit is veruit het langste deel van een run, ongeveer negen minuten. Valt het Staatsblad uit, dan wordt het BWB overgeslagen.
+
+Dossiers die LexScope al volgt, blijven meekomen als ze zijn afgedaan.
+
+## Synchronisatie
+
+Elke nacht wordt alles volledig opgehaald. Dat is eenvoudiger en betrouwbaarder dan alleen wijzigingen vragen, en het duurt ongeveer tien minuten. Per bron wordt bijgehouden wanneer het ophalen lukte, wat de laatste fout was en van wanneer de gebruikte gegevens zijn.
+
+## Links naar de bronnen
+
+- Een wetsvoorstel linkt naar het voorstel bij de Tweede Kamer, een vergadering naar haar eigen pagina. De overzichtspagina per wetsvoorstel wordt niet gebruikt: die bestond bij acht van tien gecontroleerde voorstellen niet.
+- Publicaties linken naar officielebekendmakingen.nl, EU-documenten naar EUR-Lex.
+
+## Hergebruik van de gegevens
+
+De softwarelicentie (MIT) geldt niet voor de gegevens.
+
+- **Nederlandse gegevens:** CC0 1.0. Vrij te gebruiken; bronvermelding is niet verplicht, wel netjes.
+- **EU-inhoud:** CC BY 4.0. Vermeld "© Europese Unie" en geef aan dat LexScope de gegevens heeft samengevoegd en bewerkt.
+- Voor de metadata van Cellar is geen aparte licentie gevonden. LexScope past er de algemene voorwaarden voor EU-inhoud op toe.
+
+## Niet gebruikt
+
+De Eerste Kamer, de wetgevingskalender, internetconsultatie en het Europees Parlement hebben geen onderzochte of toegestane koppeling. De Staatscourant heeft geen veld waarmee wetgeving betrouwbaar te selecteren is. Zie de issues [#1](https://github.com/DaLuSt/LexScope/issues/1), [#2](https://github.com/DaLuSt/LexScope/issues/2), [#6](https://github.com/DaLuSt/LexScope/issues/6) en [#7](https://github.com/DaLuSt/LexScope/issues/7).

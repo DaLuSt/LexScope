@@ -1,9 +1,9 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import entry with context %}
+{% from "onderdelen.html" import entry, moment with context %}
 {% block title %}Nieuw{% endblock %}
 {% block content %}
 <h1>Nieuw</h1>
-<p class="lead">Bijgewerkt op <time datetime="{{ updated_iso }}">{{ updated }}</time>.</p>
+<p class="lead">Bijgewerkt op {{ moment(updated) }}.</p>
 <p class="jump"><a href="#ontwikkelingen">Ontwikkelingen, {{ recent|length }}</a> <a href="#dossiers">Nieuwe dossiers, {{ new|length }}</a></p>
 <div class="narrow">
   <section aria-labelledby="ontwikkelingen">

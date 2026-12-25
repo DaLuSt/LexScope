@@ -13,10 +13,11 @@ LexScope is een openbare website die Nederlandse en Europese wetgeving volgt, va
 - Koppelingen die ruwe gegevens ophalen bij de Tweede Kamer, het Staatsblad, het Basiswettenbestand en het EU-publicatiebureau.
 - Een gegevensmodel en regels die ruwe gegevens omzetten naar dossiers met tijdlijn en status.
 - Een controleketen die nieuwe gegevens pas opslaat als ze kloppen, met een wijzigingslog en behoud van de laatst goede versie.
-- Een website met dashboard, dossierpagina's, zoeken en filters en een tijdlijn, als statische HTML.
+- Een website met dashboard, dossierpagina's, zoeken en filters, een tijdlijn en een statuspagina voor de bronnen, als statische HTML.
 - Een RSS-feed en een CSV- en JSON-export van alle dossiers, bij elke publicatie bijgewerkt.
 - Een dagelijkse workflow die de gegevens bijwerkt, op branch `data` opslaat en de website publiceert.
 - Een wekelijkse workflow die de bronnen, de opgeslagen dataset en links naar de bronnen nakijkt.
+- Storingsissues: GitHub-issues met label `storing`, die vanzelf opengaan bij een probleem en dichtgaan bij herstel.
 - Een controle die test of de vier bronnen antwoorden met de verwachte structuur.
 - Geautomatiseerde tests met echte, vastgelegde bronantwoorden.
 
@@ -46,26 +47,24 @@ playwright install chromium
 
 `update` en de twee controles geven afsluitcode 3 bij een inhoudelijke uitkomst: er is niets opgeslagen, of er is iets gevonden. Elke andere code dan 0 of 3 is een programmafout.
 
-## Online zetten
-
-Dit hoeft de eigenaar maar één keer te doen:
-
-1. Zet onder Settings → Pages de bron op "GitHub Actions".
-2. Start onder Actions de workflow "Dagelijks". Daarna draait die elke nacht.
-
-De eerste run maakt de branch `data`. Pas die niet met de hand aan: de historie van de dossiers staat er in.
-
-## Een grote afwijking nakijken
-
-De grenzen staan in [`config.toml`](config.toml). Wijkt een bron te veel af, dan blijven haar vorige gegevens staan. Verandert of verdwijnt een groot deel van de dossiers tegelijk, dan geldt hetzelfde als het aan één bron ligt; anders wordt er niets opgeslagen. Klopt de afwijking na controle bij de bron toch, accepteer haar dan eenmalig: start de workflow "Dagelijks" met de hand en kies bij `accepteer` de bron. Vink ook `accepteer_dossiers` aan als de melding over aantallen dossiers gaat; na het accepteren van een bron is dat vaak nodig. Lokaal kan hetzelfde met `--accept`, dat meer dan één keer mag.
-
 ## Documentatie
 
-- [Bronnenonderzoek](docs/onderzoek/fase-1-bronnenonderzoek.md)
-- [Architectuur](ARCHITECTURE.md)
-- [Architectuurvoorstel](docs/onderzoek/fase-2-architectuurvoorstel.md)
-- [Roadmap](ROADMAP.md)
+| Document | Inhoud |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Onderdelen en gegevensstroom |
+| [DATA_MODEL.md](DATA_MODEL.md) | Dossiers, gebeurtenissen en fasen |
+| [SOURCES.md](SOURCES.md) | Bronnen, koppelingen en hergebruik van gegevens |
+| [DATA_QUALITY.md](DATA_QUALITY.md) | Controles op nieuwe gegevens |
+| [LIMITATIONS.md](LIMITATIONS.md) | Wat ontbreekt of onzeker is |
+| [OPERATIONS.md](OPERATIONS.md) | Instellen, dagelijkse werking en afwijkingen accepteren |
+| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Storingen oplossen en herstellen |
+| [SECURITY.md](SECURITY.md) | Beveiliging, en een kwetsbaarheid melden |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Bijdragen |
+| [AGENTS.md](AGENTS.md) | Instructies voor AI-coding agents |
+| [ROADMAP.md](ROADMAP.md) | Wat er nog komt |
+
+Achtergrond: [bronnenonderzoek](docs/onderzoek/fase-1-bronnenonderzoek.md), [architectuurvoorstel](docs/onderzoek/fase-2-architectuurvoorstel.md) en [afspraken tussen onderdelen](docs/contracten.md).
 
 ## Licentie
 
-De software valt onder de [MIT-licentie](LICENSE). Die geldt niet voor de gegevens: de Nederlandse bronnen gebruiken CC0 1.0 en voor EU-inhoud geldt CC BY 4.0. Zie het bronnenonderzoek voor de onderbouwing.
+De software valt onder de [MIT-licentie](LICENSE). Die geldt niet voor de gegevens: de Nederlandse bronnen gebruiken CC0 1.0 en voor EU-inhoud geldt CC BY 4.0. Zie [SOURCES.md](SOURCES.md#hergebruik-van-de-gegevens).

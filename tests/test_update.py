@@ -168,6 +168,20 @@ def test_statuswijziging_zonder_nieuwe_gebeurtenis_telt_mee(tmp_path, raw):
     assert causes == {"bron"}
 
 
+def test_zonder_eenduidige_oorzaak_wordt_er_niets_opgeslagen(tmp_path, raw):
+    """Drie gewijzigde datums per bron mogen, zes samen niet. Dan is geen van beide de oorzaak."""
+    run(tmp_path, raw)
+    before = snapshot(tmp_path)
+    for change in raw["bwb"]["changes"]["BWBR0000001"][:3]:
+        change["date"] = "2027-02-01"
+    for item in raw["officiele-publicaties"][3:6]:
+        item["published"] = "2026-01-02"
+    report = run(tmp_path, raw, days=1)
+    assert report.lines[-1] == ("geblokkeerd: 6 van de 34 dossiers verloren een vaststaande datum")
+    assert snapshot(tmp_path) == before
+    assert {s["status"] for s in files.read(tmp_path).sources.values()} == {"in orde"}
+
+
 def test_type_dat_ineens_verdwijnt_is_een_afwijking(tmp_path, raw):
     run(tmp_path, raw)
     for item in raw["officiele-publicaties"][:5]:

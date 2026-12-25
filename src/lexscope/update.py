@@ -78,7 +78,7 @@ def update(
         blocking = [f"nog geen gegevens van {', '.join(missing)}"]
     else:
         merged, notes, blocking = _attempt(old, raw, settings.limits, today, accept)
-    if blocking and not missing:
+    if blocking:
         suspects = [
             name
             for name, state in sources.items()
