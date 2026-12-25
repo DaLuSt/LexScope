@@ -10543,5 +10543,3605 @@
   "date": null,
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2024-443",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-1171",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel houdende wijziging van het Binnenvaartpolitiereglement, in verband met voorschriften voor schepen die op LNG varen, de correctie van enkele onvolkomenheden en verouderde verwijzingen.",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-01-08",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-1171.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-08",
+  "source": "officiele-publicaties",
+  "source_modified": "2024-12-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2024-444",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2024-42447",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regels met betrekking tot het verplicht elektronisch indienen van verzoeken en mededelingen in zaken betreffende curatele, beschermingsbewind en mentorschap voor professionele wettelijke vertegenwoordigers (Besluit verplicht elektronisch communiceren professionele wettelijke vertegenwoordigers), met nota van toelichting",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2024-12-31",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-42447.html"
+  },
+  "cause": "normalisatie",
+  "date": "2024-12-31",
+  "source": "officiele-publicaties",
+  "source_modified": "2024-12-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-1",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-1667",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van de bijlage, bedoeld in artikel 2, eerste lid, van de Wet administratiefrechtelijke handhaving verkeersvoorschriften en het Besluit OM-afdoening in verband met onder meer de jaarlijkse indexering van de tarieven",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-01-08",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-1667.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-08",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-01-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-104",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-16759",
+   "title": "Advies Raad van State inzake het ontwerpbesluit tot wijziging van het Kentekenreglement en enige andere besluiten in verband met het introduceren van een registratie- en kentekenplicht voor bijzondere bromfietsen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-06-03",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-16759.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-04-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-106",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-15244",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende vaststelling van regels over afwijkend gebruik van frequentieruimte",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-05-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-15244.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-05-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-04-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-119",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-16536",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Luchthavenverkeerbesluit Schiphol in verband met de invoering van een maximum aantal vliegtuigbewegingen voor het etmaal en wijziging van het maximum aantal vliegtuigbewegingen voor de nacht",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-05-09",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-16536.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-05-09",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-05-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-13",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-2354",
+   "title": "Advies Raad van State inzake het ontwerpbesluit Tijdelijk besluit experiment regelrechter",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-01-27",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-2354.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-27",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-01-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-130",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-9802",
+   "title": "Advies Raad van State inzake het onderwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit vervuilingswaarde ingenomen water 2009 en enkele andere besluiten in verband met het opnemen van een praktische regeling voor de bepaling van de vervuilingswaarde per m3 ingenomen water en enkele technische wijzigingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-03-09",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-9802.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-09",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-05-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-131",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-18771",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende aanpassing van diverse algemene maatregelen van bestuur en de intrekking van het Besluit nationaliteitstoets zeeschepen in verband met de Rijkswet nationaliteit zeeschepen (Aanpassingsbesluit Rijkswet nationaliteit zeeschepen)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-06-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-18771.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-132",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-20766",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende aanpassing van de Maatregel teboekgestelde schepen 1992 in verband met de inwerkingtreding van de Rijkswet nationaliteit zeeschepen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-06-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-20766.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-05-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-138",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-18026",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit gegevensverwerving CBS in verband met actualisatie verwerving van energiegegevens EU-verordeningen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-05-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-18026.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-05-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-05-20"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-140",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-7913",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende wijziging van het Binnenvaartpolitiereglement in verband met het mogelijk maken van gemengd afmeren voor schepen die gevaarlijke stoffen vervoeren",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-03-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-7913.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-05-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-146",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-19222",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit uitvoering Wet arbeid vreemdelingen 2022 in verband met de verlenging van de pilot startende innovatieve ondernemingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-06-06",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-19222.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-06",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-05-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-147",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-19449",
+   "title": "Advies Raad van State inzake het voorstel van wet, houdende wijziging van het Uitvoeringsbesluit Wtza in verband met de verhoging van de norm voor het moeten beschikken over intern toezicht",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-06-11",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-19449.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-11",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-06-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-148",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-18926",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regeling van technische, personele en organisatorische maatregelen en nadere regels omtrent gegevensbeschermingsaudits ter uitvoering van de Wet coördinatie terrorismebestrijding en nationale veiligheid en wijziging van het Besluit politiegegevens, alsmede tot vaststelling van het tijdstip van inwerkingtreding van de Wet coördinatie terrorismebestrijding en nationale veiligheid (Besluit coördinatie terrorismebestrijding en nationale veiligheid)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-06-05",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-18926.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-05",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-06-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-149",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-18881",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit opsporing terroristische misdrijven",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-06-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-18881.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-06-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-152",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-21305",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit van 31 januari 2017, houdende verlenging van de werkingsduur van de gedragsregels voor de overheid in de Mededingingswet (Stb.2017, 34)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-06-24",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-21305.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-06-05"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-154",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-20484",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling en het Besluit financieel toetsingskader pensioenfondsen met betrekking tot aanpassen deadline implementatieplan en versoepelen indexatieregels",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-06-18",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-20484.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-18",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-06-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-161",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-23991",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende wijziging van het Besluit personenvervoer 2000 en het Arbeidstijdenbesluit vervoer in verband met de invoering van de centrale database taxivervoer",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-08-22",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-23991.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-08-22",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-06-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-165",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-24801",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit kwaliteit leefomgeving, het Omgevingsbesluit, het Aanvullingsbesluit natuur Omgevingswet en de Omgevingsregeling vanwege het vervallen van hoofdstuk 17a van de Omgevingsregeling",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-07-22",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-24801.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-22",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-06-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-166",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-20806",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende wijziging van het Luchthavenindelingbesluit Schiphol en het Besluit kwaliteit leefomgeving",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-07-01",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-20806.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-01",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-06-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-172",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-23419",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Kiesbesluit in verband met de Wet programmatuur verkiezingsuitslagen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-07-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-23419.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-07-01"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-179",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-24265",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende het ontwerpbesluit tot wijziging van het Besluit inburgering 2021 in verband met het wijzigen van de voorwaarden voor het verstrekken van een sociale lening aan niet-inburgeringsplichtigen, het opnemen van een vrijstelling na afronding van de Module Arbeidsmarkt en Participatie, het wijzigen van de Blik op Werk ureneis van de zelfredzaamheidsroute, en andere technische wijzigingen van ondergeschikte aard.",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-07-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-24265.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-07-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-187",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-24808",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit EU-verordeningen Wft en het Besluit Gedragstoezicht financiële markten Wft ter uitvoering van Verordening (EU) 2024/2987 en Richtlijn (EU) 2024/2994 betreffende clearingmarkten (Uitvoeringsbesluit EMIR 3-verordening en EMIR 3-richtlijn)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-07-22",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-24808.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-07-22",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-07-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-188",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-27040",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Uitvoeringsbesluit WVO 2020 in verband met de aanpassing van de begripsbepaling van nieuwkomer",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-08-07",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-27040.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-08-07",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-07-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-19",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-4840",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit publieke gezondheid vanwege de invoering van een vergunningplicht en een meldplicht ter zake van het verrichten van handelingen met poliovirus",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-02-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-4840.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-02-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-01-31"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-194",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-28208",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende aanpassing van het Besluit opleidingen en bevoegdheden nautische beroepsbeoefenaren in verband met aanpassingen in de voorwaarden tot deelname aan de opleiding tot registerloods en de opleiding tot noordzeeloods",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-08-26",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-28208.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-08-26",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-07-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-205",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-30249",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van de Penitentiaire maatregel en het Besluit politiegegevens in verband met aanvullende maatregelen tegen georganiseerde criminaliteit tijdens detentie",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-30249.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-216",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-29157",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regels voor de openbaar te maken gegevens in geval van openbaarmaking van boetebesluiten van de Autoriteit Online Terroristisch en Kinderpornografisch Materiaal, wijziging van het Besluit politiegegevens met het oog op het introduceren van een grondslag voor gegevensdeling door de politie, alsmede vaststelling van het tijdstip van inwerkingtreding van de artikelen 13 en 16 van de Uitvoeringswet verordening terroristische online-inhoud (Uitvoeringsbesluit verordening terroristische online-inhoud)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-05",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-29157.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-05",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-04"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-220",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-31882",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende de wijziging van het Besluit bijstandverlening zelfstandigen 2004 in verband met het onderzoek naar de levensvatbaarheids- en vermogenstoets in dat besluit en vanwege de Participatiewet in balans.",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-31882.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-05"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-222",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-31899",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit Participatiewet in verband met de uitbreiding van de vangnetuitkering en enkele aanpassingen betreffende de verdeling van het macrobudget voor bijstand en loonkostensubsidies",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-31899.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-05"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-232",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-31421",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende de implementatie van resoluties 2023-II en 2024-I van de Centrale Commissie voor de Rijnvaart.",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-16",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-31421.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-16",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-233",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-32215",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijzing van het Besluit kinderopvangtoeslag in verband met de indexatie per 1 januari 2026 van de toetsingsinkomens en de maximum uurprijzen en een verhoging van de toeslagpercentages",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-24",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-32215.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-235",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-30013",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit capaciteitsverdeling hoofdspoorweginfrastructuur",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-30013.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-236",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-30658",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende de wijziging van het Besluit kwaliteit leefomgeving en het Omgevingsbesluit in verband met wijzigingen van de veiligheidsnormen van primaire waterkeringen, nieuwe primaire waterkeringen en het schrappen van de primaire waterkering Roggebotsluis",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-12",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-30658.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-12",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-237",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-31408",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende de wijziging van het Besluit tijdelijke tolheffing Blankenburgverbinding en ViA15 in verband met een aanpassing inzake de gegevensverwerking bij de tolheffing",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-31408.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-242",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-30868",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit activiteiten leefomgeving, het Besluit kwaliteit leefomgeving, het Omgevingsbesluit, het Invoeringsbesluit Omgevingswet, het Asbestverwijderingsbesluit 2005, het Besluit administratieve bepalingen inzake het wegverkeer, het Besluit veiligheidsregio’s en het Besluit stortplaatsen en stortverboden afvalstoffen (Verzamelbesluit Omgevingswet IenW milieu 2025)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-22",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-30868.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-22",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-243",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-31898",
+   "title": "Advies Raad van State inzake wijziging van het Besluit algemene rechtspositie politie, Besluit bezoldiging politie en het Besluit reis-, verblijf-, en verhuiskosten politie in verband met de formalisering van de afspraak over anders roosteren uit het arbeidsvoorwaardenakkoord sector Politie 2022–2024, de afspraak over een overbruggingsregeling voor vervroegd uittreden uit het onderhandelaarsakkoord sector Politie van 9 oktober 2024, alsmede enkele andere wijzigingen van ondergeschikte aard (Verzamelbesluit rechtspositie politie 2025)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-09-25",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-31898.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-09-25",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-22"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-244",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-34468",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit financiële verhouding 2001 in verband met wijzigingen van de maatstaven van de algemene uitkering van het gemeentefonds",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-22",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-34468.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-22",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-22"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-245",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-33604",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Vrijstellings- en boetebesluit Wet Bpf 2000 in verband met informatieverstrekking voor onderzoek, wijziging van het begrip dezelfde aanspraken en wijziging van het overgangsrecht Wet toekomst pensioenen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-06",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-33604.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-06",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-29"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-246",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-34503",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit zorgverzekering in verband met het zorgpakket Zvw in 2026",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-13",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-34503.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-13",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-29"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-248",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-35383",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Mijnbouwbesluit, het Besluit leveringszekerheid Gaswet en het Besluit beveiliging netwerk- en informatiesystemen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-21",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-35383.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-09-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-251",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-34530",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Uitvoeringsbesluit Wmo 2015 en het Besluit langdurige zorg in verband met enkele verbeteringen van de eigen bijdragesystematiek",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-13",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-34530.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-13",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-02"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-255",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-34531",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Uitvoeringsbesluit Wmo 2015 en het Besluit langdurige zorg in verband met het afbouwen van de compensatie vervallen ouderentoeslag en het afschaffen van de extra vermogensvrijstelling",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-13",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-34531.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-13",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-261",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-34751",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regels en nadere regels omtrent de kwaliteit, financiering en gegevensverwerking ten behoeve van kinderopvang in Caribisch Nederland (Besluit kinderopvang BES)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-15",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-34751.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-15",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-08"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-263",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-35183",
+   "title": "Advies Raad van State inzake het ontwerp van een besluit tot wijziging van het Mediabesluit 2008 in verband met het stellen van nadere regels omtrent een investeringsverplichting voor Nederlands cultureel audiovisueel product",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-35183.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-265",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-34556",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het RVV 1990 en het BABW in verband met de invoering van een nieuw verkeersbord en bijbehorende onderborden voor milieuzones en nul-emissiezones",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-15",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-34556.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-15",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-275",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-35838",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Inrichtingsbesluit WPO houdende de uitbreiding van de toegestane onderwijstijd in de Engelse, Franse of Duitse taal",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-35838.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-20"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-29",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-3990",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regels ter bescherming van slachtoffergegevens in processtukken (Besluit bescherming slachtoffergegevens in processtukken)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-02-07",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-3990.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-02-07",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-02-06"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-301",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-36945",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit publieke gezondheid in verband met het stellen van regels omtrent integraal suïcidepreventiebeleid",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-31",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-36945.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-31",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-306",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-37830",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit Woningbouwimpuls 2020 in verband met actualisatie van begrippen betaalbare woningen en delegatie van criteria voor toekenning",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-11-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-37830.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-309",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-35401",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regels voor erkenningen voor specifieke handelingen als bedoeld in artikel 4aud, eerste lid, van de Wegenverkeerswet 1994 (Besluit erkenningen wegverkeer)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-10-29",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-35401.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-29",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-317",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-35288",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regels ter uitvoering van EU-verordeningen grenzen en veiligheid (Uitvoeringsbesluit EU-verordeningen grenzen en veiligheid)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-11-03",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-35288.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-10-31"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-335",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-38876",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Warenwetbesluit Vlees, gehakt en vleesproducten, het Warenwetbesluit Zuivel en het Warenwetbesluit bestuurlijke boeten in verband met wijzigingen in Europese regelgeving en enkele technische aanpassingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-11-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38876.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-11-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-337",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-39184",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Arbeidsomstandighedenbesluit ter implementatie van Richtlijn (EU) 2024/869",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-11-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-39184.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-11-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-347",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-39267",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regels over energiemarkten en energiesystemen (Energiebesluit)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-11-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-39267.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-11-12"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-356",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-37929",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende het Verzamelbesluit JenV en AenM 2026.",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-11-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-37929.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-357",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-39905",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit Jeugdwet teneinde te bevorderen dat jeugdhulp en gecertificeerde instellingen voor de uitvoering van kinderbeschermingsmaatregelen en jeugdreclassering steeds voldoende beschikbaar zijn (Besluit verbetering beschikbaarheid jeugdzorg)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-11-27",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-39905.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-27",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-371",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-40703",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit inburgering 2021 in verband met het opnemen van het aanvullend budget voor de onderwijsroute in de specifieke uitkering inburgeringsvoorzieningen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-11-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-40703.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-11-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-383",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-37565",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit belasting- en invorderingsrente ter vaststelling van het percentage invorderingsrente met ingang van 1 januari 2026",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-11-12",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-37565.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-11-12",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-11-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-387",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-41032",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit openbaarmaking toezicht- en uitvoeringsgegevens Gezondheidswet en Jeugdwet in verband met uitbreiding van regels over de openbaarmaking van informatie over naleving en uitvoering van regelgeving",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-41032.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-11-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-388",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-41036",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende de wijziging van diverse Warenwetbesluiten ter implementatie van Richtlijn (EU) 2024/1438 inzake honing, vruchtensap, vruchtenjam en gedehydrateerde melk en Richtlijn (EU) 2019/882 betreffende de toegankelijkheidsvoorschriften voor producten en diensten",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-41036.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-11-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-39",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-6104",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende nadere regels ten aanzien van de opgave van de hoeveelheid bijdragende lading op grond van het HNS-verdrag (Besluit opgave bijdragende lading HNS-verdrag)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-02-21",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-6104.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-02-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-02-26"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-400",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-40325",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit bestuurlijke boete overlast in de openbare ruimte in verband met actualisering van feitomschrijvingen en indexering van boetebedragen 2026",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-40325.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-01"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-401",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-39854",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van de bedragen van de categorieën, bedoeld in artikel 23, vierde lid, van het Wetboek van Strafrecht 2026",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-39854.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-01"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-404",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-42411",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende nadere regels omtrent de terugvordering op grond van de Wet ongevallenverzekering BES en Wet ziekteverzekering BES (Besluit terugvordering werknemersverzekeringen BES)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-42411.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-405",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-15683",
+   "title": "Advies Raad van State inzake het ontwerp van een besluit tot wijziging van het Besluit paspoortgelden in verband met de aanpassing van de tarieven per 1 januari 2026 vanwege de jaarlijkse indexering",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-21",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-15683.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-04"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-410",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-42993",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Uitvoeringsbesluit Meststoffenwet in verband met de vaststelling van de hoogte van de afromingspercentages",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-22",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-42993.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-22",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-08"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-411",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-42994",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Uitvoeringsbesluit Meststoffenwet in verband met de wijziging van de hoogte van het afromingspercentage bij varkensrechten",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-22",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-42994.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-22",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-08"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-412",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-42977",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit percentages drempel- en toetsingsinkomen zorgtoeslag in verband met gewijzigde percentages met ingang van het berekeningsjaar 2026",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-15",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-42977.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-15",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-413",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-40359",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van de bijlage, bedoeld in artikel 2, eerste lid, van de Wet administratiefrechtelijke handhaving verkeersvoorschriften en het Besluit OM-afdoening in verband met onder meer de jaarlijkse indexering van de tarieven",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-40359.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-415",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-41860",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende Besluit tot wijziging van het Besluit vergoedingen rechtsbijstand 2000 en het Besluit toevoeging mediation in verband met de aanpassing van enkele vergoedingen voor rechtsbijstandverleners en mediators en de uitbreiding van de bevoorschotting",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-41860.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-416",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-43128",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit opleidingseisen tandarts, het Besluit opleidingseisen apotheker en het Besluit opleidingseisen verpleegkundige 2011 in verband met de implementatie van Richtlijn (EU) 2024/782 van de Commissie van 4 maart 2024 tot wijziging van Richtlijn 2005/36/EG van het Europees Parlement en de Raad wat betreft de minimumopleidingseisen voor de beroepen van verantwoordelijk algemeen ziekenverpleger, beoefenaar der tandheelkunde en apotheker (PbEU L 2024/782) en in verband met de aanvullende implementatie van Richtlijn 2005/36/EG van het Europees Parlement en de Raad van 7 september 2005 betreffende de erkenning van beroepskwalificaties (PbEU 2005, L 255)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-16",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-43128.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-16",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-417",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-41862",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit tarieven in strafzaken 2003 in verband met de verhoging van de vergoedingen en declareerbare uren voor Pro Justitia rapporteurs en de jaarlijkse indexering van de vergoedingen voor Pro Justitia rapporteurs en het minimumtarief voor tolken 2026",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-41862.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-421",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-44991",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit opgedragen telecommunicatiediensten BES in verband met een actualisering van de aan concessiehouders opgedragen diensten",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-31",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-44991.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-31",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-423",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-43785",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende de vaststelling van de transitietermijnen van de overgang naar het nieuwe pensioenstelsel",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-43785.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-425",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-41871",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van rijksbestuur tot wijziging van enkele besluiten (Fiscaal verzamelbesluit 2025)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-41871.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-426",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-43781",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende houdende wijziging van het Besluit van 26 maart 2021, houdende wijziging van het Besluit SUWI en het Dagloonbesluit werknemersverzekeringen in verband met de definiëring van de inkomstenverhouding voor de gegevensset van de polisadministratie (Stb. 2021, 198) en enkele andere besluiten in verband met vereenvoudiging van de uitvoering van de inkomstenverhouding bij betalingen van uitkeringen op grond van de Ziektewet en de Wet arbeid en zorg via de werkgever of inhoudingsplichtige en enkele aanpassingen van technische aard",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-43781.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-427",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-43790",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit kwaliteit kinderopvang in verband met het verhogen van de kwaliteit van de gastouderopvang, tot wijziging van het Besluit landelijk register kinderopvang, register buitenlandse kinderopvang en personenregister kinderopvang in verband met het afschermen van het woonadres van vraagouders in het landelijk register kinderopvang en tot intrekking van het Besluit kwaliteit gastouderbureaus, gastouders en voorzieningen voor gastouderopvang",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-43790.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-43",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-6034",
+   "title": "Advies Raad van State inzake Besluit tot wijziging van het Besluit van 29 november 1996 ter uitvoering van artikel 1065 van Boek 8 van het Burgerlijk Wetboek (Stb. 1996, 587)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-02-26",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-6034.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-02-26",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-02-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-434",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-43656",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit houders van dieren vanwege een verbod op het gebruik van stroomstootapparatuur bij dieren in de veehouderij",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-22",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-43656.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-22",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-436",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-54",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit stimulering duurzame energieproductie en klimaattransitie in verband met verbeteren van kosteneffectiviteit subsidie voor windenergie op zee",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-01-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-54.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-437",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-44994",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van artikel 53 van het Handelsregisterbesluit 2008 in verband met de overgang van sommige werkzaamheden van de Rijksbelastingdienst naar de Minister van Financiën, en tot herstel van enkele omissies",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-31",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-44994.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-31",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-438",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-42865",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit van 15 december 2022 tot vaststelling wettelijke rente",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-42865.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-439",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-44838",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van met name het Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling en het besluit financieel toetsingskader pensioenfondsen in verband met de uitvoering van de pensioentransitie",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-12-30",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-44838.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-30",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-12-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-45",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-15783",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit activiteiten leefomgeving en het Besluit kwaliteit leefomgeving ter uitvoering van Verordening (EU) nr. 2023/1115 betreffende het op de markt van de Unie aanbieden en de uitvoer uit de Unie van bepaalde grondstoffen en producten die met ontbossing en bosdegradatie verband houden, en tot intrekking van Verordening (EG) nr. 995/2010 (Besluit uitvoering verordening ontbossingsvrije grondstoffen en producten)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-05-06",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-15783.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-05-06",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-02-26"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-5",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-2630",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit EU-verordeningen Wft ter uitvoering van Verordening (EU) 2024/1623 betreffende kapitaalvereisten voor banken (Uitvoeringsbesluit verordening kapitaalvereisten 2025)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-01-24",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-2630.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-01-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-67",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-11981",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit EU-verordeningen Wft en het Besluit bestuurlijke boetes financiële sector ter uitvoering van Verordening (EU) 2023/2631 betreffende Europese groene obligaties en optionele openbaarmakingen voor obligaties die als ecologisch duurzame obligaties op de markt worden gebracht en voor aan duurzaamheid gekoppelde obligaties (Uitvoeringsbesluit verordening Europese groene obligaties)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-04-15",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-11981.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-15",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-03-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-7",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-2781",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit publieke gezondheid vanwege een meldingsplicht voor tekenencefalitis",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-01-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-2781.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-01-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-78",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-10478",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot uitvoering van de Wet gegevensverwerking persoonsgerichte aanpak radicalisering en terroristische activiteiten (Besluit gegevensverwerking persoonsgerichte aanpak radicalisering en terroristische activiteiten)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-03-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-10478.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-03-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-8",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-2812",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Tabaks- en rookwarenbesluit in verband met de invoering van standaard verpakkingen voor sigaren en elektronisch dampwaar",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-01-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-2812.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-01-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-80",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-10361",
+   "title": "Advies Raad van State inzake de wijziging van het Besluit inhoud bestuursverslag in verband met de reparatie van enkele technische onvolkomenheden in het ontwerpbesluit",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-03-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-10361.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-03-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-81",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-11580",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit langdurige zorg in verband met het stellen van regels voor logeeropvang met een persoonsgebonden budget en enkele regels omtrent de inzet van het persoonsgebonden budget voor vervoer en het Besluit uitvoering kinderbijslag in verband met een vernummering",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-04-03",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-11580.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-03-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-87",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-13202",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit uitvoering Wet arbeid vreemdelingen 2022 in verband met de toegang tot de arbeidsmarkt voor vreemdelingen dan wel hun gezinsleden wiens verblijf in Nederland voortvloeit uit internationale verplichtingen of een wezenlijk Nederlands belang",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-04-16",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-13202.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-16",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-04-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-88",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-12534",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit experiment gesloten coffeeshopketen in verband met de aanpassing van de aanwijzing van een deelnemende gemeente en verduidelijking van enkele eisen voor de aangewezen telers en coffeeshophouders en uitbreiding van de bevoegdheid om een bestuurlijke boete op te leggen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-04-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-12534.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-04-04"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-94",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-12216",
+   "title": "Advies Raad van State inzake het ontwerpbesluit tot wijziging van het Besluit inzake het ontwerp van een algemene maatregel van bestuur, houdende bepalingen over het bemannen van zeeschepen (Besluit bemanning zeeschepen)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-04-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-12216.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-04-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-98",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-13489",
+   "title": "Advies Raad van State inzake wijziging van het Binnenvaartpolitiereglement in verband met het faciliteren van vergaande geautomatiseerde vaart",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-04-16",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-13489.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-16",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-04-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2025-99",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2025-13222",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van Besluit accountantscontrole decentrale overheden, het Besluit begroting en verantwoording provincies en gemeenten, het Waterschapsbesluit en het Besluit financiële verhouding 2001 in verband met het verder uitwerken van de rechtmatigheidsverantwoording, het tijdelijk verlagen van het grensbedrag voor de verzameluitkering, en enkele andere wijzigingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2025-04-24",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-13222.html"
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-04-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-106",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-7948",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Vreemdelingenbesluit 2000 in verband met de inwerkingtreding van de Wet invoering tweestatusstelsel",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-06-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-7948.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-11",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-2672",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van lijst I en II, behorende bij de Opiumwet, in verband met plaatsing van enkele stoffen op deze lijsten",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-02-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-2672.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-01-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-114",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-19132",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit uitvoering Wet arbeid vreemdelingen 2022 in verband met de verlenging van de pilot startende innovatieve ondernemingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-05-29",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-19132.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-29",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-05-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-116",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-19786",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Uitvoeringsbesluit kinderbijslagvoorziening BES in verband met de invoering van de dubbele kinderbijslag bij intensieve zorg BES",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-06-08",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-19786.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-08",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-05-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-117",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-16515",
+   "title": "Advies Raad van State inzake het ontwerp wijziging van het besluit energie vervoer en het Besluit brandstoffen luchtverontreiniging in verband met de implementatie van Richtlijn (EU) 2023/2413 van het Europees Parlement en de Raad van 18 oktober 2023 tot wijziging van Richtlijn (EU) 2018/2001, verordening (EU) 2018/1999 en Richtlijn 98/70/EG wat de bevordering van energie uit hernieuwbare bronnen betreft, en tot intrekking van Richtlijn (EU) 2015/652 van de Raad",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-05-26",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-16515.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-26",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-05-22"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-123",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-19612",
+   "title": "Advies Raad van State van het Koninkrijk inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Schepenbesluit 2004 in verband met het aanpassen van bepalingen betreffende het nationaal veiligheidscertificaat en enige andere wijzigingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-06-29",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-19612.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-29",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-05-29"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-128",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-20718",
+   "title": "Advies Raad van State inzake Nader rapport bij de Uitvoerings- en implementatiebesluit Asiel- en migratiepact 2026",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-06-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-20718.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-13",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-3591",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit kwaliteit leefomgeving in verband met de additionele aanwijzing van door de provincies te bestrijden invasieve uitheemse soorten",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-02-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-3591.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-01-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-130",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-19798",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Algemeen douanebesluit (Besluit gegevensverstrekking douane voor uitvoering van politie- of toezichtstaken)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-06-05",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-19798.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-05",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-05"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-141",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-22120",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur tot wijziging van het Postbesluit 2009 in verband met de wijziging van de overkomstduur en de betrouwbaarheid van de universele postdienst",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-06-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-22120.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-142",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-19091",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit vervuilingswaarde ingenomen water 2009 in verband met het toevoegen van de omrekenfactor bij de analysemethode voor het berekenen van de hoeveelheid totaal organisch koolstof",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-06-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-19091.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-143",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-20434",
+   "title": "Advies Raad van State inzake het ontwerpbesluit tot wijziging van het Rijnvaartpolitiereglement 1995 en het Binnenvaartpolitiereglement [KetenID WGK027599]",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-06-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-20434.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-147",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-22960",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende modernisering voorzieningenbesluit ministers en staatssecretarissen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-08",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-22960.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-08",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-15",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-2757",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende het ontwerpbesluit tot wijziging van het Besluit inhoud bestuursverslag in verband met de aanwijzing van de Nederlandse corporate governance code, met nota van toelichting",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-02-03",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-2757.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-02"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-151",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-22429",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit innovatie strafvordering",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-06-25",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-22429.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-25",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-160",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-26270",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijzigingen in algemene maatregelen van bestuur op het terrein van de Omgevingswet (Verzamelbesluit Omgevingswet LVVN en KGG 2026)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-26270.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-08-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-164",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-22542",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende het ontwerpbesluit tot wijziging van het Besluit activiteiten leefomgeving, het Besluit kwaliteit leefomgeving, het Omgevingsbesluit, het Invoeringsbesluit Omgevingswet, het Besluit bodemkwaliteit en het Drinkwaterbesluit (Verzamelbesluit Omgevingswet IENW bodem en water 2026), met nota van toelichting",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-01",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-22542.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-01",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-165",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-22604",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende wijziging van het Besluit etikettering energiegebruik personenauto’s in verband met het toevoegen van stroomverbruik aan het label en enkele andere wijzigingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-22604.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-167",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-23507",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende wijziging van het Besluit kwaliteit leefomgeving en Besluit activiteiten leefomgeving in verband met actualisatie van de Beleidslijn grote rivieren",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-23507.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-168",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-23460",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Vuurwerkbesluit en het Besluit vervoer gevaarlijke stoffen in verband met de Wet veilige jaarwisseling (Besluit veilige jaarwisseling)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-09",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-23460.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-09",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-171",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-26325",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit basisvoorwaarden kwaliteit voorschoolse educatie in verband met de inzet van beroepskrachten in opleiding in de voorschoolse educatie en het opnemen van de vaardigheid interactief voorlezen (Besluit beroepskrachten in opleiding in de voorschoolse educatie en interactief voorlezen)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-30",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-26325.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-30",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-01"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-174",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-26953",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit houders van dieren, het Warenwetbesluit hygiëne van levensmiddelen en het Besluit handhaving en overige zaken Wet dieren in verband met technische wijzigingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-29",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-26953.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-29",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-06"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-189",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-24023",
+   "title": "Advies Raad van State inzake het ontwerp van een Besluit houdende regels ter uitvoering van de Cyberbeveiligingswet (Cyberbeveiligingsbesluit)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-24023.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-190",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-24039",
+   "title": "Advies Raad van State inzake het ontwerp van een Besluit houdende regels ter uitvoering van de Wet weerbaarheid kritieke entiteiten (Besluit weerbaarheid kritieke entiteiten)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-24039.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-198",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-27293",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende de vaststelling van de vernieuwde kerndoelen Nederlands en rekenen en wiskunde in het primair en speciaal onderwijs (Besluit kerndoelen primair en speciaal onderwijs 2026), houdende wijziging van het Uitvoeringsbesluit WVO 2020 in verband met het vaststellen van de vernieuwde kerndoelen Nederlands en rekenen en wiskunde in het voortgezet onderwijs en houdende wijziging van diverse onderwijsbesluiten in verband met de vaststelling van vernieuwde kerndoelen Nederlands en rekenen en wiskunde in het funderend onderwijs (Besluit vernieuwde kerndoelen Nederlands en rekenen en wiskunde)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-08-07",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-27293.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-08-07",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-200",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-26322",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, wijziging van het Besluit beschikbaarheidbijdrage WMG met betrekking tot het uitbreiden van de beschikbaarheidbijdrage voor zorg door mobiel medische teams",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-26322.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-201",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-26320",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, wijziging van het Besluit beschikbaarheidbijdrage WMG in verband met het vervallen van de beschikbaarheidbijdrage voor spoedeisende hulp vanwege de invoering van budgetbekostiging",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-26320.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-21",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-3499",
+   "title": "Advies Raad van State inzake het Besluit tot wijziging van het Besluit vrijwilligersmedaille openbare orde en veiligheid in verband met het voorkomen van dubbele decoratie na het van toepassing verklaren van het Besluit medaille trouwe en langdurige dienst Nederlandse politie op de vrijwillige ambtenaar, bedoeld in artikel 2, onderdeel c, van de Politiewet 2012, die is aangesteld voor de uitvoering van de politietaak, onderscheidenlijk voor de uitvoering van technische, administratieve en andere taken ten dienste van de politie in de hoedanigheid van buitengewoon opsporingsambtenaar als bedoeld in artikel 142 van het Wetboek van Strafvordering",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-02-27",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-3499.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-27",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-210",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-26999",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit advisering beschut werk over het eenvoudiger kunnen wisselen van baan in het kader van de banenafspraak terug naar beschut werk door het zonder onderzoek herleven van het advies beschut werk",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-29",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-26999.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-29",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-211",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-26926",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Omgevingsbesluit in verband met de aanwijzing van besluiten van bepaalde elektriciteitsprojecten vanwege zwaarwegende maatschappelijke belangen (Besluit procedurele versnellingen elektriciteitsprojecten)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-29",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-26926.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-29",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-232",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-24854",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende nadere regels ter uitvoering van de Uitvoeringswet datagovernanceverordening in verband met het aanwijzen van bevoegde organen, het leveren van bijstand door die bevoegde organen en de vergoedingen voor het hergebruik van gegevens (Uitvoeringsbesluit datagovernanceverordening)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-07-20",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-24854.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-07-20",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-08-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-24",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-7517",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit langdurige zorg in verband met regels inzake maatregelen van zorgkantoren gericht op voorkoming, vermindering of uitstel van de behoefte aan zorg op grond van de Wet langdurige zorg en tot wijziging van het Besluit Wfsv",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-02-24",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-7517.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-25",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-2590",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende Wijziging van het Uitvoeringsbesluit Algemene wet inkomensafhankelijke regelingen en het Besluit belasting- en invorderingsrente in verband met het over een bepaalde periode buiten beschouwing laten van beschikkingen die het rechtmatig verblijf met terugwerkende kracht intrekken en het afschaffen van de rente op terugvorderingen en nabetalingen van toeslagen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-01-30",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-2590.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-30",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-12"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-254",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-31895",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging Besluit Participatiewet ivm technische wijzigingen van artikel 3 en de bijlage bij artikel 6, en actualiseren van artikel 8b",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-09-11",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-31895.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-11",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-04"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-255",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-31023",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit controle op rechtspersonen in verband met de aanwijzing van toezichthouders in het zorgdomein als ontvangers van risicomeldingen, met nota van toelichting",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-09-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-31023.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-258",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-32176",
+   "title": "Advies Raad van State inzake het Uitvoeringsbesluit hoofdstuk VIII EU-verordening batterijen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-09-21",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-32176.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-11"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-261",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-33267",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende de vaststelling van regels in verband met de uitvoering van Verordening (EU) 2023/1230 betreffende machines en keuringen van arbeidsmiddelen (Warenwetbesluit machines 2026)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-09-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-33267.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-262",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-33265",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, wijziging van lijst I, behorende bij de Opiumwet, in verband met plaatsing van enkele stoffen op deze lijst",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-09-24",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-33265.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-264",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-34028",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit bestuurlijke boete Visserijwet 1963 in verband met de implementatie van Verordening (EU) 2023/2842 over visserijcontrole met betrekking tot de op te leggen administratieve financiële sancties bij ernstige inbreuken",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-01",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-34028.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-01",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-17"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-267",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-31923",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit huurprijzen woonruimte in verband met het bieden van verlichting aan met name particuliere verhuurders in de specifieke gevallen waar zij knelpunten in huurregulering ervaren, alsmede met technische wijzigingen en het herstellen van verschrijvingen in het Woningwaarderingsstelsel",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-09-21",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-31923.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-18"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-270",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-32716",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Vreemdelingenbesluit 2000 in verband met aanpassing van de regels over het mobiel toezicht veiligheid ter bestrijding van illegaal verblijf na grensoverschrijding",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-09-25",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-32716.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-09-25",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-274",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-39499",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van rijksbestuur houdende wijziging van het Paspoortbesluit, het Besluit paspoortgelden en het Besluit verkrijging en verlies Nederlanderschap in verband met de ontvlechting van de Nederlandse identiteitskaart",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-16",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39499.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-16",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-275",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-39496",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende regels in verband met de uitgifte van de Nederlandse identiteitskaart (Besluit Nederlandse identiteitskaart)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-16",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39496.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-16",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-279",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-34153",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende een bijzondere verhoging van het wettelijk minimumjeugdloon en enkele andere wijzigingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-06",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-34153.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-06",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-281",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-34953",
+   "title": "Advies Raad van State inzake Implementatiebesluit herziening MiFID II en MiFIR 2026",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-05",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-34953.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-05",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-287",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-34952",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit Gedragstoezicht financiële ondernemingen Wft en enige andere besluiten ter implementatie van Richtlijn (EU) 2024/2811 en Gedelegeerde Richtlijn (EU) 2026/374 alsmede ter uitvoering van Verordening (EU) 2024/2809 met als doel de publieke kapitaalmarkten in de Unie aantrekkelijker te maken voor ondernemingen en de toegang tot kapitaal voor kleine en middelgrote ondernemingen te vergemakkelijken en Verordening (EU) 2025/914 (benchmarks) en tot vaststelling van het tijdstip van inwerkingtreding van de Implementatiewet noteringen en benchmarks (Implementatiebesluit noteringen en benchmarks)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-05",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-34952.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-05",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-288",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-34489",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, wijziging van het Uitvoeringsbesluit Wkkgz in verband met het aanscherpen van regels omtrent zorgvuldige besluitvorming bij geheel of gedeeltelijk beëindigen of opschorten van het aanbieden van acute zorg",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-05",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-34489.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-05",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-290",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-35862",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit dierlijke producten in verband met de vaststelling van werkgebieden en de aanwijzing van ondernemers en de berekensystematiek van de tarieven voor de vergoeding voor het ophalen, vervoeren en verwerken of verwijderen van kadavers",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-14",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-35862.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-14",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-291",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-32979",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Reglement rijbewijzen ten behoeve van het aanwijzen van openbaarvervoerbedrijven waarvoor buitengewoon opsporingsambtenaren werkzaam zijn als rechtspersonen waaraan gegevens uit het rijbewijzenregister kunnen worden verstrekt [KetenID WGK027941]",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-06",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-32979.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-06",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-09-29"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-3",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-565",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende wijziging van het Besluit bewijzen van bevoegdheid in verband met enkele aanpassingen ten aanzien van de bewijzen van bevoegdheid voor ASO en FISO",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-01-07",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-565.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-07",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-01-08"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-302",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-35447",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, wijziging van een aantal algemene maatregelen van bestuur op het gebied van de Wet op de beroepen in de individuele gezondheidszorg (Verzamelbesluit Wet BIG)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-12",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-35447.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-12",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-06"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-307",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-34547",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het besluit van 29 augustus 2011, houdende regels inzake doorberekening van kosten van de stichting administratiekantoor beheer financiële instellingen.",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-03",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-34547.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-08"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-308",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-36594",
+   "title": "Advies Raad van State inzake het ontwerp van een besluit tot wijziging van het Besluit kinderopvangtoeslag in verband met de indexatie per 1 januari 2027 van de toetsingsinkomens en de maximum uurprijzen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-21",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-36594.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-08"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-313",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-36420",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, wijziging van het Uitvoeringsbesluit Wmo 2015 vanwege de aanpassing van de gegevens die structureel door een Veilig Thuis-organisatie ten behoeve van beleidsinformatie worden verstrekt aan het Centraal Bureau voor de Statistiek",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-20",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-36420.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-20",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-13"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-319",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-40405",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit EU-verordeningen Wft ter uitvoering van Verordening (EU) 2023/2869 (ESAP Omnibusverordening), Verordening (EU) 2024/3005 (ESG-ratings) en Verordening (EU) 2025/914 (benchmarks) (Wijzigingsbesluit EU-verordeningen Wft 2026)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40405.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-33",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-8056",
+   "title": "Advies Raad van State inzake het concept-besluit regels vervolgfuncties",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-03-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-8056.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-335",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-37692",
+   "title": "Advies Raad van State inzake nader rapport inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Luchthavenverkeerbesluit Schiphol in verband met de invoering van regels voor preferentieel baangebruik, wijziging van de handhavingspunten geluidsbelasting, de maximum aantallen vliegtuigbewegingen en enige andere wijzigingen, en van het Besluit van 21 mei 1981, houdende vaststelling van enige regels ter beperking van de geluidhinder door luchtvaartuigen (Stb. 1981, 343)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-03",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-37692.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-339",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-39121",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit activiteiten leefomgeving, het Besluit melden bedrijfsafvalstoffen en gevaarlijke afvalstoffen en het Besluit inzamelen afvalstoffen m.b.t. het afgeven van afgedankte elektrische en elektronische apparatuur",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39121.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-28"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-341",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-38981",
+   "title": "Advies Raad van State inzake Wijzigingsbesluit accountancysector",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-09",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-38981.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-09",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-342",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-35817",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van enkele algemene maatregelen van bestuur op het terrein van de rechterlijke organisatie naar aanleiding van enkele technische wijzigingen in de Wet op de rechterlijke organisatie in verband met de invoering van de Wet normalisering rechtspositie ambtenaren",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-30",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-35817.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-30",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-344",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-36719",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit identiteitsvaststelling verdachten en veroordeelden met het oog op de verwerking van identificerende persoonsgegevens in de strafrechtsketendatabank",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-10-30",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-36719.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-30",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-346",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-40389",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit Gedragstoezicht financiële ondernemingen Wft, het Besluit openbare biedingen Wft, het Besluit prudentiële regels Wft, het Besluit bestuurlijke boetes financiële sector en het Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling (Besluit implementatie Europees centraal toegangspunt)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-19",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40389.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-19",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-355",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-38860",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende wijziging van het Mediabesluit 2008 in verband met de versterking van de uitvoering van de publieke mediaopdracht op lokaal niveau alsmede de vaststelling van het tijdstip van inwerkingtreding van de wet van (..........) tot wijziging van de Mediawet 2008 in verband met de versterking van de uitvoering van de publieke media-opdracht op lokaal niveau",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-06",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-38860.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-06",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-356",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-40859",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit toepassingsbereik sensitieve technologie als gevolg van technologische ontwikkelingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40859.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-30"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-366",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-35535",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Reglement rijbewijzen in verband met het wijzigen van de spijtoptantenregeling en enkele andere wijzigingen [KetenID WGK028068]",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-04",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-35535.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-04",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-03"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-370",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-40888",
+   "title": "Advies Raad van State inzake het ontwerpbesluit tot wijziging van het Aanbestedingsbesluit ter uitvoering van verordening (EU) 2022/1031 van het Europees Parlement en de Raad van 23 juni 2022 over toegang van ondernemers, goederen en diensten uit derde landen tot de aanbestedings- en concessiemarkten van de Unie en procedures ter ondersteuning van onderhandelingen over toegang van ondernemers, goederen en diensten uit de Unie tot de aanbestedings- en concessiemarkten van derde landen (Instrument voor Internationale Overheidsopdrachten – IIO) (PbEU 2022, L 173)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-27",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40888.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-27",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-05"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-381",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-39586",
+   "title": "Advies Raad van State inzake nader rapport van het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit activiteiten leefomgeving in verband met het uitzonderen van organisaties met minder dan 250 werknemers",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39586.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-13"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-382",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-42157",
+   "title": "Advies Raad van State inzake ontwerpbesluit tot wijziging van het Besluit bouwwerken leefomgeving in verband met het regelen van een maatwerkvoorschrift ingebruikname en het herstel van enkele wetstechnische gebreken",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-08",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-42157.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-08",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-383",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-40739",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, wijziging van het Besluit Jeugdwet in verband met wijziging van de nadere regels over de eisen aan de verblijfsruimte waar jeugdigen zich op eigen verzoek kunnen terugtrekken",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-26",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40739.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-26",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-389",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-40087",
+   "title": "Advies Raad van State inzake nader rapport inzake het ontwerp tot wijziging van het Besluit activiteiten leefomgeving in verband met de verlenging van de tijdelijke overbruggingsregeling windturbineparken (Wijzigingsbesluit verlenging tijdelijke overbruggingsregeling windturbineparken) [KetenID WGK029178]",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-11-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40087.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-11-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-391",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-41612",
+   "title": "Advies Raad van State inzake het ontwerp van een besluit tot wijziging van het Besluit kinderopvangtoeslag in verband met een verhoging van de toeslagpercentages",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-03",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41612.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-19"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-398",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-43001",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regels over gegevensverwerking voor de uitvoering van de Tijdelijke regeling tegemoetkoming energiearmoede (Besluit gegevensverwerking Tijdelijke regeling tegemoetkoming energiearmoede)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43001.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-399",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-42218",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit Wfsv in verband met de tijdelijke overheveling van gelden van het Arbeidsongeschiktheidsfonds naar de Werkhervattingskas voor WIA-voorschotten en daarbij behorende sociale lasten",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-07",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-42218.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-07",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-405",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-42464",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van lijst I, behorende bij de Opiumwet, in verband met plaatsing van enkele middelen op deze lijst",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-42464.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-407",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-42388",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende het ontwerpbesluit tot wijziging van het Besluit kinderopvang BES in verband met een verduidelijking van het recht op kinderopvangvergoeding in geval van sluiting van de kinderopvang en een verhoging van de kinderopvangvergoeding voor de opvang van kinderen jonger dan een jaar.",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-07",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-42388.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-07",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-41",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-8083",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit allocatie arbeidskrachten door intermediairs in verband met de invoering van een toelatingsplicht voor het ter beschikking stellen van arbeidskrachten",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-03-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-8083.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-20"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-415",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-42997",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot vaststelling van nadere regels ter uitvoering van de Wet banenafspraak (Besluit banenafspraak)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-10",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-42997.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-11-26"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-435",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-43795",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende de wijziging van het Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling, het Besluit Gedragstoezicht financiële ondernemingen Wft en het Besluit bestuurlijke boetes financiële sector in verband met de introductie van het bedrag ineens",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-15",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43795.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-15",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-436",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-43797",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit allocatie arbeidskrachten door intermediairs in verband met een afwijking van het voorschrift inzake gelijke of gelijkwaardige arbeidsvoorwaarden voor mensen met een arbeidsbeperking",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-18",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43797.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-18",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-437",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-40923",
+   "title": "Advies Raad van State inzake het Fiscaal verzamelbesluit 2026",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-11",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40923.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-11",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-443",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-41776",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende tot wijziging van de bijlage, bedoeld in artikel 2, eerste lid, van de Wet administratiefrechtelijke handhaving verkeersvoorschriften en de bijlagen bij het Besluit OM-afdoening in verband met onder meer de jaarlijkse indexering van de tarieven",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41776.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-09"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-444",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-41785",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit algemene rechtspositie politie, Besluit bezoldiging politie en enige andere besluiten ter formalisering van het Arbeidsvoorwaardenakkoord sector politie 2025–2027 en enkele aanvullende wijzigingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-11",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41785.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-11",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-447",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-42602",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit van 15 december 2022 tot vaststelling wettelijke rente",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-11",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-42602.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-11",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-46",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-7363",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit politiegegevens en het Besluit justitiële en strafvorderlijke gegevens ter implementatie van richtlijn (EU) 2023/2123 van het Europees Parlement en de Raad van 4 oktober 2023 tot wijziging van Besluit 2005/671/JBZ van de Raad met het oog op de aanpassing ervan aan de Unievoorschriften inzake de bescherming van persoonsgegevens",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-03-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-7363.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-462",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-41288",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit activiteiten leefomgeving, het Besluit bouwwerken leefomgeving, het Besluit kwaliteit leefomgeving en het Omgevingsbesluit in verband met gemeentelijke instrumenten voor de warmtetransitie in de gebouwde omgeving (Besluit gemeentelijke instrumenten warmtetransitie)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41288.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-15"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-463",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-45337",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit allocatie arbeidskrachten door intermediairs in verband met enkele wijzigingen van technische aard",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-45337.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-472",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-43966",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Vreemdelingenbesluit 2000 in verband met de inwerkingtreding van de Asielnoodmaatregelenwet",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43966.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-473",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-43884",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende aanpassing van het Vreemdelingenbesluit 2000 in verband met de bepalingen ten aanzien van de maatregel van ongewenstverklaring in de novelle Wet terugkeer en vreemdelingenbewaring en tot vaststelling van het tijdstip van inwerkingtreding van de artikelen II, III en IV van de novelle Wet terugkeer en vreemdelingenbewaring",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-17",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43884.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-17",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-483",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-45249",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur houdende wijziging van het Besluit bouwwerken leefomgeving, het Besluit kwaliteit leefomgeving, het Besluit toegelaten instellingen volkshuisvesting 2015 en het Omgevingsbesluit in verband met de versterking van de regie op de volkshuisvesting (Besluit versterking regie volkshuisvesting)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-22",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-45249.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-22",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-6",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-1063",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit vrachtwagenheffing in verband met de implementatie van de herziene Europese tolheffingsregels",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-01-13",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-1063.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-13",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-01-13"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-63",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-12589",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende wijziging van de bijlage bij de Tabaks- en rookwarenwet in verband met de herziening van de boetehoogtes alsmede wijziging van het Tabaks- en rookwarenbesluit in verband met een verbod op het aanbieden van tabaksproducten en aanverwante producten voor verkoop op afstand en enige andere aanpassingen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-12589.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-03-25"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-64",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-10696",
+   "title": "Advies Raad van State inzake het ontwerpbesluit tot wijziging van het Besluit meldingsformaliteiten en gegevensverwerkingen scheepvaart in verband met de invoering van het Maritime National Single Window [KetenID WGK027254]",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-03-27",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-10696.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-03-27",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-03-26"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-70",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-9850",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, tot wijziging van het Besluit servicekosten in verband met de modernisering van het systeem van servicekosten",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-01",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-9850.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-01",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-01"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-71",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-12844",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Uitvoeringsbesluit WVO 2020 in verband met de mogelijkheid van het aanbieden van het praktijkgerichte vak in het havo",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-03",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-12844.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-03-27"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-75",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-13285",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende wijziging van het Besluit inburgering 2021 in verband met het aanpassen van de reserveringsregeling",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-08",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-13285.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-08",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-01"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-80",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-14668",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, houdende vaststelling van het Besluit veiligheid en kwaliteit lichaamsmateriaal en wijziging van enkele andere regelingen in verband met onduidelijkheden in de wet- en regelgeving rondom transplantatie van lichaamsmaterialen (Besluit veiligheid en kwaliteit lichaamsmateriaal)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-20",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-14668.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-20",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-14"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-85",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-14558",
+   "title": "Advies Raad van State inzake wijziging Besluit regels landelijk parket en functioneel parket, alsmede ten aanzien van mandateren bevoegdheden officier van justitie",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-23",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-14558.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-22"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-87",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-14250",
+   "title": "Advies Raad van State inzake tot wijziging van het Besluit luchtverkeer BES in verband met de naleving van de normen en aanbevolen werkwijzen vastgesteld door de Internationale Burgerluchtvaartorganisatie (ICAO) ten aanzien van de luchtvaartnavigatiedienstverlening [KetenID WGK 026412]",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-29",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-14250.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-29",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-90",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-16077",
+   "title": "Advies Raad van State inzake ontwerp van een algemene maatregel van bestuur, wijziging van het Besluit publieke gezondheid om in het Rijksvaccinatieprogramma een vaccinatie tegen het respiratoir syncytieel virus, een vaccinatie tegen het rotavirus en een maternale vaccinatie tegen griep op te nemen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-05-01",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-16077.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-01",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-22"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-93",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-15335",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende verzamel- en verificatievereisten voor rapporterende aanbieders van cryptoactivadiensten met het oog op de automatische uitwisseling van gegevens over transacties met cryptoactiva (Uitvoeringsbesluit verzamel- en verificatievereisten voor rapporterende aanbieders van cryptoactivadiensten)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-24",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-15335.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-23"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-95",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-14604",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende regels voor de openbaar te maken gegevens in geval van openbaarmaking van een bestuurlijke boete of last onder dwangsom en het behoud van kinderponografisch materiaal, alsmede vaststelling van het tijdstip van inwerkingtreding van de artikel 9 en 12 van de Wet bestuursrechtelijke aanpak online kinderpornografisch materiaal (Besluit bestuursrechtelijke aanpak online kinderpornografisch materiaal)",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-04-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-14604.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-24"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-stb-2026-96",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-17101",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Reïntegratiebesluit ten behoeve van de verlening van werkvoorzieningen voor personen met een visuele beperking door het UWV en de verlening van voorzieningen in de vorm van een hulpmiddel gerelateerd aan stoornissen in de hoorfunctie",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-05-11",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-17101.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-11",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-05-01"
  }
 ]

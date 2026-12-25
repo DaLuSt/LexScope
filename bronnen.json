@@ -3,34 +3,34 @@
   "name": "Tweede Kamer",
   "url": "https://opendata.tweedekamer.nl/",
   "content": "Wetsvoorstellen",
-  "last_success": "2026-12-25T08:46:46+00:00",
-  "last_structure_check": "2026-12-25T08:46:46+00:00",
+  "last_success": "2026-12-25T09:04:51+00:00",
+  "last_structure_check": "2026-12-25T09:04:51+00:00",
   "last_error": null,
   "failures": 0,
   "records": 427,
-  "data_from": "2026-12-25T08:46:46+00:00",
-  "last_attempt": "2026-12-25T08:46:46+00:00",
+  "data_from": "2026-12-25T09:04:51+00:00",
+  "last_attempt": "2026-12-25T09:04:51+00:00",
   "status": "in orde"
  },
  "officiele-publicaties": {
   "name": "Officiële publicaties",
   "url": "https://www.officielebekendmakingen.nl/",
   "content": "Staatsbladpublicaties",
-  "last_success": "2026-12-25T08:46:46+00:00",
-  "last_structure_check": "2026-12-25T08:46:46+00:00",
+  "last_success": "2026-12-25T09:04:51+00:00",
+  "last_structure_check": "2026-12-25T09:04:51+00:00",
   "last_error": null,
   "failures": 0,
   "records": 974,
-  "data_from": "2026-12-25T08:46:46+00:00",
-  "last_attempt": "2026-12-25T08:46:46+00:00",
+  "data_from": "2026-12-25T09:04:51+00:00",
+  "last_attempt": "2026-12-25T09:04:51+00:00",
   "status": "in orde"
  },
  "bwb": {
   "name": "Basiswettenbestand",
   "url": "https://wetten.overheid.nl/",
   "content": "Inwerkingtreding",
-  "last_success": "2026-12-25T08:46:46+00:00",
-  "last_structure_check": "2026-12-25T08:46:46+00:00",
+  "last_success": "2026-12-25T09:04:51+00:00",
+  "last_structure_check": "2026-12-25T09:04:51+00:00",
   "last_error": {
    "time": "2026-12-25T08:08:25+00:00",
    "kind": "storing",
@@ -38,8 +38,8 @@
   },
   "failures": 0,
   "records": 626,
-  "data_from": "2026-12-25T08:46:46+00:00",
-  "last_attempt": "2026-12-25T08:46:46+00:00",
+  "data_from": "2026-12-25T09:04:51+00:00",
+  "last_attempt": "2026-12-25T09:04:51+00:00",
   "status": "in orde"
  },
  "eu-cellar": {
@@ -49,14 +49,14 @@
   "last_success": "2026-12-25T08:46:46+00:00",
   "last_structure_check": "2026-12-25T08:46:46+00:00",
   "last_error": {
-   "time": "2026-12-25T08:08:25+00:00",
+   "time": "2026-12-25T09:04:51+00:00",
    "kind": "storing",
-   "message": "geen CSV-antwoord"
+   "message": "HTTP 202"
   },
-  "failures": 0,
+  "failures": 1,
   "records": 670,
   "data_from": "2026-12-25T08:46:46+00:00",
-  "last_attempt": "2026-12-25T08:46:46+00:00",
-  "status": "in orde"
+  "last_attempt": "2026-12-25T09:04:51+00:00",
+  "status": "storing"
  }
 }
