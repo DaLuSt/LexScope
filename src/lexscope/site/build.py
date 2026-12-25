@@ -11,7 +11,7 @@ import shutil
 import textwrap
 from collections import defaultdict
 from collections.abc import Callable
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -125,6 +125,7 @@ def build(dataset: Dataset, out: Path) -> None:
         sector_totals=division["totals"],
         sector_unknown=division["without"],
     )
+    sector_names = table.names | {"onbekend": "Geen sector bekend"}
     choices = {"phases": list(Phase), "types": KIND_NAMES}
     pages = {
         "index.html": {
@@ -146,8 +147,14 @@ def build(dataset: Dataset, out: Path) -> None:
             "years": sorted({row["jaar"] for row in rows} - {""}, reverse=True),
             "effects": figures.EFFECTS,
             "sectors": division["sectors"],
-            "sector_names": table.names | {"onbekend": "Geen sector bekend"},
+            "sector_names": sector_names,
             "lists": [(key, f"{name}: {note}") for key, (name, note) in figures.FIGURES.items()],
+        },
+        "mijn.html": {
+            "sectors": division["sectors"],
+            "sector_names": sector_names,
+            "days": figures.RECENT_DAYS,
+            "from": (moment.date() - timedelta(days=figures.RECENT_DAYS)).isoformat(),
         },
         "alle-dossiers.html": {"rows": rows, "sector_names": table.names},
         "omzetting.html": {"groups": figures.transposition(records, today)},
@@ -175,7 +182,8 @@ def build(dataset: Dataset, out: Path) -> None:
     # Hieraan ziet de browser of het bestand bij deze pagina hoort.
     export = _mark((out / "export/dossiers.csv").read_bytes())
     pages["dossiers.html"] |= {"index": index, "export": export}
-    pages["tijdlijn.html"] |= {"index": index, "timeline": timeline}
+    for name in ("tijdlijn.html", "mijn.html"):
+        pages[name] |= {"index": index, "timeline": timeline}
 
     def write(path: str, template: str, root: str | None = None, **context) -> None:
         if root is None:

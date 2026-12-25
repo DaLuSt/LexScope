@@ -37,6 +37,7 @@ PAGES = (
     "dossiers.html",
     "dossiers.html?q=bestaat-niet",
     "dossiers.html?sector=automotive",
+    "mijn.html",
     "alle-dossiers.html",
     "omzetting.html",
     "voorhang.html",
@@ -67,6 +68,11 @@ READING = {
         " word-spacing: 0.16em !important } p { margin-bottom: 2em !important }",
     ),
     "tekst 200%": (375, "html { font-size: 200% }"),
+    # Niet elke computer heeft hetzelfde lettertype. Dit is breder dan de meeste.
+    "tekst 200% breed": (
+        375,
+        "html { font-size: 200% } * { font-family: 'DejaVu Sans', Verdana !important }",
+    ),
 }
 HOSTILE = '<img src="x" onerror="alert(1)"><b>vet</b>'
 # Hoeveel kB een bezoeker hoogstens ophaalt voordat een pagina klaar is, gecomprimeerd zoals
@@ -76,6 +82,7 @@ BUDGET = {
     "index.html": 10,
     "dossiers.html": 16,
     "tijdlijn.html": 17,
+    "mijn.html": 18,
     "omzetting.html": 8,
     "dossier/nl-36777.html": 9,
 }
@@ -221,7 +228,9 @@ def open_page(browser, site):
         page.on("console", lambda message: errors.append(message.text))
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"{site}/{name}")
-        if name.startswith(("dossiers", "tijdlijn")) and options.get("java_script_enabled", True):
+        if name.startswith(("dossiers", "tijdlijn", "mijn")) and options.get(
+            "java_script_enabled", True
+        ):
             expect(page.locator("#aantal")).not_to_be_empty()
         return page
 
@@ -270,7 +279,7 @@ def test_past_ook_met_aangepaste_tekst(browser, site, reading):
     page = browser.new_page(viewport={"width": width, "height": 800}, bypass_csp=True)
     for name in PAGES:
         page.goto(f"{site}/{name}")
-        if name.startswith(("dossiers", "tijdlijn")):
+        if name.startswith(("dossiers", "tijdlijn", "mijn")):
             expect(page.locator("#aantal")).not_to_be_empty()
         page.add_style_tag(content=style)
         assert page.evaluate(OVERFLOWING) == [], name
@@ -334,7 +343,7 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
     responses = []
     page.on("response", lambda response: responses.append(response))
     page.goto(f"{site}/{name}")
-    if name in ("dossiers.html", "tijdlijn.html"):
+    if name in ("dossiers.html", "tijdlijn.html", "mijn.html"):
         expect(page.locator("#aantal")).not_to_be_empty()
     sizes = {
         f"/{plain(response.url, site)}": len(gzip.compress(response.body(), mtime=0))
@@ -342,7 +351,7 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
     }
     page.close()
     assert {f"/{name}", "/static/stijl.css", "/static/thema.js"} <= set(sizes)
-    if name in ("dossiers.html", "tijdlijn.html"):
+    if name in ("dossiers.html", "tijdlijn.html", "mijn.html"):
         assert "/zoekindex.json" in sizes
     assert sum(sizes.values()) <= BUDGET[name] * 1000, sizes
 
@@ -1040,6 +1049,411 @@ def test_storing_bij_het_laden_wordt_gemeld(browser, site):
     page.get_by_role("link", name="alle dossiers").click()
     expect(page.get_by_role("heading", level=1)).to_have_text("Alle dossiers")
     page.close()
+
+
+def choose(page, *names):
+    """Zet vinkjes op Mijn overzicht. De keuze staat open zolang er nog niets is gekozen."""
+    if not page.locator("#aanpassen").evaluate("item => item.open"):
+        page.locator("#aanpassen summary").click()
+    for name in names:
+        page.get_by_role("checkbox", name=name, exact=True).click()
+
+
+def kept(page):
+    return page.evaluate("localStorage.getItem('lexscope-overzicht')")
+
+
+def upload(page, text, name="keuze.json"):
+    file = {"name": name, "mimeType": "application/json", "buffer": text.encode()}
+    page.get_by_label("Eerder gedownloade keuze").set_input_files(file)
+
+
+CHOICE = {"sector": ["automotive"], "herkomst": ["eu"], "type": ["richtlijn", "verordening"]}
+AUTOMOTIVE = "Automotive en voertuigindustrie"
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+@pytest.mark.parametrize("size", SIZES)
+def test_mijn_overzicht_met_keuze_is_toegankelijk_en_past(open_page, size, scheme):
+    page = open_page("mijn.html", size, scheme)
+    choose(page, "Nederland", AUTOMOTIVE, "AMvB")
+    upload(page, '{"sector": ["automotive"], "type": ["iets"]}')
+    expect(page.locator("#melding")).to_contain_text("niet overgenomen")
+    check_page(page)
+    page.reload()
+    expect(page.locator("#aantal")).to_contain_text("past bij je keuze")
+    check_page(page)
+
+
+def test_mijn_overzicht_toont_wat_bij_de_keuze_hoort(open_page, dataset):
+    page = open_page("mijn.html")
+    expect(page.locator("#aantal")).to_contain_text("Kies een sector, herkomst of type")
+    assert not page.locator("#recent, #komend, #lopend").filter(visible=True).count()
+    assert not page.get_by_role("button", name="keuze").count()
+    choose(page, "Nederland")
+    expected = [item for item in dataset.records.values() if item["origin"] == "nl"]
+    expect(page.locator("#aantal")).to_have_text(f"{len(expected)} dossiers passen bij je keuze.")
+    # Binnen een groep telt elke keuze mee, tussen groepen moet alles passen.
+    choose(page, "Wet", "AMvB")
+    kinds = [item for item in expected if item["kind"] in ("wet", "amvb")]
+    expect(page.locator("#aantal")).to_have_text(f"{len(kinds)} dossiers passen bij je keuze.")
+
+    while page.locator("#komend button").is_visible():
+        page.locator("#komend button").click()
+    ahead = page.locator("#komend li")
+    expect(ahead.filter(has_text="Plenair debat")).to_contain_text("verwachte datum")
+    assert not page.locator("#komend li .tag.eu").count()
+    running = page.locator("#lopend")
+    expect(running.locator("li")).to_have_count(1)
+    expect(running).to_contain_text("Wet vereenvoudiging partnerbegrip toeslagen")
+    expect(running).to_contain_text("nog zonder bevestigde publicatie")
+    choose(page, "Nederland", "Wet", "AMvB", "Richtlijn")
+    expect(page.locator("#aantal")).to_have_text("1 dossier past bij je keuze.")
+    choose(page, "Nederland")
+    expect(page.locator("#aantal")).to_have_text("Geen dossiers bij deze keuze.")
+    assert not page.locator("#recent, #komend, #lopend").filter(visible=True).count()
+
+
+def test_mijn_overzicht_is_eerlijk_over_sectoren(open_page):
+    page = open_page("mijn.html")
+    note = page.locator("#sector-uitleg")
+    choose(page, "Nederland")
+    assert note.inner_text().strip() == ""
+    choose(page, "Nederland", AUTOMOTIVE)
+    expect(note).to_contain_text("niet volledig", use_inner_text=True)
+    expect(note).to_contain_text(f"{AUTOMOTIVE}. Geen Nederlandse dossiers", use_inner_text=True)
+    assert "Geen Europese" not in note.inner_text()
+    choose(page, "Europese Unie")
+    assert "Geen Nederlandse" not in note.inner_text()
+    choose(page, "Geen sector bekend")
+    expect(note).to_contain_text("kunnen wel een sector raken", use_inner_text=True)
+
+
+def test_keuze_blijft_alleen_in_de_browser(browser, site):
+    """De aanvragen verraden niet wat, en ook niet dat er iets is gekozen."""
+    context = browser.new_context(accept_downloads=True)
+    sent = []
+    context.on(
+        "request",
+        lambda item: sent.append(
+            (item.method, item.url, item.post_data, item.headers.get("referer"))
+        ),
+    )
+
+    def visit():
+        sent.clear()
+        page.goto(f"{site}/mijn.html", wait_until="networkidle")
+        return sorted(sent, key=str)
+
+    page = context.new_page()
+    empty = visit()
+    choose(page, AUTOMOTIVE, "Europese Unie", "Richtlijn")
+    page.get_by_role("checkbox", name="Richtlijn").press("Enter")
+    page.get_by_text("Bewaren of terugzetten").click()
+    with page.expect_download():
+        page.get_by_role("button", name="Download je keuze").click()
+    upload(page, json.dumps(CHOICE))
+    expect(page.locator("#melding")).to_contain_text("overgenomen")
+    page.wait_for_load_state("networkidle")
+    # Een gemaakt bestand heeft een adres in de browser zelf.
+    assert sorted((item for item in sent if not item[1].startswith("blob:")), key=str) == empty
+    assert page.url == f"{site}/mijn.html"
+    assert visit() == empty
+    assert {method for method, *_ in empty} == {"GET"}
+    choose(page, AUTOMOTIVE)
+    page.locator("#komend a, #lopend a, #recent a").first.click()
+    page.wait_for_load_state("networkidle")
+    address = re.compile(r"automotive|richtlijn|herkomst|sector=", re.IGNORECASE)
+    assert not [item for item in sent if address.search(str(item[1:]))]
+    assert not [item for item in sent if item[3] or not item[1].startswith((site, "blob:"))]
+    assert context.cookies() == []
+    context.close()
+
+
+def test_keuze_komt_terug_en_is_te_wissen(open_page):
+    page = open_page("mijn.html")
+    choose(page, AUTOMOTIVE, "Europese Unie")
+    assert json.loads(kept(page)) == {"sector": ["automotive"], "herkomst": ["eu"]}
+    page.reload()
+    expect(page.locator("#gekozen li")).to_have_text([AUTOMOTIVE, "Europese Unie"])
+    expect(page.locator("#aantal")).to_contain_text("bij je keuze")
+    assert not page.get_by_role("checkbox").count()  # Ingeklapt, want er is al gekozen.
+    page.get_by_role("button", name="Wis je keuze").click()
+    expect(page.locator("#melding")).to_have_text("Je keuze is gewist.")
+    expect(page.get_by_role("heading", name="Je keuze")).to_be_focused()
+    assert kept(page) is None
+    assert not page.locator("#gekozen li").count()
+    page.reload()
+    expect(page.locator("#aantal")).to_contain_text("Kies een sector")
+    assert not page.get_by_role("checkbox", checked=True).count()
+
+
+def test_keuze_heen_en_terug_via_een_bestand(open_page, tmp_path):
+    page = open_page("mijn.html")
+    choose(page, AUTOMOTIVE, "Europese Unie", "Verordening", "Richtlijn")
+    page.get_by_text("Bewaren of terugzetten").click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Download je keuze").click()
+    assert download.value.suggested_filename == "lexscope-mijn-overzicht.json"
+    download.value.save_as(tmp_path / "keuze.json")
+    choice = json.loads((tmp_path / "keuze.json").read_text("utf-8"))
+    assert {name: sorted(values) for name, values in choice.items()} == CHOICE
+
+    other = open_page("mijn.html", "mobiel")
+    choose(other, "Nederland")
+    other.get_by_label("Eerder gedownloade keuze").set_input_files(tmp_path / "keuze.json")
+    expect(other.locator("#melding")).to_have_text("Je keuze uit het bestand is overgenomen.")
+    assert json.loads(kept(other)) == choice
+    # Hetzelfde bestand kan nog een keer.
+    other.get_by_role("button", name="Wis je keuze").click()
+    other.get_by_label("Eerder gedownloade keuze").set_input_files(tmp_path / "keuze.json")
+    expect(other.locator("#melding")).to_contain_text("overgenomen")
+    assert json.loads(kept(other)) == choice
+
+
+def test_vreemd_bestand_neemt_alleen_bekende_waarden_over(open_page):
+    page = open_page("mijn.html")
+    odd = {"sector": ["automotive", HOSTILE, 3, None], "__proto__": ["x"], "thema": "donker"}
+    upload(page, json.dumps(odd | {"type": "richtlijn", "herkomst": ["eu", "EU"]}))
+    notice = page.locator("#melding")
+    expect(notice).to_contain_text("Je keuze uit het bestand is overgenomen.")
+    # Drie waarden bij sector, één bij herkomst, en drie onderdelen die geen lijst of naam hebben.
+    expect(notice).to_contain_text("7 waarden uit het bestand kent LexScope niet")
+    assert json.loads(kept(page)) == {"sector": ["automotive"], "herkomst": ["eu"]}
+    assert page.evaluate("localStorage.getItem('thema')") is None
+    assert page.locator("main img, main b").count() == 0
+    upload(page, '{"sector": ["zorg", "bestaat-niet"]}')
+    expect(notice).to_contain_text("1 waarde uit het bestand kent LexScope niet")
+    assert json.loads(kept(page)) == {"sector": ["zorg"]}
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        ("geen json", "geen keuze die LexScope kent"),
+        ("null", "geen keuze die LexScope kent"),
+        ('"sector"', "geen keuze die LexScope kent"),
+        ("[" * 9000, "geen keuze die LexScope kent"),
+        ('{"sector": []}', "geen keuze die LexScope kent"),
+        ('{"sector": ["bestaat-niet"]}', "geen keuze die LexScope kent"),
+        ('{"sector": ["automotive"]}' + " " * 10_000, "te groot"),
+    ],
+)
+def test_onbruikbaar_bestand_verandert_niets(open_page, text, reason):
+    page = open_page("mijn.html")
+    choose(page, "Nederland")
+    before = kept(page)
+    upload(page, text)
+    expect(page.locator("#melding")).to_contain_text(reason)
+    expect(page.locator("#melding")).to_contain_text("Er is niets veranderd.")
+    assert kept(page) == before
+    expect(page.get_by_role("checkbox", name="Nederland")).to_be_checked()
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        "Object.defineProperty(window, 'localStorage', { get() { throw new Error('dicht') } })",
+        "Storage.prototype.setItem = () => { throw new Error('vol') }",
+    ],
+)
+def test_zonder_opslag_werkt_de_pagina_en_zegt_ze_dat(browser, site, broken):
+    page = browser.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.add_init_script(broken)
+    page.goto(f"{site}/mijn.html")
+    choose(page, AUTOMOTIVE)
+    expect(page.locator("#niet-bewaard")).to_contain_text("Je browser bewaart je keuze niet.")
+    expect(page.locator("#niet-bewaard")).to_be_visible()
+    expect(page.locator("#aantal")).to_have_text("1 dossier past bij je keuze.")
+    page.get_by_text("Bewaren of terugzetten").click()
+    with page.expect_download():
+        page.get_by_role("button", name="Download je keuze").click()
+    page.get_by_role("button", name="Wis je keuze").click()
+    expect(page.locator("#aantal")).to_contain_text("Kies een sector")
+    page.close()
+    assert errors == []
+
+
+@pytest.mark.parametrize(
+    ("stored", "after", "message"),
+    [
+        ("kapot", None, "De bewaarde keuze was niet te lezen"),
+        ('{"sector": ["oud"]}', None, "De bewaarde keuze was niet te lezen"),
+        ('{"sector": ["oud", "zorg"]}', '{"sector":["zorg"]}', "1 waarde uit je bewaarde keuze"),
+    ],
+)
+def test_bewaarde_keuze_die_niet_meer_klopt(open_page, stored, after, message):
+    page = open_page("mijn.html")
+    page.evaluate("text => localStorage.setItem('lexscope-overzicht', text)", stored)
+    page.reload()
+    expect(page.locator("#melding")).to_contain_text(message)
+    assert kept(page) == after
+
+
+def test_mijn_overzicht_zonder_javascript_en_bij_een_storing(browser, open_page, site):
+    page = open_page("mijn.html", java_script_enabled=False)
+    expect(page.locator("main")).to_contain_text("werkt alleen met JavaScript", use_inner_text=True)
+    assert (
+        not page.locator("main button, main input, main summary, main h2")
+        .filter(visible=True)
+        .count()
+    )
+    page = browser.new_page()
+    page.route("**/tijdlijn.json*", lambda route: route.abort())
+    page.goto(f"{site}/mijn.html")
+    expect(page.locator("#aantal")).to_contain_text("konden niet worden geladen")
+    choose(page, "Nederland")  # De keuze zelf blijft te wijzigen en te wissen.
+    page.get_by_role("button", name="Wis je keuze").click()
+    assert kept(page) is None
+    expect(page.locator("#aantal")).to_contain_text("konden niet worden geladen")
+    page.close()
+
+
+def test_keuze_gaat_mee_naar_een_ander_tabblad(open_page, site):
+    """Een klik in het ene tabblad mag de keuze uit het andere niet stil weggooien."""
+    first = open_page("mijn.html")
+    first.context.add_init_script(
+        "window.writes = 0; for (const name of ['setItem', 'removeItem', 'clear']) {"
+        " const real = Storage.prototype[name];"
+        " Storage.prototype[name] = function (...all) { writes += 1;"
+        " return real.apply(this, all) } }"
+    )
+    first.reload()
+    second = first.context.new_page()
+    second.goto(f"{site}/mijn.html")
+    choose(first, AUTOMOTIVE)
+    expect(second.locator("#gekozen li")).to_have_text([AUTOMOTIVE])
+    expect(second.locator("#melding")).to_have_text(
+        "Je keuze is elders aangepast en hier overgenomen."
+    )
+    expect(second.locator("#aantal")).to_have_text("1 dossier past bij je keuze.")
+    assert second.evaluate("writes") == 0
+    choose(second, "Nederland")
+    expect(first.locator("#gekozen li")).to_have_text([AUTOMOTIVE, "Nederland"])
+    assert json.loads(kept(first)) == {"sector": ["automotive"], "herkomst": ["nl"]}
+    assert (first.evaluate("writes"), second.evaluate("writes")) == (1, 1)
+    # Een ander onderdeel van de opslag hoort hier niet bij.
+    choose(first, "Wet")
+    second.evaluate("document.getElementById('melding').textContent = ''")
+    first.get_by_role("button", name="thema").click()
+    first.get_by_role("button", name="Wis je keuze").click()
+    expect(second.locator("#melding")).to_have_text("Je keuze is elders gewist.")
+    expect(second.locator("#gekozen li")).to_have_count(0)
+    # Alles wissen heeft geen sleutel.
+    choose(first, "Nederland")
+    expect(second.locator("#gekozen li")).to_have_text(["Nederland"])
+    first.evaluate("localStorage.clear()")
+    expect(second.locator("#gekozen li")).to_have_count(0)
+    assert second.evaluate("writes") == 1
+
+
+def test_teruggehaalde_pagina_toont_de_nieuwste_keuze(open_page):
+    """Met de terugknop kan de browser de pagina laten zien zoals zij was."""
+    page = open_page("mijn.html")
+    choose(page, AUTOMOTIVE)
+    back = "dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))"
+    page.evaluate(back)
+    expect(page.locator("#melding")).to_have_text("")
+    page.evaluate("""localStorage.setItem('lexscope-overzicht', '{"herkomst":["eu"]}')""")
+    page.evaluate(back)
+    expect(page.locator("#gekozen li")).to_have_text(["Europese Unie"])
+    expect(page.locator("#melding")).to_contain_text("elders aangepast")
+
+
+def test_tip_over_voorstellen_alleen_als_die_klopt(open_page):
+    page = open_page("mijn.html")
+    note = page.locator("#sector-uitleg")
+    tip, incomplete = "Kies ook “Geen sector bekend”", "Dit overzicht is niet volledig."
+
+    def shows(text):
+        return text in note.inner_text()
+
+    choose(page, AUTOMOTIVE)
+    assert shows(tip) and shows(incomplete)
+    choose(page, "AMvB")  # Een AMvB staat pas vanaf haar publicatie in de bron.
+    assert not shows(tip)
+    choose(page, "Wet")
+    assert shows(tip)
+    choose(page, "AMvB", "Wet", "Europese Unie")
+    assert not shows(tip)
+    choose(page, "Nederland")
+    assert shows(tip)
+    choose(page, "Geen sector bekend")
+    assert not shows(tip) and shows(incomplete)
+    for box in page.locator("fieldset[data-groep=sector] input").all():
+        box.check()
+    assert not shows(tip) and not shows(incomplete)
+    choose(page, "Geen sector bekend")
+    assert shows(tip) and shows(incomplete)
+
+
+@pytest.mark.parametrize("broken", ["setItem", "removeItem"])
+def test_oude_keuze_die_blijft_staan_wordt_gemeld(open_page, broken):
+    page = open_page("mijn.html")
+    choose(page, "Nederland")
+    page.evaluate(f"() => {{ Storage.prototype.{broken} = () => {{ throw new Error('vol') }} }}")
+    warning = page.locator("#niet-bewaard")
+    if broken == "setItem":
+        choose(page, AUTOMOTIVE)
+        expect(warning).to_have_text(
+            "Je browser kon deze keuze niet bewaren. "
+            "Bij een volgend bezoek staat je vorige keuze er weer."
+        )
+        # De keuze op het scherm blijft staan, ook als de browser de pagina terughaalt.
+        page.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))")
+        expect(page.locator("#gekozen li")).to_have_count(2)
+    else:
+        page.get_by_role("button", name="Wis je keuze").click()
+        expect(warning).to_have_text(
+            "Je browser kon je bewaarde keuze niet wissen. "
+            "Bij een volgend bezoek staat die er weer."
+        )
+        expect(page.locator("#melding")).to_have_text("Alle vinkjes staan uit.")
+    expect(warning).to_be_visible()
+    assert json.loads(kept(page)) == {"herkomst": ["nl"]}
+
+
+def test_onleesbare_keuze_die_blijft_staan_heet_niet_gewist(open_page):
+    page = open_page("mijn.html")
+    page.evaluate("localStorage.setItem('lexscope-overzicht', 'kapot')")
+    page.add_init_script("Storage.prototype.removeItem = () => { throw new Error('vast') }")
+    page.reload()
+    expect(page.locator("#melding")).to_have_text("De bewaarde keuze was niet te lezen.")
+    expect(page.locator("#niet-bewaard")).to_contain_text("niet wissen")
+    assert kept(page) == "kapot"
+
+
+def test_na_wissen_staat_de_keuzelijst_open(open_page):
+    page = open_page("mijn.html")
+    choose(page, "Nederland")
+    page.reload()
+    assert not page.get_by_role("checkbox").count()
+    page.get_by_role("button", name="Wis je keuze").click()
+    expect(page.get_by_role("checkbox", name="Nederland")).to_be_visible()
+
+
+def test_actieve_dossiers_zijn_die_van_het_dashboard(open_page):
+    page = open_page("mijn.html")
+    choose(page, "Nederland", "Europese Unie")
+    active = page.get_by_role("region", name="Actieve dossiers")
+    total = open_page().locator(".figures > div", has_text="Actief").locator(".value").inner_text()
+    expect(active.locator(".note")).to_have_text(
+        f"{total} dossiers, nog zonder bevestigde publicatie."
+    )
+    assert "voorstellen" not in page.locator("#lopend").inner_text().lower()
+
+
+def test_privacy_noemt_wie_de_keuze_kan_lezen(open_page):
+    page = open_page("mijn.html")
+    note = page.locator("#keuze > .note").first
+    expect(note).not_to_contain_text("alleen in deze browser")
+    note.get_by_role("link").click()
+    expect(page).to_have_url(re.compile(r"/over\.html#privacy$"))
+    expect(page.locator("#privacy + p")).to_contain_text(
+        "Andere websites op hetzelfde adres (dalust.github.io) kunnen deze keuzes wel lezen."
+    )
 
 
 def test_maanden_hebben_de_gebruikelijke_afkorting(open_page):

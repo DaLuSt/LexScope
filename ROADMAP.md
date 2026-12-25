@@ -46,7 +46,6 @@ Alles wat hier gepland was, is gebouwd.
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#18 Persoonlijk dashboard met lokale opslag, zonder account](https://github.com/DaLuSt/LexScope/issues/18) | medium | Middel | #11 |
 | [#19 Infrastructuur en privacy voor e-mailmeldingen](https://github.com/DaLuSt/LexScope/issues/19) | low | Groot | #18 |
 
 ## Phase 6 – Advanced intelligence & AI

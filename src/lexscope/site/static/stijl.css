@@ -162,6 +162,22 @@ input, select {
   border: 1px solid var(--soft); border-radius: 4px; padding: 0.4rem 0.6rem;
 }
 label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; }
+fieldset {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 0 1rem;
+  border: 0; padding: 0; margin: 1rem 0 0; min-width: 0;
+}
+legend { font-weight: 600; padding: 0; }
+fieldset label { overflow-wrap: anywhere; display: flex; gap: 0.5rem; align-items: baseline; font-size: 1rem; font-weight: 400; margin: 0; padding: 0.2rem 0; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; min-height: 0; margin: 0; flex: none; accent-color: var(--accent); position: relative; top: 0.15rem; }
+#keuze { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; margin-top: 1.5rem; }
+#keuze h2:focus { outline: none; }
+#keuze > :not(h2):not(:empty) { margin-top: 0.6rem; }
+#keuze summary { cursor: pointer; }
+#gekozen { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 0.1rem 2rem; padding-left: 1.25rem; }
+#keuze details label[for] { margin-top: 0.75rem; }
+input[type="file"] { font-size: 0.875rem; padding: 0.4rem; }
+input[type="file"]::file-selector-button { display: block; margin: 0 0 0.3rem; }
+#keuze details button { margin-top: 0.6rem; }
 .search { max-width: 42rem; margin-top: 1.5rem; }
 .search { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 0.5rem; align-items: end; }
 .search .note, .wide .note { grid-column: 1 / -1; margin-top: 0.25rem; }
@@ -174,7 +190,7 @@ label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.
 .filters .wide { grid-column: 1 / -1; }
 .filters button { min-height: 2.6rem; }
 .count { font-weight: 600; margin-top: 1rem; }
-.count + section { margin-top: 1.5rem; }
+.count + section, .count + .narrow { margin-top: 1.5rem; }
 .found { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
 .found + .note:not(:empty) { margin-bottom: 1rem; }
 [aria-disabled="true"] { cursor: progress; }
