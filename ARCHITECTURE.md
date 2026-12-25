@@ -47,7 +47,7 @@ De keten draait op Python 3.13 met twee afhankelijkheden: Jinja2 en jsonschema. 
 3. **Per bron beoordelen.** Een storing, een leeg antwoord of een te groot verschil met de vorige keer betekent: de vorige ruwe gegevens van die bron blijven gelden.
 4. **Normaliseren** van alle bronnen samen, dus ook van de vorige gegevens van een bron die uitviel.
 5. **Samenvoegen** met de vorige dossiers. Verdwenen dossiers blijven staan, met een teller.
-6. **Valideren** van elk dossier en vergelijken met de vorige versie: fasen over het geheel, verdwenen dossiers, vaststaande datums en Nederlandse omzettingen ook per type. Een fase die verandert doordat een bekende datum is bereikt, telt niet mee.
+6. **Valideren** van elk dossier en vergelijken met de vorige versie: fasen en titels over het geheel, verdwenen dossiers, vaststaande datums en Nederlandse omzettingen ook per type. Een fase die verandert doordat een bekende datum is bereikt, telt niet mee.
 7. **Oorzaak zoeken** als er iets blokkeert. Lukt het met de vorige gegevens van precies één bron wel, dan gelden die en krijgt die bron de status `afwijking`.
 8. **Opslaan**, alleen als niets blokkeert. Anders wordt alleen `bronnen.json` bijgewerkt.
 

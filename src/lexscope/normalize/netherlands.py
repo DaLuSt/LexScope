@@ -41,6 +41,11 @@ PROPOSALS = (
 ADVICE = "Advies Afdeling advisering Raad van State"
 # Werkt voor elke soort vergadering, ook plenair.
 MEETING = "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id="
+SENATE_LETTER = "Brief Eerste Kamer"
+UNCLEAR_LETTER = (
+    "De Eerste Kamer stuurde daarna een brief over dit voorstel. "
+    "De bron vermeldt niet of dat haar besluit is."
+)
 
 
 def is_budget(publication: dict) -> bool:
@@ -148,7 +153,7 @@ def _document_events(documents: list[Document], opened: str, url: str) -> list[E
     if advice := next((d for d in by_date if d.kind.startswith(ADVICE)), None):
         events.append(event("rvs-advies", "Advies van de Raad van State bij de Kamer", advice))
     for document in by_date:
-        if document.kind == "Brief Eerste Kamer" and document.title.lower().startswith(
+        if document.kind == SENATE_LETTER and document.title.lower().startswith(
             "besluit eerste kamer"
         ):
             events.append(event("ek-besluit", "Besluit van de Eerste Kamer gemeld", document))
@@ -300,10 +305,13 @@ def _status(dossier: Dossier, closed: dict[str, bool], today: str) -> Status:
             return Status(*found, BWB)
         uncertainty = "" if any(dates) else "De ingangsdatum is nog niet bekend."
         return Status(Phase.PUBLISHED, latest["gepubliceerd"].date, STAATSBLAD, uncertainty)
+    adopted = latest["tk-aangenomen"].date if "tk-aangenomen" in latest else ""
+    letters = [d.date for d in dossier.documents if d.kind == SENATE_LETTER]
+    letter = "" if not adopted or max(letters, default="") <= adopted else UNCLEAR_LETTER
     for kind, phase, uncertainty in (
         ("tk-verworpen", Phase.REJECTED, ""),
         ("ek-besluit", Phase.EK_DECIDED, "De bron vermeldt de uitkomst niet."),
-        ("tk-aangenomen", Phase.TK_ADOPTED, ""),
+        ("tk-aangenomen", Phase.TK_ADOPTED, letter),
     ):
         if kind in latest:
             return Status(phase, latest[kind].date, TWEEDE_KAMER, uncertainty)
