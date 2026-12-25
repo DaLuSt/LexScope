@@ -152,5 +152,5 @@ Er zijn geen geheimen nodig: alle bronnen zijn openbaar en GitHub levert per run
 ## Tests
 
 - **Eenheid en keten:** `pytest`, zonder netwerk, met vastgelegde echte bronantwoorden in `tests/fixtures`.
-- **Browser:** `pytest -m browser`, met Playwright en axe-core.
+- **Browser:** `pytest -m browser`, met Playwright en axe-core. Een test op omvang bewaakt hoeveel een pagina ophaalt; de grenzen staan als `BUDGET` in `tests/browser/test_pages.py`. Die test gebruikt proefgegevens en ziet de groei van de echte dataset niet.
 - **Contract:** `pytest -m live`, tegen de echte bronnen. Staat los van `controle.yml`, zodat een storing bij een bron geen ander werk tegenhoudt.

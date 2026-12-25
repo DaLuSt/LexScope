@@ -3,6 +3,7 @@
 Een lokale webserver biedt de site aan onder /LexScope/, net als GitHub Pages.
 """
 
+import gzip
 import re
 import threading
 from functools import partial
@@ -55,6 +56,16 @@ READING = {
     "tekst 200%": (375, "html { font-size: 200% }"),
 }
 HOSTILE = '<img src="x" onerror="alert(1)"><b>vet</b>'
+# Hoeveel kB een bezoeker hoogstens ophaalt voordat een pagina klaar is, gecomprimeerd zoals
+# GitHub Pages doet. Dit is de enige plek met deze grenzen. Ze gelden voor de proefgegevens en
+# bewaken dus de code en opmaak; hoe de echte gegevens groeien, ziet deze test niet.
+BUDGET = {
+    "index.html": 10,
+    "dossiers.html": 16,
+    "tijdlijn.html": 17,
+    "omzetting.html": 8,
+    "dossier/nl-36777.html": 9,
+}
 SIZES = {"mobiel": (320, 700), "desktop": (1280, 900)}
 
 
@@ -246,6 +257,25 @@ def test_focus_huidige_pagina_en_resultaat_zijn_waarneembaar(open_page):
             "(getComputedStyle(document.activeElement))"
         )
         assert style[0] == "solid" and style[1] >= 2
+
+
+@pytest.mark.parametrize("name", BUDGET)
+def test_pagina_blijft_binnen_het_budget(browser, site, name):
+    page = browser.new_page()
+    responses = []
+    page.on("response", lambda response: responses.append(response))
+    page.goto(f"{site}/{name}")
+    if name in ("dossiers.html", "tijdlijn.html"):
+        expect(page.locator("#aantal")).not_to_be_empty()
+    sizes = {
+        response.url.removeprefix(site): len(gzip.compress(response.body(), mtime=0))
+        for response in responses
+    }
+    page.close()
+    assert {f"/{name}", "/static/stijl.css", "/static/thema.js"} <= set(sizes)
+    if name in ("dossiers.html", "tijdlijn.html"):
+        assert "/zoekindex.json" in sizes
+    assert sum(sizes.values()) <= BUDGET[name] * 1000, sizes
 
 
 def test_themakeuze_blijft_bewaard(open_page):
