@@ -1,0 +1,112 @@
+[
+ {
+  "id": "nl-27653",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Goedkeuring van het op 9 september 1998 te Farnborough totstandgekomen Verdrag tussen de Regering van het Verenigd Koninkrijk van Groot-Brittannië en Noord-Ierland, de Regering van de Franse Republiek, de Regering van de Bondsrepubliek Duitsland en de Regering van de Italiaanse Republiek tot oprichting van een Gezamenlijke Organisatie voor Samenwerking op Defensie-materieelgebied (Organisation Conjointe de Coopération en matière d’Armement) OCCAR (Trb. 1999, 174)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D01051&did=2007D01051",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "27653"
+   ],
+   "zaak": [
+    "2007Z01007"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "staatssecretaris van Defensie"
+  ],
+  "institutions": [
+   "Vaste commissie voor Defensie"
+  ],
+  "status": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2001-05-01",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D01051&did=2007D01051",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2007D01050",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2001-05-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D01050&did=2007D01050",
+    "language": "nl"
+   },
+   {
+    "id": "2007D01051",
+    "title": "Voorstel van Wet",
+    "kind": "Voorstel van wet",
+    "date": "2001-05-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D01051&did=2007D01051",
+    "language": "nl"
+   },
+   {
+    "id": "2007D01052",
+    "title": "Memorie van Toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2001-05-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D01052&did=2007D01052",
+    "language": "nl"
+   },
+   {
+    "id": "2007D01053",
+    "title": "Verslag (nader, tweede nader etc)",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2001-06-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D01053&did=2007D01053",
+    "language": "nl"
+   },
+   {
+    "id": "2007D01054",
+    "title": "Nota n.a.v. verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2001-11-07",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D01054&did=2007D01054",
+    "language": "nl"
+   },
+   {
+    "id": "2026D24342",
+    "title": "Brief houdende intrekking van het wetsvoorstel",
+    "kind": "Brief regering",
+    "date": "2026-05-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D24342&did=2026D24342",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-05-22T14:57:17.247+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

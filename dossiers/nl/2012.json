@@ -1,0 +1,360 @@
+[
+ {
+  "id": "nl-33315",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Goedkeuring van enkele ministeriële regelingen tot aanpassing van wetten van Nederlands-Antilliaanse oorsprong voor de openbare lichamen Bonaire, Sint Eustatius en Saba (Tweede goedkeurings- en reparatiewet BES)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2026-361.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "33315"
+   ],
+   "zaak": [
+    "2012Z12697"
+   ],
+   "staatsblad": [
+    "stb-2026-361"
+   ],
+   "bwb": [
+    "BWBR0053302"
+   ]
+  },
+  "subjects": [
+   "Bestuur | Organisatie en beleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+   "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties"
+  ],
+  "institutions": [
+   "Vaste commissie voor Binnenlandse Zaken",
+   "Vaste commissie voor Koninkrijksrelaties"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2026-11-05",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2012-06-22",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D27002&did=2012D27002",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2012-06-22",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D27004&did=2012D27004",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2012-06-26",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2012A02738",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2012-10-04",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2012A03037",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Zonder stemming aangenomen door de Tweede Kamer",
+    "date": "2026-09-24",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06661",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer gemeld",
+    "date": "2026-10-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D51414&did=2026D51414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2026-10-19",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-361.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2026-361)",
+    "date": "2026-11-03",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-361.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-11-05",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-361.html",
+    "note": "Betreft BWBR0053302",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2012D27002",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2012-06-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D27002&did=2012D27002",
+    "language": "nl"
+   },
+   {
+    "id": "2012D27003",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2012-06-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D27003&did=2012D27003",
+    "language": "nl"
+   },
+   {
+    "id": "2012D27004",
+    "title": "33315 Adv RvSt inzake de Tweede goedkeurings- en reparatiewet BES",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2012-06-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D27004&did=2012D27004",
+    "language": "nl"
+   },
+   {
+    "id": "2012D27005",
+    "title": "33315 NR inzake de Tweede goedkeurings- en reparatiewet BES",
+    "kind": "Nader rapport",
+    "date": "2012-06-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D27005&did=2012D27005",
+    "language": "nl"
+   },
+   {
+    "id": "2012D27020",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2012-06-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D27020&did=2012D27020",
+    "language": "nl"
+   },
+   {
+    "id": "2012D36318",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2012-10-04",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D36318&did=2012D36318",
+    "language": "nl"
+   },
+   {
+    "id": "2026D33625",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2026-06-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D33625&did=2026D33625",
+    "language": "nl"
+   },
+   {
+    "id": "2026D36722",
+    "title": "33315, bijgewerkt t/m nr. 6 (NvW d.d. 2 juli 2026)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2026-07-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D36722&did=2026D36722",
+    "language": "nl"
+   },
+   {
+    "id": "2026D46981",
+    "title": "Eindtekst",
+    "kind": "Eindtekst",
+    "date": "2026-09-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D46981&did=2026D46981",
+    "language": "nl"
+   },
+   {
+    "id": "2026D51414",
+    "title": "Besluit Eerste Kamer inzake goedkeuring van enkele ministeriële regelingen tot aanpassing van wetten van Nederlands-Antilliaanse oorsprong voor de openbare lichamen Bonaire, Sint Eustatius en Saba (Tweede goedkeurings- en reparatiewet BES)",
+    "kind": "Brief Eerste Kamer",
+    "date": "2026-10-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D51414&did=2026D51414",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2026-361",
+    "title": "Wet van 19 oktober 2026 tot goedkeuring van enkele ministeriële regelingen tot aanpassing van wetten van Nederlands-Antilliaanse oorsprong voor de openbare lichamen Bonaire, Sint Eustatius en Saba (Tweede goedkeuringswet BES)",
+    "kind": "Staatsblad",
+    "date": "2026-11-03",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-361.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "bwb",
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-10-15T09:31:11.56+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-33369",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Martin Bosma tot wijziging van het Wetboek van Strafrecht in verband met een verruiming van de vrijheid van meningsuiting",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D34244&did=2012D34244",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "33369"
+   ],
+   "zaak": [
+    "2012Z15909"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Justitie en Veiligheid"
+  ],
+  "status": {
+   "phase": "ingediend",
+   "date": "2012-09-17",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2012-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D34244&did=2012D34244",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2012-11-15",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25648&did=2022D25648",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2012D34240",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2012-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D34240&did=2012D34240",
+    "language": "nl"
+   },
+   {
+    "id": "2012D34244",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2012-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D34244&did=2012D34244",
+    "language": "nl"
+   },
+   {
+    "id": "2012D34245",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2012-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D34245&did=2012D34245",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25648",
+    "title": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van het lid Martin Bosma tot wijziging van het Wetboek van Strafrecht in verband met een verruiming van de vrijheid van meningsuiting",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2012-11-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25648&did=2022D25648",
+    "language": "nl"
+   },
+   {
+    "id": "2013D02810",
+    "title": "Brief van het lid Bosma inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2013-01-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D02810&did=2013D02810",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2024-02-19T10:59:02.367+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

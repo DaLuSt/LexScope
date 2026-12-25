@@ -1,0 +1,168 @@
+[
+ {
+  "id": "nl-33068",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden Piri en Ceder tot wijziging van de Vreemdelingenwet 2000 houdende versterking van de positie van in Nederland gewortelde minderjarige vreemdelingen",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2011D52647&did=2011D52647",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "33068"
+   ],
+   "zaak": [
+    "2011Z21408"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Asiel en Migratie"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2012-03-29",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2011-10-28",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2011D52647&did=2011D52647",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2012-02-27",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D07776&did=2012D07776",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2012-03-29",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2012A00903",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2011D52643",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2011-10-28",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2011D52643&did=2011D52643",
+    "language": "nl"
+   },
+   {
+    "id": "2011D52647",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2011-10-28",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2011D52647&did=2011D52647",
+    "language": "nl"
+   },
+   {
+    "id": "2011D52650",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2011-10-28",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2011D52650&did=2011D52650",
+    "language": "nl"
+   },
+   {
+    "id": "2012D07771",
+    "title": "Brief van het lid Samsom inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2012-02-27",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D07771&did=2012D07771",
+    "language": "nl"
+   },
+   {
+    "id": "2012D07776",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemers",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2012-02-27",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D07776&did=2012D07776",
+    "language": "nl"
+   },
+   {
+    "id": "2012D07778",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2012-02-27",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D07778&did=2012D07778",
+    "language": "nl"
+   },
+   {
+    "id": "2012D07781",
+    "title": "33068, bijgewerkt t/m nr. 9 (brief overname initiatiefnemer d.d. 13 mei 2022)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2012-02-27",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D07781&did=2012D07781",
+    "language": "nl"
+   },
+   {
+    "id": "2012D14319",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2012-03-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D14319&did=2012D14319",
+    "language": "nl"
+   },
+   {
+    "id": "2012D22792",
+    "title": "Mogelijke beleidsaanpassing tav minderjarige gewortelde asielzoekers",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2012-05-31",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2012D22792&did=2012D22792",
+    "language": "nl"
+   },
+   {
+    "id": "2022D18891",
+    "title": "Brief van de leden Piri en Ceder inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2022-05-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D18891&did=2022D18891",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-05T11:41:30.043+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

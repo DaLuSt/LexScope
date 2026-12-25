@@ -1,0 +1,103 @@
+[
+ {
+  "id": "eu-2020-0087-nle",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN DE RAAD tot wijziging van Verordening (EU) 2019/1838 wat betreft bepaalde vangstmogelijkheden voor 2020 in de Oostzee en tot wijziging van Verordening (EU) 2020/123 wat betreft bepaalde vangstmogelijkheden in 2020 in Uniewateren en niet-Uniewateren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52020PC0205",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2020/0087/NLE"
+   ],
+   "celex": [
+    "52020PC0205"
+   ],
+   "com": [
+    "COM(2020) 205"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2020-05-20",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_byCOM",
+    "label": "Aanneming door de Commissie",
+    "date": "2020-05-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52020PC0205",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2020-05-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52020PC0205",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2020-06-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52020PC0205",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2020-06-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52020PC0205",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52020PC0205",
+    "title": "Voorstel voor een VERORDENING VAN DE RAAD tot wijziging van Verordening (EU) 2019/1838 wat betreft bepaalde vangstmogelijkheden voor 2020 in de Oostzee en tot wijziging van Verordening (EU) 2020/123 wat betreft bepaalde vangstmogelijkheden in 2020 in Uniewateren en niet-Uniewateren",
+    "kind": "Voorstel van de Commissie",
+    "date": "2020-05-20",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52020PC0205",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

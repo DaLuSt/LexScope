@@ -1,0 +1,118 @@
+[
+ {
+  "id": "nl-stb-2025-6",
+  "origin": "nl",
+  "kind": "amvb",
+  "title": "Besluit van 14 november 2024 tot vaststelling van een eenmalige uitkering in juli 2022 en een bijzondere beloning in maart 2023 en tot wijziging van enige besluiten in het kader van hoofdstuk 1 van het arbeidsvoorwaardenakkoord voor de sector Defensie over de periode 1 januari 2021 tot en met 31 december 2023 en een aantal andere wijzigingen (Wijzigingsbesluit arbeidsvoorwaardenakkoord 21–23)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2025-6.html",
+  "language": "nl",
+  "alternative_titles": [
+   "Wijzigingsbesluit arbeidsvoorwaardenakkoord 21–23"
+  ],
+  "identifiers": {
+   "staatsblad": [
+    "stb-2025-6"
+   ],
+   "bwb": [
+    "BWBR0003482",
+    "BWBR0006040",
+    "BWBR0006041",
+    "BWBR0007816",
+    "BWBR0010280",
+    "BWBR0010510",
+    "BWBR0018191",
+    "BWBR0044293",
+    "BWBR0050691"
+   ]
+  },
+  "subjects": [
+   "Werk | Arbeidsomstandigheden"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Ministerie van Defensie"
+  ],
+  "institutions": [],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-17",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2006-08-16",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-6.html",
+    "note": "Betreft BWBR0007816",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2010-03-03",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-6.html",
+    "note": "Betreft BWBR0007816",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-14",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-6.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2025-6)",
+    "date": "2025-01-16",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-6.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-17",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-6.html",
+    "note": "Betreft BWBR0003482, BWBR0006040, BWBR0006041, BWBR0007816, BWBR0010280, BWBR0010510, BWBR0018191, BWBR0044293, BWBR0050691",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "stb-2025-6",
+    "title": "Besluit van 14 november 2024 tot vaststelling van een eenmalige uitkering in juli 2022 en een bijzondere beloning in maart 2023 en tot wijziging van enige besluiten in het kader van hoofdstuk 1 van het arbeidsvoorwaardenakkoord voor de sector Defensie over de periode 1 januari 2021 tot en met 31 december 2023 en een aantal andere wijzigingen (Wijzigingsbesluit arbeidsvoorwaardenakkoord 21–23)",
+    "kind": "Staatsblad",
+    "date": "2025-01-16",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2025-6.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "bwb",
+   "officiele-publicaties"
+  ],
+  "source_modified": "2025-01-16",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

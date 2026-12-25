@@ -1,0 +1,104 @@
+[
+ {
+  "id": "nl-29757",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden  Wilders en Eerdmans tot wijziging van het Burgerlijk Wetboek in verband met aanpassing van de uitzonderingspositie van kerkgenootschappen",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02134&did=2007D02134",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "29757"
+   ],
+   "zaak": [
+    "2007Z02020"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Justitie en Veiligheid"
+  ],
+  "status": {
+   "phase": "ingediend",
+   "date": "2004-09-15",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2004-09-15",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02134&did=2007D02134",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2004-12-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25639&did=2022D25639",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2007D02133",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2004-09-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02133&did=2007D02133",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02134",
+    "title": "Voorstel van Wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2004-09-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02134&did=2007D02134",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02135",
+    "title": "Memorie van Toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2004-09-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02135&did=2007D02135",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25639",
+    "title": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van de leden  Wilders en Eerdmans tot wijziging van het Burgerlijk Wetboek in verband met aanpassing van de uitzonderingspositie van kerkgenootschappen",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2004-12-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25639&did=2022D25639",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2024-02-19T10:59:02.367+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

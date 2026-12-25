@@ -1,0 +1,299 @@
+[
+ {
+  "id": "nl-30309",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Wilders betreffende het houden van een raadplegend referendum over de toetreding van Turkije tot de Europese Unie (Wet raadplegend referendum toetreding Turkije)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02153&did=2007D02153",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet raadplegend referendum toetreding Turkije"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "30309"
+   ],
+   "zaak": [
+    "2007Z02023"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Binnenlandse Zaken"
+  ],
+  "status": {
+   "phase": "ingediend",
+   "date": "2005-09-21",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2005-09-21",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02153&did=2007D02153",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2005-12-06",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02155&did=2007D02155",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2007D02152",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2005-09-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02152&did=2007D02152",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02153",
+    "title": "Voorstel van Wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2005-09-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02153&did=2007D02153",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02154",
+    "title": "Memorie van Toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2005-09-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02154&did=2007D02154",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02155",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2005-12-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02155&did=2007D02155",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02156",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2006-03-29",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02156&did=2007D02156",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02157",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2006-03-29",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02157&did=2007D02157",
+    "language": "nl"
+   },
+   {
+    "id": "2008D15430",
+    "title": "30309, bijgewerkt t/m nr. 5 (nota van wijziging d.d. 29 maart 2006)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2006-03-29",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2008D15430&did=2008D15430",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02158",
+    "title": "Verslag (nader, tweede nader etc)",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2006-06-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02158&did=2007D02158",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2024-02-19T10:59:02.367+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-30417",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden Ypma, Jasper van Dijk, Klaver en Van Meenen houdende wijziging van de Wet op het primair onderwijs, de Wet op de expertisecentra, de Wet op het voortgezet onderwijs, de Wet educatie en beroepsonderwijs en de Algemene wet gelijke behandeling inzake toelating tot onderwijsinstellingen van leerlingen of deelnemers (regeling toelatingsrecht onderwijs)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02172&did=2007D02172",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "30417"
+   ],
+   "zaak": [
+    "2007Z02025"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Onderwijs, Cultuur en Wetenschap"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2010-04-08",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2005-12-21",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02172&did=2007D02172",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2006-02-09",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02174&did=2007D02174",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2010-04-08",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2010A00981",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2007D02171",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2005-12-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02171&did=2007D02171",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02172",
+    "title": "Voorstel van Wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2005-12-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02172&did=2007D02172",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02173",
+    "title": "Memorie van Toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2005-12-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02173&did=2007D02173",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02174",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemers",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2006-02-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02174&did=2007D02174",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02175",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2006-11-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02175&did=2007D02175",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02176",
+    "title": "Toevoeging van de leden Jasper van Dijk, Dibi en Pechtold als verdediger van het voorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2006-12-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02176&did=2007D02176",
+    "language": "nl"
+   },
+   {
+    "id": "2008D15434",
+    "title": "30417, bijgewerkt t/m nr. 8 (tweede nota van wijziging d.d. 10 maart 2010)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2006-12-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2008D15434&did=2008D15434",
+    "language": "nl"
+   },
+   {
+    "id": "2010D12387",
+    "title": "Brief van het lid Hamer",
+    "kind": "Brief lid / fractie",
+    "date": "2010-03-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2010D12387&did=2010D12387",
+    "language": "nl"
+   },
+   {
+    "id": "2010D17681",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2010-04-08",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2010D17681&did=2010D17681",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-19T12:14:09.057+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

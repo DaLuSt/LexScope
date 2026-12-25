@@ -1,0 +1,141 @@
+[
+ {
+  "id": "nl-31448",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Goedkeuring van de op 18 juli 2007 te ’s-Gravenhage totstandgekomen Notawisseling houdende wijziging van het op 30 juni 2000 te ’s-Gravenhage totstandgekomen Verdrag inzake sociale zekerheid tussen de Regering van het Koninkrijk der Nederlanden en de Regering van Nieuw-Zeeland (Trb. 2008, 3 en 42)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2009D08608&did=2009D08608",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "31448"
+   ],
+   "zaak": [
+    "2007Z00543"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "minister van Sociale Zaken en Werkgelegenheid"
+  ],
+  "institutions": [
+   "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2009-03-05",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2009-02-24",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2009D08608&did=2009D08608",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2009-03-05",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2009A00003",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2009-03-25",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2009A00848",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2009D08606",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2009-02-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2009D08606&did=2009D08606",
+    "language": "nl"
+   },
+   {
+    "id": "2009D08607",
+    "title": "Nader rapport",
+    "kind": "Nader rapport",
+    "date": "2009-02-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2009D08607&did=2009D08607",
+    "language": "nl"
+   },
+   {
+    "id": "2009D08608",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2009-02-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2009D08608&did=2009D08608",
+    "language": "nl"
+   },
+   {
+    "id": "2009D08949",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2009-02-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2009D08949&did=2009D08949",
+    "language": "nl"
+   },
+   {
+    "id": "2009D15417",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2009-03-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2009D15417&did=2009D15417",
+    "language": "nl"
+   },
+   {
+    "id": "2009D28079",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2009-06-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2009D28079&did=2009D28079",
+    "language": "nl"
+   },
+   {
+    "id": "2017D09206",
+    "title": "min SZW - stavazabrief Verdrag Nieuw-Zeeland",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2017-04-04",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D09206&did=2017D09206",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-08-04T12:03:20.85+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

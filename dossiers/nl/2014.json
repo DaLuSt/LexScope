@@ -1,0 +1,272 @@
+[
+ {
+  "id": "nl-33925",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden De Hoop en Van der Molen tot wijziging in de Leerplichtwet 1969 en enkele andere wetten ter introductie van de verlengde kwalificatieplicht",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D15447&did=2014D15447",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "33925"
+   ],
+   "zaak": [
+    "2014Z07869"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Onderwijs, Cultuur en Wetenschap"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2015-09-10",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2014-04-25",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D15447&did=2014D15447",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2014-07-03",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25635&did=2022D25635",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Rondetafelgesprek",
+    "date": "2015-09-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2015A03024",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2014D15446",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2014-04-25",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D15446&did=2014D15446",
+    "language": "nl"
+   },
+   {
+    "id": "2014D15447",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2014-04-25",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D15447&did=2014D15447",
+    "language": "nl"
+   },
+   {
+    "id": "2014D15448",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2014-04-25",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D15448&did=2014D15448",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25635",
+    "title": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van de leden De Hoop en Van der Molen tot wijziging in de Leerplichtwet 1969 en enkele andere wetten ter introductie van de verlengde kwalificatieplicht",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2014-07-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25635&did=2022D25635",
+    "language": "nl"
+   },
+   {
+    "id": "2017D00506",
+    "title": "Brief van het lid Rog inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2017-01-11",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D00506&did=2017D00506",
+    "language": "nl"
+   },
+   {
+    "id": "2017D00542",
+    "title": "33925, bijgewerkt t/m nr. 4 (Brief d.d. 11 januari 2017)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2017-01-11",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D00542&did=2017D00542",
+    "language": "nl"
+   },
+   {
+    "id": "2022D18894",
+    "title": "Brief van de leden De Hoop en Van der Molen inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2022-05-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D18894&did=2022D18894",
+    "language": "nl"
+   },
+   {
+    "id": "2022D18905",
+    "title": "33925, bijgewerkt t/m nr. 5 (overnamebrief d.d.13 mei 2022)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2022-05-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D18905&did=2022D18905",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-19T12:14:14.063+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-33984",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Becker houdende wijziging van de Wet werk en bijstand betreffende de meldingsprocedure gemeenten – IND (Wet toets rechthebbenden bijstand)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D25942&did=2014D25942",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet toets rechthebbenden bijstand"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "33984"
+   ],
+   "zaak": [
+    "2014Z13020"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
+  ],
+  "status": {
+   "phase": "ingediend",
+   "date": "2014-07-04",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2014-07-04",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D25942&did=2014D25942",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2014-08-21",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25750&did=2022D25750",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2014D25941",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2014-07-04",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D25941&did=2014D25941",
+    "language": "nl"
+   },
+   {
+    "id": "2014D25942",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2014-07-04",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D25942&did=2014D25942",
+    "language": "nl"
+   },
+   {
+    "id": "2014D25943",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2014-07-04",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D25943&did=2014D25943",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25750",
+    "title": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van het lid Becker houdende wijziging van de Wet werk en bijstand betreffende de meldingsprocedure gemeenten – IND (Wet toets rechthebbenden bijstand)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2014-08-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25750&did=2022D25750",
+    "language": "nl"
+   },
+   {
+    "id": "2022D16706",
+    "title": "Brief van het lid Becker inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2022-04-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D16706&did=2022D16706",
+    "language": "nl"
+   },
+   {
+    "id": "2022D18849",
+    "title": "33984, bijgewerkt t/ nr. 4 (Overnamebrief d.d. 22 april 2022)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2022-04-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D18849&did=2022D18849",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-11T15:48:24.977+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

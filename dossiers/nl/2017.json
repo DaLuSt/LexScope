@@ -1,0 +1,611 @@
+[
+ {
+  "id": "nl-34661",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden Van der Lee en Van Nispen tot wijziging van de Registratiewet 1970 in verband met de instelling van een centraal aandeelhoudersregister (Wet centraal aandeelhoudersregister)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D01417&did=2017D01417",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet centraal aandeelhoudersregister"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "34661"
+   ],
+   "zaak": [
+    "2017Z00681"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Financiën"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2018-09-19",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2017-01-19",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D01417&did=2017D01417",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2018-09-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D44511&did=2018D44511",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2018-09-19",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2018A03778",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2018-11-01",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2018A04033",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2019-10-03",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2019A03470",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2019A04235",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2017D01415",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2017-01-19",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D01415&did=2017D01415",
+    "language": "nl"
+   },
+   {
+    "id": "2017D01417",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2017-01-19",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D01417&did=2017D01417",
+    "language": "nl"
+   },
+   {
+    "id": "2017D01418",
+    "title": "Memorie van toelichting (herdruk)",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2017-01-19",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D01418&did=2017D01418",
+    "language": "nl"
+   },
+   {
+    "id": "2018D42002",
+    "title": "Brief van de leden Nijboer en Alkaya inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2018-09-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D42002&did=2018D42002",
+    "language": "nl"
+   },
+   {
+    "id": "2018D44511",
+    "title": "Advies Afdeling advisering  Raad van State en Reactie van de initiatiefnemers",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2018-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D44511&did=2018D44511",
+    "language": "nl"
+   },
+   {
+    "id": "2018D44516",
+    "title": "Voorstel van wet zoals gewijzigd naar aanleiding van het Advies Afdeling advisering Raad van State",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2018-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D44516&did=2018D44516",
+    "language": "nl"
+   },
+   {
+    "id": "2018D44518",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het Advies Afdeling advisering Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2018-09-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D44518&did=2018D44518",
+    "language": "nl"
+   },
+   {
+    "id": "2018D52372",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2018-11-02",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D52372&did=2018D52372",
+    "language": "nl"
+   },
+   {
+    "id": "2019D26025",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2019-06-19",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019D26025&did=2019D26025",
+    "language": "nl"
+   },
+   {
+    "id": "2019D26026",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2019-06-19",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019D26026&did=2019D26026",
+    "language": "nl"
+   },
+   {
+    "id": "2022D50258",
+    "title": "Aan de minister van Financiën - Verzoek om een brief over de mogelijke impact van het arrest van het Hof van Justitie van de Europese Unie over het UBO-register op de Wet centraal aandeelhoudersregister (34661)",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2022-11-28",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D50258&did=2022D50258",
+    "language": "nl"
+   },
+   {
+    "id": "2022D50259",
+    "title": "Aan de initiatiefnemers - Verzoek om een brief over de mogelijke impact van het arrest van het Hof van Justitie van de Europese Unie over het UBO-register op de Wet centraal aandeelhoudersregister (34661)",
+    "kind": "Brief commissie",
+    "date": "2022-11-28",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D50259&did=2022D50259",
+    "language": "nl"
+   },
+   {
+    "id": "2024D20756",
+    "title": "Brief van de leden Maatoug en Van Nispen inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2024-05-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D20756&did=2024D20756",
+    "language": "nl"
+   },
+   {
+    "id": "2025D18722",
+    "title": "Brief van het lid Van der Lee inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2025-04-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D18722&did=2025D18722",
+    "language": "nl"
+   },
+   {
+    "id": "2025D26712",
+    "title": "34661, bijgewerkt t/m nr. 17 (overnamebrief d.d. 24 april 2025)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2025-04-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D26712&did=2025D26712",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-10T10:38:34.863+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-34695",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden Piri en Kamminga tot verbetering van de informatiepositie van de Staten-Generaal met betrekking tot de Europese Unie (Wet informatiepositie Staten-Generaal inzake de Europese Unie)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D07833&did=2017D07833",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "34695"
+   ],
+   "zaak": [
+    "2017Z03805"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Buitenlandse Zaken",
+   "Vaste commissie voor Europese Zaken"
+  ],
+  "status": {
+   "phase": "ingediend",
+   "date": "2017-03-17",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2017-03-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D07833&did=2017D07833",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2017-06-23",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25779&did=2022D25779",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2017D07832",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2017-03-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D07832&did=2017D07832",
+    "language": "nl"
+   },
+   {
+    "id": "2017D07833",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2017-03-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D07833&did=2017D07833",
+    "language": "nl"
+   },
+   {
+    "id": "2017D07834",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2017-03-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D07834&did=2017D07834",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25779",
+    "title": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van de leden Piri en Kamminga tot verbetering van de informatiepositie van de Staten-Generaal met betrekking tot de Europese Unie (Wet informatiepositie Staten-Generaal inzake de Europese Unie)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2017-06-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25779&did=2022D25779",
+    "language": "nl"
+   },
+   {
+    "id": "2022D18201",
+    "title": "Brief van de leden Piri en Kamminga inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2022-05-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D18201&did=2022D18201",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-20T09:22:09.947+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-34698",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid De Hoop tot wijziging van de Wegenverkeerswet 1994, het Wetboek van Strafvordering en het Wetboek van Militair Strafrecht in verband met de invoering van een verzwaarde en getrapte regeling voor rijontzeggingen wegens rijden onder invloed en ter verlaging van de ondergrens voor het ongeldig worden van het rijbewijs en voor de verplichte overgifte van het rijbewijs (Wet nuchter op weg)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D08042&did=2017D08042",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet nuchter op weg"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "34698"
+   ],
+   "zaak": [
+    "2017Z03887"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Infrastructuur en Waterstaat"
+  ],
+  "status": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2017-03-21",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D08042&did=2017D08042",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2017-06-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25634&did=2022D25634",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2017D08041",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2017-03-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D08041&did=2017D08041",
+    "language": "nl"
+   },
+   {
+    "id": "2017D08042",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2017-03-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D08042&did=2017D08042",
+    "language": "nl"
+   },
+   {
+    "id": "2017D08044",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2017-03-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D08044&did=2017D08044",
+    "language": "nl"
+   },
+   {
+    "id": "2017D17239",
+    "title": "Brief van het lid Kuiken inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2017-06-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D17239&did=2017D17239",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25634",
+    "title": "Advies Afdeling advisering van de Raad van State over het voorstel van wet van het lid Kuiken tot wijziging van de Wegenverkeerswet 1994, het Wetboek van Strafvordering en het Wetboek van Militair Strafrecht in verband met de invoering van een verzwaarde en getrapte regeling voor rijontzeggingen wegens rijden onder invloed en ter verlaging van de ondergrens voor het ongeldig worden van het rijbewijs en voor de verplichte overgifte van het rijbewijs (Wet nuchter op weg)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2017-06-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25634&did=2022D25634",
+    "language": "nl"
+   },
+   {
+    "id": "2024D20754",
+    "title": "Brief van het lid De Hoop inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2024-05-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D20754&did=2024D20754",
+    "language": "nl"
+   },
+   {
+    "id": "2026D64970",
+    "title": "Brief houdende intrekking van het voorstel van wet",
+    "kind": "Brief lid / fractie",
+    "date": "2026-12-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D64970&did=2026D64970",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-12-09T16:16:30.643+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-34846",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Markuszower tot wijziging van het Wetboek van Strafrecht in verband met de invoering van minimumstraffen bij bepaalde gewelds- en zedendelicten (Wet hoge minimumstraffen)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D35111&did=2017D35111",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet hoge minimumstraffen"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "34846"
+   ],
+   "zaak": [
+    "2017Z16841"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Justitie en Veiligheid"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2018-10-04",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2017-11-30",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D35111&did=2017D35111",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2018-07-05",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D38647&did=2018D38647",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2018-10-04",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2018A03743",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2017D35110",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2017-11-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D35110&did=2017D35110",
+    "language": "nl"
+   },
+   {
+    "id": "2017D35111",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2017-11-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D35111&did=2017D35111",
+    "language": "nl"
+   },
+   {
+    "id": "2017D35112",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2017-11-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D35112&did=2017D35112",
+    "language": "nl"
+   },
+   {
+    "id": "2018D38647",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2018-07-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D38647&did=2018D38647",
+    "language": "nl"
+   },
+   {
+    "id": "2018D47902",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2018-10-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D47902&did=2018D47902",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-19T15:06:36.61+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

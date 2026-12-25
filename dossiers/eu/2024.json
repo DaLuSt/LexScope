@@ -1,0 +1,4845 @@
+[
+ {
+  "id": "eu-2024-0068-cod",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de verbetering en handhaving van de arbeidsomstandigheden voor stagiairs en de bestrijding van reguliere arbeidsverhoudingen die als stages worden verhuld (“richtlijn inzake stages”)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2024/0068/COD"
+   ],
+   "celex": [
+    "52024PC0132"
+   ],
+   "com": [
+    "COM(2024) 132"
+   ]
+  },
+  "subjects": [
+   "Onderwijs, beroepsopleiding en jeugd",
+   "Werkgelegenheid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Werkgelegenheid, Sociale Zaken en Inclusie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Werkgelegenheid, Sociale Zaken en Inclusie",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2024-03-22",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2024-03-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-03-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-04-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-05-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2024-07-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byCOR",
+    "label": "Advies van het Europees Comité van de Regio’s",
+    "date": "2024-10-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2024-11-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_APPRGEN_byCONSIL",
+    "label": "Algemene oriëntatie door de Raad",
+    "date": "2024-12-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2025-02-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2025-03-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_R1_byEP_CMT",
+    "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+    "date": "2025-04-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-06-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_APPRGEN_byCONSIL",
+    "label": "Algemene oriëntatie door de Raad",
+    "date": "2025-06-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_REP_byEP_CMT",
+    "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+    "date": "2025-09-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLING_toEP_PLENARY",
+    "label": "Indiening van een document voor de plenaire vergadering van het EP",
+    "date": "2025-10-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+    "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+    "date": "2025-10-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2025-11-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-11-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-02-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-02-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-05-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-05-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-05-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2026-06-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-06-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-11-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2026-12-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52024PC0132",
+    "title": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de verbetering en handhaving van de arbeidsomstandigheden voor stagiairs en de bestrijding van reguliere arbeidsverhoudingen die als stages worden verhuld (“richtlijn inzake stages”)",
+    "kind": "Voorstel van de Commissie",
+    "date": "2024-03-20",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0132",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2024-0213-nle",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN DE RAAD tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0386",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2024/0213/NLE"
+   ],
+   "celex": [
+    "52024PC0386"
+   ],
+   "com": [
+    "COM(2024) 386"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2024-10-04",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_byCOM",
+    "label": "Aanneming door de Commissie",
+    "date": "2024-08-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0386",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-10-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0386",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-10-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0386",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52024PC0386",
+    "title": "Voorstel voor een VERORDENING VAN DE RAAD tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren",
+    "kind": "Voorstel van de Commissie",
+    "date": "2024-08-26",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0386",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2024-0248-cns",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN DE RAAD betreffende de afgifte van en technische normen voor digitale reiscredentials op basis van identiteitskaarten",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0671",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2024/0248/CNS"
+   ],
+   "celex": [
+    "52024PC0671"
+   ],
+   "com": [
+    "COM(2024) 671"
+   ]
+  },
+  "subjects": [
+   "Informatica",
+   "Vrij verkeer van personen"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Justitie en Consumentenzaken"
+  ],
+  "institutions": [
+   "Directoraat-generaal Justitie en Consumentenzaken",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2024-10-10",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_byCOM",
+    "label": "Aanneming door de Commissie",
+    "date": "2024-10-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0671",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-10-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0671",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-12-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0671",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52024PC0671",
+    "title": "Voorstel voor een VERORDENING VAN DE RAAD betreffende de afgifte van en technische normen voor digitale reiscredentials op basis van identiteitskaarten",
+    "kind": "Voorstel van de Commissie",
+    "date": "2024-10-08",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0671",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2024-0670-cod",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot vaststelling van een applicatie voor de elektronische indiening van reisgegevens (“digitale reisapplicatie van de EU”) en tot wijziging van de Verordeningen (EU) 2016/399 en (EU) 2018/1726 van het Europees Parlement en de Raad en van Verordening (EG) nr. 2252/2004 van de Raad, wat het gebruik van digitale reiscredentials betreft",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2024/0670/COD"
+   ],
+   "celex": [
+    "52024PC0670"
+   ],
+   "com": [
+    "COM(2024) 670"
+   ]
+  },
+  "subjects": [
+   "Informatica",
+   "Vrij verkeer van personen"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Migratie en Binnenlandse Zaken"
+  ],
+  "institutions": [
+   "Directoraat-generaal Migratie en Binnenlandse Zaken",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "voorlopig akkoord",
+   "date": "2026-12-09",
+   "source": "eu-cellar",
+   "uncertainty": "Nog niet formeel vastgesteld."
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2024-10-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2025-04-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2025-05-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_R1_byEP_CMT",
+    "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+    "date": "2025-06-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-06-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-07-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+    "label": "Goedkeuring van een onderhandelingsmandaat door het Coreper",
+    "date": "2025-11-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_REP_byEP_CMT",
+    "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+    "date": "2025-12-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLING_toEP_PLENARY",
+    "label": "Indiening van een document voor de plenaire vergadering van het EP",
+    "date": "2025-12-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+    "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+    "date": "2025-12-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2025-12-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-03-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-05-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-06-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-06-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-06-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-12-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+    "label": "Goedkeuring van het voorlopige akkoord door het Coreper",
+    "date": "2026-12-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52024PC0670",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot vaststelling van een applicatie voor de elektronische indiening van reisgegevens (“digitale reisapplicatie van de EU”) en tot wijziging van de Verordeningen (EU) 2016/399 en (EU) 2018/1726 van het Europees Parlement en de Raad en van Verordening (EG) nr. 2252/2004 van de Raad, wat het gebruik van digitale reiscredentials betreft",
+    "kind": "Voorstel van de Commissie",
+    "date": "2024-10-08",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0670",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32024L3237",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Richtlijn (EU) 2024/3237 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van Richtlijn (EU) 2015/413 ter facilitering van de grensoverschrijdende uitwisseling van informatie over verkeersveiligheidsgerelateerde verkeersovertredingen (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024L3237",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32024L3237"
+   ]
+  },
+  "subjects": [
+   "Vervoer"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-19",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024L3237",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-12-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024L3237",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024L3237",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2027-07-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024L3237",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32024L3237",
+    "title": "Richtlijn (EU) 2024/3237 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van Richtlijn (EU) 2015/413 ter facilitering van de grensoverschrijdende uitwisseling van informatie over verkeersveiligheidsgerelateerde verkeersovertredingen (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde richtlijn",
+    "date": "2024-12-30",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024L3237",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52023PC0126",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0126",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [
+   "2027-07-20"
+  ],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32024R3171",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2024/3171 van de Commissie van 18 december 2024 tot wijziging van Verordening (EG) nr. 1445/2007 van het Europees Parlement en de Raad, wat de voor koopkrachtpariteiten gebruikte lijst van elementaire posten betreft",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3171",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32024R3171"
+   ]
+  },
+  "subjects": [
+   "Coördinatie der structurele instrumenten",
+   "Economische en Monetaire Unie",
+   "Inlichtingen en verificaties"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europese Commissie",
+   "Eurostat"
+  ],
+  "institutions": [
+   "Europese Commissie",
+   "Eurostat"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-20",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3171",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3171",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3171",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-09-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3171",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32024R3171",
+    "title": "Verordening (EU) 2024/3171 van de Commissie van 18 december 2024 tot wijziging van Verordening (EG) nr. 1445/2007 van het Europees Parlement en de Raad, wat de voor koopkrachtpariteiten gebruikte lijst van elementaire posten betreft",
+    "kind": "Vastgestelde verordening",
+    "date": "2024-12-31",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3171",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32024R3190",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2024/3190 van de Commissie van 19 december 2024 betreffende het gebruik van bisfenol A (BPA) en andere bisfenolen en bisfenolderivaten met een geharmoniseerde indeling in verband met specifieke gevaarlijke eigenschappen in bepaalde materialen en voorwerpen bestemd om met levensmiddelen in contact te komen, tot wijziging van Verordening (EU) nr. 10/2011 en tot intrekking van Verordening (EU) 2018/213",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3190",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32024R3190"
+   ]
+  },
+  "subjects": [
+   "Consumentenbescherming",
+   "Levensmiddelen"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-20",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3190",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3190",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3190",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32024R3190",
+    "title": "Verordening (EU) 2024/3190 van de Commissie van 19 december 2024 betreffende het gebruik van bisfenol A (BPA) en andere bisfenolen en bisfenolderivaten met een geharmoniseerde indeling in verband met specifieke gevaarlijke eigenschappen in bepaalde materialen en voorwerpen bestemd om met levensmiddelen in contact te komen, tot wijziging van Verordening (EU) nr. 10/2011 en tot intrekking van Verordening (EU) 2018/213",
+    "kind": "Vastgestelde verordening",
+    "date": "2024-12-31",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3190",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32024R3211",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2024/3211 van de Raad van 16 december 2024 tot wijziging van Verordening (EU) 2021/2278 houdende schorsing van de in artikel 56, lid 2, punt c), van Verordening (EU) nr. 952/2013 van het Europees Parlement en van de Raad bedoelde rechten van het gemeenschappelijk douanetarief voor bepaalde landbouw- en industrieproducten",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3211",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32024R3211"
+   ]
+  },
+  "subjects": [
+   "Douanerechten: schorsingen",
+   "Gemeenschappelijk douanetarief"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2024-12-28",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3211",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-12-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3211",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2024-12-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3211",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3211",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32024R3211",
+    "title": "Verordening (EU) 2024/3211 van de Raad van 16 december 2024 tot wijziging van Verordening (EU) 2021/2278 houdende schorsing van de in artikel 56, lid 2, punt c), van Verordening (EU) nr. 952/2013 van het Europees Parlement en van de Raad bedoelde rechten van het gemeenschappelijk douanetarief voor bepaalde landbouw- en industrieproducten",
+    "kind": "Vastgestelde verordening",
+    "date": "2024-12-27",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3211",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52024PC0502",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0502",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32024R3228",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2024/3228 van het Europees Parlement en de Raad van 19 december 2024 tot intrekking van Verordening (EU) nr. 524/2013 en tot wijziging van de Verordeningen (EU) 2017/2394 en (EU) 2018/1724 wat betreft het stopzetten van het Europese platform voor onlinegeschillenbeslechting (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3228",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32024R3228"
+   ]
+  },
+  "subjects": [
+   "Consumentenbescherming"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-19",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3228",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-12-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3228",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3228",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32024R3228",
+    "title": "Verordening (EU) 2024/3228 van het Europees Parlement en de Raad van 19 december 2024 tot intrekking van Verordening (EU) nr. 524/2013 en tot wijziging van de Verordeningen (EU) 2017/2394 en (EU) 2018/1724 wat betreft het stopzetten van het Europese platform voor onlinegeschillenbeslechting (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2024-12-30",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3228",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52023PC0647",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0647",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32024R3247",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2024/3247 van de Commissie van 20 december 2024 tot heropening van de visserij op ansjovis in gebied 8 door vaartuigen die de vlag van Spanje voeren, door intrekking van Verordening (EU) 2024/2799 van de Commissie",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3247",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32024R3247"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-10-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3247",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3247",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3247",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3247",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3247",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32024R3247",
+    "title": "Verordening (EU) 2024/3247 van de Commissie van 20 december 2024 tot heropening van de visserij op ansjovis in gebied 8 door vaartuigen die de vlag van Spanje voeren, door intrekking van Verordening (EU) 2024/2799 van de Commissie",
+    "kind": "Vastgestelde verordening",
+    "date": "2024-12-31",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3247",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32024R3248",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2024/3248 van de Commissie van 20 december 2024 tot heropening van de visserij op zeebrasem in de wateren van de Unie en internationale wateren van 9 door vaartuigen die de vlag van Portugal voeren, door intrekking van Verordening (EU) 2024/1949",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3248",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32024R3248"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-11-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3248",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3248",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3248",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3248",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3248",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32024R3248",
+    "title": "Verordening (EU) 2024/3248 van de Commissie van 20 december 2024 tot heropening van de visserij op zeebrasem in de wateren van de Unie en internationale wateren van 9 door vaartuigen die de vlag van Portugal voeren, door intrekking van Verordening (EU) 2024/1949",
+    "kind": "Vastgestelde verordening",
+    "date": "2024-12-31",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3248",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32024R3249",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2024/3249 van de Commissie van 20 december 2024 tot heropening van de visserij op Groenlandse heilbot/zwarte heilbot in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2826 van de Commissie",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3249",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32024R3249"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-11-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3249",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3249",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3249",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3249",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3249",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32024R3249",
+    "title": "Verordening (EU) 2024/3249 van de Commissie van 20 december 2024 tot heropening van de visserij op Groenlandse heilbot/zwarte heilbot in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2826 van de Commissie",
+    "kind": "Vastgestelde verordening",
+    "date": "2024-12-31",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3249",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32024R3250",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2024/3250 van de Commissie van 20 december 2024 tot vaststelling van een sluiting van de visserij op blauwvintonijn in de Atlantische Oceaan, ten oosten van 45 °WL, en de Middellandse Zee voor vaartuigen die de vlag van Griekenland voeren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3250",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32024R3250"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-08",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3250",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3250",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3250",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3250",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32024R3250",
+    "title": "Verordening (EU) 2024/3250 van de Commissie van 20 december 2024 tot vaststelling van een sluiting van de visserij op blauwvintonijn in de Atlantische Oceaan, ten oosten van 45 °WL, en de Middellandse Zee voor vaartuigen die de vlag van Griekenland voeren",
+    "kind": "Vastgestelde verordening",
+    "date": "2024-12-31",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R3250",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025L0001",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Richtlijn (EU) 2025/1 van het Europees Parlement en de Raad van 27 november 2024 betreffende de totstandbrenging van een kader voor het herstel en de afwikkeling van verzekerings- en herverzekeringsondernemingen en tot wijziging van de Richtlijnen 2002/47/EG, 2004/25/EG, 2007/36/EG, 2014/59/EU en (EU) 2017/1132 en de Verordeningen (EU) nr. 1094/2010, (EU) nr. 648/2012, (EU) nr. 806/2014 en (EU) 2017/1129 (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0001",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025L0001"
+   ]
+  },
+  "subjects": [
+   "Interne markt - Beginselen",
+   "Vrijheid van vestiging"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-28",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-11-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0001",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0001",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0001",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2027-01-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0001",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2027-01-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0001",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2027-01-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0001",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025L0001",
+    "title": "Richtlijn (EU) 2025/1 van het Europees Parlement en de Raad van 27 november 2024 betreffende de totstandbrenging van een kader voor het herstel en de afwikkeling van verzekerings- en herverzekeringsondernemingen en tot wijziging van de Richtlijnen 2002/47/EG, 2004/25/EG, 2007/36/EG, 2014/59/EU en (EU) 2017/1132 en de Verordeningen (EU) nr. 1094/2010, (EU) nr. 648/2012, (EU) nr. 806/2014 en (EU) 2017/1129 (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde richtlijn",
+    "date": "2025-01-08",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0001",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52021PC0582",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0582",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [
+   "2027-01-29",
+   "2027-01-30"
+  ],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025L0002",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Richtlijn (EU) 2025/2 van het Europees Parlement en de Raad van 27 november 2024 tot wijziging van Richtlijn 2009/138/EG wat betreft evenredigheid, kwaliteit van het toezicht, rapportage, langetermijngarantiemaatregelen, macroprudentiële instrumenten, duurzaamheidsrisico’s, groepstoezicht en grensoverschrijdend toezicht, en tot wijziging van de Richtlijnen 2002/87/EG en 2013/34/EU (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0002",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025L0002"
+   ]
+  },
+  "subjects": [
+   "Aanpassing van de wetgeving",
+   "Interne markt - Beginselen",
+   "Vrijheid van vestiging"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-28",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-11-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0002",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0002",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0002",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2027-01-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0002",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2027-01-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0002",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025L0002",
+    "title": "Richtlijn (EU) 2025/2 van het Europees Parlement en de Raad van 27 november 2024 tot wijziging van Richtlijn 2009/138/EG wat betreft evenredigheid, kwaliteit van het toezicht, rapportage, langetermijngarantiemaatregelen, macroprudentiële instrumenten, duurzaamheidsrisico’s, groepstoezicht en grensoverschrijdend toezicht, en tot wijziging van de Richtlijnen 2002/87/EG en 2013/34/EU (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde richtlijn",
+    "date": "2025-01-08",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0002",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52021PC0581",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52021PC0581",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [
+   "2027-01-29",
+   "2027-01-30"
+  ],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025L0025",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Richtlijn (EU) 2025/25 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van de Richtlijnen 2009/102/EG en (EU) 2017/1132 wat betreft de verdere uitbreiding en modernisering van het gebruik van digitale instrumenten en processen in het vennootschapsrecht (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0025",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025L0025"
+   ]
+  },
+  "subjects": [
+   "Vrijheid van vestiging"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-30",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0025",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0025",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0025",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2027-07-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0025",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2028-07-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0025",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2028-08-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0025",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2029-08-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0025",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025L0025",
+    "title": "Richtlijn (EU) 2025/25 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van de Richtlijnen 2009/102/EG en (EU) 2017/1132 wat betreft de verdere uitbreiding en modernisering van het gebruik van digitale instrumenten en processen in het vennootschapsrecht (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde richtlijn",
+    "date": "2025-01-10",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0025",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52023PC0177",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0177",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [
+   "2027-07-31",
+   "2028-07-31",
+   "2028-08-01",
+   "2029-08-01"
+  ],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025L0050",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Richtlijn (EU) 2025/50 van de Raad van 10 december 2024 betreffende een snellere en veiligere vermindering van te veel ingehouden bronbelasting",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0050",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025L0050"
+   ]
+  },
+  "subjects": [
+   "Belastingen"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-30",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0050",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0050",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0050",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2028-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0050",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2030-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0050",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025L0050",
+    "title": "Richtlijn (EU) 2025/50 van de Raad van 10 december 2024 betreffende een snellere en veiligere vermindering van te veel ingehouden bronbelasting",
+    "kind": "Vastgestelde richtlijn",
+    "date": "2025-01-10",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0050",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52023PC0324",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0324",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [
+   "2028-12-31",
+   "2030-01-01"
+  ],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0011",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/11 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van Verordening (EU) 2018/1806 wat betreft Vanuatu",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0011",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0011"
+   ]
+  },
+  "subjects": [
+   "Vrij verkeer van personen"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-02-03",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0011",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-14",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0011",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-02-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0011",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0011",
+    "title": "Verordening (EU) 2025/11 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van Verordening (EU) 2018/1806 wat betreft Vanuatu",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-14",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0011",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52024PC0365",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0365",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0012",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/12 van het Europees Parlement en de Raad van 19 december 2024 betreffende de verzameling en de doorgifte van advance passenger information met het oog op het versterken en vergemakkelijken van de controles aan de buitengrenzen, tot wijziging van Verordeningen (EU) 2018/1726 en (EU) 2019/817, en tot intrekking van Richtlijn 2004/82/EG van de Raad",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0012",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0012"
+   ]
+  },
+  "subjects": [
+   "Justitie en binnenlandse zaken",
+   "Ruimte van vrijheid, veiligheid en recht",
+   "Vrij verkeer van personen"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-28",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0012",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0012",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0012",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-01-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0012",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0012",
+    "title": "Verordening (EU) 2025/12 van het Europees Parlement en de Raad van 19 december 2024 betreffende de verzameling en de doorgifte van advance passenger information met het oog op het versterken en vergemakkelijken van de controles aan de buitengrenzen, tot wijziging van Verordeningen (EU) 2018/1726 en (EU) 2019/817, en tot intrekking van Richtlijn 2004/82/EG van de Raad",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-08",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0012",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52022PC0729",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52022PC0729",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0013",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/13 van het Europees Parlement en de Raad van 19 december 2024 betreffende de verzameling en de doorgifte van advance passenger information met het oog op het voorkomen, opsporen, onderzoeken en vervolgen van terroristische misdrijven en ernstige criminaliteit, en tot wijziging van Verordening (EU) 2019/818",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0013",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0013"
+   ]
+  },
+  "subjects": [
+   "Justitie en binnenlandse zaken",
+   "Ruimte van vrijheid, veiligheid en recht",
+   "Vervoer"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-28",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0013",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0013",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0013",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-01-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0013",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0013",
+    "title": "Verordening (EU) 2025/13 van het Europees Parlement en de Raad van 19 december 2024 betreffende de verzameling en de doorgifte van advance passenger information met het oog op het voorkomen, opsporen, onderzoeken en vervolgen van terroristische misdrijven en ernstige criminaliteit, en tot wijziging van Verordening (EU) 2019/818",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-08",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0013",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52022PC0731",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52022PC0731",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0014",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/14 van het Europees Parlement en de Raad van 19 december 2024 betreffende de goedkeuring van en het markttoezicht op niet voor de weg bestemde mobiele machines die deelnemen aan het verkeer op de openbare weg en tot wijziging van Verordening (EU) 2019/1020 (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0014",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0014"
+   ]
+  },
+  "subjects": [
+   "Interne markt - Beginselen",
+   "Vervoer"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-28",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0014",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0014",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0014",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2028-01-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0014",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0014",
+    "title": "Verordening (EU) 2025/14 van het Europees Parlement en de Raad van 19 december 2024 betreffende de goedkeuring van en het markttoezicht op niet voor de weg bestemde mobiele machines die deelnemen aan het verkeer op de openbare weg en tot wijziging van Verordening (EU) 2019/1020 (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-08",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0014",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52023PC0178",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0178",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0037",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/37 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van Verordening (EU) 2019/881 wat betreft beheerde beveiligingsdiensten (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0037",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0037"
+   ]
+  },
+  "subjects": [
+   "Telecommunicatie"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-02-04",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0037",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0037",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-02-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0037",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0037",
+    "title": "Verordening (EU) 2025/37 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van Verordening (EU) 2019/881 wat betreft beheerde beveiligingsdiensten (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-15",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0037",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52023PC0208",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0208",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0038",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/38 van het Europees Parlement en de Raad van 19 december 2024 tot vaststelling van maatregelen ter versterking van de solidariteit en de capaciteit in de Unie om cyberdreigingen en -incidenten op te sporen, zich erop voor te bereiden en erop te reageren en tot wijziging van Verordening (EU) 2021/694 (verordening cybersolidariteit)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0038",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0038"
+   ]
+  },
+  "subjects": [
+   "Bescherming van gegevens",
+   "Ruimte van vrijheid, veiligheid en recht",
+   "Telecommunicatie"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-02-04",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0038",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0038",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-02-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0038",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0038",
+    "title": "Verordening (EU) 2025/38 van het Europees Parlement en de Raad van 19 december 2024 tot vaststelling van maatregelen ter versterking van de solidariteit en de capaciteit in de Unie om cyberdreigingen en -incidenten op te sporen, zich erop voor te bereiden en erop te reageren en tot wijziging van Verordening (EU) 2021/694 (verordening cybersolidariteit)",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-15",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0038",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52023PC0209",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0209",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0040",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/40 van het Europees Parlement en de Raad van 19 december 2024 betreffende verpakkingen en verpakkingsafval, tot wijziging van Verordening (EU) 2019/1020 en Richtlijn (EU) 2019/904, en tot intrekking van Richtlijn 94/62/EG (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0040",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0040"
+   ]
+  },
+  "subjects": [
+   "Afval",
+   "Afvalstoffen",
+   "Interne markt - Beginselen",
+   "Milieu"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-02-11",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0040",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0040",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-02-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0040",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2026-08-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0040",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2029-02-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0040",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0040",
+    "title": "Verordening (EU) 2025/40 van het Europees Parlement en de Raad van 19 december 2024 betreffende verpakkingen en verpakkingsafval, tot wijziging van Verordening (EU) 2019/1020 en Richtlijn (EU) 2019/904, en tot intrekking van Richtlijn 94/62/EG (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-22",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0040",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52022PC0677",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52022PC0677",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0041",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/41 van het Europees Parlement en de Raad van 19 december 2024 betreffende maatregelen voor de invoer, uitvoer en doorvoer van vuurwapens, essentiële onderdelen en munitie, tot uitvoering van artikel 10 van het Protocol van de Verenigde Naties tegen de illegale vervaardiging van en handel in vuurwapens, delen en onderdelen daarvan en munitie, tot aanvulling van het Verdrag van de Verenigde Naties tegen grensoverschrijdende georganiseerde misdaad (VN-Vuurwapenprotocol) (herschikking)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0041",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0041"
+   ]
+  },
+  "subjects": [
+   "Interne markt - Beginselen",
+   "Veiligheid van de werknemers en van de bevolking"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Europees Parlement",
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-02-11",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0041",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0041",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-02-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0041",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-02-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0041",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2029-02-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0041",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0041",
+    "title": "Verordening (EU) 2025/41 van het Europees Parlement en de Raad van 19 december 2024 betreffende maatregelen voor de invoer, uitvoer en doorvoer van vuurwapens, essentiële onderdelen en munitie, tot uitvoering van artikel 10 van het Protocol van de Verenigde Naties tegen de illegale vervaardiging van en handel in vuurwapens, delen en onderdelen daarvan en munitie, tot aanvulling van het Verdrag van de Verenigde Naties tegen grensoverschrijdende georganiseerde misdaad (VN-Vuurwapenprotocol) (herschikking)",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-22",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0041",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52022PC0480",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52022PC0480",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0052",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/52 van de Commissie van 7 januari 2025 tot heropening van de visserij op zwarte koolvis in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2844",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0052",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0052"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-11-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0052",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0052",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0052",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0052",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0052",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0052",
+    "title": "Verordening (EU) 2025/52 van de Commissie van 7 januari 2025 tot heropening van de visserij op zwarte koolvis in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2844",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-10",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0052",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0053",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/53 van de Commissie van 7 januari 2025 tot heropening van de visserij op golfrog in de wateren van de Unie van 9 door vaartuigen die de vlag van Spanje voeren, door intrekking van Verordening (EU) 2024/1819",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0053",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0053"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-11-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0053",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0053",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0053",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0053",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0053",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0053",
+    "title": "Verordening (EU) 2025/53 van de Commissie van 7 januari 2025 tot heropening van de visserij op golfrog in de wateren van de Unie van 9 door vaartuigen die de vlag van Spanje voeren, door intrekking van Verordening (EU) 2024/1819",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-10",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0053",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0054",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/54 van de Commissie van 7 januari 2025 tot heropening van de visserij op roodbaars in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2815",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0054",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0054"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-11-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0054",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0054",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0054",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0054",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0054",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0054",
+    "title": "Verordening (EU) 2025/54 van de Commissie van 7 januari 2025 tot heropening van de visserij op roodbaars in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2815",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-10",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0054",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0055",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/55 van de Commissie van 7 januari 2025 tot heropening van de visserij op schelvis in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2813",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0055",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0055"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-11-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0055",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0055",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0055",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0055",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-14",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0055",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0055",
+    "title": "Verordening (EU) 2025/55 van de Commissie van 7 januari 2025 tot heropening van de visserij op schelvis in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2813",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-13",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0055",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0056",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/56 van de Commissie van 7 januari 2025 tot heropening van de visserij op kabeljauw in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2870",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0056",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0056"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-11-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0056",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0056",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0056",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0056",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-14",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0056",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0056",
+    "title": "Verordening (EU) 2025/56 van de Commissie van 7 januari 2025 tot heropening van de visserij op kabeljauw in de Noorse wateren van 1 en 2 door vaartuigen die de vlag van Frankrijk voeren, door intrekking van Verordening (EU) 2024/2870",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-13",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0056",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0064",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/64 van de Commissie van 8 januari 2025 tot vaststelling van een sluiting van de visserij op haring in de gebieden 6b en 6aN; wateren van het Verenigd Koninkrijk en internationale wateren van 5b voor vaartuigen die de vlag van Ierland voeren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0064",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0064"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0064",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0064",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0064",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-14",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0064",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0064",
+    "title": "Verordening (EU) 2025/64 van de Commissie van 8 januari 2025 tot vaststelling van een sluiting van de visserij op haring in de gebieden 6b en 6aN; wateren van het Verenigd Koninkrijk en internationale wateren van 5b voor vaartuigen die de vlag van Ierland voeren",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-13",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0064",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0076",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/76 van de Commissie van 10 januari 2025 tot vaststelling van een sluiting van de visserij op zeebrasem in de gebieden 6, 7 en 8 voor vaartuigen die de vlag van Frankrijk voeren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0076",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0076"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0076",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0076",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0076",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0076",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0076",
+    "title": "Verordening (EU) 2025/76 van de Commissie van 10 januari 2025 tot vaststelling van een sluiting van de visserij op zeebrasem in de gebieden 6, 7 en 8 voor vaartuigen die de vlag van Frankrijk voeren",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-16",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0076",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0077",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/77 van de Commissie van 10 januari 2025 tot vaststelling van een sluiting van de visserij op schelvis in de wateren van het Verenigd Koninkrijk, wateren van de Unie en internationale wateren van 6b en in de internationale wateren 12 en 14 voor vaartuigen die de vlag van Ierland voeren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0077",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0077"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0077",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0077",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0077",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0077",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0077",
+    "title": "Verordening (EU) 2025/77 van de Commissie van 10 januari 2025 tot vaststelling van een sluiting van de visserij op schelvis in de wateren van het Verenigd Koninkrijk, wateren van de Unie en internationale wateren van 6b en in de internationale wateren 12 en 14 voor vaartuigen die de vlag van Ierland voeren",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-16",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0077",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0090",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/90 van de Commissie van 10 januari 2025 tot vaststelling van een sluiting van de visserij op golfrog in de wateren van de Unie van 9 voor vaartuigen die de vlag van Spanje voeren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0090",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0090"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0090",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0090",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0090",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0090",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0090",
+    "title": "Verordening (EU) 2025/90 van de Commissie van 10 januari 2025 tot vaststelling van een sluiting van de visserij op golfrog in de wateren van de Unie van 9 voor vaartuigen die de vlag van Spanje voeren",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-17",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0090",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0095",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/95 van de Commissie van 13 januari 2025 tot vaststelling van een sluiting van de visserij op schol in de gebieden 7h, 7j en 7k voor vaartuigen die de vlag van België voeren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0095",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0095"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0095",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0095",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0095",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0095",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0095",
+    "title": "Verordening (EU) 2025/95 van de Commissie van 13 januari 2025 tot vaststelling van een sluiting van de visserij op schol in de gebieden 7h, 7j en 7k voor vaartuigen die de vlag van België voeren",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-17",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0095",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0104",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/104 van de Commissie van 14 januari 2025 tot vaststelling van een sluiting van de visserij op tong in de gebieden 7h, 7j en 7k voor vaartuigen die de vlag van België voeren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0104",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0104"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0104",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-14",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0104",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0104",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0104",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0104",
+    "title": "Verordening (EU) 2025/104 van de Commissie van 14 januari 2025 tot vaststelling van een sluiting van de visserij op tong in de gebieden 7h, 7j en 7k voor vaartuigen die de vlag van België voeren",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-21",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0104",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0202",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/202 van de Raad van 30 januari 2025 tot vaststelling, voor 2025 en 2026, van de vangstmogelijkheden voor bepaalde visbestanden die in de wateren van de Unie en, voor vissersvaartuigen van de Unie, in bepaalde wateren buiten de Unie van toepassing zijn, en tot wijziging van Verordening (EU) 2024/257 wat betreft vangstmogelijkheden voor 2025",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0202"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Raad van de Europese Unie"
+  ],
+  "institutions": [
+   "Raad van de Europese Unie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-01-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-12-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-01-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-01-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-02-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-04-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-06-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-07-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2025-11-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2025-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2026-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2026-01-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2026-01-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2026-03-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2026-05-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2026-06-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2026-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2027-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0202",
+    "title": "Verordening (EU) 2025/202 van de Raad van 30 januari 2025 tot vaststelling, voor 2025 en 2026, van de vangstmogelijkheden voor bepaalde visbestanden die in de wateren van de Unie en, voor vissersvaartuigen van de Unie, in bepaalde wateren buiten de Unie van toepassing zijn, en tot wijziging van Verordening (EU) 2024/257 wat betreft vangstmogelijkheden voor 2025",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-01-31",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0202",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "vastgesteld-voorstel",
+    "target": "52024PC0506",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0506",
+    "note": ""
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R0262",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/262 van de Commissie van 2 februari 2025 tot heropening van de visserij op blauwvintonijn in de Atlantische Oceaan, ten oosten van 45° WL, en de Middellandse Zee voor vaartuigen die de vlag van Griekenland voeren, door intrekking van Verordening (EU) 2024/3250 van de Commissie",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0262",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R0262"
+   ]
+  },
+  "subjects": [
+   "Visserijbeleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Maritieme Zaken en Visserij",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "niet meer geldig",
+   "date": "2024-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-12-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0262",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2024-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0262",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-02-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0262",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-02-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0262",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-02-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0262",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R0262",
+    "title": "Verordening (EU) 2025/262 van de Commissie van 2 februari 2025 tot heropening van de visserij op blauwvintonijn in de Atlantische Oceaan, ten oosten van 45° WL, en de Middellandse Zee voor vaartuigen die de vlag van Griekenland voeren, door intrekking van Verordening (EU) 2024/3250 van de Commissie",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-02-06",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R0262",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32025R1989",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2025/1989 van de Commissie van 2 oktober 2025 tot rectificatie van Verordening (EU) nr. 1408/2013 inzake de toepassing van de artikelen 107 en 108 van het Verdrag betreffende de werking van de Europese Unie op de-minimissteun in de landbouwsector",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R1989",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32025R1989"
+   ]
+  },
+  "subjects": [
+   "Groepsvrijstellingsverordeningen",
+   "Steunmaatregelen van de lidstaten"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Concurrentie",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Concurrentie",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2025-10-23",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R1989",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2025-10-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R1989",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2025-10-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R1989",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-10-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R1989",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2032-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R1989",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32025R1989",
+    "title": "Verordening (EU) 2025/1989 van de Commissie van 2 oktober 2025 tot rectificatie van Verordening (EU) nr. 1408/2013 inzake de toepassing van de artikelen 107 en 108 van het Verdrag betreffende de werking van de Europese Unie op de-minimissteun in de landbouwsector",
+    "kind": "Vastgestelde verordening",
+    "date": "2025-10-03",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R1989",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-52024PC0255",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de landbouwrekeningen in de Unie (codificatie)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0255",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "52024PC0255"
+   ],
+   "com": [
+    "COM(2024) 255"
+   ]
+  },
+  "subjects": [
+   "Inlichtingen en verificaties",
+   "Landbouw en visserij"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Juridische Dienst"
+  ],
+  "institutions": [
+   "Europese Commissie",
+   "Juridische Dienst"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2024-07-02",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2024-06-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0255",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0255",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0255",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-09-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0255",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_PROPLEGAME_byCOM",
+    "label": "Goedkeuring van een gewijzigd wetgevingsvoorstel door de Commissie",
+    "date": "2026-04-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0255",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52024PC0255",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de landbouwrekeningen in de Unie (codificatie)",
+    "kind": "Voorstel van de Commissie",
+    "date": "2024-06-20",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0255",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

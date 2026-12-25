@@ -1,0 +1,121 @@
+[
+ {
+  "id": "nl-27274",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden Kathmann en Maatoug tot wijziging van het Burgerlijk Wetboek in verband met de invoering van een klachtrecht voor de individuele werknemer",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02010&did=2007D02010",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "27274"
+   ],
+   "zaak": [
+    "2007Z02003"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
+  ],
+  "status": {
+   "phase": "ingediend",
+   "date": "2000-09-05",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2000-09-05",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02010&did=2007D02010",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2007D02009",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2000-09-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02009&did=2007D02009",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02010",
+    "title": "Voorstel van Wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2000-09-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02010&did=2007D02010",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02011",
+    "title": "Memorie van Toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2000-09-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02011&did=2007D02011",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02012",
+    "title": "Voorstel van wet zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2001-02-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02012&did=2007D02012",
+    "language": "nl"
+   },
+   {
+    "id": "2007D02013",
+    "title": "Verslag (nader, tweede nader etc)",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2001-06-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D02013&did=2007D02013",
+    "language": "nl"
+   },
+   {
+    "id": "2022D18876",
+    "title": "Brief van de leden Kathmann en Maatoug inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2022-05-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D18876&did=2022D18876",
+    "language": "nl"
+   },
+   {
+    "id": "2022D19052",
+    "title": "Bijgewerkt t/m nr. 6 (Brief overname d.d. 13 mei 2022)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2022-05-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D19052&did=2022D19052",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-18T17:58:06.833+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

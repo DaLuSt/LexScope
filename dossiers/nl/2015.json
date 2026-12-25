@@ -1,0 +1,589 @@
+[
+ {
+  "id": "nl-34126",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Wijziging van het Wetboek van Strafrecht in verband met de herziening van de regeling inzake de meerdaadse samenloop in strafzaken (herziening regeling meerdaadse samenloop in strafzaken)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2026-20.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "34126"
+   ],
+   "zaak": [
+    "2015Z00545"
+   ],
+   "staatsblad": [
+    "stb-2026-20"
+   ],
+   "bwb": [
+    "BWBR0001854",
+    "BWBR0052277"
+   ]
+  },
+  "subjects": [
+   "Recht | Strafrecht"
+  ],
+  "sectors": [],
+  "responsible": [
+   "minister van Veiligheid en Justitie",
+   "Ministerie van Justitie en Veiligheid"
+  ],
+  "institutions": [
+   "Vaste commissie voor Justitie en Veiligheid"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2026-07-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2015-01-14",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D01165&did=2015D01165",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2015-01-14",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D01172&did=2015D01172",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2015-01-20",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2015A00153",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2015-03-12",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2015A00347",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2018-03-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2016A00981",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Aangenomen door de Tweede Kamer",
+    "date": "2018-03-27",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2018A01165",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer gemeld",
+    "date": "2026-01-20",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D02616&did=2026D02616",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2026-01-21",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-20.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2026-20)",
+    "date": "2026-02-06",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-20.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-07-01",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-20.html",
+    "note": "Betreft BWBR0001854, BWBR0052277",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2015D01165",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2015-01-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D01165&did=2015D01165",
+    "language": "nl"
+   },
+   {
+    "id": "2015D01170",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2015-01-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D01170&did=2015D01170",
+    "language": "nl"
+   },
+   {
+    "id": "2015D01172",
+    "title": "34126 ARvS inzake Wijziging van het Wetboek van Strafrecht in verband met de herziening van de regeling inzake de meerdaadse samenloop in strafzaken (herziening regeling meerdaadse samenloop in strafzaken)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2015-01-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D01172&did=2015D01172",
+    "language": "nl"
+   },
+   {
+    "id": "2015D01186",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2015-01-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D01186&did=2015D01186",
+    "language": "nl"
+   },
+   {
+    "id": "2015D01218",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2015-01-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D01218&did=2015D01218",
+    "language": "nl"
+   },
+   {
+    "id": "2015D09295",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2015-03-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D09295&did=2015D09295",
+    "language": "nl"
+   },
+   {
+    "id": "2016D04123",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2016-02-02",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016D04123&did=2016D04123",
+    "language": "nl"
+   },
+   {
+    "id": "2018D22699",
+    "title": "eindtekst 34126",
+    "kind": "Eindtekst",
+    "date": "2018-03-27",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D22699&did=2018D22699",
+    "language": "nl"
+   },
+   {
+    "id": "2026D02616",
+    "title": "Besluit Eerste Kamer inzake Wijziging van het Wetboek van Strafrecht in verband met de herziening van de regeling inzake de meerdaadse samenloop in strafzaken (herziening regeling meerdaadse samenloop in strafzaken)",
+    "kind": "Brief Eerste Kamer",
+    "date": "2026-01-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D02616&did=2026D02616",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2026-20",
+    "title": "Wet van 21 januari 2026, houdende wijziging van het Wetboek van Strafrecht in verband met de herziening van de regeling inzake de meerdaadse samenloop in strafzaken (herziening regeling meerdaadse samenloop in strafzaken)",
+    "kind": "Staatsblad",
+    "date": "2026-02-06",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-20.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "bwb",
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-01-22T09:52:41.06+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-34309",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Regels met betrekking tot de terugkeer van vreemdelingen en vreemdelingenbewaring (Wet terugkeer en vreemdelingenbewaring)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2026-314.html",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet terugkeer en vreemdelingenbewaring"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "34309"
+   ],
+   "zaak": [
+    "2015Z18003"
+   ],
+   "staatsblad": [
+    "stb-2026-314"
+   ],
+   "bwb": [
+    "BWBR0001854",
+    "BWBR0005848",
+    "BWBR0006368",
+    "BWBR0009709",
+    "BWBR0011756",
+    "BWBR0011823",
+    "BWBR0053231"
+   ]
+  },
+  "subjects": [
+   "Migratie en integratie | Organisatie en beleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "staatssecretaris van Veiligheid en Justitie",
+   "Ministerie van Justitie en Veiligheid"
+  ],
+  "institutions": [
+   "Vaste commissie voor Justitie en Veiligheid"
+  ],
+  "status": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-10-16",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2015-09-30",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D36710&did=2015D36710",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2015-09-30",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D36735&did=2015D36735",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2015-10-06",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2015A04164",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Rondetafelgesprek",
+    "date": "2015-12-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2015A05037",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2015-12-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2015A04732",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2017-12-21",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2017A03744",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Wetgevingsoverleg",
+    "date": "2018-06-11",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2018A02447",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Aangenomen door de Tweede Kamer",
+    "date": "2018-06-19",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2018A02822",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer gemeld",
+    "date": "2026-10-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D51412&did=2026D51412",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2026-10-14",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-314.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2026-314)",
+    "date": "2026-10-15",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-314.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-10-16",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-314.html",
+    "note": "Betreft BWBR0011823, BWBR0053231",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding, datum nog niet bekend",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-314.html",
+    "note": "Betreft BWBR0001854, BWBR0005848, BWBR0006368, BWBR0009709, BWBR0011756, BWBR0011823, BWBR0053231",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2015D36710",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2015-09-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D36710&did=2015D36710",
+    "language": "nl"
+   },
+   {
+    "id": "2015D36711",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2015-09-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D36711&did=2015D36711",
+    "language": "nl"
+   },
+   {
+    "id": "2015D36735",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2015-09-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D36735&did=2015D36735",
+    "language": "nl"
+   },
+   {
+    "id": "2015D36739",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2015-09-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D36739&did=2015D36739",
+    "language": "nl"
+   },
+   {
+    "id": "2015D36736",
+    "title": "34309 Advies Afdeling advisering Raad van State inzake Regels met betrekking tot de terugkeer van vreemdelingen en vreemdelingenbewaring (Wet terugkeer en vreemdelingenbewaring)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2015-10-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D36736&did=2015D36736",
+    "language": "nl"
+   },
+   {
+    "id": "2015D51220",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2015-12-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D51220&did=2015D51220",
+    "language": "nl"
+   },
+   {
+    "id": "2016D18423",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2016-05-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016D18423&did=2016D18423",
+    "language": "nl"
+   },
+   {
+    "id": "2016D18425",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2016-05-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016D18425&did=2016D18425",
+    "language": "nl"
+   },
+   {
+    "id": "2017D38765",
+    "title": "Nader verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2017-12-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D38765&did=2017D38765",
+    "language": "nl"
+   },
+   {
+    "id": "2018D27067",
+    "title": "Nota naar aanleiding van het nader verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2018-04-26",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D27067&did=2018D27067",
+    "language": "nl"
+   },
+   {
+    "id": "2016D18640",
+    "title": "34309, bijgewerkt t/m nr. 12 (2e NvW d.d. 2 mei 2018)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2018-05-02",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016D18640&did=2016D18640",
+    "language": "nl"
+   },
+   {
+    "id": "2018D27069",
+    "title": "Tweede nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2018-05-02",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D27069&did=2018D27069",
+    "language": "nl"
+   },
+   {
+    "id": "2018D40362",
+    "title": "Eindtekst",
+    "kind": "Eindtekst",
+    "date": "2018-06-19",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D40362&did=2018D40362",
+    "language": "nl"
+   },
+   {
+    "id": "2018D37175",
+    "title": "Verslag van een wetgevingsoverleg, gehouden op 11 juni 2018, over Wet terugkeer en vreemdelingenbewaring",
+    "kind": "Verslag van een wetgevingsoverleg",
+    "date": "2018-06-29",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018D37175&did=2018D37175",
+    "language": "nl"
+   },
+   {
+    "id": "2026D51412",
+    "title": "Besluit Eerste Kamer inzake regels met betrekking tot de terugkeer van vreemdelingen en vreemdelingenbewaring (Wet terugkeer en vreemdelingenbewaring)",
+    "kind": "Brief Eerste Kamer",
+    "date": "2026-10-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D51412&did=2026D51412",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2026-314",
+    "title": "Wet van 14 oktober 2026 tot regels met betrekking tot de terugkeer van vreemdelingen en vreemdelingenbewaring (Wet terugkeer en vreemdelingenbewaring)",
+    "kind": "Staatsblad",
+    "date": "2026-10-15",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-314.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "bwb",
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-10-15T09:26:57.493+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

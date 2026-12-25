@@ -1,0 +1,3387 @@
+[
+ {
+  "id": "nl-35384",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Wijziging van de Wet op het bevolkingsonderzoek in verband met actuele ontwikkelingen op het terrein van preventief gezondheidsonderzoek",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04221&did=2020D04221",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "35384"
+   ],
+   "zaak": [
+    "2020Z01985"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "staatssecretaris van Volksgezondheid, Welzijn en Sport"
+  ],
+  "institutions": [
+   "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
+  ],
+  "status": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-02-03",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04221&did=2020D04221",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2020-02-03",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04224&did=2020D04224",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2020-02-06",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A00472",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2020-03-11",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A00683",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2021-09-09",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2021A03065",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2022-06-08",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2021A05416",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D04221",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2020-02-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04221&did=2020D04221",
+    "language": "nl"
+   },
+   {
+    "id": "2020D04223",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2020-02-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04223&did=2020D04223",
+    "language": "nl"
+   },
+   {
+    "id": "2020D04224",
+    "title": "35384 Advies Afdeling advisering Raad van State inzake Wijziging van de Wet op het bevolkingsonderzoek in verband met actuele ontwikkelingen op het terrein van preventief gezondheidsonderzoek",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2020-02-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04224&did=2020D04224",
+    "language": "nl"
+   },
+   {
+    "id": "2020D04227",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2020-02-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04227&did=2020D04227",
+    "language": "nl"
+   },
+   {
+    "id": "2020D04234",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2020-02-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04234&did=2020D04234",
+    "language": "nl"
+   },
+   {
+    "id": "2020D11913",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2020-03-26",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D11913&did=2020D11913",
+    "language": "nl"
+   },
+   {
+    "id": "2020D38770",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2020-10-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D38770&did=2020D38770",
+    "language": "nl"
+   },
+   {
+    "id": "2021D09872",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2021-03-11",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D09872&did=2021D09872",
+    "language": "nl"
+   },
+   {
+    "id": "2021D18806",
+    "title": "Tweede nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2021-05-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D18806&did=2021D18806",
+    "language": "nl"
+   },
+   {
+    "id": "2021D10141",
+    "title": "35384, bijgewerkt t/m nr. 12 (2e NvW d.d. 21 mei 2021)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2021-05-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D10141&did=2021D10141",
+    "language": "nl"
+   },
+   {
+    "id": "2025D02749",
+    "title": "Brief houdende intrekking van het wetsvoorstel",
+    "kind": "Brief regering",
+    "date": "2025-01-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D02749&did=2025D02749",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-04-02T09:58:55.723+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35386",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden Klaver en Ouwehand tot wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met de invoering van een vuurwerkverbod voor consumenten (Wet veilige jaarwisseling)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2026-7.html",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet veilige jaarwisseling"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35386"
+   ],
+   "zaak": [
+    "2020Z02158"
+   ],
+   "staatsblad": [
+    "stb-2026-7"
+   ],
+   "bwb": [
+    "BWBR0002063",
+    "BWBR0003245",
+    "BWBR0013360",
+    "BWBR0052194"
+   ]
+  },
+  "subjects": [
+   "Openbare orde en veiligheid | Organisatie en beleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer",
+   "Ministerie van Infrastructuur en Waterstaat"
+  ],
+  "institutions": [
+   "Vaste commissie voor Infrastructuur en Waterstaat",
+   "Vaste commissie voor Justitie en Veiligheid"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2026-08-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-02-05",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04519&did=2020D04519",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2022-02-16",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D06076&did=2022D06076",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2022-03-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2022A01744",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2022-06-08",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2022A04354",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2025-02-19",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2022A05115",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2025-04-03",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A01486",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Aangenomen door de Tweede Kamer",
+    "date": "2025-04-08",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A02887",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2025-12-16",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-7.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2026-7)",
+    "date": "2026-01-19",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-7.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-08-01",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-7.html",
+    "note": "Betreft BWBR0002063, BWBR0003245, BWBR0013360, BWBR0052194",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D04515",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2020-02-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04515&did=2020D04515",
+    "language": "nl"
+   },
+   {
+    "id": "2020D04519",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-02-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04519&did=2020D04519",
+    "language": "nl"
+   },
+   {
+    "id": "2020D04521",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-02-05",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D04521&did=2020D04521",
+    "language": "nl"
+   },
+   {
+    "id": "2022D06076",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemers",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2022-02-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D06076&did=2022D06076",
+    "language": "nl"
+   },
+   {
+    "id": "2022D06078",
+    "title": "Voorstel van wet zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2022-02-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D06078&did=2022D06078",
+    "language": "nl"
+   },
+   {
+    "id": "2022D06079",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2022-02-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D06079&did=2022D06079",
+    "language": "nl"
+   },
+   {
+    "id": "2022D10639",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2022-03-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D10639&did=2022D10639",
+    "language": "nl"
+   },
+   {
+    "id": "2022D13037",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2022-04-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D13037&did=2022D13037",
+    "language": "nl"
+   },
+   {
+    "id": "2022D13038",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2022-04-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D13038&did=2022D13038",
+    "language": "nl"
+   },
+   {
+    "id": "2022D13142",
+    "title": "35386, bijgewerkt t/m nr. 12 (2e NvW d.d. 17 februari 2025)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2022-04-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D13142&did=2022D13142",
+    "language": "nl"
+   },
+   {
+    "id": "2025D06608",
+    "title": "Tweede Nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2025-02-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D06608&did=2025D06608",
+    "language": "nl"
+   },
+   {
+    "id": "2025D45916",
+    "title": "35386, eindtekst",
+    "kind": "Eindtekst",
+    "date": "2025-04-08",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D45916&did=2025D45916",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2026-7",
+    "title": "Wet van 16 december 2025 tot wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met de invoering van een vuurwerkverbod voor consumenten (Wet veilige jaarwisseling)",
+    "kind": "Staatsblad",
+    "date": "2026-01-19",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-7.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "bwb",
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-11-10T11:24:31.82+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35396",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Wijziging van de Spoorwegwet en enige andere wetten in verband met de wijziging van aansturing van en verantwoording door ProRail B.V. (Wet sturing en verantwoording ProRail B.V.)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D06571&did=2020D06571",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet sturing en verantwoording ProRail B.V."
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35396"
+   ],
+   "zaak": [
+    "2020Z03120"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "minister voor Milieu en Wonen"
+  ],
+  "institutions": [
+   "Vaste commissie voor Binnenlandse Zaken",
+   "Vaste commissie voor Infrastructuur en Waterstaat"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2020-02-18",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-02-14",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D06571&did=2020D06571",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2020-02-14",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D06583&did=2020D06583",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2020-02-18",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A00733",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Technische briefing",
+    "date": "2020-06-25",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A01307",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2020-09-14",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A03108",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2020-11-25",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A05389",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Technische briefing",
+    "date": "2022-03-31",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2022A02368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Technische briefing",
+    "date": "2024-11-19",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A07367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Technische briefing",
+    "date": "2024-11-26",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08432",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2025-01-30",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A06404",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D06571",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2020-02-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D06571&did=2020D06571",
+    "language": "nl"
+   },
+   {
+    "id": "2020D06572",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2020-02-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D06572&did=2020D06572",
+    "language": "nl"
+   },
+   {
+    "id": "2020D06583",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2020-02-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D06583&did=2020D06583",
+    "language": "nl"
+   },
+   {
+    "id": "2020D06584",
+    "title": "35396 Advies Afdeling advisering Raad van State inzake wijziging van de Spoorwegwet en enige andere wetten in verband met de omvorming van ProRail van een besloten vennootschap tot een publiekrechtelijk zelfstandig bestuursorgaan (Wet publiekrechtelijke omvorming ProRail)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2020-02-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D06584&did=2020D06584",
+    "language": "nl"
+   },
+   {
+    "id": "2020D06603",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2020-02-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D06603&did=2020D06603",
+    "language": "nl"
+   },
+   {
+    "id": "2020D35262",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2020-09-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D35262&did=2020D35262",
+    "language": "nl"
+   },
+   {
+    "id": "2020D42212",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2020-10-26",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D42212&did=2020D42212",
+    "language": "nl"
+   },
+   {
+    "id": "2020D48263",
+    "title": "Nader verslag (herdruk)",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2020-11-25",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D48263&did=2020D48263",
+    "language": "nl"
+   },
+   {
+    "id": "2020D48828",
+    "title": "Nota naar aanleiding van het nader verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2020-11-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D48828&did=2020D48828",
+    "language": "nl"
+   },
+   {
+    "id": "2020D49521",
+    "title": "Verzoek aan staatssecretaris om toelichting financiële afwikkeling omvormingsproces ProRail",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2020-12-02",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D49521&did=2020D49521",
+    "language": "nl"
+   },
+   {
+    "id": "2021D02572",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2021-01-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D02572&did=2021D02572",
+    "language": "nl"
+   },
+   {
+    "id": "2022D24362",
+    "title": "Tweede nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2022-06-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D24362&did=2022D24362",
+    "language": "nl"
+   },
+   {
+    "id": "2021D02893",
+    "title": "35396, Bijgewerkt t/m nr. 19 (Derde NvW d.d. 16 januari 2024)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2024-01-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D02893&did=2021D02893",
+    "language": "nl"
+   },
+   {
+    "id": "2024D00514",
+    "title": "Derde nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2024-01-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D00514&did=2024D00514",
+    "language": "nl"
+   },
+   {
+    "id": "2024D00517",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2024-01-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D00517&did=2024D00517",
+    "language": "nl"
+   },
+   {
+    "id": "2024D32844",
+    "title": "Aan de staatssecretaris van Infrastructuur en Waterstaat - Verzoek om brief over voornemens kabinet inzake omvorming ProRail tot zelfstandig bestuursorgaan (35396)",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2024-09-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D32844&did=2024D32844",
+    "language": "nl"
+   },
+   {
+    "id": "2024D40309",
+    "title": "Aan de staatssecretaris van Infrastructuur en Waterstaat - Verzoek om reactie op brief OR ProRail en om technische briefing",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2024-10-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D40309&did=2024D40309",
+    "language": "nl"
+   },
+   {
+    "id": "2025D03870",
+    "title": "Tweede nader verslag (herdruk)",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2025-01-31",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D03870&did=2025D03870",
+    "language": "nl"
+   },
+   {
+    "id": "2025D23182",
+    "title": "Nota naar aanleiding van het tweede nader verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2025-05-26",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D23182&did=2025D23182",
+    "language": "nl"
+   },
+   {
+    "id": "2026D11174",
+    "title": "Aan de minister een staatssecretaris van Infrastructuur en Waterstaat - Verzoek om brief inzake intenties met eerder controversieel verklaarde wetsvoorstellen inzake ProRail en Maatschappelijke Raad Schiphol",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2026-03-11",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D11174&did=2026D11174",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-03-25T12:07:54.807+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35406",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden Markuszower en De Graaf tot wijziging van de Vreemdelingenwet in verband met afschaffing van de dwangsomregeling bij asielaanvragen (Noodwet afschaffing dwangsomregeling ter voorkoming van misbruik door asielzoekers)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09262&did=2020D09262",
+  "language": "nl",
+  "alternative_titles": [
+   "Noodwet afschaffing dwangsomregeling ter voorkoming van misbruik door asielzoekers"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35406"
+   ],
+   "zaak": [
+    "2020Z04439"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Asiel en Migratie"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2020-05-07",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-03-06",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09262&did=2020D09262",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2020-05-07",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D17206&did=2020D17206",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2020-05-07",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A01896",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2020-05-20",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A01993",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A03167",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D09261",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2020-03-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09261&did=2020D09261",
+    "language": "nl"
+   },
+   {
+    "id": "2020D09262",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-03-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09262&did=2020D09262",
+    "language": "nl"
+   },
+   {
+    "id": "2020D09263",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-03-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09263&did=2020D09263",
+    "language": "nl"
+   },
+   {
+    "id": "2020D17206",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemers",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2020-05-07",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D17206&did=2020D17206",
+    "language": "nl"
+   },
+   {
+    "id": "2020D17218",
+    "title": "Voorstel van wet zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-05-07",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D17218&did=2020D17218",
+    "language": "nl"
+   },
+   {
+    "id": "2020D17219",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-05-07",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D17219&did=2020D17219",
+    "language": "nl"
+   },
+   {
+    "id": "2020D19750",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2020-05-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D19750&did=2020D19750",
+    "language": "nl"
+   },
+   {
+    "id": "2020D24343",
+    "title": "Brief van de leden Wilders en Emiel van Dijk inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2020-06-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D24343&did=2020D24343",
+    "language": "nl"
+   },
+   {
+    "id": "2020D25541",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2020-06-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D25541&did=2020D25541",
+    "language": "nl"
+   },
+   {
+    "id": "2021D03898",
+    "title": "Verzoek inzake nog te ontvangen wetsvoorstel over de definitieve afschaffing dwangsommen in vreemdelingenzaken",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2021-01-28",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D03898&did=2021D03898",
+    "language": "nl"
+   },
+   {
+    "id": "2021D15471",
+    "title": "Brief van de leden Markuszower en De Graaf inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2021-04-26",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D15471&did=2021D15471",
+    "language": "nl"
+   },
+   {
+    "id": "2021D15474",
+    "title": "Bijgewerkt t/m nr. 10 (brief overname verdediging wetsvoorstel d.d. 26 april 2021)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2021-04-26",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D15474&did=2021D15474",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-05T11:40:04.983+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35410",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Bushoff houdende wijziging van de Geneesmiddelenwet, de Wet medische hulpmiddelen en de Wet op de beroepen in de individuele gezondheidszorg, tot oprichting van een openbaar register over de financiële betrekkingen tussen vergunninghouders en fabrikanten van geneesmiddelen en leveranciers van medische hulpmiddelen enerzijds en beroepsbeoefenaren, maatschappen, zorginstellingen, derden en patiënten-consumentenorganisaties anderzijds (Wet transparantieregister zorg)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09670&did=2020D09670",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet transparantieregister zorg"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35410"
+   ],
+   "zaak": [
+    "2020Z04593"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2021-02-10",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-03-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09670&did=2020D09670",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2021-02-09",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D05814&did=2021D05814",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2021-02-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2021A00958",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2021-07-08",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2021A04358",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D09669",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2020-03-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09669&did=2020D09669",
+    "language": "nl"
+   },
+   {
+    "id": "2020D09670",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-03-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09670&did=2020D09670",
+    "language": "nl"
+   },
+   {
+    "id": "2020D09671",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-03-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D09671&did=2020D09671",
+    "language": "nl"
+   },
+   {
+    "id": "2021D05814",
+    "title": "Advies van de Afdeling advisering van de Raad van State en Reactie van de initiatiefnemer",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2021-02-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D05814&did=2021D05814",
+    "language": "nl"
+   },
+   {
+    "id": "2021D05815",
+    "title": "Voorstel van wet zoals gewijzigd naar aanleiding van het advies van de Afdeling advisering van de Raad van State",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2021-02-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D05815&did=2021D05815",
+    "language": "nl"
+   },
+   {
+    "id": "2021D05819",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het advies van de Afdeling advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2021-02-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D05819&did=2021D05819",
+    "language": "nl"
+   },
+   {
+    "id": "2021D24230",
+    "title": "Brief van het lid Ploumen inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2021-06-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D24230&did=2021D24230",
+    "language": "nl"
+   },
+   {
+    "id": "2021D24239",
+    "title": "35410, bijgewerkt t/m nr. 8 (overnamebrief d.d. 18 juni 2021)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2021-06-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D24239&did=2021D24239",
+    "language": "nl"
+   },
+   {
+    "id": "2021D28984",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2021-07-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D28984&did=2021D28984",
+    "language": "nl"
+   },
+   {
+    "id": "2024D20760",
+    "title": "Brief van het lid Bushoff inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2024-05-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D20760&did=2024D20760",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-19T09:58:42.747+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35423",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Wijziging van de Postwet 2009 in verband met de wijziging van de toegangsregulering van postvervoerders tot een landelijk netwerk voor postaanbieding, de borging van de continuïteit van de universele postdienst, de flexibilisering van de eisen aan de universele postdienst en de bescherming van de arbeidspositie van postbezorgers",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D12177&did=2020D12177",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "35423"
+   ],
+   "zaak": [
+    "2020Z05820"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "staatssecretaris van Economische Zaken en Klimaat"
+  ],
+  "institutions": [
+   "Vaste commissie voor Economische Zaken"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2020-04-01",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-03-30",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D12177&did=2020D12177",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2020-03-30",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D12180&did=2020D12180",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2020-04-01",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A01463",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2020-05-14",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A01567",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Technische briefing",
+    "date": "2020-11-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A04469",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2025-12-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A07616",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2027-03-22",
+    "date_status": "verwacht",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2022A06042",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D12177",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2020-03-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D12177&did=2020D12177",
+    "language": "nl"
+   },
+   {
+    "id": "2020D12178",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2020-03-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D12178&did=2020D12178",
+    "language": "nl"
+   },
+   {
+    "id": "2020D12180",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2020-03-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D12180&did=2020D12180",
+    "language": "nl"
+   },
+   {
+    "id": "2020D12181",
+    "title": "35423 Advies Afdeling advisering Raad van State inzake wijziging van de Postwet 2009 in verband met de wijziging van de toegangsregulering van postvervoerders tot een landelijk netwerk voor postaanbieding, de borging van de continuïteit van de universele postdienst, de flexibilisering van de eisen aan de universele postdienst en de bescherming van de arbeidspositie van postbezorgers",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2020-03-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D12181&did=2020D12181",
+    "language": "nl"
+   },
+   {
+    "id": "2020D12184",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2020-03-30",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D12184&did=2020D12184",
+    "language": "nl"
+   },
+   {
+    "id": "2020D18928",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2020-05-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D18928&did=2020D18928",
+    "language": "nl"
+   },
+   {
+    "id": "2020D37458",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2020-09-28",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D37458&did=2020D37458",
+    "language": "nl"
+   },
+   {
+    "id": "2025D30860",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2025-08-25",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D30860&did=2025D30860",
+    "language": "nl"
+   },
+   {
+    "id": "2025D35740",
+    "title": "35423, bijgewerkt t/m nr. 10 (NvW d.d. 25 augustus 2025)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2025-08-25",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D35740&did=2025D35740",
+    "language": "nl"
+   },
+   {
+    "id": "2025D53185",
+    "title": "Nader verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2025-12-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D53185&did=2025D53185",
+    "language": "nl"
+   },
+   {
+    "id": "2026D06488",
+    "title": "Nota naar aanleiding van het nader verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2026-02-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D06488&did=2026D06488",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-03-05T22:40:37.307+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35501",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Wijziging van de Wet terugkeer en vreemdelingenbewaring en enige andere wetten met het oog op het handhaven van de mogelijkheden om maatregelen te nemen ten aanzien van overlastgevende vreemdelingen, het verruimen van de mogelijkheden tot ongewenstverklaring en het verhogen van het strafmaximum van artikel 197 van het Wetboek van Strafrecht (novelle Wet terugkeer en vreemdelingenbewaring)",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2026-315.html",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "35501"
+   ],
+   "zaak": [
+    "2020Z11768"
+   ],
+   "staatsblad": [
+    "stb-2026-315"
+   ],
+   "bwb": [
+    "BWBR0001854",
+    "BWBR0005537",
+    "BWBR0011823",
+    "BWBR0053231",
+    "BWBR0053236"
+   ]
+  },
+  "subjects": [
+   "Migratie en integratie | Organisatie en beleid"
+  ],
+  "sectors": [],
+  "responsible": [
+   "staatssecretaris van Justitie en Veiligheid",
+   "Ministerie van Justitie en Veiligheid"
+  ],
+  "institutions": [
+   "Vaste commissie voor Asiel en Migratie"
+  ],
+  "status": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-10-16",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-06-20",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D25275&did=2020D25275",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2020-06-20",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D25277&did=2020D25277",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2020-06-25",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A02856",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2020-09-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A03132",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2025-09-18",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06158",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2026-05-21",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2022A00786",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Aangenomen door de Tweede Kamer",
+    "date": "2026-06-04",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04522",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer gemeld",
+    "date": "2026-10-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D51419&did=2026D51419",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2026-10-14",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-315.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2026-315)",
+    "date": "2026-10-15",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-315.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-10-16",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-315.html",
+    "note": "Betreft BWBR0011823, BWBR0053231, BWBR0053236",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-12-17",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-315.html",
+    "note": "Betreft BWBR0001854, BWBR0005537, BWBR0011823, BWBR0053236",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding, datum nog niet bekend",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-315.html",
+    "note": "Betreft BWBR0001854, BWBR0011823, BWBR0053231, BWBR0053236",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D25275",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2020-06-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D25275&did=2020D25275",
+    "language": "nl"
+   },
+   {
+    "id": "2020D25276",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2020-06-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D25276&did=2020D25276",
+    "language": "nl"
+   },
+   {
+    "id": "2020D25277",
+    "title": "35501 Advies Afdeling advisering Raad van State inzake wijziging van de Wet terugkeer en vreemdelingenbewaring met het oog op het handhaven van de mogelijkheden om maatregelen te nemen ten aanzien van overlastgevende vreemdelingen",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2020-06-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D25277&did=2020D25277",
+    "language": "nl"
+   },
+   {
+    "id": "2020D25280",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2020-06-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D25280&did=2020D25280",
+    "language": "nl"
+   },
+   {
+    "id": "2020D25283",
+    "title": "Wijziging van de Wet terugkeer en vreemdelingenbewaring met het oog op het handhaven van de mogelijkheden om maatregelen te nemen ten aanzien van overlastgevende vreemdelingen",
+    "kind": "Koninklijke boodschap",
+    "date": "2020-06-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D25283&did=2020D25283",
+    "language": "nl"
+   },
+   {
+    "id": "2020D35598",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2020-09-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D35598&did=2020D35598",
+    "language": "nl"
+   },
+   {
+    "id": "2021D04633",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2021-02-02",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D04633&did=2021D04633",
+    "language": "nl"
+   },
+   {
+    "id": "2025D35950",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2025-09-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D35950&did=2025D35950",
+    "language": "nl"
+   },
+   {
+    "id": "2025D40230",
+    "title": "Nader verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2025-09-19",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D40230&did=2025D40230",
+    "language": "nl"
+   },
+   {
+    "id": "2025D41978",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2025-10-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D41978&did=2025D41978",
+    "language": "nl"
+   },
+   {
+    "id": "2026D21243",
+    "title": "Tweede nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2026-05-08",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D21243&did=2026D21243",
+    "language": "nl"
+   },
+   {
+    "id": "2025D36512",
+    "title": "35501, bijgewerkt t/m nr. 14 (Tweede NvW d.d. 12 mei 2026)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2026-05-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D36512&did=2025D36512",
+    "language": "nl"
+   },
+   {
+    "id": "2026D28714",
+    "title": "35501, eindtekst",
+    "kind": "Eindtekst",
+    "date": "2026-06-04",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D28714&did=2026D28714",
+    "language": "nl"
+   },
+   {
+    "id": "2026D51419",
+    "title": "Besluit Eerste Kamer inzake wijziging van de Wet terugkeer en vreemdelingenbewaring en enige andere wetten met het oog op het handhaven van de mogelijkheden om maatregelen te nemen ten aanzien van overlastgevende vreemdelingen, het verruimen van de mogelijkheden tot ongewenstverklaring en het verhogen van het strafmaximum van artikel 197 van het Wetboek van Strafrecht (novelle Wet terugkeer en vreemdelingenbewaring)",
+    "kind": "Brief Eerste Kamer",
+    "date": "2026-10-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D51419&did=2026D51419",
+    "language": "nl"
+   },
+   {
+    "id": "stb-2026-315",
+    "title": "Wet van 14 oktober 2026 tot wijziging van de Wet terugkeer en vreemdelingenbewaring en enige andere wetten met het oog op het handhaven van de mogelijkheden om maatregelen te nemen ten aanzien van overlastgevende vreemdelingen, het verruimen van de mogelijkheden tot ongewenstverklaring en het verhogen van het strafmaximum van artikel 197 van het Wetboek van Strafrecht (novelle Wet terugkeer en vreemdelingenbewaring)",
+    "kind": "Staatsblad",
+    "date": "2026-10-15",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-315.html",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "34309",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-315.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "bwb",
+   "officiele-publicaties",
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-10-15T09:32:54.993+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35523",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Van der Lee tot wijziging van de Wet op de dividendbelasting 1965 en enige andere belastingwetten in verband met de invoering van een conditionele eindafrekening (Spoedwet conditionele eindafrekening dividendbelasting)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D29207&did=2020D29207",
+  "language": "nl",
+  "alternative_titles": [
+   "Spoedwet conditionele eindafrekening dividendbelasting"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35523"
+   ],
+   "zaak": [
+    "2020Z13769"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Financiën"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2020-10-13",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-07-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D29207&did=2020D29207",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2020-10-09",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D39717&did=2020D39717",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2020-10-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A04480",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Rondetafelgesprek",
+    "date": "2020-11-30",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A05970",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2020-12-10",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A05250",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2021A06167",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D29206",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2020-07-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D29206&did=2020D29206",
+    "language": "nl"
+   },
+   {
+    "id": "2020D29207",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-07-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D29207&did=2020D29207",
+    "language": "nl"
+   },
+   {
+    "id": "2020D29208",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-07-10",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D29208&did=2020D29208",
+    "language": "nl"
+   },
+   {
+    "id": "2020D35985",
+    "title": "Brief van het lid Snels bij de nota van wijziging",
+    "kind": "Brief lid / fractie",
+    "date": "2020-09-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D35985&did=2020D35985",
+    "language": "nl"
+   },
+   {
+    "id": "2020D35987",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2020-09-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D35987&did=2020D35987",
+    "language": "nl"
+   },
+   {
+    "id": "2020D36237",
+    "title": "35523, bijgewerkt t/m nr. 5 (NvW d.d. 18 september 2020) (LET OP: deze bijtekst is achterhaald i.v.m. publicatie stuk nr. 8).",
+    "kind": "Bijgewerkte tekst",
+    "date": "2020-09-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D36237&did=2020D36237",
+    "language": "nl"
+   },
+   {
+    "id": "2020D39717",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2020-10-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D39717&did=2020D39717",
+    "language": "nl"
+   },
+   {
+    "id": "2020D39718",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer inzake de nota van wijziging",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2020-10-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D39718&did=2020D39718",
+    "language": "nl"
+   },
+   {
+    "id": "2020D39720",
+    "title": "Voorstel van wet zoals gewijzigd naar aanleiding van het Advies van de afdeling Advisering van de Raad van State",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-10-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D39720&did=2020D39720",
+    "language": "nl"
+   },
+   {
+    "id": "2020D39722",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het Advies van de afdeling Advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-10-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D39722&did=2020D39722",
+    "language": "nl"
+   },
+   {
+    "id": "2020D51783",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2020-12-11",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D51783&did=2020D51783",
+    "language": "nl"
+   },
+   {
+    "id": "2021D09905",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2021-03-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D09905&did=2021D09905",
+    "language": "nl"
+   },
+   {
+    "id": "2021D09907",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2021-03-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D09907&did=2021D09907",
+    "language": "nl"
+   },
+   {
+    "id": "2021D39833",
+    "title": "Tweede nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2021-10-26",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D39833&did=2021D39833",
+    "language": "nl"
+   },
+   {
+    "id": "2021D43563",
+    "title": "Brief van het lid Van der Lee inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2021-11-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D43563&did=2021D43563",
+    "language": "nl"
+   },
+   {
+    "id": "2021D43565",
+    "title": "Derde nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2021-11-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D43565&did=2021D43565",
+    "language": "nl"
+   },
+   {
+    "id": "2021D09917",
+    "title": "35523, bijgewerkt t/m nr. 17 (4e NvW d.d. 8 december 2021)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2021-12-08",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D09917&did=2021D09917",
+    "language": "nl"
+   },
+   {
+    "id": "2021D48451",
+    "title": "Vierde nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2021-12-08",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D48451&did=2021D48451",
+    "language": "nl"
+   },
+   {
+    "id": "2022D22921",
+    "title": "Advies Afdeling advisering Raad van State over de 4e NvW d.d. 8 december 2021",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2022-06-03",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D22921&did=2022D22921",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2024-02-19T10:59:02.367+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35534",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Podt houdende toetsing van levenseindebegeleiding van ouderen op verzoek en tot wijziging van het Wetboek van Strafrecht, de Wet op de beroepen in de individuele gezondheidszorg en enkele andere wetten (Wet toetsing levenseindebegeleiding van ouderen op verzoek)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30015&did=2020D30015",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet toetsing levenseindebegeleiding van ouderen op verzoek"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35534"
+   ],
+   "zaak": [
+    "2020Z14112"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2024-12-09",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-07-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30015&did=2020D30015",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2023-11-07",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D45615&did=2023D45615",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Rondetafelgesprek",
+    "date": "2024-12-09",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A07690",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Rondetafelgesprek",
+    "date": "2024-12-09",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A07330",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2025-02-12",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A09470",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D30014",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2020-07-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30014&did=2020D30014",
+    "language": "nl"
+   },
+   {
+    "id": "2020D30015",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-07-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30015&did=2020D30015",
+    "language": "nl"
+   },
+   {
+    "id": "2020D30016",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-07-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30016&did=2020D30016",
+    "language": "nl"
+   },
+   {
+    "id": "2022D17860",
+    "title": "Brief van het lid Van Meenen inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2022-05-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D17860&did=2022D17860",
+    "language": "nl"
+   },
+   {
+    "id": "2022D18079",
+    "title": "35534, bijgewerkt t/m nr. 5 (overnamebrief d.d. 15 mei 2023)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2022-05-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D18079&did=2022D18079",
+    "language": "nl"
+   },
+   {
+    "id": "2023D19956",
+    "title": "Brief van de leden Van Meenen en Podt inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2023-05-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D19956&did=2023D19956",
+    "language": "nl"
+   },
+   {
+    "id": "2023D45615",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2023-11-07",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D45615&did=2023D45615",
+    "language": "nl"
+   },
+   {
+    "id": "2023D45616",
+    "title": "Voorstel van wet zoals gewijzigd naar aanleiding van het advies van de Afdeling Advisering van de Raad van State",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2023-11-07",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D45616&did=2023D45616",
+    "language": "nl"
+   },
+   {
+    "id": "2023D45618",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het advies van de Afdeling Advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2023-11-07",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D45618&did=2023D45618",
+    "language": "nl"
+   },
+   {
+    "id": "2025D07093",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2025-02-19",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D07093&did=2025D07093",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-19T09:58:37.723+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35536",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Kathmann tot wijziging van de Arbeidsomstandighedenwet in verband met het aangaan van een gesprek tussen werkgever en werknemers over bereikbaarheid buiten werktijd",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30296&did=2020D30296",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "35536"
+   ],
+   "zaak": [
+    "2020Z14226"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2021-05-25",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-07-21",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30296&did=2020D30296",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2021-05-20",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D18735&did=2021D18735",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2021-05-25",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2021A03022",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2021-06-16",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2021A03225",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2023-02-09",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2022A05877",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2023A00706",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D30295",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2020-07-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30295&did=2020D30295",
+    "language": "nl"
+   },
+   {
+    "id": "2020D30296",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-07-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30296&did=2020D30296",
+    "language": "nl"
+   },
+   {
+    "id": "2020D30297",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-07-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D30297&did=2020D30297",
+    "language": "nl"
+   },
+   {
+    "id": "2021D18735",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2021-05-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D18735&did=2021D18735",
+    "language": "nl"
+   },
+   {
+    "id": "2021D18753",
+    "title": "Voorstel van wet zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2021-05-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D18753&did=2021D18753",
+    "language": "nl"
+   },
+   {
+    "id": "2021D18759",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2021-05-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D18759&did=2021D18759",
+    "language": "nl"
+   },
+   {
+    "id": "2021D23811",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2021-06-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D23811&did=2021D23811",
+    "language": "nl"
+   },
+   {
+    "id": "2022D10246",
+    "title": "Brief van het lid Kathmann inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2022-03-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D10246&did=2022D10246",
+    "language": "nl"
+   },
+   {
+    "id": "2022D10267",
+    "title": "35536, bijgewerkt t/m nr. 9 (overnamebrief d.d. 16 maart 2022)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2022-03-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D10267&did=2022D10267",
+    "language": "nl"
+   },
+   {
+    "id": "2022D26896",
+    "title": "Nota naar aanleiding van het verslag i",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2022-06-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D26896&did=2022D26896",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-18T17:58:26.893+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35636",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Jimmy Dijk tot wijziging van de Wet minimumloon en minimumvakantiebijslag in verband met het achterblijven van de loonontwikkeling (Wet eerlijker inkomen)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46757&did=2020D46757",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet eerlijker inkomen"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35636"
+   ],
+   "zaak": [
+    "2020Z21942"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2024-02-14",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-11-18",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46757&did=2020D46757",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2021-03-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25663&did=2022D25663",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2024-02-14",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A00580",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D46755",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2020-11-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46755&did=2020D46755",
+    "language": "nl"
+   },
+   {
+    "id": "2020D46757",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-11-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46757&did=2020D46757",
+    "language": "nl"
+   },
+   {
+    "id": "2020D46760",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-11-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46760&did=2020D46760",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25663",
+    "title": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van het lid Jasper van Dijk tot wijziging van de Wet minimumloon en minimumvakantiebijslag in verband met het achterblijven van de loonontwikkeling (Wet eerlijker inkomen)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2021-03-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25663&did=2022D25663",
+    "language": "nl"
+   },
+   {
+    "id": "2023D41907",
+    "title": "Brief van de leden Jasper van Dijk en Van Kent inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2023-10-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D41907&did=2023D41907",
+    "language": "nl"
+   },
+   {
+    "id": "2023D45536",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van initiatiefnemers",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2023-11-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D45536&did=2023D45536",
+    "language": "nl"
+   },
+   {
+    "id": "2023D45538",
+    "title": "Voorstel van wet zoals gewijzigd naar aanleiding van het advies van de Afdeling Advisering van de Raad van State",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2023-11-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D45538&did=2023D45538",
+    "language": "nl"
+   },
+   {
+    "id": "2023D45539",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het advies van de Afdeling advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2023-11-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D45539&did=2023D45539",
+    "language": "nl"
+   },
+   {
+    "id": "2024D05656",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2024-02-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D05656&did=2024D05656",
+    "language": "nl"
+   },
+   {
+    "id": "2023D42047",
+    "title": "35636, bijgewerkt t/m nr. 9 (overnamebrief d.d. 13 april 2026)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2026-04-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D42047&did=2023D42047",
+    "language": "nl"
+   },
+   {
+    "id": "2026D17646",
+    "title": "Brief van het lid Jimmy Dijk inzake inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2026-04-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D17646&did=2026D17646",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-04-16T10:30:39.137+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35637",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Jimmy Dijk tot wijziging van de Wet minimumloon en minimumvakantiebijslag in verband met de koppeling van het wettelijk minimumloon aan de ontwikkeling van het gemiddelde loon, het informeren van de Kamers en het toevoegen van zware voorhang (Wet indexering minimumloon)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46776&did=2020D46776",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet indexering minimumloon"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35637"
+   ],
+   "zaak": [
+    "2020Z21949"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
+  ],
+  "status": {
+   "phase": "ingediend",
+   "date": "2020-11-18",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-11-18",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46776&did=2020D46776",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2021-03-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25667&did=2022D25667",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D46775",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2020-11-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46775&did=2020D46775",
+    "language": "nl"
+   },
+   {
+    "id": "2020D46776",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-11-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46776&did=2020D46776",
+    "language": "nl"
+   },
+   {
+    "id": "2020D46777",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-11-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46777&did=2020D46777",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25667",
+    "title": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van het lid Jasper van Dijk tot wijziging van de Wet minimumloon en minimumvakantiebijslag in verband met de koppeling van het wettelijk minimumloon aan de ontwikkeling van het gemiddelde loon, het informeren van de Kamers en het toevoegen van zware voorhang (Wet indexering minimumloon)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2021-03-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25667&did=2022D25667",
+    "language": "nl"
+   },
+   {
+    "id": "2023D41908",
+    "title": "Brief van de leden Jasper van Dijk en Van Kent inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2023-10-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D41908&did=2023D41908",
+    "language": "nl"
+   },
+   {
+    "id": "2023D42049",
+    "title": "Bijgewerkt t/m nr. 5 (overnamebrief d.d. 13 april 2026)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2026-04-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D42049&did=2023D42049",
+    "language": "nl"
+   },
+   {
+    "id": "2026D17597",
+    "title": "Brief van het lid Jimmy Dijk inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2026-04-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D17597&did=2026D17597",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-04-16T10:35:19.81+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35638",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Goedkeuring van het voornemen tot opzegging van deel IV van de op 16 april 1964 te Straatsburg tot stand gekomen Europese Code inzake sociale zekerheid (Trb. 1965, 47)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46786&did=2020D46786",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "35638"
+   ],
+   "zaak": [
+    "2020Z21952"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "minister van Sociale Zaken en Werkgelegenheid"
+  ],
+  "institutions": [
+   "Vaste commissie voor Buitenlandse Zaken",
+   "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2020-11-19",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-11-16",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46786&did=2020D46786",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2020-11-16",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46792&did=2020D46792",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2020-11-19",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A05713",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2021-01-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A06356",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D46786",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2020-11-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46786&did=2020D46786",
+    "language": "nl"
+   },
+   {
+    "id": "2020D46790",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2020-11-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46790&did=2020D46790",
+    "language": "nl"
+   },
+   {
+    "id": "2020D46792",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2020-11-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46792&did=2020D46792",
+    "language": "nl"
+   },
+   {
+    "id": "2020D46794",
+    "title": "35638 Advies Afdeling advisering Raad van State inzake goedkeuring van het voornemen tot opzegging van deel IV van de op 16 april 1964 te Straatsburg tot stand gekomen Europese Code inzake sociale zekerheid (Trb. 1965, 47)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2020-11-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46794&did=2020D46794",
+    "language": "nl"
+   },
+   {
+    "id": "2020D46837",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2020-11-16",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D46837&did=2020D46837",
+    "language": "nl"
+   },
+   {
+    "id": "2021D01830",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2021-01-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021D01830&did=2021D01830",
+    "language": "nl"
+   },
+   {
+    "id": "2022D04955",
+    "title": "Aan minister SZW  - advies STAR wetsvoorstel 35638",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2022-02-09",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D04955&did=2022D04955",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-18T17:58:31.937+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35646",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Regels voor het inzichtelijk maken van donaties ontvangen door maatschappelijke organisaties en tot het tegengaan van ondermijning door maatschappelijke organisaties, alsmede tot wijziging van het Burgerlijk Wetboek, de Handelsregisterwet 2007 en de Wet op de economische delicten in verband met het deponeren van de balans en de staat van baten en lasten door stichtingen (Wet transparantie en tegengaan ondermijning door maatschappelijke organisaties)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D47737&did=2020D47737",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet transparantie en tegengaan ondermijning door maatschappelijke organisaties"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35646"
+   ],
+   "zaak": [
+    "2020Z22508"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "minister voor Rechtsbescherming"
+  ],
+  "institutions": [
+   "Vaste commissie voor Justitie en Veiligheid"
+  ],
+  "status": {
+   "phase": "besluit Eerste Kamer genomen",
+   "date": "2026-03-24",
+   "source": "tweede-kamer",
+   "uncertainty": "De bron vermeldt de uitkomst niet."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-11-20",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D47737&did=2020D47737",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2020-11-20",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D47742&did=2020D47742",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2020-11-26",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A05937",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2020-12-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A06306",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2025-02-04",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2023A04018",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2025-03-20",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A00819",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-aangenomen",
+    "label": "Aangenomen door de Tweede Kamer",
+    "date": "2025-04-01",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A02635",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer gemeld",
+    "date": "2026-03-24",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D13683&did=2026D13683",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D47737",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2020-11-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D47737&did=2020D47737",
+    "language": "nl"
+   },
+   {
+    "id": "2020D47739",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2020-11-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D47739&did=2020D47739",
+    "language": "nl"
+   },
+   {
+    "id": "2020D47742",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2020-11-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D47742&did=2020D47742",
+    "language": "nl"
+   },
+   {
+    "id": "2020D47798",
+    "title": "35646 Advies Afdeling advisering Raad van State inzake regels voor het inzichtelijk maken van buitenlandse donaties ontvangen door maatschappelijke organisaties en tot wijziging van het Burgerlijk Wetboek, de Handelsregisterwet 2007 en de Wet op de economische delicten in verband met het deponeren van de balans en de staat van baten en lasten door stichtingen (Wet transparantie maatschappelijke organisaties)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2020-11-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D47798&did=2020D47798",
+    "language": "nl"
+   },
+   {
+    "id": "2020D47804",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2020-11-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D47804&did=2020D47804",
+    "language": "nl"
+   },
+   {
+    "id": "2020D54007",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2020-12-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D54007&did=2020D54007",
+    "language": "nl"
+   },
+   {
+    "id": "2023D18422",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2023-05-04",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D18422&did=2023D18422",
+    "language": "nl"
+   },
+   {
+    "id": "2023D18425",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2023-05-04",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023D18425&did=2023D18425",
+    "language": "nl"
+   },
+   {
+    "id": "2025D04536",
+    "title": "Tweede nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2025-02-04",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D04536&did=2025D04536",
+    "language": "nl"
+   },
+   {
+    "id": "2024D46754",
+    "title": "35646, bijgewerkt t/m nr. 48 (Derde NvW d.d. 20 maart 2025)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2025-03-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D46754&did=2024D46754",
+    "language": "nl"
+   },
+   {
+    "id": "2025D12034",
+    "title": "Derde nota van wijziging",
+    "kind": "Nota van wijziging",
+    "date": "2025-03-20",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D12034&did=2025D12034",
+    "language": "nl"
+   },
+   {
+    "id": "2025D14401",
+    "title": "35646, eindtekst",
+    "kind": "Eindtekst",
+    "date": "2025-04-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D14401&did=2025D14401",
+    "language": "nl"
+   },
+   {
+    "id": "2026D13683",
+    "title": "Besluit Eerste Kamer inzake Regels voor het inzichtelijk maken van donaties ontvangen door maatschappelijke organisaties en tot het tegengaan van ondermijning door maatschappelijke organisaties, alsmede tot wijziging van het Burgerlijk Wetboek, de Handelsregisterwet 2007 en de Wet op de economische delicten in verband met het deponeren van de balans en de staat van baten en lasten door stichtingen (Wet transparantie en tegengaan ondermijning door maatschappelijke organisaties)",
+    "kind": "Brief Eerste Kamer",
+    "date": "2026-03-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D13683&did=2026D13683",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-03-25T09:16:07.58+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35672",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid Dijk houdende regels over de toedeling van winst aan werknemers en het vergroten van de eigenaarschap van werknemers bij de bedrijfsvoering van grote ondernemingen (Wet eerlijk delen)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D51773&did=2020D51773",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet eerlijk delen"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "35672"
+   ],
+   "zaak": [
+    "2020Z24696"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Justitie en Veiligheid"
+  ],
+  "status": {
+   "phase": "ingediend",
+   "date": "2020-12-11",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-12-11",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D51773&did=2020D51773",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2021-03-24",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25672&did=2022D25672",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D51771",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2020-12-11",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D51771&did=2020D51771",
+    "language": "nl"
+   },
+   {
+    "id": "2020D51773",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2020-12-11",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D51773&did=2020D51773",
+    "language": "nl"
+   },
+   {
+    "id": "2020D51775",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2020-12-11",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D51775&did=2020D51775",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25672",
+    "title": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van het lid Alkaya houdende regels over de toedeling van winst aan werknemers en het vergroten van de eigenaarschap van werknemers bij de bedrijfsvoering van grote ondernemingen (Wet eerlijk delen)",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2021-03-24",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25672&did=2022D25672",
+    "language": "nl"
+   },
+   {
+    "id": "2025D26714",
+    "title": "35672, bijgewerkt t/m nr. 4 (overnamebrief d.d. 13 maart 2025)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2025-03-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D26714&did=2025D26714",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-10T10:44:43+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-35691",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Wijziging van de Vreemdelingenwet 2000 teneinde te voorzien in aanpassing van de geldigheidsduur van de verblijfsvergunning asiel voor bepaalde tijd",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D54015&did=2020D54015",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "35691"
+   ],
+   "zaak": [
+    "2020Z25704"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "staatssecretaris van Justitie en Veiligheid"
+  ],
+  "institutions": [
+   "Vaste commissie voor Asiel en Migratie"
+  ],
+  "status": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2020-12-22",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D54015&did=2020D54015",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2020-12-22",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D54023&did=2020D54023",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2021-01-12",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2021A00092",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Technische briefing",
+    "date": "2022-03-22",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2022A00564",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2020D54015",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet",
+    "date": "2020-12-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D54015&did=2020D54015",
+    "language": "nl"
+   },
+   {
+    "id": "2020D54016",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting",
+    "date": "2020-12-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D54016&did=2020D54016",
+    "language": "nl"
+   },
+   {
+    "id": "2020D54023",
+    "title": "35691 Advies Afdeling advisering Raad van State inzake Wijziging van de Vreemdelingenwet 2000 teneinde te voorzien in aanpassing van de geldigheidsduur van de verblijfsvergunning asiel voor bepaalde tijd",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2020-12-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D54023&did=2020D54023",
+    "language": "nl"
+   },
+   {
+    "id": "2020D54024",
+    "title": "Advies Afdeling advisering Raad van State en Nader Rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2020-12-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D54024&did=2020D54024",
+    "language": "nl"
+   },
+   {
+    "id": "2020D54076",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2020-12-22",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020D54076&did=2020D54076",
+    "language": "nl"
+   },
+   {
+    "id": "2022D15048",
+    "title": "Aan de staatssecretaris van Justitie en veiligheid verzoeken, gehoord de technische briefing, per brief met een plan te komen over dit wetsvoorstel",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2022-04-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D15048&did=2022D15048",
+    "language": "nl"
+   },
+   {
+    "id": "2026D53986",
+    "title": "Brief houdende intrekking van het wetsvoorstel",
+    "kind": "Brief regering",
+    "date": "2026-10-29",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D53986&did=2026D53986",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2026-10-29T13:21:26.86+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

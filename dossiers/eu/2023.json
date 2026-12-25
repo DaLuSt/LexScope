@@ -1,0 +1,4537 @@
+[
+ {
+  "id": "eu-2023-0169-cod",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2026/2699 van het Europees Parlement en de Raad van 25 november 2026 betreffende de bevoegdheid, het toepasselijke recht, de erkenning en de tenuitvoerlegging van maatregelen en de samenwerking op het gebied van de bescherming van volwassenen",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2699",
+  "language": "nl",
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de bevoegdheid, het toepasselijke recht, de erkenning en de tenuitvoerlegging van maatregelen en de samenwerking op het gebied van de bescherming van volwassenen"
+  ],
+  "identifiers": {
+   "procedure": [
+    "2023/0169/COD"
+   ],
+   "celex": [
+    "52023PC0280",
+    "32026R2699"
+   ],
+   "com": [
+    "COM(2023) 280"
+   ]
+  },
+  "subjects": [
+   "Justitie en binnenlandse zaken",
+   "Ruimte van vrijheid, veiligheid en recht"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Justitie en Consumentenzaken"
+  ],
+  "institutions": [
+   "Directoraat-generaal Justitie en Consumentenzaken",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2023-06-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-06-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-07-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-09-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-11-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2023-12-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-05-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "PART_APPRGEN_byCONSIL",
+    "label": "Partiële algemene oriëntatie door de Raad",
+    "date": "2025-06-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-07-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-07-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-01-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-01-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-02-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-02-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_APPRGEN_byCONSIL",
+    "label": "Algemene oriëntatie door de Raad",
+    "date": "2026-03-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-03-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-04-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-04-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-05-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+    "label": "Goedkeuring van het voorlopige akkoord door het Coreper",
+    "date": "2026-05-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-09-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLING_toEP_PLENARY",
+    "label": "Indiening van een document voor de plenaire vergadering van het EP",
+    "date": "2026-10-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "APR_R1_byCONSIL",
+    "label": "Goedkeuring door de Raad van het standpunt in eerste lezing van het EP (vaststelling van de wetgevingshandeling)",
+    "date": "2026-11-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-11-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2699",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2699",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2699",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2027-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2699",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2028-07-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2699",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2029-08-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2699",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0280",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de bevoegdheid, het toepasselijke recht, de erkenning en de tenuitvoerlegging van maatregelen en de samenwerking op het gebied van de bescherming van volwassenen",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-05-31",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0280",
+    "language": "nl"
+   },
+   {
+    "id": "32026R2699",
+    "title": "Verordening (EU) 2026/2699 van het Europees Parlement en de Raad van 25 november 2026 betreffende de bevoegdheid, het toepasselijke recht, de erkenning en de tenuitvoerlegging van maatregelen en de samenwerking op het gebied van de bescherming van volwassenen",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-21",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2699",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0208-cod",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD inzake eurobankbiljetten en -munten als wettig betaalmiddel",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2023/0208/COD"
+   ],
+   "celex": [
+    "52023PC0364"
+   ],
+   "com": [
+    "COM(2023) 364"
+   ]
+  },
+  "subjects": [
+   "Economisch en monetair beleid",
+   "Euro"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Economische en Financiële Zaken"
+  ],
+  "institutions": [
+   "Directoraat-generaal Economische en Financiële Zaken",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2023-07-07",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2023-06-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-07-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2023-07-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-10-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2024-01-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-04-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-03-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-06-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-06-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-07-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-07-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2025-11-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-12-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-12-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+    "label": "Goedkeuring van een onderhandelingsmandaat door het Coreper",
+    "date": "2025-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2025-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_REP_byEP_CMT",
+    "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+    "date": "2026-06-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLING_toEP_PLENARY",
+    "label": "Indiening van een document voor de plenaire vergadering van het EP",
+    "date": "2026-06-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+    "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+    "date": "2026-07-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-07-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-09-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-09-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-10-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-10-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-11-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-11-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-12-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0364",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD inzake eurobankbiljetten en -munten als wettig betaalmiddel",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-06-28",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0364",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0210-cod",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende betalingsdiensten in de interne markt en houdende wijziging van Verordening (EU) nr. 1093/2010",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2023/0210/COD"
+   ],
+   "celex": [
+    "52023PC0367"
+   ],
+   "com": [
+    "COM(2023) 367"
+   ]
+  },
+  "subjects": [
+   "Interne markt - Beginselen",
+   "Vrij verkeer van kapitaal",
+   "Vrijheid van vestiging"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "voorlopig akkoord",
+   "date": "2026-04-22",
+   "source": "eu-cellar",
+   "uncertainty": "Nog niet formeel vastgesteld."
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2023-06-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-07-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2023-12-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-04-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2024-12-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+    "label": "Goedkeuring van een onderhandelingsmandaat door het Coreper",
+    "date": "2025-06-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+    "label": "Goedkeuring van een onderhandelingsmandaat door het Coreper",
+    "date": "2025-06-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+    "label": "Goedkeuring van het voorlopige akkoord door het Coreper",
+    "date": "2026-04-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_R1_POS_byCONSIL",
+    "label": "Standpunt van de Raad in eerste lezing en motivering",
+    "date": "2026-10-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_CCPOSR1CONSIL_byCOM",
+    "label": "Vaststelling van een mededeling van de Commissie inzake het standpunt van de Raad in 1e lezing",
+    "date": "2026-11-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0367",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende betalingsdiensten in de interne markt en houdende wijziging van Verordening (EU) nr. 1093/2010",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-06-28",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0367",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0227-cod",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de productie en het in de handel brengen van plantaardig teeltmateriaal in de Unie, tot wijziging van de Verordeningen (EU) 2016/2031, (EU) 2017/625 en (EU) 2018/848 van het Europees Parlement en de Raad en tot intrekking van de Richtlijnen 66/401/EEG, 66/402/EEG, 68/193/EEG, 2002/53/EG, 2002/54/EG, 2002/55/EG, 2002/56/EG, 2002/57/EG, 2008/72/EG en 2008/90/EG (verordening betreffende plantaardig teeltmateriaal)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2023/0227/COD"
+   ],
+   "celex": [
+    "52023PC0414"
+   ],
+   "com": [
+    "COM(2023) 414"
+   ]
+  },
+  "subjects": [
+   "Communautair kwekersrecht",
+   "Teeltmateriaal",
+   "Zaai- en plantgoed"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid"
+  ],
+  "institutions": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "voorlopig akkoord",
+   "date": "2026-07-08",
+   "source": "eu-cellar",
+   "uncertainty": "Nog niet formeel vastgesteld."
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2023-07-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-07-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2023-10-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2023-11-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2023-12-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2023-12-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-01-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_R1_byEP_CMT",
+    "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+    "date": "2024-03-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_REP_byEP_CMT",
+    "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+    "date": "2024-03-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLING_toEP_PLENARY",
+    "label": "Indiening van een document voor de plenaire vergadering van het EP",
+    "date": "2024-03-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byCOR",
+    "label": "Advies van het Europees Comité van de Regio’s",
+    "date": "2024-04-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DEBATE_byEP",
+    "label": "Debat in de plenaire vergadering van het EP",
+    "date": "2024-04-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-04-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "AMEND_R1_byEP",
+    "label": "Standpunt EP in eerste lezing",
+    "date": "2024-04-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "VOTE_byEP",
+    "label": "Stemming in de plenaire vergadering van het EP",
+    "date": "2024-04-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-05-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2024-12-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-12-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-06-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-06-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-06-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-07-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-12-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-12-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+    "label": "Goedkeuring van een onderhandelingsmandaat door het Coreper",
+    "date": "2025-12-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-02-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-02-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-04-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-05-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-06-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-06-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2026-06-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2026-06-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+    "label": "Goedkeuring van het voorlopige akkoord door het Coreper",
+    "date": "2026-07-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "APR_AGRPROV_CONSIL_byEP_CMT",
+    "label": "Goedkeuring van het voorlopige akkoord met de Raad door de verantwoordelijke EP-commissie",
+    "date": "2026-07-14",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-10-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_R1_POS_byCONSIL",
+    "label": "Standpunt van de Raad in eerste lezing en motivering",
+    "date": "2026-12-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_CCPOSR1CONSIL_byCOM",
+    "label": "Vaststelling van een mededeling van de Commissie inzake het standpunt van de Raad in 1e lezing",
+    "date": "2026-12-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ANN_POSR1CONSIL_byEP",
+    "label": "Bekendmaking van het standpunt van de Raad in eerste lezing in de plenaire vergadering van het EP",
+    "date": "2026-12-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0414",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de productie en het in de handel brengen van plantaardig teeltmateriaal in de Unie, tot wijziging van de Verordeningen (EU) 2016/2031, (EU) 2017/625 en (EU) 2018/848 van het Europees Parlement en de Raad en tot intrekking van de Richtlijnen 66/401/EEG, 66/402/EEG, 68/193/EEG, 2002/53/EG, 2002/54/EG, 2002/55/EG, 2002/56/EG, 2002/57/EG, 2008/72/EG en 2008/90/EG (verordening betreffende plantaardig teeltmateriaal)",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-07-05",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0414",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0306-nle",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN DE RAAD tot wijziging van de bijlagen II en V bij Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad wat maximumgehalten aan bestrijdingsmiddelenresiduen van tricyclazool in of op bepaalde producten betreft",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0499",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2023/0306/NLE"
+   ],
+   "celex": [
+    "52023PC0499"
+   ],
+   "com": [
+    "COM(2023) 499"
+   ]
+  },
+  "subjects": [
+   "Aanpassing van de wetgeving",
+   "Fytosanitaire wetgeving",
+   "Levensmiddelen",
+   "Pesticiden, biociden"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid"
+  ],
+  "institutions": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2023-08-30",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_byCOM",
+    "label": "Aanneming door de Commissie",
+    "date": "2023-08-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0499",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-08-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0499",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0499",
+    "title": "Voorstel voor een VERORDENING VAN DE RAAD tot wijziging van de bijlagen II en V bij Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad wat maximumgehalten aan bestrijdingsmiddelenresiduen van tricyclazool in of op bepaalde producten betreft",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-08-30",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0499",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0320-cns",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Voorstel voor een RICHTLIJN VAN DE RAAD tot vaststelling van een belastingstelsel voor micro-, kleine en middelgrote ondernemingen volgens de regels van de lidstaat van het hoofdkantoor en tot wijziging van Richtlijn 2011/16/EU",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2023/0320/CNS"
+   ],
+   "celex": [
+    "52023PC0528"
+   ],
+   "com": [
+    "COM(2023) 528"
+   ]
+  },
+  "subjects": [
+   "Belastingen",
+   "Kleine en middelgrote ondernemingen",
+   "Vrijheid van vestiging"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Belastingen en Douane-unie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Belastingen en Douane-unie",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2023-09-13",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_byCOM",
+    "label": "Aanneming door de Commissie",
+    "date": "2023-09-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-09-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-01-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2024-01-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-02-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-02-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-04-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0528",
+    "title": "Voorstel voor een RICHTLIJN VAN DE RAAD tot vaststelling van een belastingstelsel voor micro-, kleine en middelgrote ondernemingen volgens de regels van de lidstaat van het hoofdkantoor en tot wijziging van Richtlijn 2011/16/EU",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-09-12",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0528",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0321-cns",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Voorstel voor een RICHTLIJN VAN DE RAAD betreffende een kader voor de belastingheffing van de inkomsten van bedrijven in Europa (Befit)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0532",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2023/0321/CNS"
+   ],
+   "celex": [
+    "52023PC0532"
+   ],
+   "com": [
+    "COM(2023) 532"
+   ]
+  },
+  "subjects": [
+   "Belastingen",
+   "Vrijheid van vestiging"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Belastingen en Douane-unie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Belastingen en Douane-unie",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2023-09-13",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_byCOM",
+    "label": "Aanneming door de Commissie",
+    "date": "2023-09-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0532",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-09-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0532",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-02-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0532",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-03-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0532",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2024-04-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0532",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-05-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0532",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "AMEND_byEP",
+    "label": "Besluit van het EP over amendementen op het wetgevingsvoorstel",
+    "date": "2025-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0532",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0532",
+    "title": "Voorstel voor een RICHTLIJN VAN DE RAAD betreffende een kader voor de belastingheffing van de inkomsten van bedrijven in Europa (Befit)",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-09-12",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0532",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0422-nle",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN DE RAAD tot wijziging van bijlage II bij Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad wat de maximumgehalten aan residuen van thiacloprid in of op bepaalde producten betreft",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0739",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2023/0422/NLE"
+   ],
+   "celex": [
+    "52023PC0739"
+   ],
+   "com": [
+    "COM(2023) 739"
+   ]
+  },
+  "subjects": [
+   "Aanpassing van de wetgeving",
+   "Fytosanitaire wetgeving",
+   "Levensmiddelen",
+   "Pesticiden, biociden"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid"
+  ],
+  "institutions": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "voorstel",
+   "date": "2023-11-24",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_byCOM",
+    "label": "Aanneming door de Commissie",
+    "date": "2023-11-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0739",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0739",
+    "title": "Voorstel voor een VERORDENING VAN DE RAAD tot wijziging van bijlage II bij Verordening (EG) nr. 396/2005 van het Europees Parlement en de Raad wat de maximumgehalten aan residuen van thiacloprid in of op bepaalde producten betreft",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-11-24",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0739",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0439-cod",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD tot vaststelling van minimumvoorschriften ter voorkoming en bestrijding van hulpverlening bij illegale binnenkomst, illegale doortocht en illegaal verblijf in de Unie, en ter vervanging van Richtlijn 2002/90/EG van de Raad en Kaderbesluit 2002/946/JBZ van de Raad",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2023/0439/COD"
+   ],
+   "celex": [
+    "52023PC0755"
+   ],
+   "com": [
+    "COM(2023) 755"
+   ]
+  },
+  "subjects": [
+   "Justitie en binnenlandse zaken",
+   "Ruimte van vrijheid, veiligheid en recht"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Migratie en Binnenlandse Zaken"
+  ],
+  "institutions": [
+   "Directoraat-generaal Migratie en Binnenlandse Zaken",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2023-12-04",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2023-11-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-02-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-03-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-03-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-04-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-05-14",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2024-07-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2024-11-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2024-12-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_APPRGEN_byCONSIL",
+    "label": "Algemene oriëntatie door de Raad",
+    "date": "2024-12-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-06-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-07-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "APR_R1_byCONSIL",
+    "label": "Goedkeuring door de Raad van het standpunt in eerste lezing van het EP (vaststelling van de wetgevingshandeling)",
+    "date": "2025-12-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0755",
+    "title": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD tot vaststelling van minimumvoorschriften ter voorkoming en bestrijding van hulpverlening bij illegale binnenkomst, illegale doortocht en illegaal verblijf in de Unie, en ter vervanging van Richtlijn 2002/90/EG van de Raad en Kaderbesluit 2002/946/JBZ van de Raad",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-11-28",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0755",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "tegenstrijdig",
+  "quality_notes": [
+   "De bron meldt op 2025-12-08 goedkeuring door de Raad van een standpunt van het Parlement, maar dat standpunt ontbreekt. Dit telt niet als vaststelling."
+  ],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0441-cns",
+  "origin": "eu",
+  "kind": "richtlijn",
+  "title": "Richtlijn (EU) 2026/2727 van de Raad van 14 december 2026 tot wijziging van Richtlijn (EU) 2015/637 betreffende de coördinatie- en samenwerkingsmaatregelen ter vergemakkelijking van de consulaire bescherming van niet-vertegenwoordigde burgers van de Unie in derde landen en van Richtlijn (EU) 2019/997 tot vaststelling van een EU-noodreisdocument",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2727",
+  "language": "nl",
+  "alternative_titles": [
+   "Voorstel voor een RICHTLIJN VAN DE RAAD tot wijziging van Richtlijn (EU) 2015/637 van de Raad betreffende de coördinatie- en samenwerkingsmaatregelen ter vergemakkelijking van de consulaire bescherming van niet-vertegenwoordigde burgers van de Unie in derde landen en van Richtlijn (EU) 2019/997 tot vaststelling van een EU-noodreisdocument"
+  ],
+  "identifiers": {
+   "procedure": [
+    "2023/0441/CNS"
+   ],
+   "celex": [
+    "52023PC0930",
+    "32026L2727"
+   ],
+   "com": [
+    "COM(2023) 930"
+   ]
+  },
+  "subjects": [
+   "Burgerschap van de Unie",
+   "Ruimte van vrijheid, veiligheid en recht",
+   "Vrij verkeer van personen"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Justitie en Consumentenzaken"
+  ],
+  "institutions": [
+   "Directoraat-generaal Justitie en Consumentenzaken",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-16",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_byCOM",
+    "label": "Aanneming door de Commissie",
+    "date": "2023-12-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0930",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0930",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0930",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DEC_byEP",
+    "label": "Besluit EP",
+    "date": "2024-04-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0930",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "AMEND_byEP",
+    "label": "Besluit van het EP over amendementen op het wetgevingsvoorstel",
+    "date": "2026-10-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0930",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_FRM_byCONSIL",
+    "label": "Vaststelling van de wetgevingshandeling",
+    "date": "2026-12-14",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0930",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-14",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2727",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2727",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2727",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2029-01-06",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2727",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0930",
+    "title": "Voorstel voor een RICHTLIJN VAN DE RAAD tot wijziging van Richtlijn (EU) 2015/637 van de Raad betreffende de coördinatie- en samenwerkingsmaatregelen ter vergemakkelijking van de consulaire bescherming van niet-vertegenwoordigde burgers van de Unie in derde landen en van Richtlijn (EU) 2019/997 tot vaststelling van een EU-noodreisdocument",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-12-06",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0930",
+    "language": "nl"
+   },
+   {
+    "id": "32026L2727",
+    "title": "Richtlijn (EU) 2026/2727 van de Raad van 14 december 2026 tot wijziging van Richtlijn (EU) 2015/637 betreffende de coördinatie- en samenwerkingsmaatregelen ter vergemakkelijking van de consulaire bescherming van niet-vertegenwoordigde burgers van de Unie in derde landen en van Richtlijn (EU) 2019/997 tot vaststelling van een EU-noodreisdocument",
+    "kind": "Vastgestelde richtlijn",
+    "date": "2026-12-16",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2727",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [
+   "2029-01-06"
+  ],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2023-0448-cod",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de bescherming van dieren tijdens het vervoer en daarmee samenhangende activiteiten, tot wijziging van Verordening (EG) nr. 1255/97 van de Raad en tot intrekking van Verordening (EG) nr. 1/2005 van de Raad",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2023/0448/COD"
+   ],
+   "celex": [
+    "52023PC0770"
+   ],
+   "com": [
+    "COM(2023) 770"
+   ]
+  },
+  "subjects": [
+   "Dierenwelzijn",
+   "Vervoer",
+   "Veterinaire wetgeving"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid"
+  ],
+  "institutions": [
+   "Directoraat-generaal Gezondheid en Voedselveiligheid",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2023-12-07",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2023-12-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-02-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-03-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2024-05-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2024-12-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-12-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2025-03-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2025-04-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2025-04-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-05-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-06-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-06-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-06-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-06-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-06-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-07-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-07-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-12-04",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-12-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-12-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-02-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-02-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-04-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-04-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-06-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-06-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2026-06-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-07-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-07-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-09-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-09-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-09-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2026-10-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+    "label": "Goedkeuring van een onderhandelingsmandaat door het Coreper",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0770",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de bescherming van dieren tijdens het vervoer en daarmee samenhangende activiteiten, tot wijziging van Verordening (EG) nr. 1255/97 van de Raad en tot intrekking van Verordening (EG) nr. 1/2005 van de Raad",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-12-07",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0770",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32026R1168",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2026/1168 van de Commissie van 1 juni 2026 tot wijziging van bijlage XVII bij Verordening (EG) nr. 1907/2006 van het Europees Parlement en de Raad wat synthetische polymeermicrodeeltjes betreft",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R1168",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32026R1168"
+   ]
+  },
+  "subjects": [
+   "Chemische stoffen en hetgeen daarmee verband houdt",
+   "Interne markt - Beginselen",
+   "Milieu",
+   "Veiligheid van de werknemers en van de bevolking"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf",
+   "Europese Commissie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2026-06-22",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2023-10-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R1168",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-06-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R1168",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-06-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R1168",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-06-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R1168",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2028-06-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R1168",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32026R1168",
+    "title": "Verordening (EU) 2026/1168 van de Commissie van 1 juni 2026 tot wijziging van bijlage XVII bij Verordening (EG) nr. 1907/2006 van het Europees Parlement en de Raad wat synthetische polymeermicrodeeltjes betreft",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-06-02",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R1168",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-52023PC0368",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de verrichting van digitale-eurodiensten door betalingsdienstaanbieders die zijn opgericht in lidstaten die de euro niet als munt hebben en houdende wijziging van Verordening (EU) 2021/1230 van het Europees Parlement en de Raad",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "52023PC0368"
+   ],
+   "com": [
+    "COM(2023) 368"
+   ]
+  },
+  "subjects": [
+   "Interne markt - Beginselen",
+   "Vrij verkeer van kapitaal"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2023-07-07",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2023-06-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-07-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2023-09-11",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2023-09-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-09-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-11-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2024-02-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2024-02-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-03-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-04-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-03-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-06-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-06-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-07-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-07-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-07-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2025-11-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-12-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-12-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+    "label": "Goedkeuring van een onderhandelingsmandaat door het Coreper",
+    "date": "2025-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2025-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_REP_byEP_CMT",
+    "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+    "date": "2026-06-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLING_toEP_PLENARY",
+    "label": "Indiening van een document voor de plenaire vergadering van het EP",
+    "date": "2026-06-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+    "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+    "date": "2026-07-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "VOTE_byEP",
+    "label": "Stemming in de plenaire vergadering van het EP",
+    "date": "2026-07-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-07-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-09-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-09-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-10-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-10-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-11-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-11-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-12-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0368",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de verrichting van digitale-eurodiensten door betalingsdienstaanbieders die zijn opgericht in lidstaten die de euro niet als munt hebben en houdende wijziging van Verordening (EU) 2021/1230 van het Europees Parlement en de Raad",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-06-28",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0368",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-52023PC0369",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de vaststelling van de digitale euro",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "52023PC0369"
+   ],
+   "com": [
+    "COM(2023) 369"
+   ]
+  },
+  "subjects": [
+   "Economisch en monetair beleid",
+   "Technologie"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Financiële Stabiliteit, Financiële Diensten en Kapitaalmarktenunie",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2023-07-07",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2023-06-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-07-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2023-10-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-11-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2024-02-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-03-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-04-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-03-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-04-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-05-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-06-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-06-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-06-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-07-02",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-07-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_R1_byEP_CMT",
+    "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+    "date": "2025-07-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-07-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-09-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-10-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2025-11-03",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-11-28",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_WP_byCONSIL",
+    "label": "Beraadslagingen in een werkgroep van de Raad",
+    "date": "2025-12-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-12-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2025-12-12",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+    "label": "Goedkeuring van een onderhandelingsmandaat door het Coreper",
+    "date": "2025-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2025-12-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_REP_byEP_CMT",
+    "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+    "date": "2026-06-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLING_toEP_PLENARY",
+    "label": "Indiening van een document voor de plenaire vergadering van het EP",
+    "date": "2026-06-26",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+    "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+    "date": "2026-07-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "VOTE_byEP",
+    "label": "Stemming in de plenaire vergadering van het EP",
+    "date": "2026-07-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-07-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-09-10",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-09-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-10-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-10-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-11-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-11-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2026-12-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0369",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de vaststelling van de digitale euro",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-06-28",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0369",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-52023PC0752",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende passagiersrechten voor multimodale reizen",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "52023PC0752"
+   ],
+   "com": [
+    "COM(2023) 752"
+   ]
+  },
+  "subjects": [
+   "Consumentenbescherming",
+   "Vervoer"
+  ],
+  "sectors": [],
+  "responsible": [
+   "Directoraat-generaal Mobiliteit en Vervoer"
+  ],
+  "institutions": [
+   "Directoraat-generaal Mobiliteit en Vervoer",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2023-12-05",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2023-11-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2023-12-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-02-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-03-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_byEESC",
+    "label": "Advies Europees Economisch en Sociaal Comité",
+    "date": "2024-03-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-04-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-06-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DIS_byCONSIL",
+    "label": "Beraadslagingen in de Raad",
+    "date": "2024-07-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REF_OF_byEP",
+    "label": "Verwijzing van het wetgevingsvoorstel naar de bevoegde EP-commissie (aangekondigd in plenaire vergadering)",
+    "date": "2024-11-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2024-11-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_APPRGEN_byCONSIL",
+    "label": "Algemene oriëntatie door de Raad",
+    "date": "2024-12-05",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "REP_R1_byEP_CMT",
+    "label": "Ontwerpverslag van een EP-commissie",
+    "date": "2025-02-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2025-03-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "OPI_R1_byEP_CMT",
+    "label": "Vaststelling van een advies door de adviserende commissie van het EP",
+    "date": "2025-04-08",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ADP_REP_byEP_CMT",
+    "label": "Goedkeuring van een verslag door de verantwoordelijke EP-commissie",
+    "date": "2025-06-24",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLING_toEP_PLENARY",
+    "label": "Indiening van een document voor de plenaire vergadering van het EP",
+    "date": "2025-06-27",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+    "label": "Goedkeuring door de plenaire vergadering van het EP van het besluit van de commissie tot het starten van interinstitutionele onderhandelingen",
+    "date": "2025-07-09",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "NGT_INST_byEP_CONSIL_COM",
+    "label": "Interinstitutionele onderhandeling om tot een akkoord te komen (trialoog)",
+    "date": "2025-10-15",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "DELIB_COREPER_byCONSIL",
+    "label": "Beraadslagingen in het Coreper",
+    "date": "2025-10-22",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52023PC0752",
+    "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende passagiersrechten voor multimodale reizen",
+    "kind": "Voorstel van de Commissie",
+    "date": "2023-11-29",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52023PC0752",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]

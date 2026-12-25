@@ -1,0 +1,678 @@
+[
+ {
+  "id": "nl-33587",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid De Hoop houdende regels voor het vaststellen van parkeerbelasting per minuut bij kortdurend parkeren (Wet vaststelling parkeerbelasting per minuut)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D11943&did=2013D11943",
+  "language": "nl",
+  "alternative_titles": [
+   "Wet parkeerbelasting per minuut"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "33587"
+   ],
+   "zaak": [
+    "2013Z05726"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Binnenlandse Zaken",
+   "Vaste commissie voor Economische Zaken"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2014-03-18",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2013-03-21",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D11943&did=2013D11943",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2014-03-12",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D09174&did=2014D09174",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2014-03-18",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2014A01101",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2014-04-24",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2014A01550",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2015-01-29",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2014A04252",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2017A00101",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2013D11940",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2013-03-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D11940&did=2013D11940",
+    "language": "nl"
+   },
+   {
+    "id": "2013D11943",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2013-03-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D11943&did=2013D11943",
+    "language": "nl"
+   },
+   {
+    "id": "2013D11945",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2013-03-21",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D11945&did=2013D11945",
+    "language": "nl"
+   },
+   {
+    "id": "2014D09174",
+    "title": "Advies van de Afdeling advisering van de Raad van State en reactie van de initiatiefnemer",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2014-03-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D09174&did=2014D09174",
+    "language": "nl"
+   },
+   {
+    "id": "2014D09175",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2014-03-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D09175&did=2014D09175",
+    "language": "nl"
+   },
+   {
+    "id": "2014D09213",
+    "title": "33587, bijgewerkt t/m nr. 7 (NvW d.d. 1 augustus 2014)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2014-03-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D09213&did=2014D09213",
+    "language": "nl"
+   },
+   {
+    "id": "2014D15744",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2014-04-28",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D15744&did=2014D15744",
+    "language": "nl"
+   },
+   {
+    "id": "2014D27772",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2014-07-31",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D27772&did=2014D27772",
+    "language": "nl"
+   },
+   {
+    "id": "2014D27845",
+    "title": "Tweede nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2014-08-01",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D27845&did=2014D27845",
+    "language": "nl"
+   },
+   {
+    "id": "2024D20755",
+    "title": "Brief van het lid De Hoop inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2024-05-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D20755&did=2024D20755",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2024-05-23T15:53:32.643+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-33703",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden Bushoff en El Abassi tot wijziging van de Wet geneesmiddelenprijzen met betrekking tot de vaststelling van maximumprijzen voor geneesmiddelen",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D31103&did=2013D31103",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "33703"
+   ],
+   "zaak": [
+    "2013Z15245"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2014-10-07",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2013-07-18",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D31103&did=2013D31103",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2014-10-02",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D35045&did=2014D35045",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2014-10-07",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2014A04118",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2014-12-11",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2014A04477",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2013D31102",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2013-07-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D31102&did=2013D31102",
+    "language": "nl"
+   },
+   {
+    "id": "2013D31103",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2013-07-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D31103&did=2013D31103",
+    "language": "nl"
+   },
+   {
+    "id": "2013D31104",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2013-07-18",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D31104&did=2013D31104",
+    "language": "nl"
+   },
+   {
+    "id": "2014D35045",
+    "title": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2014-10-02",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D35045&did=2014D35045",
+    "language": "nl"
+   },
+   {
+    "id": "2014D35046",
+    "title": "Memorie van toelichting zoals gewijzigd naar aanleiding van het Advies van de Afdeling advisering van de Raad van State",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2014-10-02",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D35046&did=2014D35046",
+    "language": "nl"
+   },
+   {
+    "id": "2014D46732",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2014-12-15",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D46732&did=2014D46732",
+    "language": "nl"
+   },
+   {
+    "id": "2015D38896",
+    "title": "Brief van het lid Kuzu inzake mede-verdediging van het initiatiefvoorstel door het lid Otwin van Dijk",
+    "kind": "Brief lid / fractie",
+    "date": "2015-10-13",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2015D38896&did=2015D38896",
+    "language": "nl"
+   },
+   {
+    "id": "2017D33787",
+    "title": "Aan bewindspersoon - overbrengen besluit commissie",
+    "kind": "Brief commissie aan bewindspersoon",
+    "date": "2017-11-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2017D33787&did=2017D33787",
+    "language": "nl"
+   },
+   {
+    "id": "2024D20757",
+    "title": "Brief van de leden Bushoff en El Abassi inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2024-05-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D20757&did=2024D20757",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-19T09:58:32.717+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-33707",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van het lid De Hoop houdende regels voor het vaststellen van parkeertarieven per minuut bij kortdurend parkeren (Wet vaststelling parkeertarieven per minuut)",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D32319&did=2013D32319",
+  "language": "nl",
+  "alternative_titles": [
+   "(Wet vaststelling parkeertarieven per minuut)"
+  ],
+  "identifiers": {
+   "kamerstuk": [
+    "33707"
+   ],
+   "zaak": [
+    "2013Z15807"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Binnenlandse Zaken",
+   "Vaste commissie voor Economische Zaken"
+  ],
+  "status": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2014-03-18",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2013-08-14",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D32319&did=2013D32319",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2014-03-12",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D09176&did=2014D09176",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-commissie",
+    "label": "In handen gesteld van een commissie",
+    "date": "2014-03-18",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2014A01101",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Commissie levert inbreng voor het verslag",
+    "date": "2014-04-24",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2014A01550",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": "2015-01-29",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2014A04252",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "tk-vergadering",
+    "label": "Plenair debat",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2017A00101",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2013D32318",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2013-08-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D32318&did=2013D32318",
+    "language": "nl"
+   },
+   {
+    "id": "2013D32319",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2013-08-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D32319&did=2013D32319",
+    "language": "nl"
+   },
+   {
+    "id": "2013D32320",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2013-08-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D32320&did=2013D32320",
+    "language": "nl"
+   },
+   {
+    "id": "2014D09176",
+    "title": "Advies van de Afdeling advisering van de Raad van State en reactie van de initiatiefnemer",
+    "kind": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+    "date": "2014-03-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D09176&did=2014D09176",
+    "language": "nl"
+   },
+   {
+    "id": "2014D09177",
+    "title": "Nota van wijziging",
+    "kind": "Nota van wijziging (initiatiefvoorstel)",
+    "date": "2014-03-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D09177&did=2014D09177",
+    "language": "nl"
+   },
+   {
+    "id": "2014D09203",
+    "title": "33707, bijgewerkt t/m nr. 5 (NvW d.d. 12 maart 2014)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2014-03-12",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D09203&did=2014D09203",
+    "language": "nl"
+   },
+   {
+    "id": "2014D15744",
+    "title": "Verslag",
+    "kind": "Verslag (initiatief)wetsvoorstel (nader)",
+    "date": "2014-04-28",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D15744&did=2014D15744",
+    "language": "nl"
+   },
+   {
+    "id": "2014D27770",
+    "title": "Nota naar aanleiding van het verslag",
+    "kind": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+    "date": "2014-07-31",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2014D27770&did=2014D27770",
+    "language": "nl"
+   },
+   {
+    "id": "2024D20752",
+    "title": "Brief van het lid De Hoop inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2024-05-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D20752&did=2024D20752",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2025-06-11T12:13:43.343+02:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "nl-33778",
+  "origin": "nl",
+  "kind": "wet",
+  "title": "Voorstel van wet van de leden Paternotte en Ellemeet tot wijziging van de Wet toetsing levensbeëindiging op verzoek en hulp bij zelfdoding in verband met de invoering van een verwijsplicht voor de arts",
+  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D42048&did=2013D42048",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "kamerstuk": [
+    "33778"
+   ],
+   "zaak": [
+    "2013Z20354"
+   ]
+  },
+  "subjects": [],
+  "sectors": [],
+  "responsible": [
+   "Leden van de Tweede Kamer"
+  ],
+  "institutions": [
+   "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
+  ],
+  "status": {
+   "phase": "ingediend",
+   "date": "2013-10-23",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ingediend",
+    "label": "Ingediend bij de Tweede Kamer",
+    "date": "2013-10-23",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D42048&did=2013D42048",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "rvs-advies",
+    "label": "Advies van de Raad van State bij de Kamer",
+    "date": "2014-01-17",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25461&did=2022D25461",
+    "note": "",
+    "discovered": "2026-12-25"
+   }
+  ],
+  "documents": [
+   {
+    "id": "2013D42047",
+    "title": "Geleidende brief",
+    "kind": "Geleidende brief",
+    "date": "2013-10-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D42047&did=2013D42047",
+    "language": "nl"
+   },
+   {
+    "id": "2013D42048",
+    "title": "Voorstel van wet",
+    "kind": "Voorstel van wet (initiatiefvoorstel)",
+    "date": "2013-10-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D42048&did=2013D42048",
+    "language": "nl"
+   },
+   {
+    "id": "2013D42049",
+    "title": "Memorie van toelichting",
+    "kind": "Memorie van toelichting (initiatiefvoorstel)",
+    "date": "2013-10-23",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2013D42049&did=2013D42049",
+    "language": "nl"
+   },
+   {
+    "id": "2022D25461",
+    "title": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van de leden Paternotte en Ellemeet tot wijziging van de Wet toetsing levensbeëindiging op verzoek en hulp bij zelfdoding in verband met de invoering van een verwijsplicht voor de arts",
+    "kind": "Advies Afdeling advisering Raad van State",
+    "date": "2014-01-17",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D25461&did=2022D25461",
+    "language": "nl"
+   },
+   {
+    "id": "2022D17857",
+    "title": "Brief van de leden Paternotte en Ellemeet inzake overname van de verdediging van het initiatiefvoorstel",
+    "kind": "Brief lid / fractie",
+    "date": "2022-05-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D17857&did=2022D17857",
+    "language": "nl"
+   },
+   {
+    "id": "2022D18080",
+    "title": "33778, bijgewerkt t/m nr. 4 (overnamebrief d.d. 6 mei 2022)",
+    "kind": "Bijgewerkte tekst",
+    "date": "2022-05-06",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022D18080&did=2022D18080",
+    "language": "nl"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "tweede-kamer"
+  ],
+  "source_modified": "2024-02-19T10:59:02.367+01:00",
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-25",
+  "last_changed": "2026-12-25",
+  "missing_checks": 0
+ }
+]
