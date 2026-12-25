@@ -452,7 +452,11 @@ def check_links(out):
             if link.startswith("https://"):
                 continue
             url = urlsplit(unescape(link))
-            target = (path.parent / unquote(url.path)).resolve() if url.path else path
+            # Alleen 404.html heeft links met het basispad, omdat die op elk adres verschijnt.
+            absolute = path.name == "404.html" and url.path.startswith("/LexScope/")
+            start = out if absolute else path.parent
+            local = url.path.removeprefix("/LexScope/") if absolute else url.path
+            target = (start / unquote(local)).resolve() if url.path else path
             assert target.is_file(), f"{path.name}: {link}"
             assert target.is_relative_to(out.resolve()), f"{path.name}: {link}"
             if url.fragment:
@@ -464,6 +468,14 @@ def test_interne_links_bestaan(tmp_path, dataset):
     build(dataset, tmp_path / "site")
     check_links(tmp_path / "site")
     assert "nl-36932.html" in (tmp_path / "site/dossier/nl-stb-2026-99.html").read_text()
+
+
+def test_foutpagina_werkt_op_elk_adres(tmp_path, dataset):
+    html = page(dataset, tmp_path / "site", "404.html")
+    links = re.findall(r'(?:href|src)="([^"]*)"', html)
+    assert [link for link in links if not link.startswith(("/LexScope/", "#"))] == []
+    assert '<meta name="robots" content="noindex">' in html
+    assert "404.html" not in (tmp_path / "site/index.html").read_text()
 
 
 def test_verwijzing_overschrijft_nooit_een_dossier(tmp_path, dataset):

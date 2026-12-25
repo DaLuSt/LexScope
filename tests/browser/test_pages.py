@@ -7,6 +7,7 @@ import re
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 import pytest
 
@@ -31,6 +32,7 @@ PAGES = (
     "alle-dossiers.html",
     "bronnen.html",
     "over.html",
+    "404.html",
     "dossier/nl-36777.html",
     "dossier/nl-stb-2026-1.html",
     "dossier/eu-2025-0002-cod.html",
@@ -56,6 +58,18 @@ SIZES = {"mobiel": (320, 700), "desktop": (1280, 900)}
 
 
 class Server(SimpleHTTPRequestHandler):
+    """Geeft bij een onbekend adres 404.html, net als GitHub Pages."""
+
+    def send_error(self, code, message=None, explain=None):
+        if code != 404:
+            return super().send_error(code, message, explain)
+        body = (Path(self.directory) / "LexScope/404.html").read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def log_message(self, *args):
         pass
 
@@ -167,6 +181,23 @@ def test_past_ook_met_aangepaste_tekst(browser, site, reading):
         page.add_style_tag(content=style)
         assert page.evaluate(OVERFLOWING) == [], name
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+    page.close()
+
+
+@pytest.mark.parametrize("address", ["bestaat-niet", "dossier/nl-0.html", "a/b/c/"])
+def test_onbekend_adres_toont_de_foutpagina(browser, site, address):
+    page = browser.new_page()
+    failed = []
+    page.on("response", lambda response: response.ok or failed.append(response.url))
+    for link, heading in (("Naar het dashboard", "Dashboard"), ("Zoek een dossier", "Dossiers")):
+        assert page.goto(f"{site}/{address}").status == 404
+        expect(page.get_by_role("heading", level=1)).to_have_text("Pagina niet gevonden")
+        assert page.evaluate("getComputedStyle(document.querySelector('.wrap')).maxWidth") != "none"
+        assert page.get_by_role("button", name="thema").is_visible()
+        page.locator("main").get_by_role("link", name=link).click()
+        expect(page.get_by_role("heading", level=1)).to_have_text(heading)
+    # Alleen het adres zelf ontbreekt, niet de opmaak of een script.
+    assert set(failed) == {f"{site}/{address}"}
     page.close()
 
 

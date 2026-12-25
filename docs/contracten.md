@@ -47,7 +47,7 @@ F1 en F2 zijn aparte commits, net als B1, B2 en B3, zodat ze los in een pull req
 ### 3.1 Aanroep
 
 ```python
-SITE_URL = "https://dalust.github.io/LexScope/"
+from lexscope.site.address import SITE_URL  # "https://dalust.github.io/LexScope/"
 
 def write(
     out: Path,
@@ -200,7 +200,7 @@ Een statische pagina merkt niet dat de dagelijkse run zelf stilligt. Daarom toon
 
 ## 5. Adressen en links
 
-De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg.
+De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg. Eén uitzondering: GitHub Pages toont `404.html` op elk onbekend adres, dus daar is `root` het basispad. Dat volgt uit `SITE_URL` in `site/address.py`, de enige plek met het adres.
 
 | Adres | Status | Parameters |
 |---|---|---|
@@ -210,6 +210,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | `dossier/{id}.html` | bestaand | – |
 | `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |
 | `bronnen.html` | nieuw (F2) | – |
+| `404.html` | bestaand; niet in het menu, niet in zoekmachines | – |
 | `rss.xml`, `export/dossiers.json`, `export/dossiers.csv` | nieuw (B2, zichtbaar na K) | – |
 
 - `dossier/{id}.html` is een vast adres: RSS, exports en links van anderen rekenen erop. Een ID in `meta["replaced"]` krijgt een verwijspagina, **behalve** als dat ID weer als dossier bestaat.

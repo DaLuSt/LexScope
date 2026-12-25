@@ -11,6 +11,7 @@ import textwrap
 from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -18,6 +19,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from lexscope.model import Phase
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
 from lexscope.site import exports, figures, search
+from lexscope.site.address import SITE_URL
 from lexscope.store import files
 from lexscope.store.files import Dataset
 
@@ -139,13 +141,16 @@ def build(dataset: Dataset, out: Path) -> None:
     shutil.copytree(HERE / "static", out / "static")
     (out / "dossier").mkdir()
 
-    def write(path: str, template: str, **context) -> None:
-        root = "../" * path.count("/")
+    def write(path: str, template: str, root: str | None = None, **context) -> None:
+        if root is None:
+            root = "../" * path.count("/")
         html = environment.get_template(template).render(page=path, root=root, **context)
         (out / path).write_text(html, "utf-8")
 
     for name, context in pages.items():
         write(name, name, **context)
+    # GitHub Pages toont deze pagina op elk onbekend adres, dus relatieve links kloppen daar niet.
+    write("404.html", "404.html", root=urlsplit(SITE_URL).path)
     owners = _owners(records)
     mentions = _mentions(records, owners)
     for record in records:
