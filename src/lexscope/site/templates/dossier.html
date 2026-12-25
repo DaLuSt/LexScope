@@ -141,6 +141,18 @@
 </section>
 {% endif %}
 
+{% if lapses %}
+<section aria-labelledby="vervalt">
+  <h2 id="vervalt">Vervalt vanzelf</h2>
+  <p>Volgens het Basiswettenbestand vervalt dit vanzelf door deze publicatie, meestal omdat de wettelijke grondslag wegvalt. De publicatie trekt dit niet zelf in.</p>
+  {% call(relation, target) few(lapses) %}
+  {{ regulation(relation, target) }}
+  <br><span class="note">{% if relation.date is undefined %}De dag is niet bekend{% else %}{{ "Vervalt" if relation.date >= today else "Vervallen" }} op {{ relation.date|datum }}{% endif %}</span>
+  {% endcall %}
+  <p class="note">{% if lapses|selectattr("0.date", "defined")|selectattr("0.date", "gt", today)|list %}Een dag in de toekomst kan nog veranderen. {% endif %}De lijst kan onvolledig zijn.</p>
+</section>
+{% endif %}
+
 {% if amended_by %}
 <section aria-labelledby="gewijzigd-door">
   <h2 id="gewijzigd-door">Publicaties die dit wijzigen{% if "trekt-in" in amended_by|map(attribute="0.kind") %} of intrekken{% endif %}</h2>

@@ -68,6 +68,7 @@ class Relation:
     source: str
     url: str
     note: str = ""
+    date: str | None = None  # Alleen bij verval van rechtswege, en alleen als die dag bekend is.
 
 
 @dataclass(frozen=True)
@@ -122,4 +123,8 @@ class Dossier:
         self.sources = sorted({e.source for e in self.events} | {d.source for d in self.documents})
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        record = asdict(self)
+        for relation in record["relations"]:
+            if relation["date"] is None:
+                del relation["date"]
+        return record

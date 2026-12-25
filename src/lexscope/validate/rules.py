@@ -122,6 +122,7 @@ def _logic(record: dict, today: str) -> list[str]:
 def _all_dates(record: dict) -> list[str]:
     values = [event["date"] for event in record["events"]]
     values += [document["date"] for document in record["documents"]]
+    values += [relation.get("date") for relation in record["relations"]]
     values += [record["status"]["date"], *record["transposition_deadlines"]]
     return [value for value in values if value]
 

@@ -287,11 +287,11 @@ De relaties `wijzigt` en `trekt-in` zeggen welke bestaande regeling een publicat
 - **Eigen regeling.** Een regeling die door dezelfde publicatie is ingevoerd, staat er niet bij.
 - **Alleen wat de publicatie zelf doet.** Geen relatie, geen nummer in `identifiers["bwb"]` en geen datum van inwerkingtreding volgt uit:
   - een publicatie die de bron alleen als `juncto` noemt. Een novelle wijzigt een voorstel, en niet de wet die dat voorstel wijzigt (`juncto` in `ruw/bwb.json`);
-  - een regeling die volgens de bron "van rechtswege vervallen" is (`lapsed`). De publicatie trekt haar niet in;
+  - een regeling die volgens de bron "van rechtswege vervallen" is (`lapsed`). De publicatie trekt haar niet in; zij krijgt een eigen soort relatie, zie [4.6](#46-verval-van-rechtswege-relations);
   - een soort wijziging die de code niet kent. Alleen de datum telt dan wel.
 - **`identifiers["bwb"]`** bevat dus wat de publicatie invoert, wijzigt of intrekt. Wat daarvan geen relatie heeft, heeft de publicatie zelf ingevoerd. De website gebruikt dat om bij een regeling het dossier te vinden.
 - **Volgorde:** alle relaties van een dossier staan op `kind` en dan op `target`. Er is geen maximum; op 24 december 2026 had één dossier er 55.
-- **Geen datum in de relatie.** Zie [DATA_MODEL.md](../DATA_MODEL.md#gebeurtenis).
+- **Geen datum in de relatie.** Alleen verval van rechtswege heeft er een. Zie [DATA_MODEL.md](../DATA_MODEL.md#gebeurtenis).
 - **Andere richting.** Wijst `target` naar een dossier in LexScope, dan volgt "gewijzigd door" daaruit. Dat wordt niet opgeslagen.
 
 ### 4.4 Grondslag (`relations`)
@@ -328,6 +328,29 @@ De relatie `grondslag` noemt een regeling waarop een AMvB rust ("Gelet op …"):
 - `overview(records, table)` geeft per sector `counts` en `reasons` per herkomst, en daarnaast `totals`, `without` (dossiers zonder sector) en `unmatched` (onderwerpen zonder sector).
 - `zoekindex.json` heeft per dossier `sector` met de sleutels, en laat het veld weg als er geen sector bekend is.
 
+### 4.6 Verval van rechtswege (`relations`)
+
+De relatie `vervalt-van-rechtswege` noemt een regeling die door de publicatie vanzelf vervalt, meestal omdat haar grondslag wegvalt:
+
+```json
+{
+  "kind": "vervalt-van-rechtswege",
+  "target": "BWBR0033862",
+  "source": "bwb",
+  "url": "https://wetten.overheid.nl/BWBR0033862",
+  "note": "Warmteregeling",
+  "date": "2027-01-01"
+}
+```
+
+- **De publicatie trekt de regeling niet in.** Schrijf dus niet "trekt in", "ingetrokken door" of "wijzigt". De reden staat niet in de dataset: noem de weggevallen grondslag hoogstens als wat meestal zo is.
+- **`date` is de dag waarop de regeling vervalt,** volgens de bron. Die kan in de toekomst liggen en nog verschuiven. Het veld ontbreekt als de bron geen dag noemt, of meer dan één; de dag is dan onbekend. Andere soorten relaties hebben dit veld nooit.
+- **`note`** werkt als in 4.3: nooit leeg, en een redactionele titel is herkenbaar.
+- **Ontbreekt de relatie, dan zegt dat niets.** De lijst kan onvolledig zijn, want de bron kan achterlopen. Vervalt iets door een publicatie zonder dossier, zoals een besluit dat alleen een datum vaststelt, dan staat het nergens.
+- **Eigen regeling.** Een tijdelijke regeling die de publicatie zelf invoert en die later vanzelf vervalt, staat er niet bij.
+- **Alleen de regeling als geheel.** Losse artikelen die van rechtswege vervallen, geven geen relatie.
+- **Geen wijziging.** Deze soort hoort niet in `AMENDMENTS` en geeft geen pagina per regeling. `target` staat niet in `identifiers["bwb"]`, tenzij de publicatie die regeling ook zelf wijzigt. Er volgt geen gebeurtenis uit, en de relatie telt niet mee voor de status of `last_changed`. In de historie staat zij wel.
+
 ## 5. Adressen en links
 
 De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg. Eén uitzondering: GitHub Pages toont `404.html` op elk onbekend adres, dus daar is `root` het basispad. Dat volgt uit `SITE_URL` in `site/address.py`, de enige plek met het adres.
@@ -349,6 +372,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 
 - `dossier/{id}.html` is een vast adres: RSS, exports en links van anderen rekenen erop. Een ID in `meta["replaced"]` krijgt een verwijspagina, **behalve** als dat ID weer als dossier bestaat.
 - Een link mag alleen in de site staan als het doel in dezelfde build bestaat. `test_interne_links_bestaan` bewaakt dat, ook voor dossierpagina's en links met een `?`.
+- [Verval van rechtswege](#46-verval-van-rechtswege-relations) staat alleen op de dossierpagina, in een eigen blok met anker `vervalt`. Een dag vanaf vandaag heet "Vervalt op", een eerdere "Vervallen op", en een ontbrekende dag staat er in woorden.
 
 **Kenmerk in het adres.** Een pagina vraagt `zoekindex.json`, `tijdlijn.json`, scripts en stylesheet op met `?v=` en de eerste twaalf tekens van een SHA-256. Zo gebruikt een nieuwe pagina nooit een oude kopie uit de browser.
 

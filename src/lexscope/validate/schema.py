@@ -88,6 +88,8 @@ DOSSIER = _object(
     last_changed=DAY,
     missing_checks={"type": "integer", "minimum": 0},
 )
+# Alleen bij verval van rechtswege, en alleen als de dag bekend is.
+DOSSIER["properties"]["relations"]["items"]["properties"]["date"] = DAY
 VOORHANG = _object(
     id={"type": "string", "pattern": r"^\d{4}Z\d+$"},
     subject=TEXT,

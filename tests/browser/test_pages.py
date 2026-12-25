@@ -188,6 +188,7 @@ def add_amendments(records):
         amends("BWBR0000002", "Arbeidsomstandighedenbesluit" * 4 + " (redactionele titel)"),
         *(amends(f"BWBR{number:07}", f"BWBR{number:07}") for number in range(3, 55)),
         amends("BWBR0000055", "Besluit tarieven", kind="trekt-in"),
+        amends("BWBR0000056", HOSTILE, kind="vervalt-van-rechtswege") | {"date": "2027-01-01"},
     ]
     records["nl-stb-2026-3"]["relations"].append(amends("BWBR0000100", HOSTILE))
     title = "Richtlijn van het Europees Parlement en de Raad betreffende " + "de markt " * 25

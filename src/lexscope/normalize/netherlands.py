@@ -5,7 +5,7 @@ from collections import defaultdict
 from urllib.parse import urlencode
 
 from lexscope.model import DateStatus, Document, Dossier, Event, Phase, Relation, Status
-from lexscope.normalize import BWB, STAATSBLAD, TWEEDE_KAMER
+from lexscope.normalize import BWB, LAPSES, STAATSBLAD, TWEEDE_KAMER
 from lexscope.normalize.effective import phase_in_force
 
 LAWS = {"Wet": "wet", "Rijkswet": "rijkswet"}
@@ -97,6 +97,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
             continue
         _add_publication(dossier, item, changes[item["id"]], corrections[item["id"]])
         dossier.relations += _amendments(changes[item["id"]], titles)
+        dossier.relations += _lapses(changes[item["id"]], titles)
 
     for dossier in dossiers:
         dossier.status = _status(dossier, closed, today)
@@ -319,11 +320,7 @@ def _own(changes: list[dict]) -> list[dict]:
     Een novelle wijzigt een voorstel en niet de regeling zelf. En een regeling die van rechtswege
     vervalt, wordt niet door de publicatie ingetrokken; de bron zegt dat soms alleen per artikel.
     """
-    lapsed = {
-        change["regulation"]
-        for change in changes
-        if change.get("lapsed") and change["change"] == REPEALED
-    }
+    lapsed = _lapsed(changes)
     return [
         change
         for change in changes
@@ -331,6 +328,21 @@ def _own(changes: list[dict]) -> list[dict]:
         and not change.get("lapsed")
         and not (change["change"] == REPEALED and change["regulation"] in lapsed)
     ]
+
+
+def _lapsed(changes: list[dict]) -> dict[str, set[str | None]]:
+    """De regelingen die als geheel van rechtswege vervallen, met elke dag die de bron noemt.
+
+    De bron meldt het verval vaak in twee regels, en zegt maar in één daarvan "van rechtswege".
+    """
+    repeals = [change for change in changes if change["change"] == REPEALED]
+    days: dict[str, set[str | None]] = {
+        change["regulation"]: set() for change in repeals if change.get("lapsed")
+    }
+    for change in repeals:
+        if change["regulation"] in days:
+            days[change["regulation"]].add(change["date"])
+    return days
 
 
 def _touched(changes: list[dict]) -> dict[str, set[str]]:
@@ -345,16 +357,30 @@ def _touched(changes: list[dict]) -> dict[str, set[str]]:
 def _amendments(changes: list[dict], titles: dict[str, dict]) -> list[Relation]:
     """De regelingen die één publicatie wijzigt of intrekt, zonder de regeling die ze invoert."""
     return [
-        Relation(
-            "trekt-in" if REPEALED in found else "wijzigt",
-            regulation,
-            BWB,
-            REGULATION + regulation,
-            _regulation_title(titles.get(regulation)) or regulation,
-        )
+        _relation("trekt-in" if REPEALED in found else "wijzigt", regulation, titles)
         for regulation, found in _touched(changes).items()
         if INTRODUCED not in found
     ]
+
+
+def _lapses(changes: list[dict], titles: dict[str, dict]) -> list[Relation]:
+    """De regelingen die door één publicatie van rechtswege vervallen, zonder haar eigen regeling.
+
+    Noemt de bron meer dan één dag, dan is niet zeker wanneer de regeling als geheel vervalt.
+    """
+    touched = _touched(changes)
+    return [
+        _relation(LAPSES, regulation, titles, next(iter(days)) if len(days) == 1 else None)
+        for regulation, days in _lapsed([c for c in changes if not c.get("juncto")]).items()
+        if INTRODUCED not in touched.get(regulation, ())
+    ]
+
+
+def _relation(
+    kind: str, regulation: str, titles: dict[str, dict], day: str | None = None
+) -> Relation:
+    title = _regulation_title(titles.get(regulation)) or regulation
+    return Relation(kind, regulation, BWB, REGULATION + regulation, title, day)
 
 
 def _regulation_title(title: dict | None) -> str:

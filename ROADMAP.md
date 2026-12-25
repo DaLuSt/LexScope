@@ -30,6 +30,7 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | [#8 Dossiers ouder dan 24 maanden inladen](https://github.com/DaLuSt/LexScope/issues/8) | medium | Middel | MVP |
 | [#9 Uitgebreid zoeken, ook in documenttekst](https://github.com/DaLuSt/LexScope/issues/9) | medium | Groot | #8 |
 | [#28 Regel voor dossiers die uit de bron verdwijnen](https://github.com/DaLuSt/LexScope/issues/28) | medium | Klein | MVP |
+| [#75 Controles op relaties ook laten werken bij een nieuwe regelversie](https://github.com/DaLuSt/LexScope/issues/75) | medium | Middel | MVP |
 
 ## Phase 3 – Sector intelligence
 
@@ -40,9 +41,7 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 
 ## Phase 4 – Legislative relationships
 
-| Issue | Prioriteit | Omvang | Afhankelijk van |
-|---|---|---|---|
-| [#66 Regelingen tonen die van rechtswege vervallen](https://github.com/DaLuSt/LexScope/issues/66) | low | Klein | MVP |
+Alles wat hier gepland was, is gebouwd.
 
 ## Phase 5 – Personal monitoring
 
