@@ -40,7 +40,7 @@ Gaat een dossier op in een ander, of krijgt een wetsvoorstel een nieuw nummer, d
 
 ## Begrotingswetten
 
-Begrotings- en slotwetten hebben het type `begrotingswet` ([#5](https://github.com/DaLuSt/LexScope/issues/5)). Ze staan in de exports en hebben een eigen pagina, maar tellen nergens mee: niet in de cijfers, Nieuw, de tijdlijn, de sectoraantallen of de feeds. Bij Dossiers verschijnen ze pas als iemand dat type kiest.
+Begrotings- en slotwetten hebben het type `begrotingswet` ([#5](https://github.com/DaLuSt/LexScope/issues/5)). Ze staan in de exports en hebben een eigen pagina, maar tellen niet mee in de cijfers, Nieuw, de tijdlijn, de sectoraantallen, de feeds en Mijn overzicht. Bij Dossiers verschijnen ze pas als iemand dat type kiest.
 
 Waar het type op rust, van sterk naar zwak:
 
@@ -48,7 +48,9 @@ Waar het type op rust, van sterk naar zwak:
 2. **Het Staatsblad** geeft het onderwerp `Financiën | Begroting`, maar er is geen zaak bij, meestal omdat die ouder is dan de begindatum.
 3. **Alleen de titel.** Dan staat dat in `quality_notes`.
 
-Een begrotingswet kan ook een gewone regeling wijzigen. Dat staat dan bij de relaties, net als bij andere wetten.
+Hoort een publicatie bij een zaak die de Tweede Kamer wetgeving noemt, dan is het geen begrotingswet. Onderwerp en titel tellen alleen als er geen zaak bij te vinden is.
+
+Een begrotingswet kan ook een gewone regeling wijzigen. Dat staat dan bij de relaties en op de pagina van die regeling, net als bij andere wetten.
 
 ## Sectoren
 
