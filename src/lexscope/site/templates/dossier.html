@@ -91,10 +91,12 @@
 </section>
 {% endif %}
 
+{% macro others(number) %}{% if number in shared %}<br><a class="small" href="{{ root }}regeling/{{ number }}.html">Bekijk {{ number }} in {{ shared[number].count }} dossiers</a>{% endif %}{% endmacro %}
 {% macro regulation(relation, target) %}
 {% set name = relation|regelingtitel %}
 <a href="{{ relation.url }}">{{ name or relation.target }}</a>{% if name %} <span class="note">{{ relation.target }}</span>{% endif %}
 {% if target and target.id != record.id %}<br><a class="small" href="{{ root }}dossier/{{ target.id }}.html">Dossier over {{ relation.target }}</a>{% endif %}
+{{ others(relation.target) }}
 {% endmacro %}
 {% macro named(relation) %}{% set name = relation|regelingtitel %}{{ name ~ " (" ~ relation.target ~ ")" if name else relation.target }}{% endmacro %}
 
@@ -139,6 +141,9 @@
   {% set regulation = named(relation) if record.origin == "nl" else relation.target %}
   {{ title(origin, root) }}<br><span class="note">{% if relation.kind == "trekt-in" %}Trekt {{ regulation }} in{% else %}Wijzigt {% if record.origin == "eu" %}of verbetert de tekst van {% endif %}{{ regulation }}{% endif %}. Bron: {{ source(relation) }}</span>
   {% endcall %}
+  {% for number in amended_by|map(attribute="0.target")|unique if number in shared %}
+  <p class="more"><a href="{{ root }}regeling/{{ number }}.html">Bekijk de datums bij {{ number }}</a></p>
+  {% endfor %}
   {{ amendment_note() }}
 </section>
 {% endif %}

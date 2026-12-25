@@ -45,6 +45,8 @@ PAGES = (
     "dossier/nl-stb-2026-2.html",
     "dossier/eu-2025-0001-cod.html",
     "dossier/eu-2025-0002-cod.html",
+    "regeling/BWBR0000001.html",
+    "regeling/BWBR0000100.html",
 )
 # Alleen de grafiek mag schuiven. Verborgen tekst is voor schermlezers.
 SKIP = "svg, select, .columns-chart, .visually-hidden, .skip"
@@ -166,6 +168,7 @@ def add_amendments(records):
         *(amends(f"BWBR{number:07}", f"BWBR{number:07}") for number in range(3, 55)),
         amends("BWBR0000055", "Besluit tarieven", kind="trekt-in"),
     ]
+    records["nl-stb-2026-3"]["relations"].append(amends("BWBR0000100", HOSTILE))
     title = "Richtlijn van het Europees Parlement en de Raad betreffende " + "de markt " * 25
     records["eu-2025-0002-cod"]["relations"] = [
         amends("32025L0001", title.strip(), source="eu-cellar", host="eur-lex.europa.eu")
@@ -399,6 +402,29 @@ def test_grondslag_heen_en_terug_zonder_javascript(open_page, size, scheme):
     part.get_by_role("link").first.click()
     expect(page).to_have_url(re.compile("nl-stb-2026-1"))
     assert page.locator("main img, main b").count() == 0
+
+
+@pytest.mark.parametrize("size", SIZES)
+def test_van_dossier_via_regeling_naar_ander_dossier(open_page, size):
+    """Twee stappen, met alleen het toetsenbord en zonder JavaScript."""
+    page = open_page("dossier/nl-stb-2026-3.html", size, java_script_enabled=False)
+    page.get_by_role("link", name="Bekijk BWBR0000100 in 2 dossiers").focus()
+    page.keyboard.press("Enter")
+    expect(page.get_by_role("heading", level=1)).to_have_text(HOSTILE)
+    assert page.locator("main img, main b").count() == 0
+    page.get_by_role("link", name="Datum nog niet bekend, 2").focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(re.compile("#onbekend$"))
+    page.keyboard.press("Tab")
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(re.compile("dossier/nl-stb-2026-1.html"))
+
+
+def test_regeling_met_veel_dossiers_toont_ze_allemaal(open_page):
+    page = open_page("regeling/BWBR0000001.html", "mobiel", java_script_enabled=False)
+    count = int(page.locator(".lead").inner_text().split()[0])
+    part = page.get_by_role("region", name="Datum komt nog")
+    assert count > 20 and part.get_by_role("listitem").count() == count
 
 
 def test_toetsenbord(open_page):

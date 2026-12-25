@@ -22,6 +22,7 @@ from lexscope.model import Phase
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
 from lexscope.site import exports, figures, search
 from lexscope.site.address import SITE_URL
+from lexscope.site.regulations import AMENDMENTS, GROUNDS, shared
 from lexscope.store import files
 from lexscope.store.files import Dataset
 
@@ -62,8 +63,6 @@ RELATIONS = {
     "genoemd-kamerstuk": "Noemt Kamerstuk",
     "vastgesteld-voorstel": "Komt voort uit voorstel",
 }
-AMENDMENTS = ("wijzigt", "trekt-in")
-GROUNDS = ("grondslag",)
 EDITORIAL = " (redactionele titel)"  # Een titel van het BWB zelf, zie contract 4.3.
 # De Tweede Kamer gebruikt een paar soortnamen met alle varianten erin.
 DOCUMENTS = {
@@ -151,6 +150,7 @@ def build(dataset: Dataset, out: Path) -> None:
         shutil.rmtree(out)
     shutil.copytree(HERE / "static", out / "static")
     (out / "dossier").mkdir()
+    (out / "regeling").mkdir()
     exports.write(out, dataset, moment=moment, short_title=short_title)
     # Hieraan ziet de browser of het bestand bij deze pagina hoort.
     table = (out / "export/dossiers.csv").read_bytes()
@@ -171,6 +171,14 @@ def build(dataset: Dataset, out: Path) -> None:
     regulations = _regulations(records)
     amended_by = _incoming(records, regulations, AMENDMENTS)
     grounded = _incoming(records, regulations, GROUNDS)
+    pooled = shared(records, today)
+    for number, regulation in pooled.items():
+        write(
+            f"regeling/{number}.html",
+            "regeling.html",
+            regulation=regulation,
+            owner=regulations.get(number),
+        )
     for record in records:
         write(
             f"dossier/{record['id']}.html",
@@ -186,6 +194,7 @@ def build(dataset: Dataset, out: Path) -> None:
             grounded=grounded[record["id"]],
             amends=_outgoing(record, regulations, AMENDMENTS),
             amended_by=amended_by[record["id"]],
+            shared=pooled,
             steps=figures.steps(record, today),
             documents=[
                 (document, document_title(record, document))

@@ -288,7 +288,7 @@ def amends(target, title="", kind="wijzigt"):
 
 def section(html, name):
     """De tekst van één onderdeel van een dossier, met de links die erin staan."""
-    part = html.split(f'<section aria-labelledby="{name}">')[1].split("</section>")[0]
+    part = html.split(f' aria-labelledby="{name}">')[1].split("</section>")[0]
     text = " ".join(re.sub(r"<[^>]+>", " ", part).split())
     return unescape(text), re.findall(r'href="([^"]+)"', part)
 
@@ -297,7 +297,7 @@ def test_dossier_toont_wat_het_wijzigt_en_intrekt(tmp_path, dataset):
     dataset.records["nl-stb-2026-1"]["relations"] = [
         amends("BWBR0002471", "Wet op de loonbelasting 1964"),
         amends("BWBR0030517", "Besluit <b>tarieven</b>", kind="trekt-in"),
-        amends("BWBR0000001"),
+        amends("BWBR0000901"),
     ]
     html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
     text, links = section(html, "wijzigt")
@@ -307,12 +307,12 @@ def test_dossier_toont_wat_het_wijzigt_en_intrekt(tmp_path, dataset):
     assert "Besluit <b>tarieven</b> BWBR0030517" in repealed
     assert "hoeft nog niet te gelden" in text and "onvolledig" in text
     assert links == [
-        "https://wetten.overheid.nl/BWBR0000001",
+        "https://wetten.overheid.nl/BWBR0000901",
         "https://wetten.overheid.nl/BWBR0002471",
         "https://wetten.overheid.nl/BWBR0030517",
     ]
     # Zonder titel is het nummer de link, en staat het er niet twee keer.
-    assert amended.count("BWBR0000001") == 1
+    assert amended.count("BWBR0000901") == 1
     assert "<b>tarieven" not in html and 'id="verwant"' not in html
 
 
@@ -354,7 +354,7 @@ def test_redactionele_titel_blijft_herkenbaar_als_hij_wordt_ingekort(tmp_path, d
 def test_veel_wijzigingen_staan_niet_allemaal_open(tmp_path, dataset):
     item = dataset.records["nl-stb-2026-1"]
     for count, more in ((5, 0), (6, 1), (55, 50)):
-        item["relations"] = [amends(f"BWBR{n:07}", f"Wet {n:02}") for n in reversed(range(count))]
+        item["relations"] = [amends(f"BWBR9{n:06}", f"Wet {n:02}") for n in reversed(range(count))]
         html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
         text, links = section(html, "wijzigt")
         assert len(links) == count
@@ -515,6 +515,129 @@ def test_regelingrelaties_veranderen_alleen_dossierpagina_en_volledige_export(
     after = contents(tmp_path / "na")
     changed = {name for name in before | after if before.get(name) != after.get(name)}
     assert changed == {"dossier/nl-stb-2026-1.html", "export/dossiers.json"}
+
+
+def takes_effect(number, day, *others):
+    """De gebeurtenis waarmee het BWB zegt wanneer een publicatie een regeling wijzigt."""
+    label = "Inwerkingtreding" if day else "Inwerkingtreding, datum nog niet bekend"
+    status = "vastgesteld" if day else "onbekend"
+    return {
+        **{"kind": "in-werking", "label": label, "date": day, "date_status": status},
+        **{"source": "bwb", "url": "https://wetten.overheid.nl/" + number, "discovered": TODAY},
+        "note": f"Betreft {', '.join([number, *others])}",
+    }
+
+
+def changing(dataset, *days, number="BWBR0005537", title="Algemene wet bestuursrecht"):
+    """Evenveel wetten als er reeksen datums zijn, die allemaal dezelfde regeling wijzigen."""
+    base = dataset.records["nl-stb-2026-1"]
+    for item in dataset.records.values():
+        item["relations"] = []
+    for index, dates in enumerate(days, 1):
+        key = f"nl-stb-2026-{800 + index}"
+        dataset.records[key] = {
+            **base,
+            "id": key,
+            "title": f"Wet {index}",
+            "alternative_titles": [],
+            "identifiers": {},
+            "relations": [amends(number, title)],
+            "events": [takes_effect(number, day) for day in dates],
+        }
+
+
+def test_regeling_ordent_wijzigingen_op_de_datum_voor_die_regeling(tmp_path, dataset):
+    changing(
+        dataset,
+        ["2025-01-01"],
+        ["2026-01-01", "2027-07-01"],
+        ["2027-01-01"],
+        ["2025-07-01", None],
+        ["2024-01-01", "2026-07-01"],
+        [],
+    )
+    # Een datum voor een andere regeling telt niet mee.
+    dataset.records["nl-stb-2026-801"]["events"].append(takes_effect("BWBR00055370", "2028-01-01"))
+    html = page(dataset, tmp_path / "site", "regeling/BWBR0005537.html")
+    check_links(tmp_path / "site")
+    assert "<h1" in html and "Algemene wet bestuursrecht</h1>" in html
+    assert "2028" not in main_part(html)
+
+    text, links = section(html, "komt")
+    assert links == ["../dossier/nl-stb-2026-803.html", "../dossier/nl-stb-2026-802.html"]
+    assert "1 juli 2027 vastgestelde datum Wet 2" in text
+    assert "Wijzigt deze regeling · Ook genoemd: 1 januari 2026" in text
+    text, links = section(html, "onbekend")
+    assert links == ["../dossier/nl-stb-2026-804.html", "../dossier/nl-stb-2026-806.html"]
+    assert "Ook genoemd: 1 juli 2025" in text
+    text, links = section(html, "voorbij")
+    assert links == ["../dossier/nl-stb-2026-805.html", "../dossier/nl-stb-2026-801.html"]
+    assert "1 juli 2026 Wet 5" in text and "Ook genoemd: 1 januari 2024" in text
+    for name, count in (("komt", 2), ("onbekend", 2), ("voorbij", 2)):
+        assert re.search(rf'href="#{name}">[^<]+, {count}<', html)
+    assert "zegt niet dat ze bij elkaar horen" in html
+
+
+def test_regeling_krijgt_pas_een_pagina_bij_twee_dossiers(tmp_path, dataset):
+    changing(dataset, ["2027-01-01"])
+    html = page(dataset, tmp_path / "een", "dossier/nl-stb-2026-801.html")
+    assert not list(tmp_path.glob("een/regeling/*")) and "regeling/" not in html
+    changing(dataset, ["2027-01-01"], [None])
+    html = page(dataset, tmp_path / "twee", "dossier/nl-stb-2026-801.html")
+    assert [path.name for path in tmp_path.glob("twee/regeling/*")] == ["BWBR0005537.html"]
+    text, links = section(html, "wijzigt")
+    assert "Bekijk BWBR0005537 in 2 dossiers" in text
+    assert "../regeling/BWBR0005537.html" in links
+
+
+def test_regeling_toont_soort_grondslag_en_eigen_dossier(tmp_path, dataset):
+    changing(dataset, ["2027-01-01"], ["2027-02-01"], [], title="")
+    records = dataset.records
+    records["nl-stb-2026-802"]["relations"] = [amends("BWBR0005537", kind="trekt-in")]
+    records["nl-stb-2026-803"].update(
+        kind="amvb", relations=[amends("BWBR0005537", "Awb <i>", kind="grondslag")]
+    )
+    records["nl-stb-2026-2"]["identifiers"]["bwb"] = ["BWBR0005537"]
+    out = tmp_path / "site"
+    html = page(dataset, out, "regeling/BWBR0005537.html")
+    check_links(out)
+    assert "Awb &lt;i&gt;</h1>" in html  # Het nummer is geen naam als een andere relatie die geeft.
+    assert 'href="../dossier/nl-stb-2026-2.html">Dossier over BWBR0005537<' in html
+    assert "Trekt deze regeling in" in section(html, "komt")[0]
+    text, links = section(html, "rust-hierop")
+    assert links == ["../dossier/nl-stb-2026-803.html"]
+    assert "onbekend" not in re.findall(r'aria-labelledby="([^"]+)"', html)
+    own = (out / "dossier/nl-stb-2026-2.html").read_text()
+    assert "../regeling/BWBR0005537.html" in section(own, "gewijzigd-door")[1]
+
+
+def test_regeling_met_alleen_grondslagen_noemt_geen_datum(tmp_path, dataset):
+    changing(dataset, [], [])
+    for key in ("nl-stb-2026-801", "nl-stb-2026-802"):
+        dataset.records[key]["relations"] = [amends("BWBR0005537", "Awb", kind="grondslag")]
+    html = page(dataset, tmp_path / "site", "regeling/BWBR0005537.html")
+    assert len(section(html, "rust-hierop")[1]) == 2 and "datum" not in main_part(html).lower()
+
+
+def test_eu_regeling_zegt_dat_de_datum_voor_de_hele_publicatie_geldt(tmp_path, dataset):
+    changing(dataset, [], [], number="32005R0396", title="Verordening (EG) nr. 396/2005")
+    for key in ("nl-stb-2026-801", "nl-stb-2026-802"):
+        start = {**takes_effect("x", "2025-02-19"), "source": "eu-cellar", "note": ""}
+        later = {**start, "kind": "toepassing", "label": "Van toepassing", "date": "2027-08-19"}
+        dataset.records[key].update(origin="eu", kind="verordening", events=[start, later])
+    html = page(dataset, tmp_path / "site", "regeling/32005R0396.html")
+    text, _ = section(html, "komt")
+    assert "19 augustus 2027 vastgestelde datum" in text
+    assert "Van toepassing · Wijzigt of verbetert de tekst van deze regeling" in text
+    assert "Ook genoemd: 19 februari 2025 (inwerkingtreding)" in text
+    assert "geldt voor de hele publicatie" in section(html, "uitleg")[0]
+
+
+def test_regeling_met_een_vreemd_nummer_krijgt_geen_pagina(tmp_path, dataset):
+    changing(dataset, [], [], number="../../BWB")
+    build(dataset, tmp_path / "site")
+    assert not list(tmp_path.glob("site/regeling/*"))
+    assert "regeling/" not in (tmp_path / "site/dossier/nl-stb-2026-801.html").read_text()
 
 
 def directive(dataset, deadlines=(), notes=()):

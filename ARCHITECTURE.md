@@ -107,6 +107,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `dossiers.html` | Zoeken en filteren; de keuze staat in de URL | Verwijst naar `alle-dossiers.html` |
 | `alle-dossiers.html` | Eén lijst met alle dossiers | Volledig |
 | `dossier/{id}.html` | Eén dossier, of een verwijzing als het in een ander dossier is opgegaan | Volledig |
+| `regeling/{nummer}.html` | De dossiers die één regeling wijzigen, intrekken of als grondslag noemen, op ingangsdatum. Alleen bij twee of meer dossiers | Volledig |
 | `omzetting.html` | Vastgestelde EU-richtlijnen met uiterste datum en de Nederlandse meldingen | Volledig |
 | `voorhang.html` | Voorhangzaken van de Tweede Kamer, los van de dossiers | Volledig |
 | `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |
