@@ -30,6 +30,7 @@ PAGES = (
     "dossiers.html",
     "dossiers.html?q=bestaat-niet",
     "alle-dossiers.html",
+    "omzetting.html",
     "bronnen.html",
     "over.html",
     "404.html",
@@ -102,6 +103,19 @@ def dataset(tmp_path, raw):
         quality="tegenstrijdig",
         quality_notes=[f"De bron noemt twee procedures: {'2025/0002/COD+' * 6}."],
     )
+    directive = dataset.records["eu-2025-0001-cod"]
+    directive.update(kind="richtlijn", transposition_deadlines=["2026-01-01", "2028-01-01"])
+    directive["identifiers"]["celex"] = ["32025L0001"]
+    source = {"source": "eu-cellar", "url": "https://eur-lex.europa.eu/"}
+    directive["relations"] = [
+        {
+            "kind": "nederlandse-omzetting",
+            "target": f"72025L0001NLD_20260000{number}",
+            "note": "Staatsblad, 449, 2025-12-23",
+            **source,
+        }
+        for number in range(2)
+    ]
     dataset.records["nl-stb-2026-2"]["title"] = HOSTILE
     dataset.records["nl-stb-2026-2"]["alternative_titles"] = []
     assert not [error for record in dataset.records.values() for error in schema.errors(record)]

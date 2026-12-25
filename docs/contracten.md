@@ -187,7 +187,7 @@ Tijdstippen zijn ISO 8601 in UTC, op de seconde.
 
 ### 4.1 Statuspagina (nieuw, `bronnen.html`)
 
-Menunaam "Bronnen", tussen "Dossiers" en "Over LexScope", zoals in het goedgekeurde ontwerp. De pagina toont:
+Menunaam "Bronnen", tussen "Omzetting" en "Over LexScope". De pagina toont:
 
 - wanneer de laatste run was en van wanneer de getoonde dossiers zijn;
 - bij een niet opgeslagen run: een melding dat de vorige versie zichtbaar blijft. Deze melding staat ook op `index.html`;
@@ -210,11 +210,20 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | `dossier/{id}.html` | bestaand | – |
 | `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |
 | `bronnen.html` | nieuw (F2) | – |
+| `omzetting.html` | bestaand; ankers `komt`, `voorbij` en `onbekend` | – |
 | `404.html` | bestaand; niet in het menu, niet in zoekmachines | – |
 | `rss.xml`, `export/dossiers.json`, `export/dossiers.csv` | nieuw (B2, zichtbaar na K) | – |
 
 - `dossier/{id}.html` is een vast adres: RSS, exports en links van anderen rekenen erop. Een ID in `meta["replaced"]` krijgt een verwijspagina, **behalve** als dat ID weer als dossier bestaat.
 - Een link mag alleen in de site staan als het doel in dezelfde build bestaat. `test_interne_links_bestaan` bewaakt dat, ook voor dossierpagina's en links met een `?`.
+
+### 5.1 Omzetting (`omzetting.html`)
+
+- De lijst bevat elk dossier van type `richtlijn` met een CELEX-nummer van een vastgestelde richtlijn (`3JJJJL…`). Voorstellen staan er niet in.
+- Groepen: eerstvolgende uiterste datum vandaag of later, alle uiterste datums voorbij, en geen uiterste datum in de bron.
+- Elke relatie `nederlandse-omzetting` staat er apart, met haar `target`, omschrijving en bronlink. Dubbele meldingen worden niet samengevoegd.
+- Een melding linkt alleen naar een dossier als haar omschrijving jaar, nummer en datum van het Staatsblad noemt, en die alle drie kloppen met een publicatie in de dataset.
+- "Geen melding" is geen oordeel. De pagina zegt dat in woorden en noemt nooit dat Nederland te laat is.
 
 ## 6. Opdrachten en afsluitcodes
 

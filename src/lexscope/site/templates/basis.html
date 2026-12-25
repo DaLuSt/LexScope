@@ -19,7 +19,7 @@
   <div class="wrap">
     <a class="brand" href="{{ root }}index.html"><strong>LexScope</strong> <span>Wetgevingsmonitor Nederland &amp; Europa</span></a>
     <nav aria-label="Hoofdmenu">
-      {% for href, label in (("index.html", "Dashboard"), ("nieuw.html", "Nieuw"), ("tijdlijn.html", "Tijdlijn"), ("dossiers.html", "Dossiers"), ("bronnen.html", "Bronnen"), ("over.html", "Over LexScope")) %}
+      {% for href, label in (("index.html", "Dashboard"), ("nieuw.html", "Nieuw"), ("tijdlijn.html", "Tijdlijn"), ("dossiers.html", "Dossiers"), ("omzetting.html", "Omzetting"), ("bronnen.html", "Bronnen"), ("over.html", "Over LexScope")) %}
       <a href="{{ root }}{{ href }}"{% if href == page %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>

@@ -9,6 +9,7 @@ import re
 import shutil
 import textwrap
 from collections import defaultdict
+from collections.abc import Callable
 from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -33,6 +34,8 @@ UNFINISHED = re.compile(r"\.\.|#")  # Zoals "Spoorwegwet 20.."
 KETEN_ID = re.compile(r"\s*[\[(]\s*(Keten[ -]?ID[^\])]*|WGK\d+)[\])]", re.IGNORECASE)
 DAY = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 WORD = re.compile(r"\w+")
+# Een melding die zelf jaar, nummer en datum noemt, zoals "Staatsblad, 2025, 449, 2025-12-23".
+NOTIFIED = re.compile(r"Staatsblad, (?:stb-)?(\d{4})(?:, |-)(\d+), (\d{4}-\d{2}-\d{2})")
 MONTHS = (
     "januari februari maart april mei juni juli augustus september oktober november december"
 ).split()
@@ -109,6 +112,7 @@ def build(dataset: Dataset, out: Path) -> None:
         total=_thousands(len(records)),
         today=today,
         is_ahead=figures.is_ahead,
+        notified=_notified(records),
     )
     choices = {"phases": list(Phase), "types": KIND_NAMES}
     pages = {
@@ -133,6 +137,7 @@ def build(dataset: Dataset, out: Path) -> None:
             "lists": [(key, f"{name}: {note}") for key, (name, note) in figures.FIGURES.items()],
         },
         "alle-dossiers.html": {"rows": rows},
+        "omzetting.html": {"groups": figures.transposition(records, today)},
         "bronnen.html": {"sources": sources},
         "over.html": {"sources": sources, "days": figures.RECENT_DAYS},
     }
@@ -210,6 +215,27 @@ def _owners(records: list[dict]) -> dict[str, dict]:
         for kind in ("kamerstuk", "celex")
         for number in record["identifiers"].get(kind, [])
     }
+
+
+def _notified(records: list[dict]) -> Callable[[dict], dict | None]:
+    """Zoek het dossier bij een Nederlandse melding.
+
+    Alleen als jaar, nummer en datum van het Staatsblad overeenkomen. Een nummer zonder jaar of
+    een melding zonder datum is niet zeker genoeg.
+    """
+    published = {
+        (number, event["date"]): record
+        for record in records
+        for number in record["identifiers"].get("staatsblad", [])
+        for event in record["events"]
+        if event["kind"] == "gepubliceerd"
+    }
+
+    def find(relation: dict) -> dict | None:
+        match = NOTIFIED.fullmatch(relation["note"])
+        return published.get((f"stb-{match[1]}-{match[2]}", match[3])) if match else None
+
+    return find
 
 
 def _mentions(records: list[dict], owners: dict[str, dict]) -> dict[str, list]:

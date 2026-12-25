@@ -1,5 +1,6 @@
-"""De cijfers en lijsten op het dashboard. Alles is uit de dossiers te herleiden."""
+"""De cijfers en lijsten op de website. Alles is uit de dossiers te herleiden."""
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -23,6 +24,7 @@ IN_PARLIAMENT = {
 }
 STOPPED = {Phase.REJECTED, Phase.WITHDRAWN, Phase.ENDED}
 PUBLICATION = {"gepubliceerd", "PUB_OJ"}
+DIRECTIVE = re.compile(r"3\d{4}L")  # CELEX-nummer van een vastgestelde richtlijn
 # Deze datums volgen uit de inhoud van de regeling en kunnen vóór het voorstel liggen.
 CONTENT_DATES = {"in-werking", "toepassing", "omzettingstermijn", "einde-geldigheid"}
 
@@ -180,6 +182,24 @@ def upcoming(records: list[dict], today: str) -> list[Item]:
             label = "Een volgend deel treedt in werking" if rest else "Treedt in werking"
             items.append(Item(record, event["date"], [label], event["date_status"]))
     return sorted(items, key=lambda item: (item.day, item.record["id"]))
+
+
+def transposition(records: list[dict], today: str) -> dict[str, list[tuple[dict, str]]]:
+    """Vastgestelde richtlijnen, elk met de eerstvolgende of anders de laatste uiterste datum."""
+    found = {"komt": [], "voorbij": [], "onbekend": []}
+    for record in records:
+        if record["kind"] != "richtlijn":
+            continue
+        if not any(DIRECTIVE.match(number) for number in record["identifiers"].get("celex", [])):
+            continue
+        days = record["transposition_deadlines"]
+        if ahead := [day for day in days if day >= today]:
+            found["komt"].append((record, min(ahead)))
+        else:
+            found["voorbij" if days else "onbekend"].append((record, max(days, default="")))
+    for name, rows in found.items():
+        rows.sort(key=lambda row: (row[1], row[0]["id"]), reverse=name == "voorbij")
+    return found
 
 
 def phases(records: list[dict]) -> list[tuple[str, list[tuple[str, int]]]]:

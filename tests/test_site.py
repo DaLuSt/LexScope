@@ -277,6 +277,96 @@ def test_richtlijn_toont_omzetting_in_nederland(tmp_path, dataset):
     assert "Staatsblad, 449, 23 december 2025" in html
 
 
+def directive(dataset, deadlines=(), notes=()):
+    """Maak van een EU-dossier een vastgestelde richtlijn met Nederlandse meldingen."""
+    item = dataset.records["eu-2025-0001-cod"]
+    item.update(kind="richtlijn", title="Richtlijn (EU) 2025/1", language="nl")
+    item["identifiers"]["celex"] = ["32025L0001"]
+    item["transposition_deadlines"] = list(deadlines)
+    item["relations"] = [
+        {
+            "kind": "nederlandse-omzetting",
+            "target": f"72025L0001NLD_{number}",
+            "source": "eu-cellar",
+            "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025L0001",
+            "note": note,
+        }
+        for number, note in enumerate(notes, 1)
+    ]
+    return item
+
+
+def test_omzetting_ordent_vastgestelde_richtlijnen_op_uiterste_datum():
+    def item(name, *days, celex="32025L0001", kind="richtlijn"):
+        identifiers = {"celex": ["52024PC0001", celex]}
+        return record(kind, transposition_deadlines=list(days), identifiers=identifiers, id=name)
+
+    records = [
+        item("later", "2028-01-01"),
+        item("deels voorbij", "2026-01-01", "2027-01-01", "2029-01-01"),
+        item("vandaag", TODAY),
+        item("lang voorbij", "2025-01-01"),
+        item("net voorbij", "2025-06-01", "2026-12-23"),
+        item("onbekend"),
+        item("voorstel", celex="52025PC0001"),
+        item("verordening", kind="verordening"),
+    ]
+    found = figures.transposition(records, TODAY)
+    assert {name: [(item["id"], day) for item, day in rows] for name, rows in found.items()} == {
+        "komt": [("vandaag", TODAY), ("deels voorbij", "2027-01-01"), ("later", "2028-01-01")],
+        "voorbij": [("net voorbij", "2026-12-23"), ("lang voorbij", "2025-01-01")],
+        "onbekend": [("onbekend", "")],
+    }
+
+
+def test_omzetting_toont_elke_melding_met_haar_bron(tmp_path, dataset):
+    notes = ["Staatsblad, 449, 2025-12-23", "Staatsblad, stb-2025-449", "Staatscourant, 1"]
+    item = directive(dataset, ["2025-12-31"], notes)
+    html = page(dataset, tmp_path / "site", "omzetting.html")
+    assert "Staatsblad, 449, 23 december 2025" in html
+    for relation in item["relations"]:
+        assert re.search(
+            rf'melding {relation["target"]}, bron: <a href="{re.escape(escape(relation["url"]))}">',
+            html,
+        )
+    assert "Geen melding van Nederland in de bron." not in html
+
+
+@pytest.mark.parametrize("deadlines", [["2025-12-31"], ["2027-12-31"], []])
+def test_omzetting_zonder_melding_is_neutraal(tmp_path, dataset, deadlines):
+    directive(dataset, deadlines)
+    html = page(dataset, tmp_path / "site", "omzetting.html")
+    assert "Geen melding van Nederland in de bron." in html
+    assert "Geen melding betekent niet dat er geen omzetting is." in html
+    main = html[html.index("<main") : html.index("</main>")].lower()
+    assert not re.search(r"te laat|\blaat\b|in gebreke|overtred|verzuim|achterstand", main)
+
+
+@pytest.mark.parametrize(
+    ("note", "linked"),
+    [
+        ("Staatsblad, 2026, 1, {day}", True),
+        ("Staatsblad, stb-2026-1, {day}", True),
+        ("Staatsblad, 1, {day}", False),  # Jaar ontbreekt
+        ("Staatsblad, stb-2026-1", False),  # Datum ontbreekt
+        ("Staatsblad, 2026, 1, 2020-01-01", False),
+        ("Staatscourant, 2026, 1, {day}", False),
+        ("Publicatieblad niet vermeld, 2026, 1, {day}", False),
+        ("Staatsblad, 2026, 99999, {day}", False),
+    ],
+)
+def test_melding_linkt_alleen_bij_jaar_nummer_en_datum(tmp_path, dataset, note, linked):
+    decree = dataset.records["nl-stb-2026-1"]
+    day = figures.published(decree)
+    item = directive(dataset, ["2027-06-01"], [note.format(day=day)])
+    link = "dossier/nl-stb-2026-1.html"
+    main = page(dataset, tmp_path / "site", "omzetting.html").partition("<main")[2]
+    assert (f'href="{link}"' in main) == linked
+    own = (tmp_path / f"site/dossier/{item['id']}.html").read_text()
+    assert (f'href="../{link}"' in own) == linked
+    check_links(tmp_path / "site")
+
+
 def test_datum():
     assert dutch_date("2027-01-01") == "1 januari 2027"
 

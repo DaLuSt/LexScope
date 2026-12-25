@@ -1,0 +1,41 @@
+{% extends "basis.html" %}
+{% from "onderdelen.html" import title, certainty, measures with context %}
+{% block title %}Omzetting{% endblock %}
+{% block content %}
+<h1>Omzetting van EU-richtlijnen</h1>
+<p class="lead">Lidstaten verwerken een richtlijn in hun eigen wetgeving. Hier staat per richtlijn de uiterste datum en wat Nederland daarover bij de EU heeft gemeld.</p>
+<p class="notice narrow"><strong>Geen melding betekent niet dat er geen omzetting is.</strong> Een melding kan later komen of in de bron ontbreken.</p>
+{% set parts = (("komt", "Uiterste datum komt nog"), ("voorbij", "Uiterste datum voorbij"), ("onbekend", "Geen uiterste datum in de bron")) %}
+<p class="jump">{% for name, label in parts %}<a href="#{{ name }}">{{ label }}, {{ groups[name]|length }}</a> {% endfor %}</p>
+{% for name, label in parts %}
+<section class="narrow" aria-labelledby="{{ name }}">
+  <h2 id="{{ name }}">{{ label }}</h2>
+  {% if groups[name] %}
+  <ol class="entries">
+    {% for record, day in groups[name] %}
+    {% set notifications = record.relations|selectattr("kind", "equalto", "nederlandse-omzetting")|list %}
+    {% set others = record.transposition_deadlines|reject("equalto", day)|list %}
+    <li>
+      {% if day %}<p class="when"><time datetime="{{ day }}">{{ day|datum }}</time>{{ certainty(day, "vastgesteld") }}</p>{% endif %}
+      <h3>{{ title(record, "") }}</h3>
+      {% if others %}<p class="what">Ook genoemd als uiterste datum: {% for other in others %}{{ other|datum }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      {% if notifications %}
+      <p>Door Nederland gemeld:</p>
+      {{ measures(notifications, "") }}
+      {% else %}
+      <p>Geen melding van Nederland in de bron.</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>Geen richtlijnen in deze groep.</p>
+  {% endif %}
+</section>
+{% endfor %}
+<section class="narrow" aria-labelledby="uitleg">
+  <h2 id="uitleg">Over deze lijst</h2>
+  <p>De lijst bevat vastgestelde richtlijnen die LexScope volgt. Voorstellen staan er niet bij. De datums en meldingen komen uit EUR-Lex.</p>
+  <p>Elke melding staat er zoals de bron haar geeft. Dezelfde regeling kan dus vaker voorkomen. Een melding linkt alleen naar een dossier in LexScope als jaar, nummer en datum van het Staatsblad overeenkomen.</p>
+</section>
+{% endblock %}
