@@ -7,7 +7,14 @@ from urllib.parse import unquote, urlsplit
 import pytest
 
 from lexscope.site import figures, search, sectors, texts
-from lexscope.site.build import _regulations, build, document_title, dutch_date, short_title
+from lexscope.site.build import (
+    DUTCH,
+    _regulations,
+    build,
+    document_title,
+    dutch_date,
+    short_title,
+)
 from lexscope.store import files
 from lexscope.validate import schema
 from tests.test_update import run
@@ -20,8 +27,14 @@ def dataset(tmp_path, raw):
 
 
 def page(dataset, out, name="index.html"):
-    build(dataset, out)
+    """Een Nederlandse pagina. Wat in het Engels anders is, test test_languages.py."""
+    build(dataset, out, (DUTCH,))
     return (out / name).read_text()
+
+
+def both(*names):
+    """Dezelfde pagina's in beide talen."""
+    return {f"{folder}{name}" for name in names for folder in ("", "en/")}
 
 
 def record(kind="wet", phase="in werking", events=(), **changes):
@@ -37,6 +50,7 @@ def record(kind="wet", phase="in werking", events=(), **changes):
     }
 
 
+DISCLAIMER = "geen officiële publicatie of juridisch advies"
 FIXED, EXPECTED = "vastgesteld", "verwacht"
 TODAY = "2026-12-24"
 
@@ -116,7 +130,7 @@ def test_begrotingswet_op_de_website(tmp_path, dataset):
     after = contents(tmp_path / "na")
     changed = {name for name in after if after[name] != before.get(name)}
     pages = {"alle-dossiers.html", "dossiers.html", "tijdlijn.html", "mijn.html"}
-    assert changed == {"dossier/nl-36800-XV.html", *pages}
+    assert changed == both("dossier/nl-36800-XV.html", *pages)
     for name in ("tijdlijn.html", "mijn.html"):  # Alleen het adres van de zoekindex is anders.
         words = before[name].split()
         assert Counter(words) - Counter(after[name].split()) == {
@@ -671,7 +685,7 @@ def test_regelingrelaties_veranderen_alleen_dossierpagina_en_volledige_export(
     ]
     after = contents(tmp_path / "na")
     changed = {name for name in before | after if before.get(name) != after.get(name)}
-    assert changed == {"dossier/nl-stb-2026-1.html", "export/dossiers.json"}
+    assert changed == {*both("dossier/nl-stb-2026-1.html"), "export/dossiers.json"}
 
 
 def test_dossier_toont_wat_vanzelf_vervalt(tmp_path, dataset):
@@ -727,7 +741,7 @@ def test_verval_van_rechtswege_telt_nergens_als_wijziging(tmp_path, dataset):
     assert _regulations(list(dataset.records.values())) == owners
     after = contents(tmp_path / "na")
     changed = {name for name in before | after if before.get(name) != after.get(name)}
-    assert changed <= {"export/dossiers.json", *(f"dossier/{key}.html" for key in keys)}
+    assert changed <= {"export/dossiers.json", *both(*(f"dossier/{key}.html" for key in keys))}
 
 
 def takes_effect(number, day, *others):
@@ -1015,7 +1029,7 @@ def test_voorhang_nog_nooit_opgehaald(tmp_path, dataset, state):
     linking = [
         path.name
         for path in (tmp_path / "site").rglob("*.html")
-        if 'voorhang.html"' in path.read_text()
+        if path.name != "voorhang.html" and 'voorhang.html"' in path.read_text()
     ]
     assert linking == []
 
@@ -1057,7 +1071,8 @@ def test_elke_pagina_heeft_beveiligingsbeleid_en_voorbehoud(tmp_path, dataset):
         rules = dict(rule.strip().split(" ", 1) for rule in policy.split(";"))
         assert rules["default-src"] == "'none'", path
         assert rules["script-src"] == rules["style-src"] == "'self'", path
-        assert "geen officiële publicatie of juridisch advies" in html, path
+        english = path.is_relative_to(tmp_path / "site/en")
+        assert ("not an official publication" if english else DISCLAIMER) in html, path
 
 
 def test_dossier_meldt_twijfel_en_linkt_naar_de_officiele_bron(tmp_path, dataset):

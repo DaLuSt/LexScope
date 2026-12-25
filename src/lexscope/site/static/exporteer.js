@@ -1,5 +1,5 @@
 // De getoonde selectie als CSV: de regels uit export/dossiers.csv, ongewijzigd, met de peildatum
-// als laatste kolom, want dit bestand raakt los van de website.
+// als laatste kolom, want dit bestand raakt los van de website. Alle talen delen dat bestand.
 import { dutchDate, fill, make } from "./gedeeld.js";
 import texts from "./teksten-dossiers.js";
 
@@ -29,7 +29,8 @@ async function mark(bytes) {
 /** Het bestand, of niets als de pagina, de zoekindex en het bestand niet bij elkaar horen. */
 async function create(ids, index) {
   const options = { cache: "no-cache", signal: AbortSignal.timeout(30_000) };
-  const response = await fetch("export/dossiers.csv", options);
+  const home = document.documentElement.lang === "nl" ? "" : "../";
+  const response = await fetch(`${home}export/dossiers.csv`, options);
   if (!response.ok) throw new Error(`dossiers.csv: ${response.status}`);
   const bytes = await response.arrayBuffer();
   if ((await mark(bytes)) !== button.dataset.export) return null;

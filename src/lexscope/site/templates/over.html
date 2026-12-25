@@ -27,7 +27,7 @@
 <h2>{{ _("Bronnen") }}</h2>
 <ul>
   {% for source in sources %}
-  <li><a href="{{ source.url }}">{{ source.name }}</a>: {{ source.content[0]|lower }}{{ source.content[1:] }}.</li>
+  <li><a href="{{ source.url }}">{{ source.name }}</a>: {% if language.code == "nl" %}{{ source.content[0]|lower }}{{ source.content[1:] }}{% else %}{{ source.content }}{% endif %}.</li>
   {% endfor %}
 </ul>
 <p><a href="bronnen.html">{{ _("Bekijk de toestand van de bronnen") }}</a></p>

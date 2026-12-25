@@ -70,6 +70,17 @@ def test_noemt_per_map_alleen_de_grootste_pagina(site):
     assert ["dossier/nl-2.html" in line for line in warnings] == [False, True]
 
 
+def test_engelse_pagina_heeft_de_grens_van_de_nederlandse(site):
+    (site / "en/dossier").mkdir(parents=True)
+    (site / "en/zoek.html").write_text(os.urandom(1000).hex())
+    (site / "en/dossier/nl-1.html").write_text(os.urandom(1000).hex())
+    lines = size.report(site, {"other": 9, "zoek": 1, "dossier": 2})
+    page, folder = [line for line in lines if line.startswith("en/")]
+    assert page.startswith("en/zoek.html") and "(grens: 1 kB)" in page
+    assert folder.startswith("en/dossier/nl-1.html") and "(grens: 2 kB)" in folder
+    assert ["en/zoek.html" in line for line in lines if line.startswith("::")] == [True, False]
+
+
 def test_overschrijding_houdt_de_publicatie_niet_tegen(site, tmp_path, monkeypatch, capsys):
     settings = tmp_path / "config.toml"
     text = (ROOT / "config.toml").read_text().partition("[page_size]")[0]

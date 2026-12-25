@@ -1,9 +1,11 @@
 {% extends "basis.html" %}
+{% from "onderdelen.html" import in_dutch with context %}
 {% block title %}{{ _("Voorhang") }}{% endblock %}
 {% macro day(value) %}<time datetime="{{ value }}">{{ value|datum }}</time>{% endmacro %}
 {% block content %}
 <h1>{{ _("Voorhang bij de Tweede Kamer") }}</h1>
 <p class="lead narrow">{{ _("De regering legt sommige ontwerpen en voornemens voor aan de Tweede Kamer, meestal voordat ze worden vastgesteld. Dat heet voorhang. Gebeurt het pas achteraf, dan heet het nahang.") }}</p>
+{{ in_dutch() }}
 {% if not consultations %}
 <p class="notice narrow">{% trans %}<strong>Deze lijst is nog niet beschikbaar.</strong> LexScope heeft de gegevens nog niet kunnen ophalen.{% endtrans %}</p>
 {% else %}
@@ -14,7 +16,7 @@
 {% endif %}
 <p class="notice narrow">{{ _("De bron zegt niet of het om een algemene maatregel van bestuur (AMvB) gaat, en ook niet welke publicatie erop volgde. Daarom staan deze zaken los van de dossiers. Is een termijn verlengd, dan staat dat misschien niet in de bron.") }}</p>
 {% set parts = (("loopt", _("Einddatum komt nog")), ("onbekend", _("Einddatum onbekend")), ("voorbij", _("Einddatum voorbij")))|selectattr("0", "in", consultations)|list %}
-<p class="jump">{% for name, label in parts %}<a href="#{{ name }}">{{ label }}, {{ consultations[name]|length }}</a> {% endfor %}</p>
+<p class="jump">{% for name, label in parts %}<a href="#{{ name }}">{{ label }}, {{ consultations[name]|length|duizendtallen }}</a> {% endfor %}</p>
 {% for name, label in parts %}
 <section class="narrow" aria-labelledby="{{ name }}">
   <h2 id="{{ name }}">{{ label }}</h2>
@@ -23,8 +25,8 @@
     {% for item in consultations[name] %}
     <li>
       <p class="when">{% if item.end_date %}{% trans datum=day(item.end_date) %}Einddatum: {{ datum }}{% endtrans %}{% else %}{{ _("De bron noemt geen einddatum.") }}{% endif %}</p>
-      <h3>{{ item.subject }}</h3>
-      <p class="what">{{ item.article }}</p>
+      <h3>{{ item.subject|bron }}</h3>
+      <p class="what">{{ item.article|bron }}</p>
       <p class="what"><a href="{{ item.url }}">{% trans datum=day(item.date), nummer=item.id %}Brief van {{ datum }}, zaak {{ nummer }}{% endtrans %}</a></p>
     </li>
     {% endfor %}

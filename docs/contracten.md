@@ -26,7 +26,7 @@ Dit document legt vast wat Backend en Frontend van elkaar mogen verwachten, zoda
 **Bevroren voor de ander.** Deze namen en betekenissen blijven gelijk, omdat de andere kant ze gebruikt:
 
 - `files.read(root) -> Dataset` met `records`, `raw`, `sources`, `meta` en `voorhang`; `files.Dataset`.
-- `build(dataset, out, translate=str) -> None`, `short_title(record) -> str` en `figures.started`, `figures.published`, `figures.next_start`.
+- `build(dataset, out, languages=LANGUAGES) -> None`, `short_title(record) -> str` en `figures.started`, `figures.published`, `figures.next_start`.
 - De constanten in `lexscope.normalize`, en `run(root, raw, *, days, failing, accept)` in `tests/test_update.py`.
 
 ## 2. Volgorde
@@ -388,7 +388,7 @@ Het type `begrotingswet` heeft de weergave "Begrotingswet" en een ID als `nl-368
 
 ## 5. Adressen en links
 
-De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg. Eén uitzondering: GitHub Pages toont `404.html` op elk onbekend adres, dus daar is `root` het basispad. Dat volgt uit `SITE_URL` in `site/address.py`, de enige plek met het adres.
+De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg. Elk adres hieronder bestaat ook onder `en/`, behalve `export/` en `404.html`; zie [5.7](#57-engelse-paginas). Eén uitzondering: GitHub Pages toont `404.html` op elk onbekend adres, dus daar is `root` het basispad. Dat volgt uit `SITE_URL` in `site/address.py`, de enige plek met het adres.
 
 | Adres | Status | Parameters |
 |---|---|---|
@@ -457,7 +457,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 
 - **De Nederlandse tekst is de sleutel.** In een sjabloon staat die op zijn plek, in `_("…")` of `{% trans %}`. Alle andere vaste teksten staan in `site/texts.py`, per soort. Hoe je er een toevoegt, staat in [CONTRIBUTING](../CONTRIBUTING.md#een-tekst-toevoegen-of-wijzigen).
 - **Een invulplek is overal `%(naam)s`**, ook in de scripts. Een vertaling houdt dezelfde invulplekken en opmaak.
-- `build(dataset, out, translate)` stuurt elke vaste tekst door `translate`, behalve die van de Nederlandse feeds en de exports. Zonder `translate` is de site Nederlands.
+- `build()` stuurt elke vaste tekst door `translate` van de taal (`Language` in `build.py`), behalve die van de Nederlandse feeds en de exports. In het Nederlands geeft die de tekst zelf terug.
 - Filterwaarden, ID's en `zoekindex.json` gaan niet door `translate`. Links met filters blijven dus in elke taal gelijk.
 - **Wat van Backend komt, hoort hier niet bij:** namen van gebeurtenissen, toelichtingen bij een status, naam en inhoud van een bron, en foutmeldingen. Zie [5.6](#56-engelse-gegevens).
 - `static/teksten-*.js` staat niet in de repository. De build maakt één bestand per deel van `BROWSER` in `texts.py`: `gedeeld` en één per pagina.
@@ -487,6 +487,23 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 
 - **sectoren** (`table.assign` en `sectors.overview`). `english.subject_names(dataset)` geeft daarna het Engels bij de naam van een onderwerp of trefwoord.
 - **of een documenttitel iets toevoegt** (`document_title`). Die vergelijkt de titel met de Nederlandse soort.
+
+### 5.7 Engelse pagina's
+
+`build()` schrijft elke pagina twee keer: in het Nederlands op het vaste adres, en in het Engels onder `en/` met dezelfde bestandsnaam. Ook een verplaatst dossier heeft daar een verwijspagina.
+
+| Per taal | Eén keer, in de hoofdmap |
+|---|---|
+| Pagina's, `static/`, `zoekindex.json`, `tijdlijn.json`, `rss.xml` en `rss/` | `export/` en `404.html` |
+
+- **De Nederlandse pagina's veranderen niet** door de Engelse, op de taalkeuze en de `hreflang`-regels na. `test_languages.py` vergelijkt daarvoor alle bestanden met een build zonder Engels.
+- **Taalkeuze:** een gewone link naar dezelfde pagina in de andere taal, met `lang` en `hreflang`. `thema.js` geeft de filters en het anker mee. Het thema en de keuze van [Mijn overzicht](#54-mijn-overzicht-mijnhtml) staan in de browser en gelden in beide talen; ze komen nooit in de link.
+- **Voor zoekmachines** noemt elke pagina beide adressen. Nederlands is de standaard (`x-default`).
+- **Dezelfde filters geven dezelfde dossiers.** Filterwaarden, volgorde en nummers zijn in beide zoekindexen gelijk. Alleen de titels en de taal ervan verschillen: een EU-dossier is te vinden op de Engelse titel, een Nederlands dossier op de Nederlandse.
+- **Wat Nederlands blijft, heet zo.** Bij titels volgt `lang` uit `language`. Voor andere tekst uit de gegevens zet het filter `bron` `lang="nl"` om wat in de tweede waarde van `localize` staat. Sjablonen die tekst uit een bron tonen, gebruiken dat filter dus altijd. In `tijdlijn.json` staan zulke namen onder `nederlands`. Pagina's met Nederlandse titels zeggen in één zin dat die oorspronkelijk zijn.
+- **`404.html`** is er één keer, omdat GitHub Pages die voor elk onbekend adres gebruikt. De tekst en de links staan er in beide talen. De pagina heeft daarom geen taalkeuze.
+- **Omvang:** een Engelse pagina heeft in `config.toml` dezelfde grens als de Nederlandse.
+- **Een ontbrekende vertaling stopt de build**, ook van de Nederlandse pagina's. De vorige website blijft dan staan.
 
 ## 6. Opdrachten en afsluitcodes
 

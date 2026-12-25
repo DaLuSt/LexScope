@@ -27,18 +27,19 @@ Raak je een koppeling, draai dan ook `pytest -m live tests/live`.
 
 ### Een tekst toevoegen of wijzigen
 
-De website wordt vertaalbaar gehouden. De Nederlandse tekst is daarbij de sleutel. Zet een tekst dus nooit kaal in een sjabloon of script:
+De website is er in het Nederlands en het Engels. De Nederlandse tekst is daarbij de sleutel. Zet een tekst dus nooit kaal in een sjabloon of script:
 
 | Waar | Zo |
 |---|---|
 | Sjabloon, gewone tekst | `{{ _("Alle dossiers") }}` |
 | Sjabloon, met een link of een waarde | `{% trans aantal=rows\|length %}{{ aantal }} dossiers{% endtrans %}` |
+| Sjabloon, tekst uit een bron | met het filter `bron`: `{{ event.label\|bron }}`. Dat zegt een schermlezer op een Engelse pagina wat Nederlands is |
 | Script | in `BROWSER` in `site/texts.py`, bij de juiste pagina; in het script `texts.naam` |
 | Namen van fasen, typen, bronnen, kerncijfers en filters, en teksten voor RSS | in `site/texts.py`, per soort |
 
 - Schrijf hele zinnen. Plak een zin niet uit stukken aan elkaar, want in een andere taal is de volgorde anders.
 - Bij een enkelvoud en een meervoud schrijf je beide zinnen uit: met `{% pluralize %}` in een sjabloon, of als paar in `texts.py`.
-- Zet de Engelse tekst erbij in `site/engels.toml`, met dezelfde invulplekken en opmaak. Een mens keurt elke vertaling goed, ook als alle controles groen zijn. Titels en andere gegevens uit een bron horen daar niet: LexScope vertaalt die niet zelf.
+- Zet de Engelse tekst erbij in `site/engels.toml`, met dezelfde invulplekken en opmaak. Een mens keurt elke vertaling goed, ook als alle controles groen zijn. Titels en andere gegevens uit een bron horen daar niet: LexScope vertaalt die niet zelf. Zonder Engelse tekst stopt de build.
 - `pytest` bouwt de site ook in een namaaktaal en wijst zo een vergeten tekst aan. `python -m lexscope.site.keys` toont alle teksten met hun plek.
 
 Met een bijdrage ga je ermee akkoord dat die onder de [MIT-licentie](LICENSE) valt.

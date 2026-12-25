@@ -13,8 +13,9 @@ def index(
     short_title,
     list_title,
     sectors: dict[str, list[Assignment]],
+    language: str = "nl",
 ) -> list[dict]:
-    """Eén rij per dossier, met de meest recente bovenaan."""
+    """Eén rij per dossier, met de meest recente bovenaan. `language` is de taal van de pagina."""
     rows = []
     for record in records:
         numbers = [n for kind in SEARCHABLE for n in record["identifiers"].get(kind, [])]
@@ -39,20 +40,21 @@ def index(
         others += record["alternative_titles"] if record["origin"] == "nl" else []
         if others := [title for title in dict.fromkeys(others) if title != row["titel"]]:
             row["ook"] = others
-        if record["language"] != "nl":
+        if record["language"] != language:
             row["taal"] = record["language"]
         rows.append(row)
     return sorted(rows, key=lambda row: (row["laatst"], row["id"]), reverse=True)
 
 
-def timeline(records: list[dict]) -> dict:
+def timeline(records: list[dict], dutch: frozenset[str] = frozenset()) -> dict:
     """Gebeurtenissen als [datum, dossier, naam, verwacht], met dossiers en namen als verwijzing.
 
     Alleen mijlpalen, en alles met een verwachte datum, zoals een gepland debat. Zonder
-    begrotingswetten.
+    begrotingswetten. Namen uit `dutch` staan apart: op een Engelse pagina horen die bij een andere
+    taal.
     """
     ids, labels = {}, {}
-    rows = set()
+    rows, foreign = set(), set()
     for record in figures.counted(records):
         for event in record["events"]:
             expected = event["date_status"] == DateStatus.EXPECTED
@@ -60,7 +62,10 @@ def timeline(records: list[dict]) -> dict:
                 dossier = ids.setdefault(record["id"], len(ids))
                 label = labels.setdefault(event["label"].partition(" (stb-")[0], len(labels))
                 rows.add((event["date"], dossier, label, int(expected)))
-    return {"dossiers": list(ids), "namen": list(labels), "gebeurtenissen": sorted(rows)}
+                if event["label"] in dutch:
+                    foreign.add(label)
+    found = {"dossiers": list(ids), "namen": list(labels), "gebeurtenissen": sorted(rows)}
+    return found | ({"nederlands": sorted(foreign)} if foreign else {})
 
 
 def _last(record: dict, today: str) -> str:

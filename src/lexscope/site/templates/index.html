@@ -1,10 +1,11 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import blocked_notice, entry, moment, search_field, search_hint, silent_notice with context %}
+{% from "onderdelen.html" import blocked_notice, in_dutch, entry, moment, search_field, search_hint, silent_notice with context %}
 {% block title %}{{ _("Dashboard") }}{% endblock %}
 {% block head %}<script type="module" src="static/bronnen.js?v={{ version }}"></script>{% endblock %}
 {% block content %}
 <h1>{{ _("Dashboard") }}</h1>
 <p class="lead">{% trans aantal=total, bijgewerkt=moment(updated) %}{{ aantal }} dossiers, van voorstel tot inwerkingtreding. Bijgewerkt op {{ bijgewerkt }}.{% endtrans %}</p>
+{{ in_dutch() }}
 {{ silent_notice() }}
 {{ blocked_notice() }}
 {% for source in failing %}
@@ -28,7 +29,7 @@
     {% for figure in figures %}
     <div>
       <dt><a href="dossiers.html?lijst={{ figure.key }}">{{ figure.label }}</a></dt>
-      <dd><span class="value">{{ figure.value }}</span> <span class="note">{{ figure.note }}</span></dd>
+      <dd><span class="value">{{ figure.value|duizendtallen }}</span> <span class="note">{{ figure.note }}</span></dd>
     </div>
     {% endfor %}
   </dl>
@@ -67,7 +68,7 @@
       <thead class="visually-hidden"><tr><th scope="col">{{ _("Fase") }}</th><th scope="col">{{ _("Dossiers") }}</th></tr></thead>
       <tbody>
         {% for phase, count in rows %}
-        <tr><th scope="row"><a href="dossiers.html?fase={{ phase|urlencode }}">{{ phase_names[phase]|hoofdletter }}</a></th><td>{{ count }}</td></tr>
+        <tr><th scope="row"><a href="dossiers.html?fase={{ phase|urlencode }}">{{ phase_names[phase]|hoofdletter }}</a></th><td>{{ count|duizendtallen }}</td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -81,7 +82,7 @@
     <div class="bars" aria-hidden="true">
       {% for row in comparison %}
       <span class="name">{{ row.label }}</span>
-      <span class="bar"><svg class="{{ row.origin }}" height="16" width="{{ row.share * 0.85 }}%"><rect width="100%" height="16" rx="4"/>{% if row.published %}<rect width="4" height="16"/>{% endif %}</svg> {{ row.published }}</span>
+      <span class="bar"><svg class="{{ row.origin }}" height="16" width="{{ row.share * 0.85 }}%"><rect width="100%" height="16" rx="4"/>{% if row.published %}<rect width="4" height="16"/>{% endif %}</svg> {{ row.published|duizendtallen }}</span>
       {% endfor %}
     </div>
     <p class="legend" aria-hidden="true"><span class="key nl"></span> {{ origins.nl }} <span class="key eu"></span> {{ origins.eu }}</p>
@@ -92,7 +93,7 @@
       <thead><tr><th scope="col">{{ _("Type") }}</th><th scope="col">{{ _("Actief") }}</th><th scope="col">{{ _("Nieuw, 30 dagen") }}</th><th scope="col">{{ _("Gepubli&shy;ceerd, 12 maanden") }}</th></tr></thead>
       <tbody>
         {% for row in comparison %}
-        <tr><th scope="row">{{ row.label }} <span class="tag {{ row.origin }}">{{ row.origin|upper }}</span></th><td>{{ row.active }}</td><td>{{ row.new }}</td><td>{{ row.published }}</td></tr>
+        <tr><th scope="row">{{ row.label }} <span class="tag {{ row.origin }}">{{ row.origin|upper }}</span></th><td>{{ row.active|duizendtallen }}</td><td>{{ row.new|duizendtallen }}</td><td>{{ row.published|duizendtallen }}</td></tr>
         {% endfor %}
       </tbody>
     </table>

@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import unknown_notice, choose %}
+{% from "onderdelen.html" import in_dutch, unknown_notice, choose with context %}
 {% block title %}{{ _("Tijdlijn") }}{% endblock %}
 {% block head %}<script type="module" src="static/tijdlijn.js?v={{ version }}"></script>{% endblock %}
 {% macro list(id, title) %}
@@ -12,6 +12,7 @@
 {% block content %}
 <h1>{{ _("Tijdlijn") }}</h1>
 <p class="lead">{{ _("Belangrijke datums en geplande vergaderingen. Alle andere datums staan bij het dossier zelf.") }}</p>
+{{ in_dutch() }}
 <noscript><p class="notice">{% trans %}De tijdlijn werkt alleen met JavaScript. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.{% endtrans %}</p></noscript>
 <form id="filters" class="filters" autocomplete="off" data-index="{{ index }}" data-tijdlijn="{{ timeline }}" hidden>
   {{ choose("herkomst", _("Herkomst"), origins.items(), _("Alle")) }}

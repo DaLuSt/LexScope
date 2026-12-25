@@ -9,5 +9,15 @@
   <li><a href="{{ root }}dossiers.html">{{ _("Zoek een dossier") }}</a></li>
   <li><a href="{{ root }}index.html">{{ _("Naar het dashboard") }}</a></li>
 </ul>
+{% for other in translations %}
+<div lang="{{ other.code }}">
+<h2>{{ other.translate("Pagina niet gevonden") }}</h2>
+<p>{{ other.translate("Op dit adres staat geen pagina. Misschien klopt de link niet meer.") }}</p>
+<ul>
+  <li><a href="{{ root }}{{ other.folder }}dossiers.html">{{ other.translate("Zoek een dossier") }}</a></li>
+  <li><a href="{{ root }}{{ other.folder }}index.html">{{ other.translate("Naar het dashboard") }}</a></li>
+</ul>
+</div>
+{% endfor %}
 </div>
 {% endblock %}

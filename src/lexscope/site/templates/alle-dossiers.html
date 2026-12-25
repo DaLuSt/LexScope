@@ -1,9 +1,11 @@
 {% extends "basis.html" %}
+{% from "onderdelen.html" import in_dutch with context %}
 {% block title %}{{ _("Alle dossiers") }}{% endblock %}
 {% block content %}
 <h1>{{ _("Alle dossiers") }}</h1>
 {% set budgets = rows|selectattr("type", "equalto", "begrotingswet")|list|length %}
-<p class="lead">{% trans aantal=rows|length|duizendtallen %}{{ aantal }} dossiers, met de meest recente bovenaan.{% endtrans %} {% if budgets %}{% trans aantal=budgets %}Begrotingswetten: {{ aantal }}. Die tellen in de cijfers en de tijdlijn niet mee.{% endtrans %} {% endif %}<a href="dossiers.html">{{ _("Zoeken en filteren") }}</a></p>
+<p class="lead">{% trans aantal=rows|length|duizendtallen %}{{ aantal }} dossiers, met de meest recente bovenaan.{% endtrans %} {% if budgets %}{% trans aantal=budgets|duizendtallen %}Begrotingswetten: {{ aantal }}. Die tellen in de cijfers en de tijdlijn niet mee.{% endtrans %} {% endif %}<a href="dossiers.html">{{ _("Zoeken en filteren") }}</a></p>
+{{ in_dutch() }}
 <p>{% trans %}Achter elk dossier staan de herkomst, de fase en, als die bekend is, de sector. <a href="sectoren.html">Hoe LexScope een sector bepaalt</a>{% endtrans %}</p>
 <ul class="plain">
   {% for row in rows %}

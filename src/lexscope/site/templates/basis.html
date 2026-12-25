@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl">
+<html lang="{{ language.code }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,12 @@
 <title>{% block title %}{% endblock %} – LexScope</title>
 <link rel="icon" href="{{ root }}static/icoon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{{ _("LexScope: ontwikkelingen in wetgeving") }}" href="{{ root }}rss.xml">
+{% if others %}
+{% for item in languages %}
+<link rel="alternate" hreflang="{{ item.code }}" href="{{ site_url }}{{ item.folder }}{{ page }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ page }}">
+{% endif %}
 <link rel="stylesheet" href="{{ root }}static/stijl.css?v={{ version }}">
 <script src="{{ root }}static/thema.js?v={{ version }}"></script>
 {% block head %}{% endblock %}
@@ -18,12 +24,15 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{{ root }}index.html"><strong>LexScope</strong> <span>{{ _("Wetgevingsmonitor Nederland &amp; Europa") }}</span></a>
+    {% for other in others %}
+    <a id="taal" href="{{ root }}{{ home }}{{ other.folder }}{{ page }}" lang="{{ other.code }}" hreflang="{{ other.code }}">{{ other.name }}</a>
+    {% endfor %}
+    <button id="thema" type="button" data-licht="{{ _("Licht thema") }}" data-donker="{{ _("Donker thema") }}" hidden>{{ _("Donker thema") }}</button>
     <nav aria-label="{{ _("Hoofdmenu") }}">
       {% for href, label in (("index.html", _("Dashboard")), ("nieuw.html", _("Nieuw")), ("tijdlijn.html", _("Tijdlijn")), ("dossiers.html", _("Dossiers")), ("omzetting.html", _("Omzetting")), ("bronnen.html", _("Bronnen")), ("over.html", _("Over LexScope"))) %}
       <a href="{{ root }}{{ href }}"{% if href == page %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
-    <button id="thema" type="button" data-licht="{{ _("Licht thema") }}" data-donker="{{ _("Donker thema") }}" hidden>{{ _("Donker thema") }}</button>
   </div>
 </header>
 <main id="inhoud" class="wrap" tabindex="-1">

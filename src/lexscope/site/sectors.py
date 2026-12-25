@@ -6,7 +6,7 @@ het maken van de website, zodat feit en interpretatie gescheiden blijven.
 
 import tomllib
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -66,8 +66,11 @@ def load(path: Path = RULES) -> Table:
     return table
 
 
-def overview(records: Iterable[dict], table: Table) -> dict:
-    """Per sector de aantallen en onderwerpen, en wat er nog zonder sector is."""
+def overview(records: Iterable[dict], table: Table, shown: Callable[[str], str] = str) -> dict:
+    """Per sector de aantallen en onderwerpen, en wat er nog zonder sector is.
+
+    `shown` geeft de naam van een onderwerp op de pagina. Die bepaalt alleen de volgorde.
+    """
     records = list(records)
     counts, totals, without = Counter(), Counter(), Counter()
     reasons: dict[tuple[str, str], set[Reason]] = {}
@@ -88,7 +91,8 @@ def overview(records: Iterable[dict], table: Table) -> dict:
                 "counts": {origin: counts[key, origin] for origin in unmatched},
                 "reasons": {
                     origin: sorted(
-                        reasons.get((key, origin), ()), key=lambda r: (r.kind, r.name.lower())
+                        reasons.get((key, origin), ()),
+                        key=lambda r: (r.kind, shown(r.name).lower()),
                     )
                     for origin in unmatched
                 },
@@ -97,5 +101,8 @@ def overview(records: Iterable[dict], table: Table) -> dict:
         ],
         "totals": {origin: totals[origin] for origin in unmatched},
         "without": {origin: without[origin] for origin in unmatched},
-        "unmatched": {origin: sorted(found, key=str.lower) for origin, found in unmatched.items()},
+        "unmatched": {
+            origin: sorted(found, key=lambda name: shown(name).lower())
+            for origin, found in unmatched.items()
+        },
     }

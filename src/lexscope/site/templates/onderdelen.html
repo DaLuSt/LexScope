@@ -1,6 +1,13 @@
 {% macro title(record, root) %}
-<a href="{{ root }}dossier/{{ record.id }}.html"{% if record.language != "nl" %} lang="{{ record.language }}"{% endif %}>{{ record|lijsttitel }}</a>
+<a href="{{ root }}dossier/{{ record.id }}.html"{% if record.language != language.code %} lang="{{ record.language }}"{% endif %}>{{ record|lijsttitel }}</a>
 {%- endmacro %}
+
+{# Titels en namen uit een Nederlandse bron hebben geen officiële vertaling. #}
+{% macro in_dutch() %}
+{% if language.code != "nl" %}
+<p class="note">{{ _("Titels en namen uit Nederlandse bronnen staan in het Nederlands.") }}</p>
+{% endif %}
+{% endmacro %}
 
 {% macro tag(origin) %}<span class="tag {{ origin }}" title="{{ origins[origin] }}">{{ origin|upper }}</span>{% endmacro %}
 
@@ -13,7 +20,7 @@
 <li>
   <p class="when"><time datetime="{{ item.day }}">{{ item.day|datum }}</time> {{ tag(item.record.origin) }}{{ certainty(item.day, item.date_status) }}</p>
   <h3>{{ title(item.record, "") }}</h3>
-  <p class="what">{{ item.labels|join(" · ") }}</p>
+  <p class="what">{{ item.labels|map("bron")|join(" · ") }}</p>
 </li>
 {% endmacro %}
 
@@ -22,7 +29,7 @@
 <ul>
   {% for relation in relations %}
   {% set found = notified(relation) %}
-  <li>{{ (relation.note or _("Zonder omschrijving"))|datums }}{% if found %}: {{ title(found, root) }}{% endif %} <span class="note">{% trans nummer=relation.target, url=relation.url, bron=source_names[relation.source] %}(melding {{ nummer }}, bron: <a href="{{ url }}">{{ bron }}</a>){% endtrans %}</span></li>
+  <li>{{ (relation.note or _("Zonder omschrijving"))|datums|bron(relation.note) }}{% if found %}: {{ title(found, root) }}{% endif %} <span class="note">{% trans nummer=relation.target, url=relation.url, bron=source_names[relation.source] %}(melding {{ nummer }}, bron: <a href="{{ url }}">{{ bron }}</a>){% endtrans %}</span></li>
   {% endfor %}
 </ul>
 {% endmacro %}

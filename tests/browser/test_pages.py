@@ -21,7 +21,7 @@ from lexscope.site import size
 from lexscope.site.build import HERE, build, dutch_date
 from lexscope.store import files
 from lexscope.validate import schema
-from tests.test_texts import data_of, forgotten, pseudo
+from tests.test_texts import PSEUDO, data_of, forgotten
 from tests.test_update import run
 
 pytest.importorskip("playwright", reason="installeer .[browser]")
@@ -54,6 +54,13 @@ PAGES = (
     "regeling/BWBR0000001.html",
     "regeling/BWBR0000100.html",
 )
+# Een Engelse pagina heeft dezelfde opmaak met andere tekst: langere woorden en titels in twee
+# talen. De tests hieronder kiezen de pagina's waar dat iets kan uitmaken.
+ENGLISH_PAGES = tuple(
+    f"en/{name}"
+    for name in PAGES
+    if name != "404.html" and "periode" not in name and "stb-2026-2" not in name
+)
 # Alleen de grafiek mag schuiven. Verborgen tekst is voor schermlezers.
 SKIP = "svg, select, .columns-chart, .visually-hidden, .skip"
 OVERFLOWING = f"""() => [...document.body.querySelectorAll("*")]
@@ -75,6 +82,7 @@ READING = {
         "html { font-size: 200% } * { font-family: 'DejaVu Sans', Verdana !important }",
     ),
 }
+SCRIPTED = ("dossiers", "tijdlijn", "mijn")  # Hier zet een script de inhoud neer.
 HOSTILE = '<img src="x" onerror="alert(1)"><b>vet</b>'
 # Hoeveel kB een bezoeker hoogstens ophaalt voordat een pagina klaar is, gecomprimeerd zoals
 # GitHub Pages doet. Dit is de enige plek met deze grenzen. Ze gelden voor de proefgegevens en
@@ -229,7 +237,7 @@ def open_page(browser, site):
         page.on("console", lambda message: errors.append(message.text))
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"{site}/{name}")
-        if name.startswith(("dossiers", "tijdlijn", "mijn")) and options.get(
+        if name.removeprefix("en/").startswith(SCRIPTED) and options.get(
             "java_script_enabled", True
         ):
             expect(page.locator("#aantal")).not_to_be_empty()
@@ -264,7 +272,7 @@ def plain(url, site):
 def found(page):
     """Het aantal gevonden dossiers volgens de pagina."""
     text = page.locator("#aantal").inner_text()
-    return 0 if text.startswith("Geen") else int(re.match(r"[\d.]+", text)[0].replace(".", ""))
+    return 0 if text.startswith(("Geen", "No ")) else int(re.sub("[.,]", "", text.split()[0]))
 
 
 @pytest.mark.parametrize("scheme", ["light", "dark"])
@@ -274,13 +282,20 @@ def test_toegankelijk_en_passend(open_page, name, size, scheme):
     check_page(open_page(name, size, scheme))
 
 
+# Kleuren verschillen niet per taal en breedte niet per thema. Elk komt dus één keer aan de beurt.
+@pytest.mark.parametrize(("size", "scheme"), [("mobiel", "dark"), ("desktop", "light")])
+@pytest.mark.parametrize("name", ENGLISH_PAGES)
+def test_engels_is_toegankelijk_en_past(open_page, name, size, scheme):
+    check_page(open_page(name, size, scheme))
+
+
 @pytest.mark.parametrize("reading", READING)
 def test_past_ook_met_aangepaste_tekst(browser, site, reading):
     width, style = READING[reading]
     page = browser.new_page(viewport={"width": width, "height": 800}, bypass_csp=True)
-    for name in PAGES:
+    for name in (*PAGES, *ENGLISH_PAGES):
         page.goto(f"{site}/{name}")
-        if name.startswith(("dossiers", "tijdlijn", "mijn")):
+        if name.removeprefix("en/").startswith(SCRIPTED):
             expect(page.locator("#aantal")).not_to_be_empty()
         page.add_style_tag(content=style)
         assert page.evaluate(OVERFLOWING) == [], name
@@ -288,12 +303,18 @@ def test_past_ook_met_aangepaste_tekst(browser, site, reading):
     page.close()
 
 
-@pytest.mark.parametrize("address", ["bestaat-niet", "dossier/nl-0.html", "a/b/c/"])
+@pytest.mark.parametrize(
+    "address", ["bestaat-niet", "dossier/nl-0.html", "a/b/c/", "en/bestaat-niet"]
+)
 def test_onbekend_adres_toont_de_foutpagina(browser, site, address):
     page = browser.new_page()
     failed = []
     page.on("response", lambda response: response.ok or failed.append(response.url))
-    for link, heading in (("Naar het dashboard", "Dashboard"), ("Zoek een dossier", "Dossiers")):
+    links = (
+        *(("Naar het dashboard", "Dashboard"), ("Zoek een dossier", "Dossiers")),
+        *(("Go to the dashboard", "Dashboard"), ("Find a dossier", "Dossiers")),
+    )
+    for link, heading in links:
         assert page.goto(f"{site}/{address}").status == 404
         expect(page.get_by_role("heading", level=1)).to_have_text("Pagina niet gevonden")
         assert page.evaluate("getComputedStyle(document.querySelector('.wrap')).maxWidth") != "none"
@@ -357,7 +378,10 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
     assert sum(sizes.values()) <= BUDGET[name] * 1000, sizes
 
 
-@pytest.mark.parametrize("name", [name for name in PAGES if "?" not in name])
+@pytest.mark.parametrize(
+    "name",
+    [*(name for name in PAGES if "?" not in name), "en/dossiers.html", "en/dossier/nl-36777.html"],
+)
 def test_meting_van_de_omvang_telt_wat_de_browser_ophaalt(browser, site, tmp_path, name):
     page = browser.new_page()
     loaded = set()
@@ -1620,7 +1644,7 @@ def test_privacy_noemt_wie_de_keuze_kan_lezen(open_page):
 
 def test_scripts_vergeten_geen_vaste_tekst(open_page, dataset, tmp_path):
     """Ook wat de scripts neerzetten, komt in een namaaktaal zonder letters op de pagina."""
-    build(dataset, tmp_path / "www/LexScope", pseudo)
+    build(dataset, tmp_path / "www/LexScope", PSEUDO)
     for name in (*PAGES, "dossiers.html?fase=x", "tijdlijn.html?periode=x"):
         page = open_page(name)
         if name == "mijn.html":
@@ -1663,3 +1687,80 @@ def test_melding_als_de_dagelijkse_controle_stilligt(browser, site, moment, sile
         page.goto(f"{site}/{name}")
         assert page.get_by_text("De dagelijkse controle staat stil").is_visible() == silent
     page.close()
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_taalkeuze_houdt_filters_plek_en_thema(open_page, site, scheme):
+    page = open_page("dossiers.html?herkomst=nl", scheme=scheme)
+    page.get_by_role("button", name="thema").click()
+    theme = page.evaluate("document.documentElement.dataset.theme")
+    page.get_by_label("Zoek op titel of nummer").fill("onderwijs")
+    expect(page).to_have_url(re.compile("q=onderwijs"))
+    page.get_by_label("Type").select_option("wet")
+    count = found(page)
+    page.get_by_role("link", name="English").click()
+    expect(page).to_have_url(f"{site}/en/dossiers.html?q=onderwijs&herkomst=nl&type=wet")
+    expect(page.locator("#aantal")).to_have_text(re.compile(r"\d+ dossiers?"))
+    assert found(page) == count > 0
+    assert page.evaluate("document.documentElement.dataset.theme") == theme
+    expect(page.get_by_label("Type")).to_have_value("wet")
+    page.get_by_role("link", name="Nederlands").click()
+    expect(page).to_have_url(f"{site}/dossiers.html?q=onderwijs&herkomst=nl&type=wet")
+
+    page = open_page("dossier/nl-36777.html#documenten")
+    page.get_by_role("link", name="English").focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(f"{site}/en/dossier/nl-36777.html#documenten")
+
+
+def test_taalkeuze_in_een_nieuw_tabblad_en_zonder_javascript(open_page, site):
+    page = open_page("dossiers.html?herkomst=eu")
+    with page.context.expect_page() as opened:
+        page.get_by_role("link", name="English").click(button="middle")
+    expect(opened.value).to_have_url(f"{site}/en/dossiers.html?herkomst=eu")
+    page = open_page("dossier/nl-36777.html", java_script_enabled=False)
+    page.get_by_role("link", name="English").click()
+    expect(page).to_have_url(f"{site}/en/dossier/nl-36777.html")
+    page.get_by_role("link", name="Nederlands").click()
+    expect(page).to_have_url(f"{site}/dossier/nl-36777.html")
+
+
+def test_mijn_overzicht_geldt_in_beide_talen_en_staat_niet_in_het_adres(open_page, site):
+    page = open_page("mijn.html")
+    choose(page, "Europese Unie", "Verordening")
+    expect(page.locator("#gekozen li")).to_have_count(2)
+    links = "all => all.map((link) => link.pathname.split('/dossier/')[1])"
+    listed = page.locator("main section h3 a").evaluate_all(links)
+    choice = kept(page)
+    page.get_by_role("link", name="English").click()
+    expect(page).to_have_url(f"{site}/en/mijn.html")
+    expect(page.locator("#gekozen li")).to_have_count(2)
+    expect(page.locator("main section h3 a")).to_have_count(len(listed))
+    assert page.locator("main section h3 a").evaluate_all(links) == listed != []
+    assert kept(page) == choice
+
+
+@pytest.mark.parametrize(
+    "query", ["", "?q=36777", "?q=2025/0002/COD", "?sector=onbekend&herkomst=nl", "?type=amvb"]
+)
+def test_dezelfde_zoekvraag_geeft_in_het_engels_dezelfde_dossiers(open_page, query):
+    names = shown(open_page(f"dossiers.html{query}"))
+    assert shown(open_page(f"en/dossiers.html{query}")) == names != []
+
+
+def test_zoeken_in_het_engels_vindt_de_titel_in_de_taal_van_de_bron(open_page):
+    english = open_page("en/dossiers.html?q=proposal+for+a+regulation")
+    assert shown(english) == ["eu-2025-0002-cod"]
+    assert english.locator("#resultaten h3 a").get_attribute("lang") is None
+    dutch = open_page("en/dossiers.html?q=vrij+en+veilig+onderwijs")
+    assert shown(dutch) == ["nl-36777"]
+    assert dutch.locator("#resultaten h3 a").get_attribute("lang") == "nl"
+    script = "async (path) => (await import(path)).number(1312)"
+    assert english.evaluate(script, "/LexScope/en/static/gedeeld.js") == "1,312"
+
+
+def test_export_van_de_engelse_pagina_is_die_van_de_nederlandse(open_page):
+    files = []
+    for name in ("dossiers.html?herkomst=eu", "en/dossiers.html?herkomst=eu"):
+        files.append(exported(open_page(name)))
+    assert files[0] == files[1]
