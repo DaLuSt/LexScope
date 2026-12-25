@@ -8,6 +8,7 @@
 <div class="narrow">
   <section aria-labelledby="ontwikkelingen">
     <h2 id="ontwikkelingen">Ontwikkelingen in de afgelopen {{ days }} dagen</h2>
+    <p class="note">Volg ontwikkelingen in je feedlezer met de <a href="rss.xml">RSS-feed</a>.</p>
     {% if recent %}<ol class="entries">{% for item in recent %}{{ entry(item) }}{% endfor %}</ol>
     {% else %}<p>In deze periode zijn geen gebeurtenissen gevonden.</p>{% endif %}
   </section>

@@ -281,3 +281,11 @@ def test_elke_gebeurtenis_linkt_naar_haar_bron(tmp_path, dataset):
         timeline = page(dataset, tmp_path / "site", f"dossier/{key}.html").split("<section")[1]
         linked = [unescape(link) for link in re.findall(r'<a href="(https:[^"]+)"', timeline)]
         assert linked == [event["url"] for event in item["events"]]
+
+
+def test_exports_staan_op_de_website_en_zijn_vindbaar(tmp_path, dataset):
+    build(dataset, tmp_path / "site")
+    for name in ("rss.xml", "export/dossiers.json", "export/dossiers.csv"):
+        assert (tmp_path / "site" / name).stat().st_size
+        assert f'href="{name}"' in (tmp_path / "site/over.html").read_text()
+    assert 'href="rss.xml">RSS-feed' in (tmp_path / "site/nieuw.html").read_text()
