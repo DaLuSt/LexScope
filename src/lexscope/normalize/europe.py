@@ -20,6 +20,10 @@ PARLIAMENT_POSITION = {"ADP_R1_POS_byEP", "AMEND_R1_byEP", "VOTE_byEP"}
 PROVISIONAL = re.compile(r"(ENDORSE|APR)_AGRPROV")
 PENDING = re.compile(r"by(EP|CONSIL|COREPER)")
 NOT_A_DATE = {"1001-01-01", "9999-12-31"}  # Opvulwaarden van de bron.
+UNLINKED = (
+    "De bron meldt dat de wet is gepubliceerd, maar LexScope heeft de "
+    "vastgestelde tekst niet aan dit voorstel kunnen koppelen."
+)
 
 
 def normalize(data: dict, today: str) -> list[Dossier]:
@@ -207,7 +211,7 @@ def _status(dossier: Dossier, proposal: dict, acts: list[dict], today: str) -> S
     if adoption:
         # De vlag "lopend" loopt achter tot de publicatie en telt hier niet als tegenspraak.
         if journal := [event.date for event in past if event.kind == "PUB_OJ"]:
-            return Status(Phase.PUBLISHED, max(journal), CELLAR, "Handeling niet gekoppeld.")
+            return Status(Phase.PUBLISHED, max(journal), CELLAR, UNLINKED)
         return Status(Phase.ADOPTED, max(adoption), CELLAR, "Publicatie nog niet gevonden.")
     if "1" in flags["adopted"] and "0" not in flags["adopted"]:
         return Status(Phase.ADOPTED, None, CELLAR, "De bron vermeldt geen datum van vaststelling.")

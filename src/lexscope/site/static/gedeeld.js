@@ -63,14 +63,28 @@ export function failed() {
     );
 }
 
-/** Zet de filters uit de URL in het formulier. Onbekende waarden vallen weg. */
+/** Zet de filters uit de URL in het formulier en geef terug wat niet bestaat. */
 export function readUrl(form) {
   const wanted = new URLSearchParams(location.search);
+  const unknown = [];
   for (const field of form.elements) {
     if (!field.name) continue;
     field.value = wanted.get(field.name) ?? "";
-    if (field.selectedIndex === -1) field.value = "";
+    if (field.selectedIndex === -1) {
+      field.value = "";
+      unknown.push([field.labels[0].textContent, wanted.get(field.name)]);
+    }
   }
+  return unknown;
+}
+
+/** Meld waarden uit een link die niet bestaan. Zonder waarden verdwijnt de melding. */
+export function showUnknown(values = []) {
+  const notice = document.getElementById("onbekend");
+  notice.hidden = !values.length;
+  notice.textContent = values
+    .map(([name, value]) => `De link bevat een onbekende waarde bij ${name}: “${value}”. Dat filter is niet toegepast.`)
+    .join(" ");
 }
 
 export function filters(form) {

@@ -44,6 +44,7 @@ body {
   background: var(--page);
   color: var(--ink);
   font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+  overflow-wrap: break-word;
 }
 .wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
 a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
@@ -80,13 +81,14 @@ main.wrap { padding-block: 2rem 3rem; }
 .notice { background: var(--notice); border-radius: 4px; padding: 0.7rem 1rem; margin-top: 1rem; }
 
 .figures {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: 1px;
   background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 1.75rem 0 2.5rem;
 }
 .figures > div {
   background: var(--surface); padding: 1rem;
   display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0.25rem;
 }
+.figures dt, .bars .name { overflow-wrap: anywhere; }
 .figures dt { font-weight: 600; line-height: 1.35; }
 .figures .value { display: block; font-size: 2.1rem; line-height: 1.25; font-weight: 600; }
 .figures .note { display: block; }
@@ -105,7 +107,7 @@ main.wrap { padding-block: 2rem 3rem; }
 .entries .tag, .when .expected, .when .fixed { margin-left: 0.2rem; }
 .tag.nl { border-left-color: var(--nl); }
 .tag.eu { border-left-color: var(--eu); }
-.expected, .fixed { color: var(--ink); font-size: 0.875rem; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.35rem; white-space: nowrap; }
+.expected, .fixed { color: var(--ink); font-size: 0.875rem; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.35rem; display: inline-block; }
 .expected { border: 1px dashed var(--soft); }
 
 table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
@@ -116,9 +118,10 @@ th { text-align: left; }
 thead th { color: var(--soft); font-size: 0.875rem; border-top: 0; }
 td, thead th:not(:first-child) { text-align: right; padding-left: 0.75rem; }
 td { font-variant-numeric: tabular-nums; }
-table + .note { margin-top: 0.6rem; }
+.scroll { overflow-x: auto; }
+table + .note, .scroll + .note { margin-top: 0.6rem; }
 
-.bars { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 0.9rem; margin-top: 1rem; font-size: 0.9375rem; }
+.bars { display: grid; grid-template-columns: fit-content(60%) minmax(0, 1fr); gap: 0.5rem 0.9rem; margin-top: 1rem; font-size: 0.9375rem; }
 .bar { display: flex; align-items: center; gap: 0.5rem; border-left: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .bar svg.nl { fill: var(--nl); }
 .bar svg.eu { fill: var(--eu); }
@@ -143,7 +146,7 @@ footer p { max-width: 48rem; }
 }
 @media (max-width: 30rem) {
   .brand span { display: block; margin-left: 0; }
-  .figures { grid-template-columns: 1fr 1fr; }
+  .figures > div { padding: 0.75rem; }
   h1 { font-size: 1.7rem; }
   td, thead th:not(:first-child) { padding-left: 0.4rem; }
 }
@@ -221,6 +224,8 @@ article .columns { margin-top: 2rem; }
 .columns ul { padding-left: 1.25rem; margin-top: 0.5rem; }
 .columns li, .facts dd, .steps dd, h1, .lead { overflow-wrap: anywhere; }
 .columns .documents { list-style: none; padding: 0; }
+.documents summary { cursor: pointer; }
+.documents [open] summary { margin-bottom: 0.35rem; }
 .documents li { border-top: 1px solid var(--line); padding: 0.5rem 0; }
 .facts dt { color: var(--soft); font-size: 0.875rem; margin-top: 0.75rem; }
 .updated { margin-top: 2.5rem; }
@@ -235,9 +240,10 @@ article .columns { margin-top: 2rem; }
 @media (max-width: 40rem) {
   .columns-chart { gap: 1px; }
   .columns-chart[data-per="dag"] > :not(:nth-child(5n)) .tick { visibility: hidden; }
-  .filters:not([hidden]) { grid-template-columns: 1fr 1fr; }
+  .filters:not([hidden]) { grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); }
   .steps > div, .sources .steps > div { grid-template-columns: 1fr; padding: 0.35rem 0; }
 }
 @media (forced-colors: active) {
   .part { forced-color-adjust: none; }
+  nav a:not([aria-current]) { border-color: Canvas; }
 }

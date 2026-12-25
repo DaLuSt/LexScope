@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import blocked_notice, moment with context %}
+{% from "onderdelen.html" import blocked_notice, moment, silent_notice with context %}
 {% block title %}Bronnen{% endblock %}
 {% block head %}<script type="module" src="static/bronnen.js"></script>{% endblock %}
 {% macro row(label, value, missing) %}
@@ -8,7 +8,7 @@
 {% block content %}
 <h1>Bronnen</h1>
 <p class="lead">Laatste controle: {{ moment(last_run) }}. De getoonde dossiers zijn van {{ moment(updated) }}.</p>
-<p id="stil" class="notice" data-laatste="{{ last_run.isoformat() }}" hidden><strong>De dagelijkse controle staat stil.</strong> De laatste is langer dan 48 uur geleden. De gegevens kunnen verouderd zijn.</p>
+{{ silent_notice() }}
 {{ blocked_notice() }}
 <div class="sources">
   {% for source in sources %}

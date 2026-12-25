@@ -1,4 +1,4 @@
-import { dutchDate, entry, failed, filters, load, make, readUrl, showList, writeUrl } from "./gedeeld.js";
+import { dutchDate, entry, failed, filters, load, make, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
 
 const form = document.getElementById("filters");
 const chart = document.getElementById("grafiek");
@@ -72,15 +72,17 @@ try {
 
   /** Zonder iets in de URL begint de pagina bij dit jaar. */
   const readState = () => {
-    readUrl(form);
+    const unknown = readUrl(form);
     const wanted = new URLSearchParams(location.search).get("periode") ?? (location.search ? "" : today.slice(0, 4));
     const valid = /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(wanted) && years.includes(wanted.slice(0, 4));
     period = valid ? wanted : "";
     form.elements.jaar.value = period.slice(0, 4);
+    if (wanted && wanted !== "alles" && !valid) unknown.push(["Periode", wanted]);
+    showUnknown(unknown);
   };
 
   const render = ({ day, row, name, expected, ahead }) => {
-    const badge = ahead
+    const badge = ahead || expected
       ? [make("span", { class: expected ? "expected" : "fixed" }, expected ? "verwachte datum" : "vastgestelde datum")]
       : [];
     return entry(row, make("time", { datetime: day }, dutchDate(day)), name, ...badge);
@@ -123,6 +125,7 @@ try {
   };
 
   const save = () => {
+    showUnknown();
     const { jaar, ...values } = filters(form);
     writeUrl({ ...values, periode: period || "alles" }, { push: true });
   };

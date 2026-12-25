@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import choose, search_field, search_hint %}
+{% from "onderdelen.html" import unknown_notice, choose, search_field, search_hint %}
 {% block title %}Dossiers{% endblock %}
 {% block head %}<script type="module" src="static/dossiers.js"></script>{% endblock %}
 {% block content %}
@@ -15,6 +15,7 @@
   {{ choose("lijst", "Kerncijfer", lists, "Geen selectie") }}
   <button type="reset">Wis filters</button>
 </form>
+{{ unknown_notice() }}
 <section id="resultaten" class="narrow" aria-labelledby="gevonden">
   <h2 id="gevonden" class="visually-hidden">Gevonden dossiers</h2>
   <p id="aantal" class="count" role="status"></p>

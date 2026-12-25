@@ -205,7 +205,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | Adres | Status | Parameters |
 |---|---|---|
 | `index.html`, `nieuw.html`, `alle-dossiers.html`, `over.html` | bestaand | – |
-| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `fase`, `jaar`, `inwerking`, `lijst` |
+| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst` |
 | `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode` |
 | `dossier/{id}.html` | bestaand | – |
 | `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |

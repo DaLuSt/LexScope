@@ -35,6 +35,23 @@ PAGES = (
     "dossier/nl-stb-2026-1.html",
     "dossier/eu-2025-0002-cod.html",
 )
+# Alleen de grafiek mag schuiven. Verborgen tekst is voor schermlezers.
+SKIP = "svg, select, .columns-chart, .visually-hidden, .skip"
+OVERFLOWING = f"""() => [...document.body.querySelectorAll("*")]
+  .filter((item) => item.clientWidth && !item.closest("{SKIP}"))
+  .filter((item) => !/auto|scroll/.test(getComputedStyle(item).overflowX))
+  .filter((item) => item.scrollWidth > item.clientWidth + 1)
+  .map((item) => item.tagName + "." + item.className + " " + item.textContent.slice(0, 60))"""
+# De eisen van WCAG 1.4.12 en 1.4.4. Met 320 pixels breed is 1280 pixels op 400% ook gedekt.
+READING = {
+    "tekstafstand": (
+        320,
+        "* { line-height: 1.5 !important; letter-spacing: 0.12em !important;"
+        " word-spacing: 0.16em !important } p { margin-bottom: 2em !important }",
+    ),
+    "tekst 200%": (375, "html { font-size: 200% }"),
+}
+HOSTILE = '<img src="x" onerror="alert(1)"><b>vet</b>'
 SIZES = {"mobiel": (320, 700), "desktop": (1280, 900)}
 
 
@@ -58,6 +75,7 @@ def dataset(tmp_path, raw):
     dataset = files.read(tmp_path / "data")
     bill = dataset.records["nl-36777"]
     debate = {**bill["events"][0], "kind": "tk-vergadering", "label": "Plenair debat"}
+    bill["alternative_titles"].append("Regels voor bbb’s")
     bill["events"] += [
         {**debate, "date": "2027-01-20", "date_status": "verwacht"},
         {**debate, "date": None, "date_status": "onbekend"},
@@ -68,8 +86,10 @@ def dataset(tmp_path, raw):
         title="Proposal for a Regulation",
         language="en",
         quality="tegenstrijdig",
-        quality_notes=["De bron noemt twee procedures."],
+        quality_notes=[f"De bron noemt twee procedures: {'2025/0002/COD+' * 6}."],
     )
+    dataset.records["nl-stb-2026-2"]["title"] = HOSTILE
+    dataset.records["nl-stb-2026-2"]["alternative_titles"] = []
     assert not [error for record in dataset.records.values() for error in schema.errors(record)]
     return dataset
 
@@ -114,7 +134,13 @@ def check_page(page):
     # Zonder preload haalt axe zelf geen stylesheets op; dat blokkeert ons beveiligingsbeleid.
     results = Axe().run(page, options={"runOnly": tags, "preload": False})
     assert results.violations_count == 0, results.generate_report()
+    check_fit(page)
+
+
+def check_fit(page):
+    """Niets steekt buiten zijn vak, ook niet als het vak de rest afknipt en de pagina past."""
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.evaluate(OVERFLOWING) == []
 
 
 def found(page):
@@ -128,6 +154,53 @@ def found(page):
 @pytest.mark.parametrize("name", PAGES)
 def test_toegankelijk_en_passend(open_page, name, size, scheme):
     check_page(open_page(name, size, scheme))
+
+
+@pytest.mark.parametrize("reading", READING)
+def test_past_ook_met_aangepaste_tekst(browser, site, reading):
+    width, style = READING[reading]
+    page = browser.new_page(viewport={"width": width, "height": 800}, bypass_csp=True)
+    for name in PAGES:
+        page.goto(f"{site}/{name}")
+        if name.startswith(("dossiers", "tijdlijn")):
+            expect(page.locator("#aantal")).not_to_be_empty()
+        page.add_style_tag(content=style)
+        assert page.evaluate(OVERFLOWING) == [], name
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+    page.close()
+
+
+def test_titels_worden_nooit_html(open_page):
+    for name in ("dossiers.html?q=onerror", "tijdlijn.html?periode=alles", "alle-dossiers.html"):
+        page = open_page(name)
+        if name.startswith("tijdlijn"):
+            page.get_by_label("Type").select_option("amvb")
+            while page.get_by_role("button", name="Toon meer").count():
+                page.get_by_role("button", name="Toon meer").first.click()
+        link = page.locator('main a[href="dossier/nl-stb-2026-2.html"]').first
+        expect(link).to_have_text(HOSTILE)
+        assert page.locator("main img, main b").count() == 0
+
+
+def test_focus_huidige_pagina_en_resultaat_zijn_waarneembaar(open_page):
+    page = open_page("dossiers.html", forced_colors="active")
+    border = "item => getComputedStyle(item).borderBottomColor"
+    menu = page.get_by_role("navigation")
+    current = menu.locator("[aria-current=page]")
+    assert current.inner_text() == "Dossiers"
+    others = {item.evaluate(border) for item in menu.locator("a:not([aria-current])").all()}
+    assert current.evaluate(border) not in others
+    expect(page.get_by_role("status")).to_contain_text("dossiers")
+    expect(open_page("tijdlijn.html").get_by_role("status")).to_contain_text("datums")
+
+    page.keyboard.press("Tab")
+    for _ in range(12):
+        page.keyboard.press("Tab")
+        style = page.evaluate(
+            "(({outlineStyle, outlineWidth}) => [outlineStyle, parseFloat(outlineWidth)])"
+            "(getComputedStyle(document.activeElement))"
+        )
+        assert style[0] == "solid" and style[1] >= 2
 
 
 def test_themakeuze_blijft_bewaard(open_page):
@@ -195,6 +268,16 @@ def test_elk_cijfer_op_het_dashboard_klopt_met_de_lijst(open_page):
         ("com(2025)0002", "eu-2025-0002-cod"),
         ("2025/0002(COD)", "eu-2025-0002-cod"),
         ("propósal for a regulation", "eu-2025-0002-cod"),
+        ("Kamerstuk 36777", "nl-36777"),
+        ("Kamerstukken II 2025/26, 36 777, nr. 3", "nl-36777"),
+        ("36777-3", "nl-36777"),
+        ("Zaak 2025Z13580", "nl-36777"),
+        ("Staatsblad 2026, 30", "nl-stb-2026-30"),
+        ("Stb. 2026, nr. 30.", "nl-stb-2026-30"),
+        ("CELEX:52025PC0002", "eu-2025-0002-cod"),
+        ("CELEX 52025PC0002", "eu-2025-0002-cod"),
+        ("“vrij en veilig onderwijs”,", "nl-36777"),
+        ("bbb's", "nl-36777"),
     ],
 )
 def test_zoeken(open_page, query, record):
@@ -249,10 +332,24 @@ def test_filters_staan_in_de_url(open_page):
 
 @pytest.mark.parametrize(
     ("query", "count"),
-    [("fase=verworpen", 1), ("jaar=2025", 3), ("inwerking=toekomst", 30), ("type=onzin", 34)],
+    [("fase=verworpen", 1), ("jaar=2025", 3), ("inwerking=toekomst", 30), ("fase=ingediend", 0)],
 )
 def test_filter_uit_een_gedeelde_link(open_page, query, count):
     assert found(open_page(f"dossiers.html?{query}")) == count
+
+
+def test_onbekend_filter_uit_een_link_wordt_gemeld(open_page):
+    page = open_page("dossiers.html?type=onzin&herkomst=nl")
+    notice = page.locator("#onbekend")
+    expect(notice).to_have_text(
+        "De link bevat een onbekende waarde bij Type: “onzin”. Dat filter is niet toegepast."
+    )
+    page.get_by_label("Type").select_option("wet")
+    expect(notice).to_be_hidden()
+    page = open_page("tijdlijn.html?periode=1900")
+    expect(page.locator("#onbekend")).to_contain_text("bij Periode: “1900”")
+    page.get_by_role("button", name=re.compile("^2026: ")).click()
+    expect(page.locator("#onbekend")).to_be_hidden()
 
 
 def test_toon_meer(open_page, dataset, site, tmp_path):
@@ -299,6 +396,22 @@ def test_tijdlijn_in_en_uitzoomen(open_page):
     assert page.url.endswith("/dossier/nl-36777.html")
 
 
+@pytest.mark.parametrize("period", ["alles", "2026", "2027-01"])
+def test_staven_tellen_op_tot_het_aantal_datums(open_page, period):
+    page = open_page(f"tijdlijn.html?periode={period}")
+    names = page.locator("#staven > * > .visually-hidden").all_inner_texts()
+    parts = [[int(n) for n in re.findall(r"(?:: |Nederland |Unie )(\d+)", name)] for name in names]
+    assert sum(total for total, _, _ in parts) == found(page) > 0
+    assert all(total == dutch + european for total, dutch, european in parts)
+    # De hoogste staaf vult de grafiek; de andere staan in verhouding.
+    heights = page.locator("#staven .stack").evaluate_all(
+        "stacks => stacks.map(s => [...s.querySelectorAll('.part')]"
+        ".reduce((sum, part) => sum + parseFloat(part.style.height), 0))"
+    )
+    highest = max(total for total, _, _ in parts)
+    assert heights == pytest.approx([100 * total / highest for total, _, _ in parts], abs=0.1)
+
+
 def test_verwachte_en_vaste_datum_verschillen_in_woorden(open_page):
     page = open_page("tijdlijn.html?periode=2027-01")
     items = page.locator("#toekomst li")
@@ -313,6 +426,13 @@ def test_verwachte_en_vaste_datum_verschillen_in_woorden(open_page):
     expect(timeline.filter(has_text="verwachte datum")).to_contain_text("20 januari 2027")
     expect(timeline.filter(has_text="Datum onbekend")).to_contain_text("Plenair debat")
     expect(page.locator(".status")).to_contain_text("Verworpen op 30 juni 2026")
+
+
+def test_verwachte_datum_blijft_verwacht_als_die_voorbij_is(open_page, dataset, site, tmp_path):
+    dataset.records["nl-36777"]["events"][-2]["date"] = "2026-12-01"
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("tijdlijn.html?periode=2026-12")
+    expect(page.locator("#verleden li")).to_contain_text("verwachte datum")
 
 
 def test_storing_bij_het_laden_wordt_gemeld(browser, site):
@@ -354,6 +474,7 @@ def test_meldingen_bij_een_geblokkeerde_run(open_page, dataset, site, tmp_path, 
 def test_melding_als_de_dagelijkse_controle_stilligt(browser, site, moment, silent):
     page = browser.new_page()
     page.clock.set_fixed_time(moment)
-    page.goto(f"{site}/bronnen.html")
-    assert page.get_by_text("De dagelijkse controle staat stil").is_visible() == silent
+    for name in ("bronnen.html", "index.html"):
+        page.goto(f"{site}/{name}")
+        assert page.get_by_text("De dagelijkse controle staat stil").is_visible() == silent
     page.close()
