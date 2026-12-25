@@ -214,7 +214,7 @@ def test_gepubliceerde_wet_linkt_naar_het_staatsblad(bill):
 
 
 @pytest.mark.parametrize(
-    ("outcome", "phase"), [("aangenomen", Phase.EK_DECIDED), ("verworpen", Phase.REJECTED)]
+    ("outcome", "phase"), [("aangenomen", Phase.EK_ADOPTED), ("verworpen", Phase.REJECTED)]
 )
 @pytest.mark.parametrize("subject", ["Besluit Eerste Kamer inzake een wet", "Een wet"])
 def test_uitkomst_uit_de_brief_van_de_eerste_kamer(fixture_bytes, outcome, phase, subject):

@@ -61,7 +61,8 @@ DOCUMENTS = {
 }
 # Deze fasen horen bij één moment. Alle andere duren voort "sinds" een datum.
 MOMENTS = {
-    *(Phase.SUBMITTED, Phase.TK_ADOPTED, Phase.EK_DECIDED, Phase.REJECTED, Phase.ENDED),
+    *(Phase.SUBMITTED, Phase.TK_ADOPTED, Phase.EK_DECIDED, Phase.EK_ADOPTED),
+    *(Phase.REJECTED, Phase.ENDED),
     *(Phase.ADOPTED, Phase.WITHDRAWN, Phase.PUBLISHED),
 }
 STATUS_NOTES = {

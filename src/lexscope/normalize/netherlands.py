@@ -47,7 +47,10 @@ UNCLEAR_LETTER = (
     "Het is niet automatisch te lezen of dat haar besluit is."
 )
 SENATE_DECISION = "Besluit van de Eerste Kamer gemeld"
-SENATE_REJECTED = f"{SENATE_DECISION}: verworpen"
+SENATE_OUTCOMES = {
+    f"{SENATE_DECISION}: aangenomen": Phase.EK_ADOPTED,
+    f"{SENATE_DECISION}: verworpen": Phase.REJECTED,
+}
 UNREAD_LETTER = "De uitkomst is niet automatisch uit de brief te lezen."
 
 
@@ -321,7 +324,7 @@ def _status(dossier: Dossier, closed: dict[str, bool], today: str) -> Status:
         ("tk-verworpen", Phase.REJECTED, ""),
         (
             "ek-besluit",
-            Phase.REJECTED if decision == SENATE_REJECTED else Phase.EK_DECIDED,
+            SENATE_OUTCOMES.get(decision, Phase.EK_DECIDED),
             UNREAD_LETTER if decision == SENATE_DECISION else "",
         ),
         ("tk-aangenomen", Phase.TK_ADOPTED, letter),

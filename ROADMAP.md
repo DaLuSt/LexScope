@@ -23,7 +23,6 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#1 Uitkomst van besluiten Eerste Kamer vaststellen](https://github.com/DaLuSt/LexScope/issues/1) | high | Middel | MVP |
 | [#2 Voorfase van AMvB's zichtbaar maken (voorhang, Staatscourant)](https://github.com/DaLuSt/LexScope/issues/2) | high | Groot | MVP |
 | [#3 EU-implementatiemonitor voor Nederlandse omzetting](https://github.com/DaLuSt/LexScope/issues/3) | high | Groot | MVP |
 | [#4 Gedelegeerde en uitvoeringsverordeningen van de EU](https://github.com/DaLuSt/LexScope/issues/4) | medium | Middel | MVP |
@@ -34,6 +33,7 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | [#9 Uitgebreid zoeken, ook in documenttekst](https://github.com/DaLuSt/LexScope/issues/9) | medium | Groot | #8 |
 | [#10 Uitgebreidere rapportages en exports](https://github.com/DaLuSt/LexScope/issues/10) | low | Middel | MVP |
 | [#28 Regel voor dossiers die uit de bron verdwijnen](https://github.com/DaLuSt/LexScope/issues/28) | medium | Klein | MVP |
+| [#45 Uitkomst Eerste Kamer bij brieven zonder tekstlaag](https://github.com/DaLuSt/LexScope/issues/45) | medium | Middel | MVP |
 | [#30 Eigen pagina voor een adres dat niet bestaat](https://github.com/DaLuSt/LexScope/issues/30) | low | Klein | MVP |
 
 ## Phase 3 – Sector intelligence
