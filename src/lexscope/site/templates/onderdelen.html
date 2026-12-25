@@ -17,6 +17,16 @@
 </li>
 {% endmacro %}
 
+{# Regelgeving die Nederland bij de EU meldde. Elke melding staat er apart, met haar bron. #}
+{% macro measures(relations, root) %}
+<ul>
+  {% for relation in relations %}
+  {% set found = notified(relation) %}
+  <li>{{ (relation.note or "Zonder omschrijving")|datums }}{% if found %}: {{ title(found, root) }}{% endif %} <span class="note">(melding {{ relation.target }}, bron: <a href="{{ relation.url }}">{{ source_names[relation.source] }}</a>)</span></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
 {% macro moment(value) %}<time datetime="{{ value.isoformat() }}">{{ value|tijdstip }}</time>{% endmacro %}
 
 {# Een statische pagina merkt niet dat de controle stilligt. bronnen.js toont deze melding. #}

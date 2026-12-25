@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import title, tag, certainty, moment with context %}
+{% from "onderdelen.html" import title, tag, certainty, measures, moment with context %}
 {% set name = record|korte_titel %}
 {% set phase = record.status.phase %}
 {% block title %}{{ name|truncate(80) }}{% endblock %}
@@ -67,7 +67,7 @@
 </section>
 
 {% if record.kind == "richtlijn" %}
-{% set measures = record.relations|selectattr("kind", "equalto", "nederlandse-omzetting")|list %}
+{% set notifications = record.relations|selectattr("kind", "equalto", "nederlandse-omzetting")|list %}
 <section aria-labelledby="omzetting">
   <h2 id="omzetting">Omzetting in Nederland</h2>
   {% if record.transposition_deadlines|length > 1 %}
@@ -78,12 +78,13 @@
   {% else %}
   <p>De bron vermeldt geen uiterste datum.</p>
   {% endif %}
-  {% if measures %}
-  <p>Nederland meldde deze regelgeving bij de EU, volgens {{ source(measures[0]) }}:</p>
-  <ul>{% for measure in measures %}<li>{{ (measure.note or measure.target)|datums }}</li>{% endfor %}</ul>
+  {% if notifications %}
+  <p>Nederland meldde deze regelgeving bij de EU:</p>
+  {{ measures(notifications, root) }}
   {% else %}
-  <p>De bron bevat geen Nederlandse regelgeving die bij deze richtlijn is gemeld.</p>
+  <p>De bron bevat geen Nederlandse regelgeving die bij deze richtlijn is gemeld. Dat betekent niet dat er geen omzetting is.</p>
   {% endif %}
+  <p><a href="{{ root }}omzetting.html">Bekijk de omzetting van alle richtlijnen</a></p>
 </section>
 {% endif %}
 

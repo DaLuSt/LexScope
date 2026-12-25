@@ -6,7 +6,7 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 
 - **Begrotingswetten.** Bewust niet opgenomen ([#5](https://github.com/DaLuSt/LexScope/issues/5)).
 - **Gedelegeerde en uitvoeringsverordeningen van de EU** ([#4](https://github.com/DaLuSt/LexScope/issues/4)).
-- **De voorfase van AMvB's.** Een AMvB verschijnt pas als ze in het Staatsblad staat ([#2](https://github.com/DaLuSt/LexScope/issues/2)).
+- **De voorfase van AMvB's.** Een AMvB verschijnt pas als ze in het Staatsblad staat ([onderzoek](docs/onderzoek/fase-2-amvb-voorfase.md)).
 - **Dossiers van vóór 24 december 2024,** behalve als ze toen nog liepen of daarna een document kregen ([#8](https://github.com/DaLuSt/LexScope/issues/8)).
 - **Gemeenten, provincies, waterschappen, ministeriële regelingen en rechtspraak.**
 

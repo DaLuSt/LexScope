@@ -1,0 +1,13 @@
+{% extends "basis.html" %}
+{% block title %}Pagina niet gevonden{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="prose">
+<h1>Pagina niet gevonden</h1>
+<p class="lead">Op dit adres staat geen pagina. Misschien klopt de link niet meer.</p>
+<ul>
+  <li><a href="{{ root }}dossiers.html">Zoek een dossier</a></li>
+  <li><a href="{{ root }}index.html">Naar het dashboard</a></li>
+</ul>
+</div>
+{% endblock %}

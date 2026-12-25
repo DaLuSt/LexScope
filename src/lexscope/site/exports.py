@@ -12,9 +12,9 @@ from pathlib import Path
 
 from lexscope.model import DateStatus
 from lexscope.site import figures
+from lexscope.site.address import SITE_URL
 from lexscope.store.files import Dataset
 
-SITE_URL = "https://dalust.github.io/LexScope/"
 # Hieraan herkent een RSS-lezer een bericht. Verandert nooit, ook niet als de website verhuist.
 GUID = "tag:dalust.github.io,2026:LexScope/"
 ATOM = "http://www.w3.org/2005/Atom"
