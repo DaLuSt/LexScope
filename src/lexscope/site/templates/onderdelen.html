@@ -80,7 +80,7 @@
 <input id="q" name="q" type="search" autocomplete="off" aria-describedby="q-uitleg">
 {% endmacro %}
 
-{% macro search_hint() %}<p id="q-uitleg" class="note">{{ _("Bijvoorbeeld een Kamerstuk-, Staatsblad-, document-, CELEX- of COM-nummer.") }}</p>{% endmacro %}
+{% macro search_hint() %}<p id="q-uitleg" class="note">{{ _("Bijvoorbeeld een Kamerstuk-, Staatsblad-, document-, CELEX- of COM-nummer.") }}{% if language.code != "nl" %} {{ _("EU-titels doorzoek je in het Engels, Nederlandse titels in het Nederlands.") }}{% endif %}</p>{% endmacro %}
 
 {% macro choose(name, label, options, all) %}
 <div>

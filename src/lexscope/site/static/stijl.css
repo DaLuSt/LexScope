@@ -191,6 +191,8 @@ input[type="file"]::file-selector-button { display: block; margin: 0 0 0.3rem; }
 .count { font-weight: 600; margin-top: 1rem; }
 .count + section, .count + .narrow { margin-top: 1.5rem; }
 .found { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.found .note { margin-top: 0.5rem; }
+#exporteer[hidden] + .note { display: none; }
 .found + .note:not(:empty) { margin-bottom: 1rem; }
 [aria-disabled="true"] { cursor: progress; }
 .narrow { max-width: 52rem; }

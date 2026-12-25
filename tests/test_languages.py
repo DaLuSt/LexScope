@@ -405,3 +405,25 @@ def test_onderwerpen_staan_op_alfabet_van_de_getoonde_taal():
     assert sectors.overview(records, table)["unmatched"]["eu"] == ["Aap", "Beer"]
     shown = sectors.overview(records, table, names.get)["unmatched"]["eu"]
     assert shown == ["Beer", "Aap"]
+
+
+def test_engelse_paginas_leggen_uit_wat_nederlands_is(site, dataset):
+    places = {
+        "De downloads zijn in het Nederlands.": {"dossiers.html", "over.html"},
+        "EU-titels doorzoek je in het Engels, Nederlandse titels in het Nederlands.": {
+            "dossiers.html",
+            "index.html",
+        },
+        "Foutmeldingen zijn in het Nederlands.": {"bronnen.html"},
+    }
+
+    def told(folder, text):
+        return {name for name, path in pages(folder).items() if text in path.read_text()}
+
+    for text, names in places.items():
+        assert told(site / "en", english.translate(text)) == names
+        assert not told(site, text)
+    for source in dataset.sources.values():
+        source["last_error"] = None
+    build(dataset, site)
+    assert not told(site / "en", english.translate("Foutmeldingen zijn in het Nederlands."))

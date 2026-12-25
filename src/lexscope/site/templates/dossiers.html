@@ -36,7 +36,12 @@
   <h2 id="gevonden" class="visually-hidden">{{ _("Gevonden dossiers") }}</h2>
   <div class="found">
     <p id="aantal" class="count" role="status"></p>
-    <button id="exporteer" type="button" data-peildatum="{{ today }}" data-export="{{ export }}" hidden></button>
+    <div>
+      <button id="exporteer" type="button" data-peildatum="{{ today }}" data-export="{{ export }}"{% if language.code != "nl" %} aria-describedby="export-taal"{% endif %} hidden></button>
+      {% if language.code != "nl" %}
+      <p id="export-taal" class="note">{{ _("De downloads zijn in het Nederlands.") }}</p>
+      {% endif %}
+    </div>
   </div>
   <p id="export-melding" class="note" role="status"></p>
   <div id="begrotingen" role="status"></div>

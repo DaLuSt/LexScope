@@ -10,6 +10,9 @@
 <p class="lead">{% trans controle=moment(last_run), bijgewerkt=moment(updated) %}Laatste controle: {{ controle }}. De getoonde dossiers zijn van {{ bijgewerkt }}.{% endtrans %}</p>
 {{ silent_notice() }}
 {{ blocked_notice() }}
+{% if language.code != "nl" and sources|selectattr("last_error")|list %}
+<p class="note">{{ _("Foutmeldingen zijn in het Nederlands.") }}</p>
+{% endif %}
 <div class="sources">
   {% for source in sources %}
   <section aria-labelledby="bron-{{ loop.index }}">

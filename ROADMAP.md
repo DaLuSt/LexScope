@@ -58,3 +58,4 @@ Alles wat hier gepland was, is gebouwd.
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
 | [#21 Architectuur en bronnen voor andere landen](https://github.com/DaLuSt/LexScope/issues/21) | low | Groot | MVP |
+| [#86 Franse en Duitse versie van de website](https://github.com/DaLuSt/LexScope/issues/86) | low | Groot | #25 (klaar) |

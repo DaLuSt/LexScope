@@ -40,6 +40,9 @@
   <li>{% trans %}<a href="export/dossiers.csv">CSV</a>: één regel per dossier, voor een spreadsheet. Het scheidingsteken is een puntkomma. Bij <a href="dossiers.html">Dossiers</a> kun je ook alleen je selectie downloaden. <code>sector_volgens_lexscope</code> is een indeling van LexScope; <code>sector_volgt_uit</code> geeft de officiële onderwerpen erachter. Een lege cel betekent dat er geen sector bekend is.{% endtrans %}</li>
   <li>{% trans %}<a href="export/dossiers.json">JSON</a>: alle dossiers met tijdlijn, documenten en bronnen. Ook hier zijn de sectoren (<code>sectors</code>) een indeling van LexScope.{% endtrans %}</li>
 </ul>
+{% if language.code != "nl" %}
+<p>{{ _("De downloads zijn in het Nederlands.") }}</p>
+{% endif %}
 <p>{{ _("Vermeld bij hergebruik de licentie van de bron en dat LexScope de gegevens heeft bewerkt.") }}</p>
 
 <h2 id="privacy">{{ _("Privacy") }}</h2>
