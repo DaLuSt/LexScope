@@ -399,6 +399,8 @@ def test_regeling_die_bij_twee_dossiers_hoort_krijgt_geen_link(tmp_path, dataset
 
 
 def test_zonder_bekende_relatie_beweert_het_dossier_niets(tmp_path, dataset):
+    for item in dataset.records.values():
+        item["relations"] = []
     dataset.records["nl-stb-2026-1"]["relations"] = [
         amends("BWBR0002471", "Onbekende soort", kind="schort-op")
     ]
@@ -410,6 +412,9 @@ def test_zonder_bekende_relatie_beweert_het_dossier_niets(tmp_path, dataset):
 
 
 def test_wijzigingsrelaties_veranderen_alleen_dossierpagina_en_volledige_export(tmp_path, dataset):
+    for item in dataset.records.values():
+        item["relations"] = []
+
     def contents(out):
         build(dataset, out)
         return {
