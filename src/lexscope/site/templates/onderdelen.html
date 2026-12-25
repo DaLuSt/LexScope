@@ -6,7 +6,7 @@
 
 {# Zegt in woorden hoe zeker een datum in de toekomst is. #}
 {% macro certainty(day, status) %}
-{% if status == "verwacht" %} <span class="expected">verwachte datum</span>{% elif day and day > today %} <span class="fixed">vastgestelde datum</span>{% endif %}
+{% if status == "verwacht" %} <span class="expected">{{ _("verwachte datum") }}</span>{% elif day and day > today %} <span class="fixed">{{ _("vastgestelde datum") }}</span>{% endif %}
 {% endmacro %}
 
 {% macro entry(item) %}
@@ -22,7 +22,7 @@
 <ul>
   {% for relation in relations %}
   {% set found = notified(relation) %}
-  <li>{{ (relation.note or "Zonder omschrijving")|datums }}{% if found %}: {{ title(found, root) }}{% endif %} <span class="note">(melding {{ relation.target }}, bron: <a href="{{ relation.url }}">{{ source_names[relation.source] }}</a>)</span></li>
+  <li>{{ (relation.note or _("Zonder omschrijving"))|datums }}{% if found %}: {{ title(found, root) }}{% endif %} <span class="note">{% trans nummer=relation.target, url=relation.url, bron=source_names[relation.source] %}(melding {{ nummer }}, bron: <a href="{{ url }}">{{ bron }}</a>){% endtrans %}</span></li>
   {% endfor %}
 </ul>
 {% endmacro %}
@@ -32,7 +32,7 @@
 <ul class="few">{% for item in items[:5] %}<li>{{ caller(*item) }}</li>{% endfor %}</ul>
 {% if items|length > 5 %}
 <details>
-  <summary>Nog {{ items|length - 5 }} tonen</summary>
+  <summary>{% trans aantal=items|length - 5 %}Nog {{ aantal }} tonen{% endtrans %}</summary>
   <ul class="few">{% for item in items[5:] %}<li>{{ caller(*item) }}</li>{% endfor %}</ul>
 </details>
 {% endif %}
@@ -42,21 +42,21 @@
 
 {# Een statische pagina merkt niet dat de controle stilligt. bronnen.js toont deze melding. #}
 {% macro silent_notice() %}
-<p id="stil" class="notice" data-laatste="{{ last_run.isoformat() }}" hidden><strong>De dagelijkse controle staat stil.</strong> De laatste is langer dan 48 uur geleden. De gegevens kunnen verouderd zijn.</p>
+<p id="stil" class="notice" data-laatste="{{ last_run.isoformat() }}" hidden>{% trans %}<strong>De dagelijkse controle staat stil.</strong> De laatste is langer dan 48 uur geleden. De gegevens kunnen verouderd zijn.{% endtrans %}</p>
 {% endmacro %}
 
 {# Van hoeveel dossiers de sector niet bekend is. Nodig: `sector_totals` en `sector_unknown`. #}
 {% macro without_sector() %}
-Bij {{ sector_unknown.nl|duizendtallen }} van de {{ sector_totals.nl|duizendtallen }} Nederlandse en {{ sector_unknown.eu|duizendtallen }} van de {{ sector_totals.eu|duizendtallen }} Europese dossiers is geen sector bekend. Begrotingswetten tellen hierbij niet mee. Ook kan een dossier meer sectoren raken dan uit de bron blijkt.
+{% trans nl=sector_unknown.nl|duizendtallen, nl_totaal=sector_totals.nl|duizendtallen, eu=sector_unknown.eu|duizendtallen, eu_totaal=sector_totals.eu|duizendtallen %}Bij {{ nl }} van de {{ nl_totaal }} Nederlandse en {{ eu }} van de {{ eu_totaal }} Europese dossiers is geen sector bekend. Begrotingswetten tellen hierbij niet mee. Ook kan een dossier meer sectoren raken dan uit de bron blijkt.{% endtrans %}
 {%- endmacro %}
 
 {# Leeg betekent dat een passend onderwerp ontbreekt, niet dat er niets speelt. #}
 {% macro empty_sector(origin) %}
-Geen {{ {"nl": "Nederlandse", "eu": "Europese"}[origin] }} dossiers: LexScope vond daarbij {{ {"nl": "in het Staatsblad geen onderwerp", "eu": "in EUR-Lex geen onderwerp of trefwoord"}[origin] }} dat bij deze sector past. Dat betekent niet dat er niets speelt.
+{{ _("Geen Nederlandse dossiers: LexScope vond daarbij in het Staatsblad geen onderwerp dat bij deze sector past. Dat betekent niet dat er niets speelt.") if origin == "nl" else _("Geen Europese dossiers: LexScope vond daarbij in EUR-Lex geen onderwerp of trefwoord dat bij deze sector past. Dat betekent niet dat er niets speelt.") }}
 {%- endmacro %}
 
 {% macro unknown_sector() %}
-<p data-sectoren="onbekend" hidden><strong>Dossiers zonder bekende sector kunnen wel een sector raken.</strong> De bron gaf geen onderwerp, of een onderwerp dat bij geen sector past.</p>
+<p data-sectoren="onbekend" hidden>{% trans %}<strong>Dossiers zonder bekende sector kunnen wel een sector raken.</strong> De bron gaf geen onderwerp, of een onderwerp dat bij geen sector past.{% endtrans %}</p>
 {%- endmacro %}
 
 {# Voor een filterwaarde in de URL die niet bestaat. #}
@@ -64,16 +64,16 @@ Geen {{ {"nl": "Nederlandse", "eu": "Europese"}[origin] }} dossiers: LexScope vo
 
 {% macro blocked_notice() %}
 {% if blocked %}
-<p class="notice"><strong>De laatste controle, op {{ last_run|tijdstip }}, is niet verwerkt.</strong> Je ziet de vorige versie, van {{ updated|tijdstip }}.</p>
+<p class="notice">{% trans controle=last_run|tijdstip, bijgewerkt=updated|tijdstip %}<strong>De laatste controle, op {{ controle }}, is niet verwerkt.</strong> Je ziet de vorige versie, van {{ bijgewerkt }}.{% endtrans %}</p>
 {% endif %}
 {% endmacro %}
 
 {% macro search_field() %}
-<label for="q">Zoek op titel of nummer</label>
+<label for="q">{{ _("Zoek op titel of nummer") }}</label>
 <input id="q" name="q" type="search" autocomplete="off" aria-describedby="q-uitleg">
 {% endmacro %}
 
-{% macro search_hint() %}<p id="q-uitleg" class="note">Bijvoorbeeld een Kamerstuk-, Staatsblad-, document-, CELEX- of COM-nummer.</p>{% endmacro %}
+{% macro search_hint() %}<p id="q-uitleg" class="note">{{ _("Bijvoorbeeld een Kamerstuk-, Staatsblad-, document-, CELEX- of COM-nummer.") }}</p>{% endmacro %}
 
 {% macro choose(name, label, options, all) %}
 <div>
@@ -81,8 +81,8 @@ Geen {{ {"nl": "Nederlandse", "eu": "Europese"}[origin] }} dossiers: LexScope vo
   <select id="{{ name }}" name="{{ name }}">
     <option value="">{{ all }}</option>
     {% for option in options %}
-    {% set value, text = (option, option|hoofdletter) if option is string else option %}
-    <option value="{{ value }}">{{ text }}</option>
+    {% set value, text = (option, option) if option is string else option %}
+    <option value="{{ value }}">{{ text|hoofdletter }}</option>
     {% endfor %}
   </select>
 </div>

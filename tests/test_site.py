@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 import pytest
 
-from lexscope.site import figures, search, sectors
+from lexscope.site import figures, search, sectors, texts
 from lexscope.site.build import _regulations, build, document_title, dutch_date, short_title
 from lexscope.store import files
 from lexscope.validate import schema
@@ -163,7 +163,7 @@ def test_begin_volgt_uit_de_procedure_en_niet_uit_een_ingangsdatum():
 )
 def test_inwerkingtreding_per_fase(phase, expected):
     assert figures.effect(record(phase=phase), TODAY) == expected
-    assert expected in figures.EFFECTS
+    assert expected in texts.EFFECTS
 
 
 @pytest.mark.parametrize(

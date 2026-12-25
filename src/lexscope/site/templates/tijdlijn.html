@@ -1,36 +1,36 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import unknown_notice, choose %}
-{% block title %}Tijdlijn{% endblock %}
+{% block title %}{{ _("Tijdlijn") }}{% endblock %}
 {% block head %}<script type="module" src="static/tijdlijn.js?v={{ version }}"></script>{% endblock %}
 {% macro list(id, title) %}
 <section id="{{ id }}" class="narrow" aria-labelledby="{{ id }}-kop" hidden>
   <h2 id="{{ id }}-kop">{{ title }}</h2>
   <ol class="entries"></ol>
-  <button type="button" hidden>Toon meer</button>
+  <button type="button" hidden>{{ _("Toon meer") }}</button>
 </section>
 {% endmacro %}
 {% block content %}
-<h1>Tijdlijn</h1>
-<p class="lead">Belangrijke datums en geplande vergaderingen. Alle andere datums staan bij het dossier zelf.</p>
-<noscript><p class="notice">De tijdlijn werkt alleen met JavaScript. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.</p></noscript>
+<h1>{{ _("Tijdlijn") }}</h1>
+<p class="lead">{{ _("Belangrijke datums en geplande vergaderingen. Alle andere datums staan bij het dossier zelf.") }}</p>
+<noscript><p class="notice">{% trans %}De tijdlijn werkt alleen met JavaScript. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.{% endtrans %}</p></noscript>
 <form id="filters" class="filters" autocomplete="off" data-index="{{ index }}" data-tijdlijn="{{ timeline }}" hidden>
-  {{ choose("herkomst", "Herkomst", origins.items(), "Alle") }}
-  {{ choose("type", "Type", types.items(), "Alle typen") }}
-  {{ choose("fase", "Huidige fase", phases, "Alle fasen") }}
-  {{ choose("jaar", "Jaar", (), "Alle jaren") }}
-  <button type="reset">Wis filters</button>
+  {{ choose("herkomst", _("Herkomst"), origins.items(), _("Alle")) }}
+  {{ choose("type", _("Type"), types.items(), _("Alle typen")) }}
+  {{ choose("fase", _("Huidige fase"), phase_names.items(), _("Alle fasen")) }}
+  {{ choose("jaar", _("Jaar"), (), _("Alle jaren")) }}
+  <button type="reset">{{ _("Wis filters") }}</button>
 </form>
 {{ unknown_notice() }}
 <section id="grafiek" aria-labelledby="periode" data-vandaag="{{ today }}" hidden>
   <div class="period">
     <h2 id="periode"></h2>
-    <button id="uit" type="button">Zoom uit</button>
+    <button id="uit" type="button">{{ _("Zoom uit") }}</button>
   </div>
-  <p id="uitleg" class="note">Kies een staaf om in te zoomen.</p>
-  <p class="legend"><span class="key nl"></span> Nederland <span class="key eu"></span> Europese Unie</p>
+  <p id="uitleg" class="note">{{ _("Kies een staaf om in te zoomen.") }}</p>
+  <p class="legend"><span class="key nl"></span> {{ origins.nl }} <span class="key eu"></span> {{ origins.eu }}</p>
   <div id="staven" class="columns-chart" role="group" aria-labelledby="periode"></div>
 </section>
 <p id="aantal" class="count" role="status"></p>
-{{ list("toekomst", "Nog te komen") }}
-{{ list("verleden", "Geweest") }}
+{{ list("toekomst", _("Nog te komen")) }}
+{{ list("verleden", _("Geweest")) }}
 {% endblock %}

@@ -1,6 +1,6 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import without_sector, empty_sector, unknown_sector with context %}
-{% block title %}Mijn overzicht{% endblock %}
+{% block title %}{{ _("Mijn overzicht") }}{% endblock %}
 {% block head %}<script type="module" src="static/mijn.js?v={{ version }}"></script>{% endblock %}
 {% macro pick(group, legend, options) %}
 <fieldset data-groep="{{ group }}">
@@ -15,53 +15,53 @@
   <h2 id="{{ id }}-kop">{{ title }}</h2>
   <p class="note"></p>
   <ol class="entries"></ol>
-  <button type="button" hidden>Toon meer</button>
+  <button type="button" hidden>{{ _("Toon meer") }}</button>
 </section>
 {% endmacro %}
 {% block content %}
-<h1>Mijn overzicht</h1>
-<p class="lead">Kies wat je wilt volgen. Je ziet dan wat er gebeurde, wat eraan komt en wat nog loopt.</p>
-<noscript><p class="notice">Mijn overzicht werkt alleen met JavaScript, omdat je keuze in je eigen browser blijft. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.</p></noscript>
+<h1>{{ _("Mijn overzicht") }}</h1>
+<p class="lead">{{ _("Kies wat je wilt volgen. Je ziet dan wat er gebeurde, wat eraan komt en wat nog loopt.") }}</p>
+<noscript><p class="notice">{% trans %}Mijn overzicht werkt alleen met JavaScript, omdat je keuze in je eigen browser blijft. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.{% endtrans %}</p></noscript>
 <section id="keuze" class="narrow" aria-labelledby="keuze-kop" data-index="{{ index }}" data-tijdlijn="{{ timeline }}" data-vandaag="{{ today }}" data-sinds="{{ from }}" data-dagen="{{ days }}" hidden>
-  <h2 id="keuze-kop" tabindex="-1">Je keuze</h2>
-  <p class="note">Je keuze staat in deze browser, op dit apparaat. LexScope verstuurt die niet. Wie die daar kan lezen, staat bij <a href="over.html#privacy">Privacy</a>.</p>
+  <h2 id="keuze-kop" tabindex="-1">{{ _("Je keuze") }}</h2>
+  <p class="note">{% trans %}Je keuze staat in deze browser, op dit apparaat. LexScope verstuurt die niet. Wie die daar kan lezen, staat bij <a href="over.html#privacy">Privacy</a>.{% endtrans %}</p>
   <ul id="gekozen"></ul>
   <details id="aanpassen">
-    <summary>Keuze aanpassen</summary>
-    <p class="note">Kies je er meer in één groep, dan past een dossier al bij één daarvan. Een groep zonder keuze telt niet mee.</p>
-    {{ pick("sector", "Sector", sector_names.items()) }}
-    {{ pick("herkomst", "Herkomst", origins.items()) }}
-    {{ pick("type", "Type", types.items()) }}
+    <summary>{{ _("Keuze aanpassen") }}</summary>
+    <p class="note">{{ _("Kies je er meer in één groep, dan past een dossier al bij één daarvan. Een groep zonder keuze telt niet mee.") }}</p>
+    {{ pick("sector", _("Sector"), sector_choices.items()) }}
+    {{ pick("herkomst", _("Herkomst"), origins.items()) }}
+    {{ pick("type", _("Type"), types.items()) }}
   </details>
   <details>
-    <summary>Bewaren of terugzetten</summary>
-    <p class="note">Wis je de gegevens van je browser, dan is je keuze weg. Met een bestand kun je die bewaren of op een ander apparaat gebruiken.</p>
-    <button type="button" hidden>Download je keuze</button>
-    <label for="bestand">Eerder gedownloade keuze terugzetten</label>
+    <summary>{{ _("Bewaren of terugzetten") }}</summary>
+    <p class="note">{{ _("Wis je de gegevens van je browser, dan is je keuze weg. Met een bestand kun je die bewaren of op een ander apparaat gebruiken.") }}</p>
+    <button type="button" hidden>{{ _("Download je keuze") }}</button>
+    <label for="bestand">{{ _("Eerder gedownloade keuze terugzetten") }}</label>
     <input id="bestand" type="file" accept=".json,application/json">
   </details>
-  <button type="button" hidden>Wis je keuze</button>
+  <button type="button" hidden>{{ _("Wis je keuze") }}</button>
   <p id="melding" class="note" role="status"></p>
   <p id="niet-bewaard" class="notice" role="alert" hidden></p>
 </section>
 <div id="sector-uitleg" class="narrow" role="status" aria-atomic="false">
   {% set keys = sectors|map(attribute="key")|join(" ") %}
   <div class="notice" data-sectoren="{{ keys }} onbekend" hidden>
-    <p data-sectoren="{{ keys }}" hidden><strong>Dit overzicht is niet volledig.</strong> {{ without_sector() }}</p>
-    <p id="tip" hidden>Een Nederlands voorstel krijgt pas een onderwerp als het in het Staatsblad verschijnt. Kies ook “Geen sector bekend” om lopende Nederlandse voorstellen te zien.</p>
+    <p data-sectoren="{{ keys }}" hidden><strong>{{ _("Dit overzicht is niet volledig.") }}</strong> {{ without_sector() }}</p>
+    <p id="tip" hidden>{{ _("Een Nederlands voorstel krijgt pas een onderwerp als het in het Staatsblad verschijnt. Kies ook “Geen sector bekend” om lopende Nederlandse voorstellen te zien.") }}</p>
     {% for sector in sectors %}
     {% for origin, other in (("nl", "eu"), ("eu", "nl")) if not sector.counts[origin] %}
-    <p data-sectoren="{{ sector.key }}" data-niet-bij="{{ other }}" hidden><strong>{{ sector.name }}.</strong> {{ empty_sector(origin) }}</p>
+    <p data-sectoren="{{ sector.key }}" data-niet-bij="{{ other }}" hidden><strong>{{ sector_names[sector.key] }}.</strong> {{ empty_sector(origin) }}</p>
     {% endfor %}
     {% endfor %}
     {{ unknown_sector() }}
-    <p><a href="sectoren.html">Hoe LexScope een sector bepaalt</a></p>
+    <p><a href="sectoren.html">{{ _("Hoe LexScope een sector bepaalt") }}</a></p>
   </div>
 </div>
 <p id="aantal" class="count" role="status"></p>
 <div class="narrow">
-{{ list("recent", "Recente ontwikkelingen") }}
-{{ list("komend", "Komende datums") }}
-{{ list("lopend", "Actieve dossiers") }}
+{{ list("recent", _("Recente ontwikkelingen")) }}
+{{ list("komend", _("Komende datums")) }}
+{{ list("lopend", _("Actieve dossiers")) }}
 </div>
 {% endblock %}

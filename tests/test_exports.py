@@ -13,6 +13,7 @@ import pytest
 
 from lexscope.site import exports
 from lexscope.site.sectors import Assignment, Reason, load
+from lexscope.site.texts import FEED
 from lexscope.store import files
 from tests.test_update import run
 
@@ -96,7 +97,7 @@ def test_rss_kanaal(export):
     assert channel.findtext("language") == "nl"
     assert channel.findtext("ttl") == "1440"
     assert channel.findtext("lastBuildDate") == "Thu, 24 Dec 2026 05:00:00 +0100"
-    assert channel.findtext("copyright") == exports.COPYRIGHT
+    assert channel.findtext("copyright") == FEED["copyright"]
     link = channel.find("{http://www.w3.org/2005/Atom}link")
     assert link.attrib["href"] == "https://dalust.github.io/LexScope/rss.xml"
     assert link.attrib["rel"] == "self"

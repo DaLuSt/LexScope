@@ -1,13 +1,13 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import blocked_notice, moment, silent_notice with context %}
-{% block title %}Bronnen{% endblock %}
+{% block title %}{{ _("Bronnen") }}{% endblock %}
 {% block head %}<script type="module" src="static/bronnen.js?v={{ version }}"></script>{% endblock %}
 {% macro row(label, value, missing) %}
 <div><dt>{{ label }}</dt> <dd>{% if value %}{{ moment(value) }}{% else %}{{ missing }}{% endif %}</dd></div>
 {% endmacro %}
 {% block content %}
-<h1>Bronnen</h1>
-<p class="lead">Laatste controle: {{ moment(last_run) }}. De getoonde dossiers zijn van {{ moment(updated) }}.</p>
+<h1>{{ _("Bronnen") }}</h1>
+<p class="lead">{% trans controle=moment(last_run), bijgewerkt=moment(updated) %}Laatste controle: {{ controle }}. De getoonde dossiers zijn van {{ bijgewerkt }}.{% endtrans %}</p>
 {{ silent_notice() }}
 {{ blocked_notice() }}
 <div class="sources">
@@ -16,14 +16,14 @@
     <h2 id="bron-{{ loop.index }}"><a href="{{ source.url }}">{{ source.name }}</a></h2>
     <p class="note">{{ source.content }}</p>
     <dl class="steps">
-      <div><dt>Status</dt> <dd><strong>{{ source.status|hoofdletter }}.</strong>{% if source.status in status_notes %} {{ status_notes[source.status] }}{% endif %}</dd></div>
-      {{ row("Laatste poging", source.last_attempt, "Nog niet") }}
-      {{ row("Laatste succes", source.last_success, "Nog niet") }}
-      {{ row("Gebruikte gegevens van", source.data_from, "Onbekend") }}
-      {{ row("Structuur laatst goed", source.last_structure_check, "Nog niet") }}
-      <div><dt>Aantal records</dt> <dd>{{ source.records|duizendtallen }}</dd></div>
+      <div><dt>{{ _("Status") }}</dt> <dd><strong>{{ statuses[source.status]|hoofdletter }}.</strong> {{ status_notes[source.status] }}</dd></div>
+      {{ row(_("Laatste poging"), source.last_attempt, _("Nog niet")) }}
+      {{ row(_("Laatste succes"), source.last_success, _("Nog niet")) }}
+      {{ row(_("Gebruikte gegevens van"), source.data_from, _("Onbekend")) }}
+      {{ row(_("Structuur laatst goed"), source.last_structure_check, _("Nog niet")) }}
+      <div><dt>{{ _("Aantal records") }}</dt> <dd>{{ source.records|duizendtallen }}</dd></div>
       {% if source.last_error %}
-      <div><dt>{{ "Laatste storing" if source.status == "in orde" else "Fout" }}</dt> <dd>{{ moment(source.error_time) }}: {{ source.last_error.message }}</dd></div>
+      <div><dt>{{ _("Laatste storing") if source.status == "in orde" else _("Fout") }}</dt> <dd>{{ moment(source.error_time) }}: {{ source.last_error.message }}</dd></div>
       {% endif %}
     </dl>
   </section>

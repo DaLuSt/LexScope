@@ -27,23 +27,36 @@ def csv_of(header, *rows):
 class FakeCellar:
     """Twee servers om en om; de tweede kent `NEW` nog niet."""
 
-    def __init__(self, stale=(False, True), without_details=()):
+    def __init__(self, stale=(False, True), without_details=(), changed=None):
         self.stale = stale
+        self.changed = changed or {}  # Per nummer andere kenmerken; None laat er een weg.
         self.without_details = without_details
         self.turn = count()
 
     def __call__(self, url, params):
         query = params["query"]
         known = {OLD} if self.stale[next(self.turn) % len(self.stale)] else {OLD, NEW}
-        if "VALUES ?celex" not in query:
-            return csv_of(["celex"], *[[c] for c in known])
+        facts = {
+            c: {"type": "REG", "published": "2026-01-03"} | self.changed.get(c, {}) for c in known
+        }
+        # De selectie van handelingen, of die uit een lijst met nummers.
+        if "VALUES ?celex" not in query or "act_date_publication ?day" in query:
+            asked = set(re.findall(r'"(3\d{4}[RL]\d{4})"', query)) or known
+            chosen = [
+                c for c in asked & known if facts[c]["type"] == "REG" and facts[c]["published"]
+            ]
+            return csv_of(["celex"], *[[c] for c in chosen])
         asked = set(re.findall(r'"(3\d{4}[RL]\d{4})"', query))
         ids = sorted((asked & known) - set(self.without_details))
-        if "?celex ?w WHERE" in query:
-            return csv_of(["celex", "w"], *[[c, f"http://bron/{c}"] for c in ids])
         if "?name ?value" in query:
             rows = [[c, f"{CDM}work_date_document", "2026-01-02"] for c in ids]
-            rows += [[c, f"{CDM}work_has_resource-type", f"{cellar.TYPE}/REG"] for c in ids]
+            for c in ids:
+                rows.append(
+                    [c, f"{CDM}work_has_resource-type", f"{cellar.TYPE}/{facts[c]['type']}"]
+                )
+                if facts[c]["published"]:
+                    name = f"{CDM}official-journal-act_date_publication"
+                    rows.append([c, name, facts[c]["published"]])
             return csv_of(["celex", "name", "value"], *rows)
         if "?title" in query:
             language = f"{cellar.AUTHORITY}/language/NLD"
@@ -119,6 +132,108 @@ def test_ontbrekende_titel_is_geen_fout(capsys):
         titles = cellar.fetch_amended_titles(acts, known, runs=1, get=lambda url, params, b=body: b)
         assert titles == known
     assert "titels van gewijzigde handelingen" in capsys.readouterr().out
+
+
+TITLE = ["celex", "language", "title"]
+LABEL = ["code", "label"]
+
+
+def english(acts=None, codes=(), previous=None, *, get):
+    return cellar.fetch_english(acts or {}, codes, previous or {}, get=get)
+
+
+def in_english(celex):
+    return [celex, f"{cellar.AUTHORITY}/language/ENG", f"Regulation {celex}"]
+
+
+def test_leest_echte_engelse_titel_en_namen(fixture_bytes):
+    answers = {
+        "?title": "\n".join(
+            json.loads(fixture_bytes("eu/koppeling.json"))["amended ?celex ?language ?title"]
+        ).encode(),
+        "?label": fixture_bytes("eu/engelse-namen.csv"),
+    }
+
+    def get(url, params, **options):
+        query = params["query"]
+        assert "?title" in query or "<http://eurovoc.europa.eu/4658>" in query
+        return answers["?title" if "?title" in query else "?label"]
+
+    codes = ["corporate-body/EP", "event/PUB_OJ", "eurovoc/4658"]
+    found = english(amending("32015L0413"), codes, get=get)
+    assert found["amended_en"]["32015L0413"].startswith("Directive (EU) 2015/413 of the European")
+    assert found["labels_en"] == {
+        "corporate-body/EP": "European Parliament",
+        "event/PUB_OJ": "Publication in the Official Journal",
+        "eurovoc/4658": "commercial vehicle",
+    }
+
+
+def test_bekend_engels_wordt_niet_opnieuw_gevraagd():
+    def get(url, params, **options):
+        raise AssertionError("onnodige vraag")
+
+    previous = {
+        "amended_en": {"32020R0001": "Regulation", "32019R0001": "Niet meer nodig"},
+        "labels_en": {"event/A": "Event", "event/B": "Niet meer nodig"},
+    }
+    assert english(amending("32020R0001"), ["event/A"], previous, get=get) == {
+        "amended_en": {"32020R0001": "Regulation"},
+        "labels_en": {"event/A": "Event"},
+    }
+
+
+def test_half_engels_antwoord_wordt_de_volgende_keer_aangevuld():
+    """Wat al bewaard is, blijft. Alleen wat ontbreekt, wordt opnieuw gevraagd."""
+    acts = amending("32020R0001", "32020R0002", "32020R0003")
+    asked = []
+
+    def get(url, params, **options):
+        asked.append(re.findall(r'"(3\d{4}R\d{4})"', params["query"]))
+        return csv_of(TITLE, in_english(asked[-1][0]))
+
+    found = english(acts, previous={"amended_en": {"32020R0001": "Bewaard"}}, get=get)
+    assert found["amended_en"] == {"32020R0001": "Bewaard", "32020R0002": "Regulation 32020R0002"}
+    found = english(acts, previous=found, get=get)
+    assert asked == [["32020R0002", "32020R0003"], ["32020R0003"]]
+    assert len(found["amended_en"]) == 3
+
+
+@pytest.mark.parametrize(
+    "body", [csv_of(TITLE), b"", b"<html>", SourceError("HTTP 202"), KeyError()]
+)
+def test_mislukt_engels_wist_niets_en_houdt_niet_op(monkeypatch, body):
+    """Er zijn geen lange pauzes, want de Nederlandse gegevens wachten hierop."""
+    monkeypatch.setattr(cellar, "PAUSES", (600,))
+    asked = []
+
+    def get(url, params, **options):
+        asked.append(options["attempts"])
+        if isinstance(body, Exception):
+            raise body
+        return body
+
+    previous = {"amended_en": {"32020R0001": "Bewaard"}, "labels_en": {"event/A": "Event"}}
+    found = english(amending("32020R0001", "32020R0002"), ["event/A"], previous, get=get)
+    assert found == previous
+    assert asked == [2]
+
+
+def test_mislukte_engelse_titels_houden_de_rest_niet_tegen(monkeypatch, capsys):
+    """Wat voor de fout kwam, blijft. Na de fout volgt geen vraag om titels meer, wel om namen."""
+    monkeypatch.setattr(cellar, "BATCH", 1)
+    label = csv_of(LABEL, [f"{cellar.AUTHORITY}/event/A", "Event"])
+    answers = [csv_of(TITLE, in_english("32020R0001")), b"", label]
+    found = english(
+        amending("32020R0001", "32020R0002", "32020R0003"),
+        ["event/A"],
+        get=lambda url, params, **options: answers.pop(0),
+    )
+    assert found == {
+        "amended_en": {"32020R0001": "Regulation 32020R0001"},
+        "labels_en": {"event/A": "Event"},
+    }
+    assert "amended_en: geen CSV-antwoord" in capsys.readouterr().out
 
 
 def test_leest_echt_voorstel(fixture_bytes):
@@ -209,6 +324,33 @@ def test_procedure_en_status_worden_opnieuw_gevraagd(fixture_bytes):
     proposals = cellar.fetch_proposals(SINCE, runs=1, get=get)
     assert proposals == cellar.fetch_proposals(SINCE, runs=1, get=full)
     assert len(asked) == 2
+
+
+@pytest.mark.parametrize("change", [{"type": "REG_IMPL"}, {"published": None}])
+def test_handeling_die_niet_meer_past_houdt_de_rest_niet_tegen(change):
+    """Zo'n handeling telt als ontbrekend. Zonder soort of datum loopt de verwerking vast."""
+    get = FakeCellar(stale=(False,), changed={NEW: change})
+    acts = known_acts()
+    for times in (1, 2, 3):
+        acts = cellar.fetch_acts(SINCE, known=acts, runs=1, get=get)
+        assert acts[NEW] == known_acts()[NEW] | {"missing": times}
+        assert acts[OLD] == known_acts()[OLD]
+    assert set(cellar.fetch_acts(SINCE, known=acts, runs=1, get=get)) == {OLD}
+
+
+@pytest.mark.parametrize("known", [{}, {NEW: {"celex": NEW, "amends": []}}])
+def test_handeling_met_onvolledige_kenmerken_wacht(known):
+    """De lijst noemt haar, maar de server met de kenmerken kent de publicatiedatum nog niet."""
+    whole = FakeCellar(stale=(False,))
+    part = FakeCellar(stale=(False,), changed={NEW: {"published": None}})
+
+    def get(url, params):
+        return (part if "?name ?value" in params["query"] else whole)(url, params)
+
+    acts = cellar.fetch_acts(SINCE, known=known, runs=1, get=get)
+    assert acts[OLD] == known_acts()[OLD]
+    assert acts.get(NEW, {}).get("missing") == (1 if known else None)
+    assert (NEW in acts) == bool(known)
 
 
 def test_echt_verdwenen_gegevens_worden_overgenomen():

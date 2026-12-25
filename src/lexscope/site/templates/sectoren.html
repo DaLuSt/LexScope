@@ -1,51 +1,51 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import without_sector, empty_sector with context %}
-{% block title %}Sectoren{% endblock %}
+{% block title %}{{ _("Sectoren") }}{% endblock %}
 {% macro amount(count, origin, key) %}
-<a href="dossiers.html?sector={{ key }}&amp;herkomst={{ origin }}">{{ count|duizendtallen }} {{ {"nl": "Nederlands", "eu": "Europees"}[origin] if count == 1 else {"nl": "Nederlandse", "eu": "Europese"}[origin] }} {{ "dossier" if count == 1 else "dossiers" }}</a>
+<a href="dossiers.html?sector={{ key }}&amp;herkomst={{ origin }}">{% if origin == "nl" %}{% trans count=count, aantal=count|duizendtallen %}{{ aantal }} Nederlands dossier{% pluralize %}{{ aantal }} Nederlandse dossiers{% endtrans %}{% else %}{% trans count=count, aantal=count|duizendtallen %}{{ aantal }} Europees dossier{% pluralize %}{{ aantal }} Europese dossiers{% endtrans %}{% endif %}</a>
 {%- endmacro %}
 {% block content %}
-<h1>Sectoren</h1>
-<p class="lead">LexScope deelt dossiers in bij {{ sectors|length }} sectoren, op basis van onderwerpen die een officiële bron zelf geeft.</p>
-<p class="notice narrow"><strong>Dit is een indeling van LexScope en geen gegeven uit een bron.</strong> Bij elk dossier staat uit welk onderwerp de sector volgt.</p>
+<h1>{{ _("Sectoren") }}</h1>
+<p class="lead">{% trans aantal=sectors|length %}LexScope deelt dossiers in bij {{ aantal }} sectoren, op basis van onderwerpen die een officiële bron zelf geeft.{% endtrans %}</p>
+<p class="notice narrow">{% trans %}<strong>Dit is een indeling van LexScope en geen gegeven uit een bron.</strong> Bij elk dossier staat uit welk onderwerp de sector volgt.{% endtrans %}</p>
 
 <section class="narrow" aria-labelledby="werkwijze">
-  <h2 id="werkwijze">Zo bepaalt LexScope een sector</h2>
+  <h2 id="werkwijze">{{ _("Zo bepaalt LexScope een sector") }}</h2>
   <ul>
-    <li>Nederlandse dossiers krijgen een sector via het onderwerp in het Staatsblad, Europese via het onderwerp in EUR-Lex.</li>
-    <li>De onderwerpen in EUR-Lex zijn soms te grof. Bij deze sectoren tellen daarom ook trefwoorden mee uit EuroVoc, de trefwoordenlijst van de EU:
+    <li>{{ _("Nederlandse dossiers krijgen een sector via het onderwerp in het Staatsblad, Europese via het onderwerp in EUR-Lex.") }}</li>
+    <li>{{ _("De onderwerpen in EUR-Lex zijn soms te grof. Bij deze sectoren tellen daarom ook trefwoorden mee uit EuroVoc, de trefwoordenlijst van de EU:") }}
       <ul>{% for name in by_keyword %}<li>{{ name }}</li>{% endfor %}</ul>
     </li>
-    <li>Een vaste tabel zegt welk onderwerp bij welke sector hoort. Een nieuw onderwerp telt pas mee als een mens het aan de tabel heeft toegevoegd. De titel van een dossier telt nooit mee.</li>
-    <li>Een dossier kan bij meer sectoren horen.</li>
+    <li>{{ _("Een vaste tabel zegt welk onderwerp bij welke sector hoort. Een nieuw onderwerp telt pas mee als een mens het aan de tabel heeft toegevoegd. De titel van een dossier telt nooit mee.") }}</li>
+    <li>{{ _("Een dossier kan bij meer sectoren horen.") }}</li>
   </ul>
 </section>
 
 <section class="narrow" aria-labelledby="ontbreekt">
-  <h2 id="ontbreekt">Wat ontbreekt</h2>
+  <h2 id="ontbreekt">{{ _("Wat ontbreekt") }}</h2>
   <p>{{ without_sector() }}</p>
   <ul>
-    <li>Een Nederlands voorstel krijgt pas een onderwerp als het in het Staatsblad verschijnt.</li>
-    <li>Sommige onderwerpen passen bij geen sector. Ze staan <a href="#zonder-sector">onder aan deze pagina</a>.</li>
+    <li>{{ _("Een Nederlands voorstel krijgt pas een onderwerp als het in het Staatsblad verschijnt.") }}</li>
+    <li>{% trans %}Sommige onderwerpen passen bij geen sector. Ze staan <a href="#zonder-sector">onder aan deze pagina</a>.{% endtrans %}</li>
   </ul>
-  <p class="more">Bekijk {{ amount(sector_unknown.nl, "nl", "onbekend") }} en {{ amount(sector_unknown.eu, "eu", "onbekend") }} zonder sector.</p>
+  <p class="more">{% trans nl=amount(sector_unknown.nl, "nl", "onbekend"), eu=amount(sector_unknown.eu, "eu", "onbekend") %}Bekijk {{ nl }} en {{ eu }} zonder sector.{% endtrans %}</p>
 </section>
 
 <section class="narrow" aria-labelledby="volgen">
-  <h2 id="volgen">Een sector volgen</h2>
-  <p>Bij elke sector met dossiers staat een RSS-feed voor een feedlezer. Zo'n feed is niet volledig: dossiers waarvan de sector niet bekend is, ontbreken, zoals lopende Nederlandse voorstellen. In de <a href="rss.xml">feed van LexScope als geheel</a> staan die wel.</p>
+  <h2 id="volgen">{{ _("Een sector volgen") }}</h2>
+  <p>{% trans %}Bij elke sector met dossiers staat een RSS-feed voor een feedlezer. Zo'n feed is niet volledig: dossiers waarvan de sector niet bekend is, ontbreken, zoals lopende Nederlandse voorstellen. In de <a href="rss.xml">feed van LexScope als geheel</a> staan die wel.{% endtrans %}</p>
 </section>
 
 <section class="narrow" aria-labelledby="alle">
-  <h2 id="alle">Alle sectoren</h2>
+  <h2 id="alle">{{ _("Alle sectoren") }}</h2>
   <ul class="entries">
     {% for sector in sectors %}
     <li>
-      <h3 id="{{ sector.key }}">{{ sector.name }}</h3>
+      <h3 id="{{ sector.key }}">{{ sector_names[sector.key] }}</h3>
       {% if sector.counts.values()|sum %}
       <p class="jump">
         {% for origin in origins if sector.counts[origin] %}{{ amount(sector.counts[origin], origin, sector.key) }} {% endfor %}
-        <a href="rss/{{ sector.key }}.xml">RSS-feed {{ sector.name }}</a>
+        <a href="rss/{{ sector.key }}.xml">{% trans sector=sector_names[sector.key] %}RSS-feed {{ sector }}{% endtrans %}</a>
       </p>
       {% endif %}
       {% for origin in origins if not sector.counts[origin] %}
@@ -53,10 +53,10 @@
       {% endfor %}
       {% if sector.reasons.values()|sum(start=[]) %}
       <details>
-        <summary>Waaruit deze sector volgt</summary>
+        <summary>{{ _("Waaruit deze sector volgt") }}</summary>
         {% for origin, name in origins.items() if sector.reasons[origin] %}
         <p class="what">{{ name }}</p>
-        <ul>{% for reason in sector.reasons[origin] %}<li>{{ reason.name|onderwerp }}{% if reason.kind == "trefwoord" %} (EuroVoc-trefwoord){% endif %}</li>{% endfor %}</ul>
+        <ul>{% for reason in sector.reasons[origin] %}<li>{{ reason.name|onderwerp }}{% if reason.kind == "trefwoord" %} {{ _("(EuroVoc-trefwoord)") }}{% endif %}</li>{% endfor %}</ul>
         {% endfor %}
       </details>
       {% endif %}
@@ -66,8 +66,8 @@
 </section>
 
 <section class="narrow" aria-labelledby="zonder-sector">
-  <h2 id="zonder-sector">Onderwerpen zonder sector</h2>
-  <p>LexScope koppelt deze onderwerpen uit de dossiers niet aan een sector.</p>
+  <h2 id="zonder-sector">{{ _("Onderwerpen zonder sector") }}</h2>
+  <p>{{ _("LexScope koppelt deze onderwerpen uit de dossiers niet aan een sector.") }}</p>
   {% for origin, name in origins.items() if unmatched[origin] %}
   <details>
     <summary>{{ name }}, {{ unmatched[origin]|length }}</summary>

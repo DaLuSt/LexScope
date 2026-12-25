@@ -18,6 +18,7 @@ def sources(monkeypatch):
     monkeypatch.setattr(ingest.staatsblad, "add_advice", lambda items, previous, since: None)
     monkeypatch.setattr(ingest.cellar, "fetch_proposals", lambda since, known: {})
     monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since, known: {})
+    monkeypatch.setattr(ingest.cellar, "fetch_english", lambda acts, codes, previous: {})
     monkeypatch.setattr(ingest.bwb, "fetch_all", lambda ids: {"ids": list(ids)})
     return monkeypatch
 
@@ -102,6 +103,29 @@ def test_titels_gaan_uit_van_de_vorige_gegevens(sources):
     assert outcomes()["eu-cellar"].data["amended"] == {}
     previous = {"eu-cellar": {"proposals": {}, "acts": {}, "amended": {"32020R0001": "Titel"}}}
     assert outcomes(previous)["eu-cellar"].data["amended"] == {"32020R0001": "Titel"}
+
+
+def test_engels_staat_naast_het_nederlands_en_gaat_uit_van_de_vorige_gegevens(sources):
+    act = {"type": ["REG"], "amends": [], "subjects": ["TRAN"], "authors": ["EP"]}
+    sources.setattr(ingest.cellar, "fetch_acts", lambda since, known: {"32026R0001": act})
+    sources.setattr(ingest.cellar, "fetch_labels", lambda codes: {"dutch": sorted(codes)})
+    seen = []
+
+    def fetch_english(acts, codes, previous):
+        seen.append((list(acts), codes, previous))
+        return {"amended_en": {}, "labels_en": {"corporate-body/EP": "European Parliament"}}
+
+    sources.setattr(ingest.cellar, "fetch_english", fetch_english)
+    previous = {"proposals": {}, "acts": {}, "labels_en": {}}
+    data = outcomes({"eu-cellar": previous})["eu-cellar"].data
+    assert data["labels_en"] == {"corporate-body/EP": "European Parliament"}
+    own = {"corporate-body/EP", "subject-matter/TRAN"}
+    assert data["labels"] == {"dutch": sorted(own)}
+    ((acts, codes, known),) = seen
+    assert (acts, known) == (["32026R0001"], previous)
+    # De trefwoorden waar de sectorpagina een naam van toont, komen erbij.
+    assert {code.partition("/")[0] for code in codes - own} == {"eurovoc"}
+    assert "eurovoc/4658" in codes
 
 
 def test_bekende_dossiers_blijven_gevolgd(sources):

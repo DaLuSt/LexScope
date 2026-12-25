@@ -26,6 +26,7 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 - **Het advies van de Raad van State bij een AMvB** staat er alleen als het adviesnummer bij beide publicaties klopt. Bij ongeveer drie op de tien AMvB's staat er geen. Dat betekent niet dat er geen advies is: het verschijnt vaak later dan het Staatsblad, en soms ontbreekt het nummer of is het verkeerd.
 - **Nederlandse omzetting van richtlijnen** toont alleen wat Nederland bij de EU heeft gemeld. Geen vermelding betekent niet dat er geen omzetting is.
 - **Tegenstrijdige EU-gegevens** komen voor. Zulke dossiers zijn gemarkeerd.
+- **Fouten in de bron** verbetert LexScope niet. Liggen twee datums in een onlogische volgorde, dan staat dat in het logboek van de run, niet op de website. Eén geval is bekend: bij 36740-IIA geeft het Staatsblad 24 november 2025 als dag van ondertekening, na de publicatie op 4 november. De titel van de wet noemt 24 september.
 - **Titels:** ontbreekt een Nederlandse EU-titel, dan staat de Engelse er met die vermelding.
 
 ## Techniek

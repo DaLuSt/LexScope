@@ -73,6 +73,16 @@ def test_eu_nederlandse_namen():
     assert labels["corporate-body/EP"] == "Europees Parlement"
 
 
+def test_eu_engelse_titel_en_namen():
+    codes = ["event/PUB_OJ", "eurovoc/4658"]
+    found = cellar.fetch_english({"32024L3237": {"amends": ["32015L0413"]}}, codes, {})
+    assert found["amended_en"]["32015L0413"].startswith("Directive (EU) 2015/413")
+    assert found["labels_en"] == {
+        "event/PUB_OJ": "Publication in the Official Journal",
+        "eurovoc/4658": "commercial vehicle",
+    }
+
+
 def test_bwb_gefaseerde_inwerkingtreding():
     result = bwb.fetch_all(["stb-2026-27"])
     dates = {c["date"] for changes in result["changes"].values() for c in changes}

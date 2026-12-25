@@ -15,16 +15,13 @@ from lexscope.model import DateStatus
 from lexscope.site import figures
 from lexscope.site.address import SITE_URL
 from lexscope.site.sectors import DIVIDER, Assignment
+from lexscope.site.texts import FEED, ORIGINS
 from lexscope.store.files import Dataset
 
 # Hieraan herkent een RSS-lezer een bericht. Verandert nooit, ook niet als de website verhuist.
 GUID = "tag:dalust.github.io,2026:LexScope/"
 ATOM = "http://www.w3.org/2005/Atom"
 
-COPYRIGHT = (
-    "Nederlandse gegevens: CC0 1.0. EU-inhoud: © Europese Unie, CC BY 4.0. "
-    "Samengevoegd en bewerkt door LexScope. Geen officiële publicatie."
-)
 DISCLAIMER = (
     "Samengevoegd en bewerkt door LexScope, een onafhankelijk informatieplatform. "
     "Geen officiële publicatie of juridisch advies. Raadpleeg altijd de officiële bron."
@@ -33,7 +30,6 @@ SECTOR_NOTE = (
     "De sectoren zijn een indeling van LexScope op basis van officiële onderwerpen, en geen "
     "gegeven uit een bron. Een lege lijst betekent dat er geen sector bekend is."
 )
-ORIGINS = {"nl": "Nederland", "eu": "Europese Unie"}
 LICENCES = {"nl": "CC0 1.0", "eu": "CC BY 4.0, © Europese Unie"}
 LICENCE_DETAILS = [
     {
@@ -51,7 +47,6 @@ LICENCE_DETAILS = [
 ]
 IDENTIFIERS = ("kamerstuk", "zaak", "staatsblad", "bwb", "procedure", "com", "celex")
 
-FEED_TITLE = "LexScope: ontwikkelingen in wetgeving"
 FORBIDDEN = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")  # In XML 1.0
 FORMULA = tuple("=+-@＝＋－＠")
 
@@ -90,21 +85,16 @@ def _feeds(
     Een sectorfeed blijft bestaan als er in de periode niets gebeurde: iemand kan erop geabonneerd
     zijn.
     """
-    period = f"ontwikkelingen van de afgelopen {figures.RECENT_DAYS} dagen"
-    description = f"Nederlandse en Europese wetgeving: {period}"
-    _rss(out, "rss.xml", FEED_TITLE, description, records, moment, short_title, base_url)
+    title, days = FEED["title"], {"dagen": figures.RECENT_DAYS}
+    description = FEED["description"] % days
+    _rss(out, "rss.xml", title, description, records, moment, short_title, base_url)
     (out / "rss").mkdir()
     names = {item.key: item.name for record in records for item in sectors[record["id"]]}
     for key, name in names.items():
         own = [r for r in records if key in {item.key for item in sectors[r["id"]]}]
-        description = (
-            f"{name}: {period} in Nederlandse en Europese wetgeving. "
-            "De sector is een indeling van LexScope op basis van officiële onderwerpen. "
-            "Niet elk dossier heeft een sector, en lopende Nederlandse voorstellen meestal nog "
-            "niet. Deze feed is dus niet volledig."
-        )
-        title = f"{FEED_TITLE} ({name})"
-        _rss(out, f"rss/{key}.xml", title, description, own, moment, short_title, base_url)
+        description = FEED["sector"] % (days | {"sector": name})
+        own_title = f"{title} ({name})"
+        _rss(out, f"rss/{key}.xml", own_title, description, own, moment, short_title, base_url)
 
 
 def _rss(
@@ -124,7 +114,7 @@ def _rss(
     _add(channel, "link", base_url)
     _add(channel, "description", description)
     _add(channel, "language", "nl")
-    _add(channel, "copyright", COPYRIGHT)
+    _add(channel, "copyright", FEED["copyright"])
     _add(channel, "lastBuildDate", format_datetime(moment))
     _add(channel, "ttl", "1440")
     ET.SubElement(
@@ -169,13 +159,14 @@ def _developments(records: list[dict], today: date) -> list[tuple[str, dict, str
 
 def _description(record: dict, label: str) -> str:
     """HTML, want zo lezen RSS-lezers dit veld. Alle tekst wordt dus eerst onschadelijk gemaakt."""
-    facts = {
-        "Soort": record["kind"],
-        "Herkomst": ORIGINS[record["origin"]],
-        "Huidige fase": record["status"]["phase"],
-    }
-    lines = [html.escape(label), *(f"{name}: {html.escape(v)}" for name, v in facts.items())]
-    link = f'<a href="{html.escape(record["url"])}">Officiële bron</a>'
+    lines = [
+        label,
+        FEED["kind"] % {"soort": record["kind"]},
+        FEED["origin"] % {"herkomst": ORIGINS[record["origin"]]},
+        FEED["phase"] % {"fase": record["status"]["phase"]},
+    ]
+    lines = [html.escape(line) for line in lines]
+    link = f'<a href="{html.escape(record["url"])}">{html.escape(FEED["source"])}</a>'
     return f"<p>{'<br>'.join(lines)}</p><p>{link}</p>"
 
 

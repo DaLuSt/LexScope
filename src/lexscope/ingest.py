@@ -10,6 +10,7 @@ from datetime import date
 from lexscope.connectors import bwb, cellar, eerste_kamer, handelingen, staatsblad, tweede_kamer
 from lexscope.http import SourceError
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
+from lexscope.site import sectors
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,8 @@ def _load_eu(since: date, previous: dict) -> dict:
         codes |= {f"subject-matter/{code}" for code in item.get("subjects", [])}
         bodies = item.get("authors", []) + item.get("service", [])
         codes |= {f"corporate-body/{code}" for code in bodies}
+    # De sectorpagina toont de namen van deze trefwoorden.
+    keywords = {f"eurovoc/{code}" for code in sectors.load().keywords}
     directives = [celex for celex, act in acts.items() if "DIR" in act["type"]]
     return {
         "proposals": proposals,
@@ -61,6 +64,7 @@ def _load_eu(since: date, previous: dict) -> dict:
         "measures": cellar.fetch_dutch_measures(directives),
         "labels": cellar.fetch_labels(codes),
         "amended": cellar.fetch_amended_titles(acts, previous.get("amended", {})),
+        **cellar.fetch_english(acts, codes | keywords, previous),
     }
 
 

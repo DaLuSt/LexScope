@@ -6,7 +6,8 @@ from datetime import date
 
 from lexscope.model import DateStatus, Phase
 from lexscope.normalize.europe import ADOPTION, COUNCIL_APPROVES, PROVISIONAL
-from lexscope.normalize.netherlands import DECREES, GAZETTE_ADVICE
+from lexscope.normalize.netherlands import DECREES
+from lexscope.normalize.texts import GAZETTE_ADVICE
 from lexscope.validate import schema
 
 UNIQUE = ("staatsblad", "zaak", "celex", "kamerstuk")

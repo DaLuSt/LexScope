@@ -23,11 +23,13 @@ EU (Cellar) ──┘                                                           
 | `ingest.py` | Alle bronnen parallel ophalen. Een fout bij één bron raakt de andere niet; alleen het BWB wacht op het Staatsblad |
 | `model.py` | Het gegevensmodel: dossier, gebeurtenis, document, relatie, status en fasen |
 | `normalize/` | Bronvelden omzetten naar dossiers. De status volgt uit gebeurtenissen |
+| `normalize/texts.py` | Alle teksten die LexScope zelf in een dossier zet, met invulplekken. De namen van de fasen staan in `model.py` |
 | `store/history.py` | Samenvoegen met de vorige versie en wijzigingen vastleggen |
 | `store/files.py` | De dataset lezen en schrijven |
 | `validate/` | JSON-schema (`schema.py`), wetgevingslogica (`rules.py`) en afwijkingen (`anomalies.py`) |
 | `update.py` | De keten van ophalen tot opslaan, als opdracht |
 | `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
+| `site/texts.py`, `site/keys.py` | De vaste teksten buiten de sjablonen, en een lijst van alle vaste teksten met hun plek |
 | `site/exports.py` | RSS, JSON en CSV |
 | `site/sectors.py`, `site/sectoren.toml` | Sectoren afleiden uit officiële onderwerpen, met een vaste tabel |
 | `site/size.py` | Meten hoeveel een bezoeker per pagina ophaalt, met een waarschuwing boven de grens in `config.toml` |
@@ -80,6 +82,8 @@ Is geen brief te lezen, dan staat bij het wetsvoorstel in `ruw/` ook `Handelinge
 
 `ruw/eu-cellar.json` bevat per handeling de CELEX-nummers die ze wijzigt (`amends`) en één lijst met de Nederlandse titels daarvan (`amended`). Alleen titels die nog ontbreken, worden opgehaald. Lukt dat niet, dan gaat de bron gewoon door.
 
+In hetzelfde bestand staan ook de Engelse titels van die handelingen (`amended_en`) en de Engelse namen bij codes (`labels_en`), zoals `event/PUB_OJ` en `eurovoc/4658`. De trefwoorden zijn alleen die uit `site/sectoren.toml`. Dit is een aanvulling voor een Engelse website; de dossiers en de huidige website gebruiken haar niet. Ze wordt na het Nederlands opgehaald, alleen voor wat nog ontbreekt, met hoogstens één nieuwe poging per vraag en zonder lange pauzes. Mislukt dat of komt er maar een deel, dan blijft bewaard wat er al was, en vraagt de volgende run de rest. Wie deze velden leest, moet er dus op rekenen dat een naam of het hele veld ontbreekt.
+
 De adviezen van de Raad van State staan in `ruw/` bij de Staatsbladpublicatie waar ze bij horen (`advice_documents`). Lukt het ophalen niet, dan blijven de vorige staan en gaat het Staatsblad gewoon door. Ontbreekt het veld, dan is er nog nooit gezocht.
 
 ## Als er iets misgaat
@@ -110,7 +114,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `dossier/{id}.html` | Eén dossier, of een verwijzing als het in een ander dossier is opgegaan | Volledig |
 | `regeling/{nummer}.html` | De dossiers die één regeling wijzigen, intrekken of als grondslag noemen, op ingangsdatum. Alleen bij twee of meer dossiers | Volledig |
 | `omzetting.html` | Vastgestelde EU-richtlijnen met uiterste datum en de Nederlandse meldingen | Volledig |
-| `mijn.html` | Recente ontwikkelingen, komende datums en lopende voorstellen bij een eigen keuze, die in de browser blijft | Uitleg |
+| `mijn.html` | Recente ontwikkelingen, komende datums en actieve dossiers bij een eigen keuze, die in de browser blijft | Uitleg |
 | `sectoren.html` | Hoe LexScope een sector bepaalt, en per sector de aantallen, onderwerpen en feed | Volledig |
 | `voorhang.html` | Voorhangzaken van de Tweede Kamer, los van de dossiers | Volledig |
 | `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |
@@ -118,6 +122,8 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `404.html` | Foutpagina voor elk onbekend adres, met links naar zoeken en het dashboard | Volledig |
 
 De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op, en `export/dossiers.csv` als iemand op Dossiers een selectie downloadt. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen, en `404.html` krijgt links met het basispad. Het adres staat op één plek: `site/address.py`.
+
+Elke vaste tekst op de pagina's gaat bij het bouwen langs één functie, `translate`. Die geeft nu de Nederlandse tekst zelf terug. De scripts krijgen hun teksten uit `static/teksten-*.js`, één per pagina en één gedeeld. Die maakt de build. Gegevens uit de bronnen en de vaste zinnen in de dossiers gaan er niet langs. RSS en de exports ook niet.
 
 ## Workflows
 

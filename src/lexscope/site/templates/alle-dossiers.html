@@ -1,13 +1,13 @@
 {% extends "basis.html" %}
-{% block title %}Alle dossiers{% endblock %}
+{% block title %}{{ _("Alle dossiers") }}{% endblock %}
 {% block content %}
-<h1>Alle dossiers</h1>
+<h1>{{ _("Alle dossiers") }}</h1>
 {% set budgets = rows|selectattr("type", "equalto", "begrotingswet")|list|length %}
-<p class="lead">{{ rows|length|duizendtallen }} dossiers, met de meest recente bovenaan. {% if budgets %}Begrotingswetten: {{ budgets }}. Die tellen in de cijfers en de tijdlijn niet mee. {% endif %}<a href="dossiers.html">Zoeken en filteren</a></p>
-<p>Achter elk dossier staan de herkomst, de fase en, als die bekend is, de sector. <a href="sectoren.html">Hoe LexScope een sector bepaalt</a></p>
+<p class="lead">{% trans aantal=rows|length|duizendtallen %}{{ aantal }} dossiers, met de meest recente bovenaan.{% endtrans %} {% if budgets %}{% trans aantal=budgets %}Begrotingswetten: {{ aantal }}. Die tellen in de cijfers en de tijdlijn niet mee.{% endtrans %} {% endif %}<a href="dossiers.html">{{ _("Zoeken en filteren") }}</a></p>
+<p>{% trans %}Achter elk dossier staan de herkomst, de fase en, als die bekend is, de sector. <a href="sectoren.html">Hoe LexScope een sector bepaalt</a>{% endtrans %}</p>
 <ul class="plain">
   {% for row in rows %}
-  <li><a href="dossier/{{ row.id }}.html"{% if row.taal is defined %} lang="{{ row.taal }}"{% endif %}>{{ row.titel }}</a> <span class="note">{{ row.herkomst|upper }}, {{ row.fase }}{% for key in row.sector|default([]) %}, {{ sector_names[key] }}{% endfor %}</span></li>
+  <li><a href="dossier/{{ row.id }}.html"{% if row.taal is defined %} lang="{{ row.taal }}"{% endif %}>{{ row.titel }}</a> <span class="note">{{ row.herkomst|upper }}, {{ phase_names[row.fase] }}{% for key in row.sector|default([]) %}, {{ sector_names[key] }}{% endfor %}</span></li>
   {% endfor %}
 </ul>
 {% endblock %}

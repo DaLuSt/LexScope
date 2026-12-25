@@ -1,7 +1,8 @@
 import { offer } from "./exporteer.js";
 import {
-  BUDGET, dossierEntry, explain, failed, filters, load, make, readUrl, showList, showUnknown, writeUrl,
+  BUDGET, dossierEntry, explain, failed, filters, load, make, plural, readUrl, showList, showUnknown, writeUrl,
 } from "./gedeeld.js";
+import texts from "./teksten-dossiers.js";
 
 const form = document.getElementById("filters");
 const budgets = document.getElementById("begrotingen");
@@ -51,11 +52,10 @@ function matches(row, { q, lijst, sector, ...exact }) {
 
 /** Zeg bij een zoekvraag hoeveel begrotingswetten er ook zijn. Die staan niet in de lijst. */
 function mention(number, others, choose) {
-  const verb = others ? "Ook" : "Wel";
-  const text = number ? `${verb} ${number} ${number === 1 ? "begrotingswet" : "begrotingswetten"} gevonden.` : "";
+  const text = number ? plural(number, others ? texts.budgetsToo : texts.budgetsOnly) : "";
   // Verandert er niets, dan blijft de melding staan. Anders leest een schermlezer haar opnieuw voor.
   if ((budgets.querySelector("span")?.textContent ?? "") === text) return;
-  const button = make("button", { type: "button" }, "Toon begrotingswetten");
+  const button = make("button", { type: "button" }, texts.showBudgets);
   button.addEventListener("click", choose);
   budgets.replaceChildren(...(text ? [make("p", { class: "notice" }, make("span", {}, text), " ", button)] : []));
 }
@@ -78,8 +78,8 @@ try {
       const exact = (row) => Number(row.codes.includes(number));
       found.sort((a, b) => exact(b) - exact(a));
     }
-    const total = found.length === 1 ? "1 dossier" : `${found.length.toLocaleString("nl")} dossiers`;
-    count.textContent = found.length ? total : "Geen dossiers gevonden. Pas je zoekvraag of filters aan.";
+    const total = plural(found.length, texts.dossiers);
+    count.textContent = found.length ? total : texts.noDossiers;
     offer(found, total, index);
     const hidden = wanted.q && !wanted.type ? rows.filter((row) => matches(row, { ...wanted, type: BUDGET })) : [];
     mention(hidden.length, found.length, () => {

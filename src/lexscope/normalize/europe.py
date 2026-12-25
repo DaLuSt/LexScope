@@ -5,7 +5,7 @@ from collections import defaultdict
 from urllib.parse import quote
 
 from lexscope.model import DateStatus, Document, Dossier, Event, Phase, Relation, Status
-from lexscope.normalize import CELLAR
+from lexscope.normalize import CELLAR, texts
 from lexscope.normalize.effective import phase_in_force
 
 KINDS = {
@@ -20,10 +20,7 @@ PARLIAMENT_POSITION = {"ADP_R1_POS_byEP", "AMEND_R1_byEP", "VOTE_byEP"}
 PROVISIONAL = re.compile(r"(ENDORSE|APR)_AGRPROV")
 PENDING = re.compile(r"by(EP|CONSIL|COREPER)")
 NOT_A_DATE = {"1001-01-01", "9999-12-31"}  # Opvulwaarden van de bron.
-UNLINKED = (
-    "De bron meldt dat de wet is gepubliceerd, maar LexScope heeft de "
-    "vastgestelde tekst niet aan dit voorstel kunnen koppelen."
-)
+ADOPTED = {"verordening": texts.ADOPTED_REGULATION, "richtlijn": texts.ADOPTED_DIRECTIVE}
 
 
 def normalize(data: dict, today: str) -> list[Dossier]:
@@ -122,13 +119,10 @@ def _procedure_dossier(identity: str, proposals: list[dict], labels: dict[str, s
     if known:
         dossier.identifiers["procedure"] = known
     for proposal in proposals:
-        _add_document(dossier, proposal, "Voorstel van de Commissie", proposal["document_date"][0])
+        _add_document(dossier, proposal, texts.COMMISSION_PROPOSAL, proposal["document_date"][0])
     if len(proposals) > 1:
         numbers = ", ".join(proposal["celex"] for proposal in proposals)
-        dossier.quality_notes.append(
-            f"Deze procedure heeft meer dan één voorstel: {numbers}. "
-            "De status volgt uit het meest recente voorstel."
-        )
+        dossier.quality_notes.append(texts.SEVERAL_PROPOSALS.format(numbers=numbers))
     for event in (event for proposal in proposals for event in proposal["events"]):
         dossier.events.append(
             Event(
@@ -143,22 +137,15 @@ def _procedure_dossier(identity: str, proposals: list[dict], labels: dict[str, s
     # De stap van de Commissie volgt in de bron soms later dan het voorstel zelf.
     if not any(event.kind.endswith("byCOM") for event in dossier.events):
         day, state = proposals[0]["document_date"][0], DateStatus.ESTABLISHED
-        dossier.events.append(
-            Event("voorstel", "Datum van het voorstel", day, state, CELLAR, dossier.url)
-        )
+        dossier.events.append(Event("voorstel", texts.PROPOSED, day, state, CELLAR, dossier.url))
     if len(known) > 1:
-        dossier.contradict(
-            "De bron koppelt dit voorstel aan meer dan één procedure: "
-            f"{', '.join(known)}. "
-            "De tijdlijn kan gebeurtenissen van beide bevatten."
-        )
+        dossier.contradict(texts.SEVERAL_PROCEDURES.format(numbers=", ".join(known)))
     return dossier
 
 
 def _add_act(dossier: Dossier, act: dict, titles: dict[str, str]) -> None:
     published = act["published"][0]
-    kind = KINDS[act["type"][0]].capitalize()
-    _add_document(dossier, act, f"Vastgestelde {kind.lower()}", published)
+    _add_document(dossier, act, ADOPTED[KINDS[act["type"][0]]], published)
     title, language = _title(act)
     if title != dossier.title:
         dossier.alternative_titles.append(dossier.title)
@@ -168,20 +155,21 @@ def _add_act(dossier: Dossier, act: dict, titles: dict[str, str]) -> None:
     def event(kind: str, label: str, day: str) -> None:
         dossier.events.append(Event(kind, label, day, DateStatus.ESTABLISHED, CELLAR, url))
 
-    event("vastgesteld", "Datum van de handeling", act["document_date"][0])
-    event("gepubliceerd", "Gepubliceerd in het Publicatieblad", published)
+    event("vastgesteld", texts.ACT_DATE, act["document_date"][0])
+    event("gepubliceerd", texts.PUBLISHED_EU, published)
     for day in _dates(act["in_force"]):
-        event("in-werking", "Inwerkingtreding", day)
+        event("in-werking", texts.IN_FORCE, day)
     for day in _dates(act["application"]):
-        event("toepassing", "Van toepassing", day)
+        event("toepassing", texts.APPLICABLE, day)
     ends = act.get("end_of_validity", [])
     for day in _dates(ends):
-        partly = " van een deel" if day < max(ends) else ""
-        event("einde-geldigheid", f"Einde van de geldigheid{partly}", day)
+        partly = day < max(ends)
+        label = texts.END_OF_VALIDITY_PARTLY if partly else texts.END_OF_VALIDITY
+        event("einde-geldigheid", label, day)
     deadlines = _dates(act.get("transposition_deadlines", []))
     dossier.transposition_deadlines = sorted({*dossier.transposition_deadlines, *deadlines})
     for day in deadlines:
-        event("omzettingstermijn", "Uiterste datum voor omzetting in nationaal recht", day)
+        event("omzettingstermijn", texts.TRANSPOSITION, day)
     for proposal in act["adopts"]:
         if proposal not in dossier.identifiers["celex"]:
             dossier.relations.append(
@@ -212,17 +200,17 @@ def _status(dossier: Dossier, proposal: dict, acts: list[dict], today: str) -> S
     adoption = _adoption(dossier, past)
     if "1" in flags["withdrawn"] and "0" not in flags["withdrawn"]:
         if "1" in flags["pending"]:
-            dossier.contradict("De bron markeert dit voorstel als lopend én als ingetrokken.")
-        return Status(Phase.WITHDRAWN, None, CELLAR, "De bron vermeldt geen datum van intrekking.")
+            dossier.contradict(texts.PENDING_AND_WITHDRAWN)
+        return Status(Phase.WITHDRAWN, None, CELLAR, texts.NO_WITHDRAWAL_DATE)
     if adoption:
         # De vlag "lopend" loopt achter tot de publicatie en telt hier niet als tegenspraak.
         if journal := [event.date for event in past if event.kind == "PUB_OJ"]:
-            return Status(Phase.PUBLISHED, max(journal), CELLAR, UNLINKED)
-        return Status(Phase.ADOPTED, max(adoption), CELLAR, "Publicatie nog niet gevonden.")
+            return Status(Phase.PUBLISHED, max(journal), CELLAR, texts.UNLINKED)
+        return Status(Phase.ADOPTED, max(adoption), CELLAR, texts.NOT_PUBLISHED)
     if "1" in flags["adopted"] and "0" not in flags["adopted"]:
-        return Status(Phase.ADOPTED, None, CELLAR, "De bron vermeldt geen datum van vaststelling.")
+        return Status(Phase.ADOPTED, None, CELLAR, texts.NO_ADOPTION_DATE)
     if agreement := [event.date for event in past if PROVISIONAL.match(event.kind)]:
-        return Status(Phase.PROVISIONAL, min(agreement), CELLAR, "Nog niet formeel vastgesteld.")
+        return Status(Phase.PROVISIONAL, min(agreement), CELLAR, texts.NOT_ADOPTED)
     if steps := [event.date for event in past if PENDING.search(event.kind)]:
         return Status(Phase.EU_PENDING, min(steps), CELLAR)
     return Status(Phase.PROPOSED, proposal["document_date"][0], CELLAR)
@@ -237,10 +225,7 @@ def _adoption(dossier: Dossier, past: list[Event]) -> list[str]:
         if positions and min(positions) <= event.date:
             dates.append(event.date)
         else:
-            dossier.contradict(
-                f"De bron meldt op {event.date} goedkeuring door de Raad van een standpunt van het "
-                "Parlement, maar dat standpunt ontbreekt. Dit telt niet als vaststelling."
-            )
+            dossier.contradict(texts.POSITION_MISSING.format(day=event.date))
     return dates
 
 
@@ -251,7 +236,7 @@ def _add_measures(dossiers: list[Dossier], measures: list[dict]) -> None:
     }
     for measure in measures:
         if dossier := by_celex.get(measure["directive"]):
-            place = measure["journal"].partition(" (")[0] or "Publicatieblad niet vermeld"
+            place = measure["journal"].partition(" (")[0] or texts.NO_JOURNAL
             details = [place, measure["number"], *_dates([measure["date"]])]
             dossier.relations.append(
                 Relation(

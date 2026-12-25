@@ -1,21 +1,21 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import entry, moment with context %}
-{% block title %}Nieuw{% endblock %}
+{% block title %}{{ _("Nieuw") }}{% endblock %}
 {% block content %}
-<h1>Nieuw</h1>
-<p class="lead">Bijgewerkt op {{ moment(updated) }}.</p>
-<p class="jump"><a href="#ontwikkelingen">Ontwikkelingen, {{ recent|length }}</a> <a href="#dossiers">Nieuwe dossiers, {{ new|length }}</a></p>
+<h1>{{ _("Nieuw") }}</h1>
+<p class="lead">{% trans bijgewerkt=moment(updated) %}Bijgewerkt op {{ bijgewerkt }}.{% endtrans %}</p>
+<p class="jump"><a href="#ontwikkelingen">{% trans aantal=recent|length %}Ontwikkelingen, {{ aantal }}{% endtrans %}</a> <a href="#dossiers">{% trans aantal=new|length %}Nieuwe dossiers, {{ aantal }}{% endtrans %}</a></p>
 <div class="narrow">
   <section aria-labelledby="ontwikkelingen">
-    <h2 id="ontwikkelingen">Ontwikkelingen in de afgelopen {{ days }} dagen</h2>
-    <p class="note">Volg ontwikkelingen in je feedlezer met de <a href="rss.xml">RSS-feed</a>.</p>
+    <h2 id="ontwikkelingen">{% trans dagen=days %}Ontwikkelingen in de afgelopen {{ dagen }} dagen{% endtrans %}</h2>
+    <p class="note">{% trans %}Volg ontwikkelingen in je feedlezer met de <a href="rss.xml">RSS-feed</a>.{% endtrans %}</p>
     {% if recent %}<ol class="entries">{% for item in recent %}{{ entry(item) }}{% endfor %}</ol>
-    {% else %}<p>In deze periode zijn geen gebeurtenissen gevonden.</p>{% endif %}
+    {% else %}<p>{{ _("In deze periode zijn geen gebeurtenissen gevonden.") }}</p>{% endif %}
   </section>
   <section aria-labelledby="dossiers">
-    <h2 id="dossiers">Nieuwe dossiers in de afgelopen 30 dagen</h2>
+    <h2 id="dossiers">{{ _("Nieuwe dossiers in de afgelopen 30 dagen") }}</h2>
     {% if new %}<ol class="entries">{% for item in new %}{{ entry(item) }}{% endfor %}</ol>
-    {% else %}<p>In deze periode zijn geen nieuwe dossiers gevonden.</p>{% endif %}
+    {% else %}<p>{{ _("In deze periode zijn geen nieuwe dossiers gevonden.") }}</p>{% endif %}
   </section>
 </div>
 {% endblock %}
