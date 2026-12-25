@@ -138,6 +138,12 @@ UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`
 - Meerdere waarden in één cel worden gescheiden door ` | `. Onbekend is een lege cel. Datums zijn `JJJJ-MM-DD`.
 - **Formules:** voeg in elke cel eerst witruimte samen tot één spatie. Begint de cel dan met `=`, `+`, `-`, `@` of de brede varianten `＝`, `＋`, `－`, `＠`, zet er dan een `'` voor. Dit geldt voor elke kolom, ook als de bron nu geen zulke waarden heeft.
 
+**Selectie downloaden.** Op `dossiers.html` maakt `static/exporteer.js` een CSV van precies de getoonde dossiers, `lexscope-selectie-{peildatum}.csv`. Het script haalt daarvoor pas na een klik `export/dossiers.csv` op.
+
+- De regels zijn ongewijzigd overgenomen, in de getoonde volgorde. Kolommen, BOM, regeleinden en de regel voor formules volgen dus vanzelf uit `exports.py`. Achteraan komt één kolom: `peildatum`, de dag van `moment`.
+- Regels worden gescheiden met oog voor aanhalingstekens. De eerste kolom blijft `id`.
+- `build()` zet de SHA-256 van `dossiers.csv` in `dossiers.html`. Komt die niet overeen, of ontbreekt een dossier uit de selectie, dan horen pagina en bestand bij verschillende publicaties. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
+
 ### 3.5 Licentie en bronvermelding
 
 > Nederlandse gegevens: CC0 1.0. EU-inhoud: © Europese Unie, CC BY 4.0. Samengevoegd en bewerkt door LexScope. Geen officiële publicatie.
@@ -148,7 +154,7 @@ Deze tekst staat in RSS (`copyright`) en komt inhoudelijk terug in JSON (`licenc
 
 Frontend linkt pas naar de exports als `exports.py` op dezelfde branch staat. Tot die tijd staat er geen link en geen aankondiging. De koppeling is één commit met alleen:
 
-1. `build.py`: `from lexscope.site import exports, figures, search`, en als laatste regel van `build()`:
+1. `build.py`: `from lexscope.site import exports, figures, search`, en in `build()`, voordat de pagina's worden geschreven (zie 3.4):
    `exports.write(out, dataset, moment=moment, short_title=short_title)`
 2. `basis.html`, in `<head>`:
    `<link rel="alternate" type="application/rss+xml" title="LexScope: ontwikkelingen in wetgeving" href="{{ root }}rss.xml">`

@@ -113,7 +113,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `bronnen.html` | Toestand per bron | Volledig, behalve de melding dat de controle zelf stilligt |
 | `404.html` | Foutpagina voor elk onbekend adres, met links naar zoeken en het dashboard | Volledig |
 
-De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen, en `404.html` krijgt links met het basispad. Het adres staat op één plek: `site/address.py`.
+De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op, en `export/dossiers.csv` als iemand op Dossiers een selectie downloadt. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen, en `404.html` krijgt links met het basispad. Het adres staat op één plek: `site/address.py`.
 
 ## Workflows
 
