@@ -7,6 +7,7 @@ import csv
 import gzip
 import hashlib
 import io
+import json
 import re
 import threading
 from functools import partial
@@ -45,6 +46,8 @@ PAGES = (
     "dossier/nl-stb-2026-2.html",
     "dossier/eu-2025-0001-cod.html",
     "dossier/eu-2025-0002-cod.html",
+    "regeling/BWBR0000001.html",
+    "regeling/BWBR0000100.html",
 )
 # Alleen de grafiek mag schuiven. Verborgen tekst is voor schermlezers.
 SKIP = "svg, select, .columns-chart, .visually-hidden, .skip"
@@ -166,6 +169,7 @@ def add_amendments(records):
         *(amends(f"BWBR{number:07}", f"BWBR{number:07}") for number in range(3, 55)),
         amends("BWBR0000055", "Besluit tarieven", kind="trekt-in"),
     ]
+    records["nl-stb-2026-3"]["relations"].append(amends("BWBR0000100", HOSTILE))
     title = "Richtlijn van het Europees Parlement en de Raad betreffende " + "de markt " * 25
     records["eu-2025-0002-cod"]["relations"] = [
         amends("32025L0001", title.strip(), source="eu-cellar", host="eur-lex.europa.eu")
@@ -401,6 +405,29 @@ def test_grondslag_heen_en_terug_zonder_javascript(open_page, size, scheme):
     assert page.locator("main img, main b").count() == 0
 
 
+@pytest.mark.parametrize("size", SIZES)
+def test_van_dossier_via_regeling_naar_ander_dossier(open_page, size):
+    """Twee stappen, met alleen het toetsenbord en zonder JavaScript."""
+    page = open_page("dossier/nl-stb-2026-3.html", size, java_script_enabled=False)
+    page.get_by_role("link", name="Bekijk BWBR0000100 in 2 dossiers").focus()
+    page.keyboard.press("Enter")
+    expect(page.get_by_role("heading", level=1)).to_have_text(HOSTILE)
+    assert page.locator("main img, main b").count() == 0
+    page.get_by_role("link", name="Datum nog niet bekend, 2").focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(re.compile("#onbekend$"))
+    page.keyboard.press("Tab")
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(re.compile("dossier/nl-stb-2026-1.html"))
+
+
+def test_regeling_met_veel_dossiers_toont_ze_allemaal(open_page):
+    page = open_page("regeling/BWBR0000001.html", "mobiel", java_script_enabled=False)
+    count = int(page.locator(".lead").inner_text().split()[0])
+    part = page.get_by_role("region", name="Datum komt nog")
+    assert count > 20 and part.get_by_role("listitem").count() == count
+
+
 def test_toetsenbord(open_page):
     page = open_page()
     page.keyboard.press("Tab")
@@ -599,6 +626,32 @@ def test_export_mist_nooit_stil_een_dossier(browser, site, tmp_path):
     assert "nl-36777" in {row["id"] for row in table(exported(page)[1])}
     # Eerst een verse zoekindex, dan pas de pagina. Anders komt de oude weer uit de cache.
     assert [url.rpartition("/")[2] for url in fresh[:2]] == ["zoekindex.json", "dossiers.html"]
+    page.close()
+
+
+def test_export_met_een_oude_zoekindex_geeft_geen_bestand(browser, site, tmp_path):
+    """De pagina en het bestand zijn nieuw, maar er is gefilterd op een fase van gisteren."""
+    path = tmp_path / "www/LexScope/zoekindex.json"
+    current = path.read_text()
+    rows = json.loads(current)
+    row = next(row for row in rows if row["id"] == "nl-36777")
+    phase, row["fase"] = row["fase"], "aangenomen door de Eerste Kamer"
+    assert row["fase"] != phase
+    path.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+    page = browser.new_page()
+    downloads = []
+    page.on("download", lambda download: downloads.append(download))
+    page.goto(f"{site}/dossiers.html?fase=aangenomen+door+de+Eerste+Kamer")
+    assert "nl-36777" in shown(page)
+    exporter(page).click()
+    notice = page.locator("#export-melding")
+    expect(notice).to_contain_text("Er is geen bestand gemaakt.")
+    assert downloads == []
+    path.write_text(current)
+    notice.get_by_role("button", name="Laad de pagina opnieuw").click()
+    expect(notice).to_be_empty()
+    expect(page.locator("#aantal")).not_to_be_empty()
+    assert "nl-36777" not in shown(page)
     page.close()
 
 

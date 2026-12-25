@@ -23,5 +23,5 @@ dossiers = 250       # 162
 tijdlijn = 280       # 181
 alle-dossiers = 90   # 56
 voorhang = 40        # 24
-dossier = 15         # 7, het grootste dossier
+dossier = 15         # 9, het grootste dossier
 other = 20           # 11, de grootste van de overige pagina's

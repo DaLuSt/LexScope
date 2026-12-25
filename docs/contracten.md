@@ -142,7 +142,7 @@ UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`
 
 - De regels zijn ongewijzigd overgenomen, in de getoonde volgorde. Kolommen, BOM, regeleinden en de regel voor formules volgen dus vanzelf uit `exports.py`. Achteraan komt één kolom: `peildatum`, de dag van `moment`.
 - Regels worden gescheiden met oog voor aanhalingstekens. De eerste kolom blijft `id`.
-- `build()` zet de SHA-256 van `dossiers.csv` in `dossiers.html`. Komt die niet overeen, of ontbreekt een dossier uit de selectie, dan horen pagina en bestand bij verschillende publicaties. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
+- `build()` zet de SHA-256 van `dossiers.csv` en die van `zoekindex.json` in `dossiers.html`. Komt er één niet overeen, of ontbreekt een dossier uit de selectie, dan horen pagina, zoekindex en bestand niet bij dezelfde publicatie. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
 
 ### 3.5 Licentie en bronvermelding
 
@@ -312,6 +312,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst` |
 | `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode` |
 | `dossier/{id}.html` | bestaand | – |
+| `regeling/{nummer}.html` | bestaand; ankers `komt`, `onbekend`, `voorbij` en `rust-hierop`. Niet in het menu; dossierpagina's linken ernaar. Geen vast adres | – |
 | `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |
 | `bronnen.html` | nieuw (F2) | – |
 | `omzetting.html` | bestaand; ankers `komt`, `voorbij` en `onbekend` | – |
@@ -329,6 +330,14 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - Elke relatie `nederlandse-omzetting` staat er apart, met haar `target`, omschrijving en bronlink. Dubbele meldingen worden niet samengevoegd.
 - Een melding linkt alleen naar een dossier als haar omschrijving jaar, nummer en datum van het Staatsblad noemt, en die alle drie kloppen met een publicatie in de dataset.
 - "Geen melding" is geen oordeel. De pagina zegt dat in woorden en noemt nooit dat Nederland te laat is.
+
+### 5.2 Regeling (`regeling/{nummer}.html`)
+
+- Een regeling krijgt een pagina zodra twee of meer dossiers haar wijzigen, intrekken of als grondslag noemen (contract 4.3 en 4.4). Zakt dat aantal, dan verdwijnt de pagina.
+- Dezelfde regeling raken is geen relatie tussen dossiers. De pagina zegt dat en slaat er niets over op.
+- **Nederland:** de datum komt uit de gebeurtenissen `in-werking` van het BWB waarvan `note` het nummer noemt. **EU:** de datums `in-werking` en `toepassing` van de hele publicatie, met die uitleg erbij.
+- Groepen: de eerste datum die nog komt, anders een onbekende datum, anders de laatste datum die voorbij is. Alle andere datums staan bij hetzelfde dossier.
+- `[page_size]` heeft geen eigen grens voor deze map, dus `other` geldt.
 
 ## 6. Opdrachten en afsluitcodes
 

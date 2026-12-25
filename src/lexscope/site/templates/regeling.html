@@ -1,0 +1,53 @@
+{% extends "basis.html" %}
+{% from "onderdelen.html" import title, tag, certainty with context %}
+{% set number = regulation.named.target %}
+{% set name = regulation.named|regelingtitel or number %}
+{% set changes = regulation.changes %}
+{% set dated = changes.values()|sum(start=[]) %}
+{% set eu = regulation.origin == "eu" %}
+{% block title %}{{ name|truncate(80) }}{% endblock %}
+{% macro day(value) %}<time datetime="{{ value }}">{{ value|datum }}</time>{% endmacro %}
+{% block content %}
+<p class="when">{{ tag(regulation.origin) }} {{ number }}</p>
+<h1 class="long">{{ name }}</h1>
+<p class="lead">{{ regulation.count }} dossiers in LexScope raken deze regeling.{% if dated %} De datum is de dag waarop {{ "de publicatie in werking treedt of van toepassing wordt" if eu else "de wijziging of intrekking ingaat" }}.{% endif %}</p>
+<p class="more"><a href="{{ regulation.named.url }}">Bekijk de regeling bij de officiële bron</a></p>
+{% if owner %}<p class="more"><a href="{{ root }}dossier/{{ owner.id }}.html">Dossier over {{ number }}</a></p>{% endif %}
+<p class="notice narrow"><strong>Dat dossiers dezelfde regeling raken, zegt niet dat ze bij elkaar horen.</strong> Ze staan hier samen omdat de bron bij elk deze regeling noemt.</p>
+{% set parts = (("komt", "Datum komt nog"), ("onbekend", "Datum nog niet bekend"), ("voorbij", "Datum voorbij")) %}
+<p class="jump">{% for key, label in parts if changes[key] %}<a href="#{{ key }}">{{ label }}, {{ changes[key]|length }}</a> {% endfor %}{% if regulation.grounded %}<a href="#rust-hierop">AMvB's die hierop rusten, {{ regulation.grounded|length }}</a>{% endif %}</p>
+{% for key, label in parts if changes[key] %}
+<section class="narrow" aria-labelledby="{{ key }}">
+  <h2 id="{{ key }}">{{ label }}</h2>
+  <ol class="entries">
+    {% for relation, record, first, others in changes[key] %}
+    <li{% if key == "komt" %} class="ahead"{% endif %}>
+      <p class="when">{% if first and first.date %}{{ day(first.date) }}{{ certainty(first.date, first.date_status) }}{% else %}Datum nog niet bekend{% endif %}</p>
+      <h3>{{ title(record, root) }}</h3>
+      <p class="what">{% if eu and first %}{{ first.label }} · {% endif %}{{ "Trekt deze regeling in" if relation.kind == "trekt-in" else "Wijzigt of verbetert de tekst van deze regeling" if eu else "Wijzigt deze regeling" }}{% if others %} · Ook genoemd: {% for event in others %}{% if event.date %}{{ day(event.date) }}{{ certainty(event.date, event.date_status) }}{% else %}een datum die nog niet bekend is{% endif %}{% if eu %} ({{ event.label|lower }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+{% if regulation.grounded %}
+<section class="narrow" aria-labelledby="rust-hierop">
+  <h2 id="rust-hierop">AMvB's die hierop rusten</h2>
+  <ul class="entries">
+    {% for relation, record in regulation.grounded %}
+    <li><h3>{{ title(record, root) }}</h3></li>
+    {% endfor %}
+  </ul>
+  <p class="note">Dit is de grondslag bij de invoering. Niet van elke AMvB is de grondslag bekend.</p>
+</section>
+{% endif %}
+<section class="narrow" aria-labelledby="uitleg">
+  <h2 id="uitleg">Over deze lijst</h2>
+  {% if eu %}
+  <p>De gegevens komen uit EUR-Lex. Dat geeft geen datum per gewijzigde regeling. Een datum geldt voor de hele publicatie.</p>
+  {% else %}
+  <p>De gegevens komen uit het Basiswettenbestand.{% if dated %} Een datum geldt voor de wijziging van deze regeling. Andere delen van dezelfde publicatie kunnen op een andere dag ingaan.{% endif %}</p>
+  {% endif %}
+  <p>Alleen dossiers die LexScope volgt, staan erbij. De lijst kan onvolledig zijn.</p>
+</section>
+{% endblock %}

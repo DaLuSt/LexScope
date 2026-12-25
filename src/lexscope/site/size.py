@@ -8,6 +8,7 @@ Een waarschuwing is een regel die GitHub Actions bij de run toont. De code is al
 import argparse
 import gzip
 import re
+from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -17,7 +18,7 @@ from lexscope.site.address import SITE_URL
 # Bij het openen haalt de browser niets anders op dan dit; een browsertest vergelijkt dat.
 IN_HTML = re.compile(r'<(?:script|link rel="stylesheet")[^>]* (?:src|href)="([^"]+)"')
 IMPORTED = re.compile(r'\bfrom "([^"]+)"')
-LOADED = re.compile(r'\bload\("([^"]+)"\)')
+LOADED = re.compile(r'\bload\("([^"]+)"')
 
 
 def fetched(site: Path, page: str) -> set[str]:
@@ -50,14 +51,19 @@ def measure(site: Path) -> dict[str, int]:
 
 
 def report(site: Path, limits: dict[str, int]) -> list[str]:
-    """Eén regel per pagina, en voor alle dossiers samen alleen de grootste."""
+    """Eén regel per pagina, en voor elke map met pagina's alleen de grootste."""
     sizes = measure(site)
-    dossiers = [page for page in sizes if page.startswith("dossier/")]
-    rows = [(page, Path(page).stem, page) for page in sizes if page not in dossiers]
-    if dossiers:
-        largest = max(dossiers, key=sizes.__getitem__)
-        label = f"{largest}, de grootste van {len(dossiers)} pagina's,"
-        rows.append((largest, "dossier", label))
+    folders = defaultdict(list)
+    rows = []
+    for page in sizes:
+        folder = page.rpartition("/")[0]
+        if folder:
+            folders[folder].append(page)
+        else:
+            rows.append((page, Path(page).stem, page))
+    for folder, pages in folders.items():
+        largest = max(pages, key=sizes.__getitem__)
+        rows.append((largest, folder, f"{largest}, de grootste van {len(pages)} pagina's,"))
     lines, warnings = [], []
     for page, kind, label in rows:
         limit = limits.get(kind, limits["other"])
