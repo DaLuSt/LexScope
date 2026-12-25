@@ -12,7 +12,7 @@ dependencies = ["jinja2==3.1.6", "jsonschema==4.26.0"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "ruff==0.17.8"]
-browser = ["axe-playwright-python==0.1.10", "playwright==1.63.0"]
+browser = ["axe-playwright-python==0.1.10", "playwright==1.66.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
