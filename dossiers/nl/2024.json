@@ -800,6 +800,16 @@
     "discovered": "2026-12-25"
    },
    {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer: aangenomen",
+    "date": "2026-06-23",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-35-13.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
     "kind": "ondertekend",
     "label": "Ondertekend",
     "date": "2026-06-24",
@@ -816,16 +826,6 @@
     "date_status": "vastgesteld",
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-156.html",
-    "note": "",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
-    "date": "2026-07-01",
-    "date_status": "vastgesteld",
-    "source": "tweede-kamer",
-    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D34235&did=2026D34235",
     "note": "",
     "discovered": "2026-12-25"
    },
@@ -1371,11 +1371,11 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
-    "date": "2026-05-13",
+    "label": "Besluit van de Eerste Kamer: aangenomen",
+    "date": "2026-05-12",
     "date_status": "vastgesteld",
-    "source": "tweede-kamer",
-    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D21891&did=2026D21891",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-28-6.html",
     "note": "",
     "discovered": "2026-12-25"
    },
@@ -9192,22 +9192,22 @@
     "discovered": "2026-12-25"
    },
    {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer: aangenomen",
+    "date": "2026-06-23",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-35-4.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
     "kind": "ondertekend",
     "label": "Ondertekend",
     "date": "2026-06-24",
     "date_status": "vastgesteld",
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-175.html",
-    "note": "",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
-    "date": "2026-07-01",
-    "date_status": "vastgesteld",
-    "source": "tweede-kamer",
-    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D34223&did=2026D34223",
     "note": "",
     "discovered": "2026-12-25"
    },
@@ -9926,22 +9926,22 @@
     "discovered": "2026-12-25"
    },
    {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer: aangenomen",
+    "date": "2026-02-24",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-18-8.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
     "kind": "ondertekend",
     "label": "Ondertekend",
     "date": "2026-02-25",
     "date_status": "vastgesteld",
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-57.html",
-    "note": "",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
-    "date": "2026-02-26",
-    "date_status": "vastgesteld",
-    "source": "tweede-kamer",
-    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D08630&did=2026D08630",
     "note": "",
     "discovered": "2026-12-25"
    },
@@ -11782,22 +11782,22 @@
     "discovered": "2026-12-25"
    },
    {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer: aangenomen",
+    "date": "2026-02-03",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-16-3.html",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
     "kind": "ondertekend",
     "label": "Ondertekend",
     "date": "2026-02-04",
     "date_status": "vastgesteld",
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-39.html",
-    "note": "",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
-    "date": "2026-02-05",
-    "date_status": "vastgesteld",
-    "source": "tweede-kamer",
-    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D05489&did=2026D05489",
     "note": "",
     "discovered": "2026-12-25"
    },
@@ -14338,6 +14338,16 @@
     "date_status": "vastgesteld",
     "source": "tweede-kamer",
     "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A03117",
+    "note": "",
+    "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ek-besluit",
+    "label": "Besluit van de Eerste Kamer: aangenomen",
+    "date": "2026-06-23",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-35-5.html",
     "note": "",
     "discovered": "2026-12-25"
    },

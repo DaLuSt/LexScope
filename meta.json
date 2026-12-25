@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-25T09:04:51+00:00",
+ "generated": "2026-12-25T09:19:48+00:00",
  "since": "2024-12-24",
- "rules_version": 5,
+ "rules_version": 6,
  "dossiers": 1312,
  "replaced": {
   "eu-2018-0329-cod": "eu-2025-0059-cod",

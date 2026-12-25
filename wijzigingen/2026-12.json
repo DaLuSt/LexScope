@@ -14143,5 +14143,942 @@
   "date": "2026-05-11",
   "source": "officiele-publicaties",
   "source_modified": "2026-05-01"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36911",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-07-06",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D35567&did=2026D35567",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-07-06",
+  "source": "tweede-kamer",
+  "source_modified": "2026-07-06T11:23:38.327+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36911",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-30",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-37-6.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-30",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-06T11:23:38.327+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-35968",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-05-13",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D21886&did=2026D21886",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-05-13",
+  "source": "tweede-kamer",
+  "source_modified": "2026-05-13T10:07:49.73+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-35968",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-05-12",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-28-5.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-12",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-05-13T10:07:49.73+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36264",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-06-10",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D28761&did=2026D28761",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-06-10",
+  "source": "tweede-kamer",
+  "source_modified": "2026-06-10T16:47:10.11+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36264",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-09",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-32-5.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-09",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-06-10T16:47:10.11+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36859",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-02-26",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D08631&did=2026D08631",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-02-26",
+  "source": "tweede-kamer",
+  "source_modified": "2026-02-26T11:07:58.907+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36859",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-02-24",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-18-11.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-26T11:07:58.907+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36857",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-07-06",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D35558&did=2026D35558",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-07-06",
+  "source": "tweede-kamer",
+  "source_modified": "2026-07-06T11:15:12.897+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36857",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-30",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-37-6.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-30",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-06T11:15:12.897+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36530",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-05-13",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D21891&did=2026D21891",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-05-13",
+  "source": "tweede-kamer",
+  "source_modified": "2026-05-13T10:14:38.61+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36530",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-05-12",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-28-6.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-12",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-05-13T10:14:38.61+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36327",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-02-26",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D08627&did=2026D08627",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-02-26",
+  "source": "tweede-kamer",
+  "source_modified": "2026-02-26T11:03:09.577+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36327",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-02-24",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-18-7.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-26T11:03:09.577+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36838",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-04-22",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D19575&did=2026D19575",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-04-22",
+  "source": "tweede-kamer",
+  "source_modified": "2026-04-22T15:54:14.79+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36838",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-04-21",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-27-3.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-22T15:54:14.79+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36797",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-04-22",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D19582&did=2026D19582",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-04-22",
+  "source": "tweede-kamer",
+  "source_modified": "2026-04-22T16:18:25.86+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36797",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-04-21",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-27-3.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-22T16:18:25.86+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36703",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-04-22",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D19581&did=2026D19581",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-04-22",
+  "source": "tweede-kamer",
+  "source_modified": "2026-04-22T16:16:37.393+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36703",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-04-21",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-27-7.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-22T16:16:37.393+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36855",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-04-22",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D19585&did=2026D19585",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-04-22",
+  "source": "tweede-kamer",
+  "source_modified": "2026-04-22T16:20:47.81+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36855",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: verworpen",
+   "date": "2026-04-21",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-27-5.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-22T16:20:47.81+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36855",
+  "field": "status",
+  "old": {
+   "phase": "besluit Eerste Kamer genomen",
+   "date": "2026-04-22",
+   "source": "tweede-kamer",
+   "uncertainty": "De uitkomst is niet automatisch uit de brief te lezen."
+  },
+  "new": {
+   "phase": "verworpen",
+   "date": "2026-04-21",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-22T16:20:47.81+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36647",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-02-05",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D05489&did=2026D05489",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-02-05",
+  "source": "tweede-kamer",
+  "source_modified": "2026-02-05T10:01:41.093+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36647",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-02-03",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-16-3.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-05T10:01:41.093+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36882",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-07-01",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D34222&did=2026D34222",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-07-01",
+  "source": "tweede-kamer",
+  "source_modified": "2026-07-01T12:29:41.573+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36882",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-23",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-35-3.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-01T12:29:41.573+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36621",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-07-01",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D34223&did=2026D34223",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-07-01",
+  "source": "tweede-kamer",
+  "source_modified": "2026-07-01T12:34:57.987+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36621",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-23",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-35-4.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-01T12:34:57.987+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36670",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-23",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-35-5.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-01T12:38:18.77+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36512",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-07-01",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D34235&did=2026D34235",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-07-01",
+  "source": "tweede-kamer",
+  "source_modified": "2026-07-01T12:45:30.583+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36512",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-23",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-35-13.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-01T12:45:30.583+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36846",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-07-06",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D35563&did=2026D35563",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-07-06",
+  "source": "tweede-kamer",
+  "source_modified": "2026-07-06T11:19:18.917+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36846",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-30",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-37-6.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-30",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-06T11:19:18.917+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36846",
+  "field": "status",
+  "old": {
+   "phase": "besluit Eerste Kamer genomen",
+   "date": "2026-07-06",
+   "source": "tweede-kamer",
+   "uncertainty": "De uitkomst is niet automatisch uit de brief te lezen."
+  },
+  "new": {
+   "phase": "aangenomen door de Eerste Kamer",
+   "date": "2026-06-30",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-30",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-06T11:19:18.917+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36881",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-07-01",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D34237&did=2026D34237",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-07-01",
+  "source": "tweede-kamer",
+  "source_modified": "2026-07-01T12:47:17.84+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36881",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-23",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-35-12.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-01T12:47:17.84+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36636",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-02-26",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D08630&did=2026D08630",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-02-26",
+  "source": "tweede-kamer",
+  "source_modified": "2026-02-26T11:06:02.16+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36636",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-02-24",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-18-8.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-24",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-26T11:06:02.16+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36755",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-02-12",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D06822&did=2026D06822",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-02-12",
+  "source": "tweede-kamer",
+  "source_modified": "2026-02-12T09:30:46.353+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36755",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-02-10",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-17-6.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-10",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-12T09:30:46.353+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36684",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-05-13",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D21890&did=2026D21890",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-05-13",
+  "source": "tweede-kamer",
+  "source_modified": "2026-05-13T10:12:38.463+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36684",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-05-12",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-28-7.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-12",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-05-13T10:12:38.463+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36792",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-02-05",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D05499&did=2026D05499",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-02-05",
+  "source": "tweede-kamer",
+  "source_modified": "2026-02-05T10:13:39.733+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36792",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-02-03",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-16-3.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-02-03",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-02-05T10:13:39.733+01:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36900",
+  "field": "events",
+  "old": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer gemeld",
+   "date": "2026-07-01",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D34220&did=2026D34220",
+   "note": ""
+  },
+  "new": null,
+  "cause": "normalisatie",
+  "date": "2026-07-01",
+  "source": "tweede-kamer",
+  "source_modified": "2026-07-01T12:33:22.637+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36900",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: aangenomen",
+   "date": "2026-06-23",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-35-3.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-06-23",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-07-01T12:33:22.637+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36704",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ek-besluit",
+   "label": "Besluit van de Eerste Kamer: verworpen",
+   "date": "2026-04-21",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-27-6.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-22T16:22:53.307+02:00"
+ },
+ {
+  "discovered": "2026-12-25",
+  "dossier": "nl-36704",
+  "field": "status",
+  "old": {
+   "phase": "aangenomen door de Tweede Kamer",
+   "date": "2025-07-03",
+   "source": "tweede-kamer",
+   "uncertainty": "De Eerste Kamer stuurde daarna een brief over dit voorstel. Het is niet automatisch te lezen of dat haar besluit is."
+  },
+  "new": {
+   "phase": "verworpen",
+   "date": "2026-04-21",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-04-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-04-22T16:22:53.307+02:00"
  }
 ]

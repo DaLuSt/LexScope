@@ -1810,11 +1810,11 @@
    },
    {
     "kind": "ek-besluit",
-    "label": "Besluit van de Eerste Kamer gemeld",
-    "date": "2026-05-13",
+    "label": "Besluit van de Eerste Kamer: aangenomen",
+    "date": "2026-05-12",
     "date_status": "vastgesteld",
-    "source": "tweede-kamer",
-    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D21886&did=2026D21886",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/h-ek-20252026-28-5.html",
     "note": "",
     "discovered": "2026-12-25"
    },
