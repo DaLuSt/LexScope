@@ -47,8 +47,8 @@ def _load_publications(since: date, previous: list[dict]) -> list[dict]:
 
 
 def _load_eu(since: date, previous: dict) -> dict:
-    proposals = cellar.fetch_proposals(since, known=list(previous.get("proposals", {})))
-    acts = cellar.fetch_acts(since)
+    proposals = cellar.fetch_proposals(since, known=previous.get("proposals", {}))
+    acts = cellar.fetch_acts(since, known=previous.get("acts", {}))
     codes = {f"event/{event['type']}" for item in proposals.values() for event in item["events"]}
     for item in (*proposals.values(), *acts.values()):
         codes |= {f"subject-matter/{code}" for code in item.get("subjects", [])}

@@ -17,7 +17,7 @@ def sources(monkeypatch):
     monkeypatch.setattr(ingest.tweede_kamer, "fetch_voorhang", lambda since: [])
     monkeypatch.setattr(ingest.staatsblad, "add_advice", lambda items, previous, since: None)
     monkeypatch.setattr(ingest.cellar, "fetch_proposals", lambda since, known: {})
-    monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since: {})
+    monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since, known: {})
     monkeypatch.setattr(ingest.bwb, "fetch_all", lambda ids: {"ids": list(ids)})
     return monkeypatch
 
@@ -36,6 +36,14 @@ def test_alle_bronnen(sources):
         ["tweede-kamer", "voorhang", "officiele-publicaties", "eu-cellar", "bwb"]
     )
     assert result["bwb"].data == {"ids": ["stb-2026-1"]}
+
+
+def test_bekende_handelingen_gaan_mee(sources):
+    act = {"celex": "32026R0001", "type": ["REG"], "amends": []}
+    sources.setattr(ingest.cellar, "fetch_acts", lambda since, known: known)
+    sources.setattr(ingest.cellar, "fetch_labels", lambda codes: {})
+    data = outcomes({"eu-cellar": {"proposals": {}, "acts": {"32026R0001": act}}})["eu-cellar"].data
+    assert data["acts"] == {"32026R0001": act}
 
 
 def test_storing_bij_een_bron_raakt_andere_niet(sources):
@@ -107,4 +115,4 @@ def test_bekende_dossiers_blijven_gevolgd(sources):
     }
     result = outcomes(previous)
     assert result["tweede-kamer"].data == [{"Id": "a", "known": ["oud"]}]
-    assert seen == {"eu": ["52019PC0001"]}
+    assert seen == {"eu": {"52019PC0001": {}}}

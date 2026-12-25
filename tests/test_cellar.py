@@ -39,6 +39,8 @@ class FakeCellar:
             return csv_of(["celex"], *[[c] for c in known])
         asked = set(re.findall(r'"(3\d{4}[RL]\d{4})"', query))
         ids = sorted((asked & known) - set(self.without_details))
+        if "?celex ?w WHERE" in query:
+            return csv_of(["celex", "w"], *[[c, f"http://bron/{c}"] for c in ids])
         if "?name ?value" in query:
             rows = [[c, f"{CDM}work_date_document", "2026-01-02"] for c in ids]
             rows += [[c, f"{CDM}work_has_resource-type", f"{cellar.TYPE}/REG"] for c in ids]
@@ -69,6 +71,8 @@ def replay(answers, kind, celex):
         if "VALUES ?celex" not in query:
             return csv_of(["celex"], [celex])
         columns = re.search(r"SELECT DISTINCT (.*?) WHERE", query)[1]
+        if columns == "?celex ?w":
+            return csv_of(["celex", "w"], [celex, f"http://bron/{celex}"])
         dossier = " dossier" if "?dossier . ?dossier" in query else ""
         return "\n".join(answers[f"{kind} {columns}{dossier}"]).encode()
 
@@ -135,6 +139,87 @@ def test_achterlopende_server_verbergt_niets():
     assert acts[NEW]["type"] == ["REG"]
     assert acts[NEW]["adopts"] == ["52025PC0001"]
     assert acts[NEW]["amends"] == ["32020R0001"]
+
+
+def known_acts():
+    return cellar.fetch_acts(SINCE, runs=1, get=FakeCellar(stale=(False,)))
+
+
+def test_bekende_handeling_wordt_nagevraagd():
+    """Alleen de lijst komt van een achterlopende server, zoals op 25 december 2026."""
+    fresh, stale = FakeCellar(stale=(False,)), FakeCellar(stale=(True,))
+
+    def get(url, params):
+        return (fresh if "VALUES ?celex" in params["query"] else stale)(url, params)
+
+    assert set(cellar.fetch_acts(SINCE, runs=1, get=get)) == {OLD}
+    assert cellar.fetch_acts(SINCE, known=known_acts(), runs=1, get=get) == known_acts()
+
+
+@pytest.mark.parametrize("column", ["relation", "date"])
+def test_bekende_relatie_of_ingangsdatum_wordt_nagevraagd(column):
+    fresh, asked = FakeCellar(stale=(False,)), []
+
+    def get(url, params):
+        body = fresh(url, params)
+        if f"DISTINCT ?celex ?{column}" not in params["query"]:
+            return body
+        asked.append(params)
+        # De eerste keer ontbreekt per handeling de laatste regel.
+        cut = [line for line in body.splitlines() if b'R0001"' not in line and b"MA" not in line]
+        return body if len(asked) > 1 else b"\n".join(cut)
+
+    assert cellar.fetch_acts(SINCE, known=known_acts(), runs=1, get=get) == known_acts()
+    assert len(asked) == 2
+
+
+def test_bekende_gebeurtenis_wordt_nagevraagd(fixture_bytes):
+    """Mist de laatste stap, dan zou een voorstel een fase terugvallen."""
+    answers = json.loads(fixture_bytes("eu/koppeling.json"))
+    full = replay(answers, "proposal", "52025PC0027")
+    known = cellar.fetch_proposals(SINCE, runs=1, get=full)
+    asked = []
+
+    def get(url, params):
+        body = full(url, params)
+        if "?event ?date ?kind" not in params["query"]:
+            return body
+        asked.append(params)
+        return body if len(asked) > 1 else b"\n".join(body.splitlines()[:6])
+
+    short = cellar.fetch_proposals(SINCE, runs=1, get=get)
+    assert len(short["52025PC0027"]["events"]) < 12
+    asked.clear()
+    assert cellar.fetch_proposals(SINCE, known=known, runs=1, get=get) == known
+    assert len(asked) == 2
+
+
+def test_echt_verdwenen_gegevens_worden_overgenomen():
+    known = known_acts()
+    known[OLD]["adopts"] = ["52025PC0001", "52025PC0009"]
+    acts = cellar.fetch_acts(SINCE, known=known, runs=1, get=FakeCellar(stale=(False,)))
+    assert acts == known_acts()
+
+
+def test_volledige_lijst_kost_geen_extra_vragen():
+    def asked(known):
+        get = FakeCellar(stale=(False,))
+        cellar.fetch_acts(SINCE, known=known, runs=1, get=get)
+        return next(get.turn)
+
+    assert asked(known_acts()) == asked({})
+
+
+def test_onvindbare_bekende_handeling_blijft_drie_keer_bewaard(capsys):
+    acts, stale = known_acts(), FakeCellar(stale=(True,))
+    for times in (1, 2, 3):
+        acts = cellar.fetch_acts(SINCE, known=acts, runs=1, get=stale)
+        assert acts[NEW] == known_acts()[NEW] | {"missing": times}
+        assert "missing" not in acts[OLD]
+        assert NEW in capsys.readouterr().out
+    assert set(cellar.fetch_acts(SINCE, known=acts, runs=1, get=stale)) == {OLD}
+    again = cellar.fetch_acts(SINCE, known=acts, runs=1, get=FakeCellar(stale=(False,)))
+    assert again == known_acts()
 
 
 def test_details_worden_opnieuw_gevraagd_tot_ze_er_zijn():

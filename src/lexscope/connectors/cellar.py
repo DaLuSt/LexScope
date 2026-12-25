@@ -33,6 +33,7 @@ WORKERS = 4
 BATCH = 100
 INTERVAL = 0.25  # Seconden tussen twee vragen. Een run stelt er honderden.
 PAUSES = (5, 20, 60)  # Seconden wachten na een weigering of een onbruikbaar antwoord
+KEEP = 3  # Zoveel runs blijft een handeling bewaard die de bron niet meer noemt.
 
 AUTHORITY = "http://publications.europa.eu/resource/authority"
 TYPE = f"{AUTHORITY}/resource-type"
@@ -145,12 +146,14 @@ def fetch_any_server(url: str, params: dict[str, str] | None = None, **options) 
 
 
 def fetch_proposals(
-    since: date, *, known: Iterable[str] = (), runs: int = RUNS, get=fetch_any_server
+    since: date, *, known: dict[str, dict] | None = None, runs: int = RUNS, get=fetch_any_server
 ) -> dict[str, dict]:
     """Nieuwe voorstellen sinds `since`, plus oudere die de bron als lopend markeert.
 
-    `known` zijn voorstellen die al gevolgd worden, ook als ze niet meer lopen.
+    `known` zijn de voorstellen van de vorige keer. Die blijven gevolgd als ze niet meer lopen, en
+    naar een gebeurtenis die nu ontbreekt, wordt opnieuw gevraagd.
     """
+    known = known or {}
     client = _Client(runs, get)
     items = client.items(
         client.members(NEW_PROPOSALS, since)
@@ -160,21 +163,49 @@ def fetch_proposals(
     client.add_facts(items, "?w cdm:work_part_of_dossier ?dossier . ?dossier", DOSSIER_FACTS)
     for item in items.values():
         item["events"] = []
-    client.complete(items, client.add_events, lambda item: item["events"])
+    client.complete(
+        items,
+        client.add_events,
+        lambda item: item["events"] and _holds(item, known, "events"),
+    )
     return items
 
 
-def fetch_acts(since: date, *, runs: int = RUNS, get=fetch_any_server) -> dict[str, dict]:
-    """Verordeningen en richtlijnen die sinds `since` in het Publicatieblad staan."""
+def fetch_acts(
+    since: date, *, known: dict[str, dict] | None = None, runs: int = RUNS, get=fetch_any_server
+) -> dict[str, dict]:
+    """Verordeningen en richtlijnen die sinds `since` in het Publicatieblad staan.
+
+    `known` zijn de handelingen van de vorige keer. Noemt de bron er een niet, dan wordt ernaar
+    gevraagd: een server die achterloopt, kent de nieuwste nog niet. Blijft ze weg, dan blijft het
+    vorige record een paar runs staan, met in `missing` hoe vaak. Anders lijkt een wet die al in
+    werking is ineens weer ongepubliceerd.
+    """
+    known = known or {}
     client = _Client(runs, get)
-    items = client.items(client.members(ACTS, since))
+    found = client.members(ACTS, since)
+    for wait in PAUSES:
+        if not (missing := known.keys() - found):
+            break
+        client.sleep(wait)
+        found |= client.existing(missing)
+    items = client.items(found)
     for item in items.values():
         item.update(adopts=[], amends=[], in_force=[], application=[])
-    fields = {ADOPTS: "adopts", AMENDS: "amends"}
-    for celex, relation, other in sorted(client.details(items, ("relation", "other"), RELATIONS)):
-        items[celex][fields[relation.rpartition("#")[2]]].append(other)
-    client.complete(items, client.add_effective_dates, lambda item: item["in_force"])
-    return items
+    client.complete(
+        items, client.add_relations, lambda item: _holds(item, known, "adopts", "amends")
+    )
+    client.complete(
+        items,
+        client.add_effective_dates,
+        lambda item: item["in_force"] and _holds(item, known, "in_force", "application"),
+    )
+    for celex in sorted(known.keys() - found):
+        times = known[celex].get("missing", 0) + 1
+        print(f"handeling {celex} ontbreekt voor de {times}e keer in het antwoord")
+        if times <= KEEP:
+            items[celex] = known[celex] | {"missing": times}
+    return dict(sorted(items.items()))
 
 
 def fetch_amended_titles(
@@ -270,17 +301,31 @@ class _Client:
             items[celex][name] = sorted(values)
 
     def add_events(self, items: dict[str, dict]) -> None:
-        events = self.details(items, ("event", "date", "kind"), EVENTS)
-        for celex, event, day, kind in sorted(events, key=lambda row: (row[2], row[3], row[1])):
-            items[celex]["events"].append(
-                {"id": event.rpartition("/")[2], "date": day, "type": kind}
-            )
+        for celex, event, day, kind in self.details(items, ("event", "date", "kind"), EVENTS):
+            found = {"id": event.rpartition("/")[2], "date": day, "type": kind}
+            if found not in items[celex]["events"]:
+                items[celex]["events"].append(found)
+        for item in items.values():
+            item["events"].sort(key=lambda event: (event["date"], event["type"], event["id"]))
+
+    def add_relations(self, items: dict[str, dict]) -> None:
+        fields = {ADOPTS: "adopts", AMENDS: "amends"}
+        for celex, relation, other in self.details(items, ("relation", "other"), RELATIONS):
+            values = items[celex][fields[relation.rpartition("#")[2]]]
+            if other not in values:
+                values.append(other)
+        for item in items.values():
+            for field in fields.values():
+                item[field].sort()
 
     def add_effective_dates(self, items: dict[str, dict]) -> None:
         for celex, day, code in sorted(self.details(items, ("date", "kind"), EFFECTIVE_DATES)):
             kind = DATE_KINDS.get(code.strip("{}").partition("|")[0])
             if kind and day not in items[celex][kind]:
                 items[celex][kind].append(day)
+        for item in items.values():
+            item["in_force"].sort()
+            item["application"].sort()
 
     def add_titles(self, items: dict[str, dict]) -> None:
         for celex, language, title in sorted(self.details(items, ("language", "title"), TITLES)):
@@ -323,6 +368,12 @@ def _rows(body: bytes, columns: list[str]) -> set[Row]:
     if header != columns or any(len(row) != len(columns) for row in rows):
         raise SourceError("onverwachte kolommen")
     return {tuple(row) for row in rows}
+
+
+def _holds(item: dict, known: dict[str, dict], *fields: str) -> bool:
+    """Staat alles wat de vorige keer in deze velden stond er nog in?"""
+    before = known.get(item["celex"], {})
+    return all(value in item[field] for field in fields for value in before.get(field, []))
 
 
 def _code(value: str) -> str:

@@ -129,6 +129,16 @@ def test_halve_of_lege_bron_vervangt_niets(tmp_path, raw, size, message):
     assert message in after.sources["officiele-publicaties"]["last_error"]["message"]
 
 
+def test_bewaarde_handelingen_verbergen_geen_groot_verlies(tmp_path, raw):
+    run(tmp_path, raw)
+    for act in raw["eu-cellar"]["acts"].values():
+        act["missing"] = 1
+    run(tmp_path, raw, days=1)
+    state = files.read(tmp_path).sources["eu-cellar"]
+    assert state["status"] == "afwijking"
+    assert "bekende records ontbreken" in state["last_error"]["message"]
+
+
 def without_dossier_facts(raw):
     """Op 25 december 2026 miste het EU-endpoint bij de helft van de voorstellen deze velden."""
     proposals = raw["eu-cellar"]["proposals"]

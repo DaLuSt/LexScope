@@ -11,7 +11,11 @@ from lexscope.store.history import date_reached, fixed_dates
 RECORD_IDS: dict[str, Callable[[object], set[str]]] = {
     TWEEDE_KAMER: lambda data: {item["Id"] for item in data},
     STAATSBLAD: lambda data: {item["id"] for item in data},
-    CELLAR: lambda data: data["proposals"].keys() | data["acts"].keys(),
+    # Een handeling met `missing` staat niet in het antwoord, maar is van de vorige keer bewaard.
+    CELLAR: lambda data: (
+        data["proposals"].keys()
+        | {celex for celex, act in data["acts"].items() if not act.get("missing")}
+    ),
     VOORHANG: lambda data: {item["id"] for item in data},
     BWB: lambda data: {key for key, regulations in data["regulations"].items() if regulations},
 }
