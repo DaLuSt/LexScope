@@ -14,7 +14,7 @@
 
 <div class="status">
   <p><strong>{{ phase|hoofdletter }}</strong>{% if record.status.date %} {{ "na" if phase == "niet meer geldig" else "op" if phase in moments else "sinds" }} {{ day(record.status.date) }}{% endif %}</p>
-  {% if record.status.uncertainty %}<p>{{ explanations[record.status.uncertainty]|default(record.status.uncertainty) }}</p>{% endif %}
+  {% if record.status.uncertainty %}<p>{{ record.status.uncertainty }}</p>{% endif %}
   {% if mentions and phase in active %}<p>Een publicatie in het Staatsblad noemt dit dossier. Zie <a href="#verwant">Genoemde stukken</a>.</p>{% endif %}
   <dl class="steps">
     {% for label, item in steps %}

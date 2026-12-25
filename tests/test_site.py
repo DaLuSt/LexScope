@@ -398,10 +398,6 @@ def test_lopend_dossier_meldt_een_publicatie_die_het_noemt(tmp_path, dataset):
     assert note not in page(dataset, tmp_path / "site", "dossier/nl-36777.html")
     bill["status"]["phase"] = "besluit Eerste Kamer genomen"
     assert note in page(dataset, tmp_path / "site", "dossier/nl-36777.html")
-    bill["status"]["uncertainty"] = "Handeling niet gekoppeld."
-    html = page(dataset, tmp_path / "site", "dossier/nl-36777.html")
-    assert "Handeling niet gekoppeld." not in html
-    assert "niet aan dit voorstel kunnen koppelen." in html
 
 
 def test_geblokkeerde_run_meldt_dat_de_vorige_versie_zichtbaar_blijft(tmp_path, raw):

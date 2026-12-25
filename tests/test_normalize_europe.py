@@ -70,7 +70,7 @@ def test_echte_gegevens(fixture_bytes):
     assert proposed.id == "eu-2025-0012-cod"
     assert proposed.identifiers["com"] == ["COM(2025) 27"]
     assert proposed.status.phase is Phase.PUBLISHED  # Wel een gebeurtenis, geen handeling.
-    assert proposed.status.uncertainty
+    assert "niet aan dit voorstel kunnen koppelen" in proposed.status.uncertainty
     assert directive.id == "eu-32024L3237"
     assert directive.status.phase is Phase.IN_FORCE
     assert directive.transposition_deadlines == ["2027-07-20"]

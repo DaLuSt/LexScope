@@ -67,11 +67,6 @@ FILLER = {
     *"over s t te ter tot van voor".split(),
     *MONTHS,
 }
-# Een toelichting uit de normalisatie die voor bezoekers te kort is.
-EXPLANATIONS = {
-    "Handeling niet gekoppeld.": "De bron meldt dat de wet is gepubliceerd, maar LexScope heeft de "
-    "vastgestelde tekst niet aan dit voorstel kunnen koppelen."
-}
 # Deze fasen horen bij één moment. Alle andere duren voort "sinds" een datum.
 MOMENTS = {
     *(Phase.SUBMITTED, Phase.TK_ADOPTED, Phase.EK_DECIDED, Phase.EK_ADOPTED),
@@ -269,7 +264,6 @@ def _environment() -> Environment:
         relation_names=RELATIONS,
         document_names=DOCUMENTS,
         moments=MOMENTS,
-        explanations=EXPLANATIONS,
         active=figures.ACTIVE,
         status_notes=STATUS_NOTES,
     )
