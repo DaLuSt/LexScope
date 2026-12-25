@@ -77,6 +77,8 @@ def test_bwb_gefaseerde_inwerkingtreding():
     result = bwb.fetch_all(["stb-2026-27"])
     dates = {c["date"] for changes in result["changes"].values() for c in changes}
     assert {"2027-01-01", "2028-01-01"} <= dates
+    assert result["titles"].keys() == result["changes"].keys()
+    assert {item["status"] for item in result["titles"].values()} <= {"officieel", "redactioneel"}
 
 
 def test_bwb_noemt_het_dossier_waaruit_een_wet_voortkomt():

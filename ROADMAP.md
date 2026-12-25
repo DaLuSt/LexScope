@@ -45,9 +45,8 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#14 Wijzigingsrelaties tussen wetten uit BWB en Cellar](https://github.com/DaLuSt/LexScope/issues/14) | high | Groot | MVP |
 | [#15 AMvB koppelen aan wettelijke grondslag](https://github.com/DaLuSt/LexScope/issues/15) | medium | Middel | MVP |
-| [#16 Interactieve relatievisualisatie](https://github.com/DaLuSt/LexScope/issues/16) | medium | Groot | #14 |
+| [#16 Interactieve relatievisualisatie](https://github.com/DaLuSt/LexScope/issues/16) | medium | Groot | MVP |
 
 ## Phase 5 – Personal monitoring
 
@@ -67,5 +66,5 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#21 Architectuur en bronnen voor andere landen](https://github.com/DaLuSt/LexScope/issues/21) | low | Groot | #14 |
+| [#21 Architectuur en bronnen voor andere landen](https://github.com/DaLuSt/LexScope/issues/21) | low | Groot | MVP |
 | [#25 Engelse versie van de website](https://github.com/DaLuSt/LexScope/issues/25) | medium | Middel | MVP |

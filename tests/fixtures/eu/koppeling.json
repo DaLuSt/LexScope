@@ -19,9 +19,10 @@
   "\"32024L3237\",\"http://publications.europa.eu/resource/authority/language/ENG\",\"Directive (EU) 2024/3237 of the European Parliament and of the Council of 19 December 2024 amending Directive (EU) 2015/413 facilitating cross-border exchange of information on road-safety-related traffic offences (Text with EEA relevance)\"",
   "\"32024L3237\",\"http://publications.europa.eu/resource/authority/language/NLD\",\"Richtlijn (EU) 2024/3237 van het Europees Parlement en de Raad van 19 december 2024 tot wijziging van Richtlijn (EU) 2015/413 ter facilitering van de grensoverschrijdende uitwisseling van informatie over verkeersveiligheidsgerelateerde verkeersovertredingen (Voor de EER relevante tekst)\""
  ],
- "act ?celex ?proposal": [
-  "\"celex\",\"proposal\"",
-  "\"32024L3237\",\"52023PC0126\""
+ "act ?celex ?relation ?other": [
+  "\"celex\",\"relation\",\"other\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#resource_legal_amends_resource_legal\",\"32015L0413\"",
+  "\"32024L3237\",\"http://publications.europa.eu/ontology/cdm#resource_legal_adopts_resource_legal\",\"52023PC0126\""
  ],
  "act ?celex ?date ?kind": [
   "\"celex\",\"date\",\"kind\"",
@@ -68,5 +69,10 @@
   "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0014\",2025-04-01,\"VOTE_byEP\"",
   "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0015\",2025-03-19,\"ADP_REP_byEP_CMT\"",
   "\"52025PC0027\",\"http://publications.europa.eu/resource/cellar/c3c557d6-e217-11ef-be2a-01aa75ed71a1.0016\",2025-03-10,\"REF_OF_byEP\""
+ ],
+ "amended ?celex ?language ?title": [
+  "\"celex\",\"language\",\"title\"",
+  "\"32015L0413\",\"http://publications.europa.eu/resource/authority/language/ENG\",\"Directive (EU) 2015/413 of the European Parliament and of the Council of 11 March 2015 facilitating cross-border exchange of information on road-safety-related traffic offences  Text with EEA relevance\"",
+  "\"32015L0413\",\"http://publications.europa.eu/resource/authority/language/NLD\",\"Richtlijn (EU) 2015/413 van het Europees Parlement en de Raad van 11 maart 2015 ter facilitering van de grensoverschrijdende uitwisseling van informatie over verkeersveiligheidsgerelateerde verkeersovertredingen  Voor de EER relevante tekst\""
  ]
 }

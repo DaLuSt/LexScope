@@ -38,6 +38,7 @@ PAGES = (
     "404.html",
     "dossier/nl-36777.html",
     "dossier/nl-stb-2026-1.html",
+    "dossier/eu-2025-0001-cod.html",
     "dossier/eu-2025-0002-cod.html",
 )
 # Alleen de grafiek mag schuiven. Verborgen tekst is voor schermlezers.
@@ -137,8 +138,30 @@ def dataset(tmp_path, raw):
     ]
     dataset.records["nl-stb-2026-2"]["title"] = HOSTILE
     dataset.records["nl-stb-2026-2"]["alternative_titles"] = []
+    add_amendments(dataset.records)
     assert not [error for record in dataset.records.values() for error in schema.errors(record)]
     return dataset
+
+
+def add_amendments(records):
+    """55 relaties bij een besluit, en een EU-handeling die een ander dossier wijzigt."""
+
+    def amends(target, title, kind="wijzigt", source="bwb", host="wetten.overheid.nl"):
+        url = f"https://{host}/{target}"
+        return {"kind": kind, "target": target, "source": source, "url": url, "note": title}
+
+    decree, law = records["nl-stb-2026-1"], records["nl-stb-2026-2"]
+    law["identifiers"]["bwb"] = ["BWBR0000100"]
+    decree["relations"] = [
+        amends("BWBR0000100", HOSTILE),
+        amends("BWBR0000002", "Arbeidsomstandighedenbesluit" * 4 + " (redactionele titel)"),
+        *(amends(f"BWBR{number:07}", f"BWBR{number:07}") for number in range(3, 55)),
+        amends("BWBR0000055", "Besluit tarieven", kind="trekt-in"),
+    ]
+    title = "Richtlijn van het Europees Parlement en de Raad betreffende " + "de markt " * 25
+    records["eu-2025-0002-cod"]["relations"] = [
+        amends("32025L0001", title.strip(), source="eu-cellar", host="eur-lex.europa.eu")
+    ]
 
 
 @pytest.fixture
@@ -314,6 +337,35 @@ def test_zonder_javascript(open_page):
     page = open_page("tijdlijn.html", java_script_enabled=False)
     assert not page.get_by_role("button").count()
     assert page.get_by_role("link", name="recente ontwikkelingen").is_visible()
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+@pytest.mark.parametrize("size", SIZES)
+def test_dossier_met_55_relaties(open_page, size, scheme):
+    page = open_page("dossier/nl-stb-2026-1.html", size, scheme)
+    part = page.get_by_role("region", name="Wijzigt andere regels")
+    assert part.get_by_role("listitem").count() == 6
+    page.keyboard.press("Tab")
+    part.locator("summary").focus()
+    page.keyboard.press("Enter")
+    assert part.get_by_role("listitem").count() == 55
+    expect(part.get_by_role("link", name=HOSTILE)).to_be_visible()
+    check_page(page)
+
+
+def test_wijzigingsrelaties_werken_zonder_javascript(open_page):
+    page = open_page("dossier/nl-stb-2026-1.html", "mobiel", java_script_enabled=False)
+    part = page.get_by_role("region", name="Wijzigt andere regels")
+    last = part.get_by_role("link", name="BWBR0000054")
+    expect(last).to_be_hidden()
+    part.get_by_text("Nog 49 tonen").click()
+    expect(last).to_be_visible()
+    # Naar het andere dossier en weer terug.
+    part.get_by_role("link", name="Dossier over BWBR0000100").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text(HOSTILE)
+    other = page.get_by_role("region", name="Publicaties die dit wijzigen")
+    other.get_by_role("link").first.click()
+    expect(page).to_have_url(re.compile("nl-stb-2026-1"))
 
 
 def test_toetsenbord(open_page):

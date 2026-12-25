@@ -46,8 +46,8 @@ def _load_publications(since: date, previous: list[dict]) -> list[dict]:
     return publications
 
 
-def _load_eu(since: date, known: list[str]) -> dict:
-    proposals = cellar.fetch_proposals(since, known=known)
+def _load_eu(since: date, previous: dict) -> dict:
+    proposals = cellar.fetch_proposals(since, known=list(previous.get("proposals", {})))
     acts = cellar.fetch_acts(since)
     codes = {f"event/{event['type']}" for item in proposals.values() for event in item["events"]}
     for item in (*proposals.values(), *acts.values()):
@@ -60,6 +60,7 @@ def _load_eu(since: date, known: list[str]) -> dict:
         "acts": acts,
         "measures": cellar.fetch_dutch_measures(directives),
         "labels": cellar.fetch_labels(codes),
+        "amended": cellar.fetch_amended_titles(acts, previous.get("amended", {})),
     }
 
 
@@ -82,10 +83,10 @@ def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
     """Haal alles op. `previous` zijn de vorige ruwe gegevens; die dossiers blijven gevolgd."""
     bills = previous.get(TWEEDE_KAMER, [])
     decrees = previous.get(STAATSBLAD, [])
-    proposals = list(previous.get(CELLAR, {}).get("proposals", {}))
+    legislation = previous.get(CELLAR, {})
     with ThreadPoolExecutor() as pool:
         chamber = pool.submit(_run_chamber, since, bills)
-        union = pool.submit(_run, CELLAR, lambda: _load_eu(since, proposals))
+        union = pool.submit(_run, CELLAR, lambda: _load_eu(since, legislation))
         publications = _run(STAATSBLAD, lambda: _load_publications(since, decrees))
         regulations = _run_bwb(publications)
         outcomes = [*chamber.result(), union.result(), publications, regulations]

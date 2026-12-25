@@ -17,7 +17,7 @@ Meld een kwetsbaarheid niet in een openbaar issue. Gebruik op GitHub **Security 
 | Ophalen bij een verkeerde server | Alleen https en een vaste lijst van hosts, ook na een doorverwijzing |
 | Te groot of kwaadaardig antwoord | Maximale omvang; XML met een DTD wordt geweigerd |
 | Scripts in brontekst (XSS) | Automatische escaping in sjablonen, `textContent` in JavaScript, strenge Content-Security-Policy |
-| Onveilige links | Het schema staat alleen drie officiële websites toe |
+| Onveilige links | Het schema staat alleen https toe naar vier officiële hosts: `www.tweedekamer.nl`, `zoek.officielebekendmakingen.nl`, `eur-lex.europa.eu` en, voor links naar gewijzigde regelingen, `wetten.overheid.nl`. `wetten.overheid.nl` staat niet op de lijst met hosts om bij op te halen: LexScope linkt er alleen naar |
 | Formules in de CSV | Een cel die met `=`, `+`, `-` of `@` begint, krijgt een `'` ervoor |
 | Opdrachten in logboeken of issues | Uitvoer is afgeschermd met `stop-commands`; meldingen staan als platte tekst in issues |
 | Vervalste storingsissues | Alleen issues van `github-actions[bot]` met het juiste label en merkteken tellen |

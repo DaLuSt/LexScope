@@ -292,6 +292,29 @@ def test_wijziging_bewaart_oude_waarde_en_drie_datums(tmp_path, raw):
     assert (record["first_fetched"], record["last_changed"]) == ("2026-12-24", "2026-12-25")
 
 
+def test_nieuwe_soort_relatie_is_geen_wijziging_van_het_dossier(tmp_path, raw):
+    """Een nieuwe regel die alleen relaties toevoegt, zegt niet dat er iets met de wet gebeurde."""
+    celex = next(iter(raw["eu-cellar"]["acts"]))
+    act = raw["eu-cellar"]["acts"][celex]
+
+    def dossier():
+        records = files.read(tmp_path).records.values()
+        return next(r for r in records if celex in r["identifiers"].get("celex", []))
+
+    act["amends"] = []
+    run(tmp_path, raw)
+    meta = files._load(tmp_path / "meta.json")
+    files._save(tmp_path / "meta.json", {**meta, "rules_version": 0})
+    act["amends"] = ["32005R0396"]
+    run(tmp_path, raw, days=1)
+    assert [(c["field"], c["cause"]) for c in changes(tmp_path)] == [("relations", "normalisatie")]
+    assert dossier()["last_changed"] == "2026-12-24"
+
+    act["amends"] = ["32005R0396", "32006R1907"]
+    run(tmp_path, raw, days=2)
+    assert dossier()["last_changed"] == "2026-12-26"
+
+
 def test_wijziging_door_eigen_regels_is_herkenbaar(tmp_path, raw):
     run(tmp_path, raw)
     meta = files._load(tmp_path / "meta.json")
@@ -380,6 +403,23 @@ def test_fout_bij_verwerken_blokkeert_en_bewaart_de_bronstatus(tmp_path, raw, ca
     sources = files.read(tmp_path).sources
     assert sources["bwb"]["status"] == "storing"
     assert sources["tweede-kamer"]["last_attempt"] == "2026-12-25T04:00:00+00:00"
+
+
+def test_titels_van_regelingen_worden_aangevuld_en_blijven_bij_een_storing(tmp_path, raw):
+    """De eerste gegevens zijn nog zonder titels opgeslagen."""
+
+    def relations():
+        return files.read(tmp_path).records["nl-stb-2026-1"]["relations"]
+
+    run(tmp_path, raw)
+    assert [r["note"] for r in relations()] == ["BWBR0000001"]
+    raw["bwb"]["titles"] = {"BWBR0000001": {"text": "Wet een", "status": "officieel"}}
+    run(tmp_path, raw, days=1)
+    filled = relations()
+    assert [r["note"] for r in filled] == ["Wet een"]
+    run(tmp_path, raw, days=2, failing=["bwb"])
+    assert relations() == filled
+    assert changes(tmp_path) == []
 
 
 def test_moment_van_de_gebruikte_gegevens(tmp_path, raw):

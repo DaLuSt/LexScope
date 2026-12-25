@@ -17,7 +17,7 @@ De dagelijkse run is op 25 december voor het eerst vanzelf gestart en geslaagd. 
 - Een dagelijkse run die bij een fout de laatste goede gegevens laat staan, en een wekelijkse controle.
 - Storingsissues die vanzelf openen en sluiten.
 
-Na de MVP kwamen erbij: de uitkomst van besluiten van de Eerste Kamer, adviezen van de Raad van State bij AMvB's, de pagina's Omzetting en Voorhang, en een eigen foutpagina.
+Na de MVP kwamen erbij: de uitkomst van besluiten van de Eerste Kamer, adviezen van de Raad van State bij AMvB's, de pagina's Omzetting en Voorhang, de regelingen die een publicatie wijzigt, en een eigen foutpagina.
 
 ## Acceptatiecriteria
 
@@ -65,7 +65,6 @@ Op 25 december stond dit nog open. De volledige lijst staat in [OPERATIONS.md](.
 
 ## Beperkingen en vervolg
 
-De bekende beperkingen staan in [LIMITATIONS.md](../LIMITATIONS.md). De uitbreidingen staan met prioriteit en afhankelijkheden in [ROADMAP.md](../ROADMAP.md). Hoge prioriteit hebben:
+De bekende beperkingen staan in [LIMITATIONS.md](../LIMITATIONS.md). De uitbreidingen staan met prioriteit en afhankelijkheden in [ROADMAP.md](../ROADMAP.md). Hoge prioriteit heeft:
 
 - [#11 Configureerbare sectorindeling](https://github.com/DaLuSt/LexScope/issues/11)
-- [#14 Wijzigingsrelaties tussen wetten](https://github.com/DaLuSt/LexScope/issues/14)

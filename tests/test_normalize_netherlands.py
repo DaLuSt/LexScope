@@ -147,7 +147,8 @@ def test_bwb_bepaalt_het_eigen_dossier(bill):
     )
     assert set(dossiers) == {"nl-36932", "nl-36881"}
     assert dossiers["nl-36881"].status.phase is Phase.IN_FORCE
-    assert [r.target for r in dossiers["nl-36881"].relations] == ["36932"]
+    relations = [(r.kind, r.target) for r in dossiers["nl-36881"].relations]
+    assert relations == [("genoemd-kamerstuk", "36932"), ("wijzigt", "BWBR0000001")]
     assert "staatsblad" not in dossiers["nl-36932"].identifiers
 
 
@@ -183,6 +184,54 @@ def test_amvb_blijft_los_van_genoemd_kamerstuk(bill):
     assert result["nl-stb-2026-1"].kind == "amvb"
     assert [r.kind for r in result["nl-stb-2026-1"].relations] == ["genoemd-kamerstuk"]
     assert "staatsblad" not in result["nl-36932"].identifiers
+
+
+def touching(titles=None, **regulations):
+    """Eén publicatie die de genoemde regelingen raakt, met per regeling de soorten wijziging."""
+    (change,) = bwb("2027-01-01")["changes"]["BWBR0000001"]
+    changes = {key: [{**change, "change": c} for c in found] for key, found in regulations.items()}
+    return {"changes": changes} | ({} if titles is None else {"titles": titles})
+
+
+def test_gewijzigde_en_ingetrokken_regelingen_zijn_relaties():
+    titles = {
+        "BWBR0000003": {"text": "Wet drie", "status": "officieel"},
+        "BWBR0000001": {"text": "Besluit een", "status": "redactioneel"},
+        "BWBR0000002": {"text": "Wet twee", "status": "officieel"},
+    }
+    changes = touching(
+        titles,
+        BWBR0000003=["vervallen", "nieuw"],
+        BWBR0000002=["wijziging", "intrekking-regeling"],
+        BWBR0000001=["wijziging", "wijziging"],
+        BWBR0000004=["nieuwe-regeling", "wijziging"],
+        BWBR0000005=["nieuwe-regeling", "intrekking-regeling"],
+    )
+    (dossier,) = normalize([], [law(dossiers=["36932", "36881"])], changes).values()
+    assert [(r.kind, r.target, r.note) for r in dossier.relations if r.source == "bwb"] == [
+        ("trekt-in", "BWBR0000002", "Wet twee"),
+        ("wijzigt", "BWBR0000001", "Besluit een (redactionele titel)"),
+        ("wijzigt", "BWBR0000003", "Wet drie"),
+    ]
+    assert dossier.relations[-1].url == "https://wetten.overheid.nl/BWBR0000003"
+    assert [r.kind for r in dossier.relations[:2]] == ["genoemd-kamerstuk"] * 2
+
+
+@pytest.mark.parametrize("titles", [None, {}, {"BWBR0000001": {"text": "Iets", "status": ""}}])
+def test_zonder_bruikbare_titel_staat_het_nummer_er(titles):
+    """Zoals bij gegevens die nog zonder titels zijn opgeslagen."""
+    changes = touching(titles, BWBR0000001=["wijziging"])
+    (dossier,) = normalize([], [law(dossiers=[])], changes).values()
+    assert [r.note for r in dossier.relations] == ["BWBR0000001"]
+
+
+def test_twee_publicaties_in_een_dossier_geven_een_relatie_per_regeling(bill):
+    bill["Afgedaan"] = True
+    first, second = bwb("2027-01-01"), bwb("2027-01-01", publication="stb-2026-2")
+    both = first["changes"]["BWBR0000001"] + second["changes"]["BWBR0000001"]
+    laws = [law(), law("stb-2026-2")]
+    (dossier,) = normalize([bill], laws, {"changes": {"BWBR0000001": both}}).values()
+    assert [(r.kind, r.target) for r in dossier.relations] == [("wijzigt", "BWBR0000001")]
 
 
 def advice(identifier="stcrt-2026-1", day="2026-10-26"):
