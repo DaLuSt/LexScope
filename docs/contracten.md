@@ -177,6 +177,7 @@ Een object met de sleutels `tweede-kamer`, `officiele-publicaties`, `bwb` en `eu
 | `failures` | Aantal runs op rij zonder nieuwe bruikbare gegevens |
 | `records` | Aantal records bij `last_success` |
 | `data_from` | **Nieuw.** Moment waarop de nu gebruikte gegevens zijn opgehaald, of `null` |
+| `rules_version` | Regelversie waarmee die gegevens zijn opgehaald. Kan lager zijn dan die in `meta.json`, en ontbreekt in een oudere dataset. Alleen voor de verwerking, niet om te tonen |
 
 Tijdstippen zijn ISO 8601 in UTC, op de seconde.
 

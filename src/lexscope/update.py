@@ -72,6 +72,8 @@ def update(
     """
     today = _day(now)
     old = files.read(root)
+    for state in old.sources.values():  # Oudere datasets hebben alleen een versie voor alles.
+        state.setdefault("rules_version", old.meta.get("rules_version"))
     outcomes = fetch_all(settings.since, old.raw)
     raw, sources, lines = _accept_sources(old, outcomes, settings.limits, now, accept)
     # Los van de dossiers: een probleem hier houdt die niet tegen, en andersom.
@@ -119,6 +121,7 @@ def update(
     for state in sources.values():
         if state["status"] == "in orde":
             state["data_from"] = state["last_attempt"]
+            state["rules_version"] = RULES_VERSION
     replaced = {**old.meta.get("replaced", {}), **merged.replaced}
     # Een vervangen dossier kan terugkeren. Dan geldt de verwijzing niet meer.
     replaced = {key: target for key, target in replaced.items() if key not in merged.records}
@@ -211,19 +214,36 @@ def _process(
     count = Counter(dossier.id for dossier in dossiers)
     blocking = [f"{key}: ID komt {n} keer voor" for key, n in count.items() if n > 1]
     since = _day(datetime.fromisoformat(old.meta["generated"])) if old.meta else today
+    new_rules = _new_rules(old, raw)
     merged = history.merge(
         old.records,
         [dossier.to_dict() for dossier in dossiers],
         today,
         since=since,
-        same_rules=old.meta.get("rules_version") == RULES_VERSION,
+        new_rules=new_rules,
     )
     problems = rules.check(list(merged.records.values()), today)
     blocking += [f"{p.dossier}: {p.message}" for p in problems if p.blocking]
     if "dossiers" not in accept:
-        blocking += anomalies.check_dossiers(old.records, merged.records, limits, since, today)
+        blocking += anomalies.check_dossiers(
+            old.records, merged.records, limits, since, today, new_rules
+        )
     notes = [f"let op: {p.dossier}: {p.message}" for p in problems if not p.blocking]
     return merged, notes, blocking
+
+
+def _new_rules(old: Dataset, raw: dict[str, object]) -> set[str]:
+    """De bronnen waarvan de vorige gegevens onder andere regels zijn opgehaald of verwerkt.
+
+    Viel een bron uit bij de eerste run met nieuwe regels, dan volgt ze pas bij haar herstel.
+    """
+    if old.meta.get("rules_version") != RULES_VERSION:
+        return set(SOURCES)
+    return {
+        name
+        for name, state in old.sources.items()
+        if state["rules_version"] != RULES_VERSION and raw[name] is not old.raw[name]
+    }
 
 
 def _accept_sources(

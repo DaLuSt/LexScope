@@ -1,6 +1,7 @@
 """Onverwacht grote verschillen met de vorige versie."""
 
-from collections.abc import Callable
+from collections import Counter
+from collections.abc import Callable, Collection
 
 from lexscope.config import Limits
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
@@ -47,9 +48,16 @@ def check_source(source: str, previous: object, current: object, limits: Limits)
 
 
 def check_dossiers(
-    previous: dict[str, dict], current: dict[str, dict], limits: Limits, since: str, today: str
+    previous: dict[str, dict],
+    current: dict[str, dict],
+    limits: Limits,
+    since: str,
+    today: str,
+    new_rules: Collection[str] = (),
 ) -> list[str]:
     """Vergelijk dossiers die in beide versies voorkomen. `since` is de dag van de vorige versie.
+
+    `new_rules` noemt de bronnen waarvan de vorige gegevens onder andere regels zijn verwerkt.
 
     Verlies van gegevens telt ook per type, want een klein type valt weg in het geheel. Fasen en
     titels niet: na twee weken zonder publicatie heeft één op de tien wetsvoorstellen terecht een
@@ -83,11 +91,6 @@ def check_dossiers(
             lambda old, new: fixed_dates(old) - fixed_dates(new),
         ),
         (
-            limits.date_changes,
-            "verloren een Nederlandse omzetting",
-            lambda old, new: _transpositions(old) - _transpositions(new),
-        ),
-        (
             limits.decrease,
             "ontbreken ineens in de bron",
             lambda old, new: new["missing_checks"] and not old["missing_checks"],
@@ -102,7 +105,43 @@ def check_dossiers(
             if count >= limits.min_dossiers and count > limit * len(pairs):
                 found.append(f"{count} van de {len(pairs)} dossiers{name} {message}")
                 break
-    return found
+    return found + _check_relations(groups[""], limits, new_rules)
+
+
+def _check_relations(
+    pairs: list[tuple[dict, dict]], limits: Limits, new_rules: Collection[str]
+) -> list[str]:
+    """Per bron en soort relatie, als aandeel van de dossiers die zo'n relatie hadden.
+
+    Een nieuwe publicatie of regeling brengt relaties mee, maar ook een nieuw nummer. Zo'n dossier
+    telt niet als gegroeid, anders zou herstel na een lange storing de publicatie tegenhouden. Een
+    andere soort bij dezelfde regeling telt als verlies van de ene en groei van de andere soort.
+    """
+    known, lost, gained, unnamed = Counter(), Counter(), Counter(), Counter()
+    for old, new in pairs:
+        before, after = _relations(old), _relations(new)
+        same_numbers = old["identifiers"] == new["identifiers"]
+        bare = {key for key in before.keys() & after.keys() if before[key] and not after[key]}
+        for counter, keys in (
+            (known, before.keys()),
+            (lost, before.keys() - after.keys()),
+            (gained, after.keys() - before.keys() if same_numbers else ()),
+            (unnamed, bare),
+        ):
+            counter.update({(source, kind) for source, kind, _ in keys})
+    return [
+        f"{count} dossiers {message} {kind} uit {source}, "
+        f"van de {known[source, kind]} met zo'n relatie"
+        for limit, message, counter in (
+            (limits.relation_changes, "verloren een relatie", lost),
+            (limits.relation_changes, "kregen zonder nieuw nummer een relatie", gained),
+            (limits.title_changes, "verloren de naam bij een relatie", unnamed),
+        )
+        for (source, kind), count in sorted(counter.items())
+        if source not in new_rules
+        and count >= limits.min_dossiers
+        and count > limit * known[source, kind]
+    ]
 
 
 def _named(record: dict) -> set[tuple[str, str | None]]:
@@ -114,5 +153,9 @@ def _unnamed(record: dict) -> set[tuple[str, str | None]]:
     return {(e["kind"], e["date"]) for e in record["events"] if e["label"] == e["kind"]}
 
 
-def _transpositions(record: dict) -> set[str]:
-    return {r["target"] for r in record["relations"] if r["kind"] == "nederlandse-omzetting"}
+def _relations(record: dict) -> dict[tuple[str, str, str], str]:
+    """Per relatie de naam, of leeg als er alleen een nummer staat."""
+    return {
+        (r["source"], r["kind"], r["target"]): "" if r["note"] == r["target"] else r["note"]
+        for r in record["relations"]
+    }

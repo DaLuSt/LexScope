@@ -38,10 +38,20 @@ De nieuwe gegevens worden ook tegengehouden als in één keer:
 | Andere titel | 10% | Over alle dossiers |
 | Gebeurtenis verliest haar naam | 10% | Ook per type regelgeving |
 | Vaststaande datum gewijzigd of verdwenen | 5% | Ook per type regelgeving |
-| Nederlandse omzetting verdwenen | 5% | Ook per type regelgeving |
 | Dossier ontbreekt ineens in de bron | 2% | Ook per type regelgeving |
+| Relatie verdwenen, of van een andere soort geworden | 5% | Per bron en soort relatie |
+| Relatie erbij, terwijl het dossier geen nieuw nummer kreeg | 5% | Per bron en soort relatie |
+| Relatie verliest de naam van de regeling, zodat alleen het nummer overblijft | 10% | Per bron en soort relatie |
 
 Verschillen bij minder dan vijf dossiers tellen niet. Een fase die verandert doordat een bekende datum is bereikt, telt ook niet mee. Anders zou elke 1 januari de publicatie blokkeren.
+
+Bij relaties gaat het om het aandeel van de dossiers die zo'n relatie van die bron hadden. Een verzamelwet telt dus als één dossier. Een nieuwe publicatie of regeling geeft het dossier ook een nieuw nummer, en dan horen er relaties bij te komen. Daarom houdt herstel na een storing de publicatie niet tegen.
+
+**Niet bewaakt:**
+
+- **Relaties op een dag met nieuwe regels.** Verandert `RULES_VERSION`, dan kan een groot verschil van LexScope zelf komen. De drie controles op relaties, ook die op Nederlandse omzettingen, gelden dan niet. Een fout in een bron op die dag valt dus niet op. Viel een bron die dag uit, dan geldt dit voor haar op de dag van herstel. Vergelijk daarom na een nieuwe regelversie de aantallen relaties met de hand.
+- **Te veel relaties bij dossiers die tegelijk een nieuw nummer krijgen,** en verschillen onder de grens.
+- **De inhoud van een naam.** Een andere naam telt niet, alleen een naam die wegvalt.
 
 ## 4. Wat er dan gebeurt
 
