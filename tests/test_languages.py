@@ -56,6 +56,7 @@ def dataset(tmp_path, raw):
     decree, other = found.records["nl-stb-2026-1"], found.records["nl-stb-2026-2"]
     decree["subjects"] = ["Verkeer | Weg"]
     decree["quality_notes"] = ["Een onbekende melding van 2026-12-01."]
+    other.update(quality="tegenstrijdig", quality_notes=["Een onbekend verschil"])
     decree["status"]["uncertainty"] = "Een onbekende toelichting."
     decree["events"][0] |= {"label": "Onbekende stap", "note": "Een onbekende opmerking"}
     decree["documents"][0]["kind"] = "Onbekend soort stuk"
@@ -63,13 +64,26 @@ def dataset(tmp_path, raw):
         relation("wijzigt", "BWBR0002471", "Loonbelasting (redactionele titel)"),
         relation("vervalt-van-rechtswege", "BWBR0000056", "Regeling heffing"),
         relation("grondslag", "BWBR0000101", "Uitvoeringswet"),
+        relation("genoemd-kamerstuk", "99999", "Een onbekende verwijzing"),
     ]
     other["relations"] = [relation("wijzigt", "BWBR0002471", "Loonbelasting (redactionele titel)")]
     directive = found.records["eu-2025-0001-cod"]
     directive.update(kind="richtlijn", subjects=["Vervoer"], eurovoc=["4654"])
     directive["identifiers"]["celex"] = ["32025L0001"]
     note = "Staatsblad, 449, 2025-12-23"
-    directive["relations"] = [relation("nederlandse-omzetting", "72025L0001NLD_1", note)]
+    directive["relations"] = [
+        relation("nederlandse-omzetting", "72025L0001NLD_1", note),
+        relation("wijzigt", "32019L0944", ""),
+    ]
+    amending = found.records["eu-2025-0002-cod"]
+    amending["relations"] = [relation("wijzigt", "32019L0944", "")]
+    start = {"kind": "in-werking", "date_status": "vastgesteld"}
+    amending["events"] += [
+        amending["events"][0]
+        | start
+        | {"id": day, "date": day, "label": f"Onbekend begin {day[-1]}"}
+        for day in ("2026-12-01", "2026-12-02")
+    ]
     cellar = found.raw["eu-cellar"]
     for number, item in (cellar["proposals"] | cellar["acts"]).items():
         item["titles"]["ENG"] = f"Regulation {number}"
@@ -191,6 +205,8 @@ def test_nederlandse_tekst_op_een_engelse_pagina_heet_zo(site, dataset):
     records = shown.records.values()
     dutch |= {item["title"] for item in records if item["language"] == "nl"}
     dutch = {" ".join(text.replace(" | ", ": ").split()) for text in dutch}
+    # Een regelingpagina schrijft de naam van een stap ook met een kleine letter.
+    dutch |= {text.lower() for text in dutch}
     marked = set()
     for name, path in pages(site / "en").items():
         for text, language in Reader(path.read_text()).found:
@@ -200,10 +216,15 @@ def test_nederlandse_tekst_op_een_engelse_pagina_heet_zo(site, dataset):
     assert {
         *("Onbekende stap", "Een onbekende opmerking", "Een onbekende toelichting."),
         *("Verkeer: Weg", "Onbekend soort stuk", "Regeling heffing", "Uitvoeringswet"),
-        "Onverwacht veld",
+        *("Onverwacht veld", "Een onbekend verschil", "Een onbekende verwijzing"),
+        *("onbekend begin 1", "Onbekend begin 2"),
     } <= marked
     html = (site / "en/dossier/nl-stb-2026-1.html").read_text()
     assert '<span lang="nl">Een onbekende melding van 1 December 2026.</span>' in html
+    html = (site / "en/dossier/eu-2025-0001-cod.html").read_text()
+    assert '<span lang="nl">Staatsblad, 449, 23 December 2025</span>' in html
+    html = (site / "en/regeling/32019L0944.html").read_text()
+    assert '<span lang="nl">Onbekend begin 2</span>' in html
 
 
 def test_redactionele_titel_heet_in_het_engels_ook_zo(site):
