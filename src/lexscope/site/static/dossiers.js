@@ -1,8 +1,10 @@
+import { download } from "./exporteer.js";
 import { dutchDate, entry, failed, filters, load, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
 
 const form = document.getElementById("filters");
 const count = document.getElementById("aantal");
 const results = document.getElementById("resultaten");
+const exporter = document.getElementById("exporteer");
 
 const plain = (text) =>
   text.replace(/[‘’ʼ´`]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
@@ -60,6 +62,9 @@ try {
     }
     const total = found.length === 1 ? "1 dossier" : `${found.length.toLocaleString("nl")} dossiers`;
     count.textContent = found.length ? total : "Geen dossiers gevonden. Pas je zoekvraag of filters aan.";
+    exporter.hidden = !found.length;
+    exporter.textContent = `Download ${total} (CSV)`;
+    exporter.onclick = () => download(found, exporter.dataset.peildatum);
     const render = (row) => {
       const last = row.laatst ? `Meest recent: ${dutchDate(row.laatst)}` : "Nog geen datum bereikt";
       return entry(row, last, `${form.querySelector(`#type [value="${row.type}"]`).text}, ${row.fase}`);

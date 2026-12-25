@@ -33,7 +33,7 @@ export function entry(row, when, what, ...badges) {
 /** Toon een lange lijst in stukken. Het eerste stuk kan groter zijn. */
 export function showList(section, items, size, render, start = size) {
   const list = section.querySelector("ol");
-  const more = section.querySelector("button");
+  const more = section.querySelector(":scope > button");
   let shown = 0;
   const next = (count) => {
     const first = shown;

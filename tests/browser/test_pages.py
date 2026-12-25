@@ -3,6 +3,7 @@
 Een lokale webserver biedt de site aan onder /LexScope/, net als GitHub Pages.
 """
 
+import csv
 import gzip
 import re
 import threading
@@ -385,6 +386,93 @@ def test_toetsenbord(open_page):
     assert page.evaluate("document.activeElement.textContent") == "Naar de inhoud"
     page.keyboard.press("Enter")
     assert page.evaluate("document.activeElement.id") == "inhoud"
+
+
+FORMULAS = (
+    "=1+1",
+    "+1",
+    "-1",
+    "@A1",
+    "＝1",
+    "＋1",
+    "－1",
+    "＠A1",
+    " \t=1",
+    "\x07=1",
+    "\x85=1",
+    "a\r\n=1",
+)
+
+
+def exported(page):
+    """Druk op de knop met het toetsenbord en lees het bestand."""
+    button = page.get_by_role("button", name=re.compile("^Download"))
+    button.focus()
+    with page.expect_download() as download:
+        page.keyboard.press("Enter")
+    content = Path(download.value.path()).read_bytes()
+    assert content.startswith(b"\xef\xbb\xbf") and content.endswith(b"\r\n")
+    rows = csv.DictReader(content.decode("utf-8-sig").splitlines(), delimiter=";")
+    return download.value.suggested_filename, list(rows)
+
+
+def shown(page):
+    """De dossiers in de lijst, van boven naar beneden, nadat alles is uitgeklapt."""
+    more = page.locator("#resultaten > button")
+    while more.is_visible():
+        more.click()
+    links = page.locator("#resultaten h3 a")
+    return links.evaluate_all("all => all.map(a => a.pathname.match(/([^/]+)[.]html$/)[1])")
+
+
+@pytest.mark.parametrize("query", ["", "?herkomst=eu", "?q=lang", "?type=amvb"])
+def test_export_bevat_precies_de_getoonde_selectie(open_page, dataset, tmp_path, query):
+    decree = dataset.records["nl-stb-2026-1"]
+    for number in range(60):  # Meer dan er op één scherm passen.
+        name = f"nl-stb-2027-{number}"
+        title = FORMULAS[number % len(FORMULAS)]
+        dataset.records[name] = {**decree, "id": name, "title": title, "alternative_titles": []}
+    decree.update(title='=HYPERLINK("x";"Klik")', alternative_titles=[])
+    dataset.records["nl-36777"].update(title="Lang; " * 50, alternative_titles=[])
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page(f"dossiers.html{query}")
+    total = found(page)
+    button = page.get_by_role("button", name=re.compile("^Download"))
+    expect(button).to_have_text(f"Download {total} {'dossier' if total == 1 else 'dossiers'} (CSV)")
+    name, rows = exported(page)
+    assert [row["id"] for row in rows] == shown(page) and len(rows) == total > 0
+    day = page.locator("#exporteer").get_attribute("data-peildatum")
+    assert {row["peildatum"] for row in rows} == {day} and day in name
+
+    # Elke andere kolom is gelijk aan die in de volledige export.
+    full = tmp_path / "www/LexScope/export/dossiers.csv"
+    with full.open(encoding="utf-8-sig", newline="") as file:
+        complete = {row["id"]: row for row in csv.DictReader(file, delimiter=";")}
+    for row in rows:
+        del row["peildatum"]
+        expected = complete[row["id"]]
+        assert row.pop("lexscope").endswith(f"/LexScope/dossier/{row['id']}.html")
+        assert row == {name: expected[name] for name in row}
+        assert all(row.values()) and not re.match("[=+@＝＋－＠-]", row["korte_titel"])
+
+
+def test_export_volgt_de_filters(open_page):
+    page = open_page("dossiers.html", "mobiel", "dark")
+    button = page.locator("#exporteer")
+    page.get_by_label("Herkomst").select_option("eu")
+    expect(button).to_have_text(f"Download {found(page)} dossiers (CSV)")
+    page.get_by_label("Zoek op titel").fill("COM(2025) 2")
+    expect(button).to_have_text("Download 1 dossier (CSV)")
+    assert [row["id"] for row in exported(page)[1]] == ["eu-2025-0002-cod"]
+    check_page(page)
+    page.get_by_label("Zoek op titel").fill("bestaat-niet")
+    expect(button).to_be_hidden()
+
+
+def test_export_ontbreekt_zonder_javascript(open_page):
+    page = open_page("dossiers.html", java_script_enabled=False)
+    assert not page.locator("#exporteer").is_visible()
+    assert not page.get_by_role("button").count()
 
 
 def test_elk_cijfer_op_het_dashboard_klopt_met_de_lijst(open_page):

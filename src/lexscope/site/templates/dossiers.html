@@ -18,7 +18,10 @@
 {{ unknown_notice() }}
 <section id="resultaten" class="narrow" aria-labelledby="gevonden">
   <h2 id="gevonden" class="visually-hidden">Gevonden dossiers</h2>
-  <p id="aantal" class="count" role="status"></p>
+  <div class="found">
+    <p id="aantal" class="count" role="status"></p>
+    <button id="exporteer" type="button" data-peildatum="{{ today }}" hidden></button>
+  </div>
   <ol class="entries"></ol>
   <button type="button" hidden>Toon meer</button>
 </section>
