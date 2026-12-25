@@ -237,6 +237,38 @@ Zaken van de Tweede Kamer met een gevuld veld `Voorhang`: voorhang en nahang, zo
 - De lijst telt niet mee in cijfers, exports en de zoekindex, en staat niet in `bronnen.json`.
 - `last_error.message` is tekst van buiten: alleen tonen via autoescaping.
 
+### 4.3 Wijzigingsrelaties (`relations`)
+
+Twee soorten relaties in een dossier zeggen welke bestaande regeling een publicatie raakt:
+
+```json
+{
+  "kind": "wijzigt",
+  "target": "BWBR0002471",
+  "source": "bwb",
+  "url": "https://wetten.overheid.nl/BWBR0002471",
+  "note": "Wet op de loonbelasting 1964"
+}
+```
+
+| Veld | Nederland | EU |
+|---|---|---|
+| `kind` | `wijzigt` of `trekt-in` | alleen `wijzigt` |
+| `target` | BWB-nummer | CELEX-nummer |
+| `source` | `bwb` | `eu-cellar` |
+| `url` | `https://wetten.overheid.nl/{BWB-nummer}` | De handeling op EUR-Lex |
+| `note` | Citeertitel | Officiële Nederlandse titel, gemiddeld 261 tekens |
+
+- **`note` is nooit leeg.** Geeft de bron geen bruikbare titel, dan is `note` gelijk aan `target`. Toon het nummer dan één keer.
+- **Redactionele titel.** Heeft een Nederlandse regeling geen officiële citeertitel, dan geeft het BWB er zelf een. Zo'n titel eindigt altijd op ` (redactionele titel)`. Laat dat staan.
+- **"Wijzigt" zegt niet dat de wijziging al geldt.** Dat hangt af van de ingangsdatums in de gebeurtenissen, en die kunnen per regeling verschillen. Schrijf dus niet "gewijzigd". Hetzelfde geldt voor `trekt-in`.
+- **Bij de EU kan het ook een rectificatie zijn,** soms van maar één taalversie. "Wijzigt" betekent daar "wijzigt of verbetert de tekst van".
+- **Ontbreekt een relatie, dan is niet zeker dat er geen is.** Van de EU ontbreekt "trekt in" altijd: de bron noemt daar ook oude wijzigingen ([onderzoek](onderzoek/fase-4-wijzigingsrelaties.md)).
+- **Eigen regeling.** Een regeling die door dezelfde publicatie is ingevoerd, staat er niet bij.
+- **Volgorde:** alle relaties van een dossier staan op `kind` en dan op `target`. Er is geen maximum; op 24 december 2026 had één dossier er 55.
+- **Geen datum in de relatie.** Zie [DATA_MODEL.md](../DATA_MODEL.md#gebeurtenis).
+- **Andere richting.** Wijst `target` naar een dossier in LexScope, dan volgt "gewijzigd door" daaruit. Dat wordt niet opgeslagen.
+
 ## 5. Adressen en links
 
 De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg. Eén uitzondering: GitHub Pages toont `404.html` op elk onbekend adres, dus daar is `root` het basispad. Dat volgt uit `SITE_URL` in `site/address.py`, de enige plek met het adres.

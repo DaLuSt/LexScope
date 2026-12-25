@@ -1,6 +1,6 @@
 # Wijzigingsrelaties tussen regelingen
 
-Onderzoek voor issue [#14](https://github.com/DaLuSt/LexScope/issues/14), uitgevoerd op 25 december 2026. De aantallen gaan over de dataset van 24 december (732 Nederlandse en 580 Europese dossiers) en zijn momentopnames. Er is niets gebouwd.
+Onderzoek voor issue [#14](https://github.com/DaLuSt/LexScope/issues/14), uitgevoerd op 25 december 2026. De aantallen gaan over de dataset van 24 december (732 Nederlandse en 580 Europese dossiers) en zijn momentopnames. Bij dit onderzoek is niets gebouwd.
 
 ## Conclusie
 
@@ -114,6 +114,6 @@ Het bestaande model volstaat. De titel van de andere regeling past in `note`.
 
 ## Niet onderzocht
 
-- Of `https://wetten.overheid.nl/{BWB-nummer}` voor alle 724 gewijzigde regelingen werkt. Dat adres is niet opgevraagd.
+- Of `https://wetten.overheid.nl/{BWB-nummer}` voor alle 724 gewijzigde regelingen werkt. Bij de bouw zijn er vier gecontroleerd, waaronder een ingetrokken regeling; die werkten alle vier.
 - Hoeveel wijzigingen in het BWB ontbreken. 52 dossiers met een Staatsbladnummer hebben geen relatie. Bij 19 daarvan voert de publicatie alleen een nieuwe regeling in; de andere 33 zijn niet nagegaan.
 - Ministeriële regelingen en gemeentelijke regels; die vallen buiten LexScope.

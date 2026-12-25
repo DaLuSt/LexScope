@@ -71,6 +71,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
     proposals = {dossier.id: dossier for dossier in dossiers}
     closed = {_number(bill): bill["Afgedaan"] for bill in bills}
     changes = _changes_by_publication(bwb)
+    titles = bwb.get("titles", {})  # Ontbreekt in gegevens van vóór regelversie 7.
     corrections = _corrections(publications)
 
     for item in publications:
@@ -89,6 +90,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
         else:
             continue
         _add_publication(dossier, item, changes[item["id"]], corrections[item["id"]])
+        dossier.relations += _amendments(changes[item["id"]], titles)
 
     for dossier in dossiers:
         dossier.status = _status(dossier, closed, today)
@@ -278,6 +280,30 @@ def _published(item: dict, kind: str) -> Dossier:
         alternative_titles=[item["alternative_title"]] if item["alternative_title"] else [],
         source_modified=item["modified"],
     )
+
+
+def _amendments(changes: list[dict], titles: dict[str, dict]) -> list[Relation]:
+    """De regelingen die één publicatie wijzigt of intrekt, zonder de regeling die ze invoert."""
+    kinds: dict[str, set[str]] = defaultdict(set)
+    for change in changes:
+        kinds[change["regulation"]].add(change["change"])
+    return [
+        Relation(
+            "trekt-in" if "intrekking-regeling" in found else "wijzigt",
+            regulation,
+            BWB,
+            f"https://wetten.overheid.nl/{regulation}",
+            _regulation_title(titles.get(regulation)) or regulation,
+        )
+        for regulation, found in kinds.items()
+        if "nieuwe-regeling" not in found
+    ]
+
+
+def _regulation_title(title: dict | None) -> str:
+    """De citeertitel, of leeg als niet bekend is of die officieel is."""
+    forms = {"officieel": "{}", "redactioneel": "{} (redactionele titel)"}
+    return forms.get(title["status"], "").format(title["text"]) if title else ""
 
 
 def _add_publication(

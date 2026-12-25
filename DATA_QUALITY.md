@@ -24,7 +24,7 @@ Elk dossier moet voldoen aan het JSON-schema en aan deze regels. Eén fout houdt
 - Nederlandse omzetting hoort alleen bij een richtlijn.
 - Een advies uit de Staatscourant hoort alleen bij een AMvB en heeft een Staatscourantnummer.
 - ID's, Kamerstuk-, zaak-, Staatsblad- en CELEX-nummers komen maar bij één dossier voor.
-- Links wijzen naar een van de drie bekende officiële websites.
+- Links wijzen via https naar een van de vier bekende officiële websites: `www.tweedekamer.nl`, `zoek.officielebekendmakingen.nl`, `eur-lex.europa.eu` of `wetten.overheid.nl`. De laatste staat alleen bij relaties met een regeling.
 
 Een ongebruikelijke volgorde, zoals publicatie vóór ondertekening, geeft alleen een opmerking: dat komt in de bron echt voor. Een dossier dat al uit de bron is verdwenen, houdt de publicatie nooit tegen.
 

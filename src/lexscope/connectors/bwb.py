@@ -1,4 +1,4 @@
-"""Inwerkingtredingsdatums en dossiernummers uit het Basiswettenbestand (BWB).
+"""Inwerkingtredingsdatums, dossiernummers en titels uit het Basiswettenbestand (BWB).
 
 Eén publicatie kan regelingen op verschillende datums wijzigen. Voor een volledig beeld
 zijn dus de gegevens van alle geraakte regelingen nodig, niet alleen van de eerste.
@@ -37,9 +37,10 @@ def fetch_regulations(publication: str, *, page_size: int = 1000, get=fetch) -> 
     return sorted(found)
 
 
-def fetch_changes(regulation: str, *, get=fetch) -> list[dict]:
-    """Geef per publicatie de wijzigingen van deze regeling.
+def fetch_regulation(regulation: str, *, get=fetch) -> dict:
+    """Geef de citeertitel van deze regeling (`title`) en per publicatie de wijzigingen (`changes`).
 
+    `title` is None als de bron geen titel geeft. De status is `officieel` of `redactioneel`.
     `date` is None als de ingangsdatum nog niet bekend is. `dossiers` bevat het Kamerstukdossier
     waaruit de publicatie voortkomt; het Staatsblad noemt soms ook andere dossiers.
     """
@@ -47,6 +48,7 @@ def fetch_changes(regulation: str, *, get=fetch) -> list[dict]:
         raise ValueError(f"geen BWB-nummer: {regulation}")
     body = get(FILE_URL.format(regulation), None)
     refuse_dtd(body)
+    title = None
     changes: set[tuple] = set()
     seen_root = False
     try:
@@ -54,12 +56,14 @@ def fetch_changes(regulation: str, *, get=fetch) -> list[dict]:
             if local(element) == "datum":
                 changes.update(_read_date(element))
                 element.clear()  # Bestanden lopen op tot 59 MB.
+            elif local(element) == "algemene-informatie":
+                title = _read_title(element)
             seen_root = local(element) == "wetstechnische-informatie"
     except ElementTree.ParseError as exc:
         raise SourceError(f"ongeldige XML: {exc}") from exc
     if not seen_root:
         raise SourceError("geen wetstechnische informatie")
-    return [
+    found = [
         {
             "publication": publication,
             "date": day or None,
@@ -69,6 +73,15 @@ def fetch_changes(regulation: str, *, get=fetch) -> list[dict]:
         }
         for publication, day, change, orders, dossiers in sorted(changes)
     ]
+    return {"title": title, "changes": found}
+
+
+def _read_title(element: ElementTree.Element) -> dict | None:
+    # Alleen een direct veld: `citeertitels` bevat ook titels uit andere perioden.
+    for item in element:
+        if local(item) == "citeertitel" and (text := " ".join((item.text or "").split())):
+            return {"text": text, "status": item.get("status", "")}
+    return None
 
 
 def _read_date(element: ElementTree.Element) -> Iterable[tuple]:
@@ -92,11 +105,11 @@ def _publications(element: ElementTree.Element, role: str) -> dict[str, tuple[st
     return {identifier: tuple(sorted(dossiers)) for identifier, dossiers in found.items()}
 
 
-def _load_each(load: Callable[[str], list], items: Iterable[str], sleep) -> dict[str, list]:
+def _load_each[T](load: Callable[[str], T], items: Iterable[str], sleep) -> dict[str, T]:
     """Haal alles op. Wat mislukt, volgt later opnieuw: bij ruim tweeduizend aanvragen hapert er
     vaak wel een. Mislukt er te veel, dan is het een storing en stoppen we meteen."""
     items = list(items)
-    found: dict[str, list] = {}
+    found: dict[str, T] = {}
     left = items
     for wait in (*PAUSES, None):
         failed = []
@@ -122,13 +135,12 @@ def fetch_all(publications: Iterable[str], *, get=fetch, sleep=time.sleep) -> di
     wanted = sorted(set(publications))
     regulations = _load_each(lambda item: fetch_regulations(item, get=get), wanted, sleep)
     unique = sorted({item for items in regulations.values() for item in items})
-    changes = _load_each(lambda item: fetch_changes(item, get=get), unique, sleep)
+    details = _load_each(lambda item: fetch_regulation(item, get=get), unique, sleep)
     relevant = set(wanted)
-    return {
-        "regulations": regulations,
-        "changes": {
-            regulation: kept
-            for regulation, items in changes.items()
-            if (kept := [c for c in items if c["publication"] in relevant])
-        },
+    changes = {
+        regulation: kept
+        for regulation, item in details.items()
+        if (kept := [c for c in item["changes"] if c["publication"] in relevant])
     }
+    titles = {key: details[key]["title"] for key in changes if details[key]["title"]}
+    return {"regulations": regulations, "changes": changes, "titles": titles}

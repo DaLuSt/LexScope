@@ -69,6 +69,23 @@ def test_onmogelijk_dossier_wordt_tegengehouden(record, change, message):
     assert any(message in found for found in messages(record))
 
 
+@pytest.mark.parametrize(
+    ("url", "allowed"),
+    [
+        ("https://wetten.overheid.nl/BWBR0002471", True),
+        ("http://wetten.overheid.nl/BWBR0002471", False),
+        ("https://overheid.nl/BWBR0002471", False),
+        ("https://www.wetten.overheid.nl/BWBR0002471", False),
+        ("https://wetten.overheid.nl.example/BWBR0002471", False),
+        ("https://wettenxoverheid.nl/BWBR0002471", False),
+    ],
+)
+def test_alleen_het_exacte_adres_van_wetten_overheid_nl_is_toegestaan(record, url, allowed):
+    relation = {"kind": "wijzigt", "target": "BWBR0002471", "source": "bwb", "note": "Wet"}
+    record["relations"] = [{**relation, "url": url}]
+    assert (messages(record) == []) is allowed
+
+
 def test_omzetting_alleen_bij_richtlijn(record):
     relation = {
         "kind": "nederlandse-omzetting",

@@ -1,0 +1,781 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wetstechnische-informatie xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:owms="http://standaarden.overheid.nl/bwb/owms/" xmlns:overheid="http://standaarden.overheid.nl/owms/terms/" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-WTI/2016-1/xsd/wti_2016-1.xsd" bwb-id="BWBR0052753">
+  <algemene-informatie gegenereerd="2026-12-09T04:13:26">
+    <eerstverantwoordelijke>Binnenlandse Zaken en Koninkrijksrelaties</eerstverantwoordelijke>
+    <citeertitel status="officieel">Wet versterking regie volkshuisvesting</citeertitel>
+    <citeertitels>
+      <citeertitel status="officieel" geldig-tot="9999-12-31" geldig-van="2026-07-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-07-01">Wet versterking regie volkshuisvesting</citeertitel>
+    </citeertitels>
+    <soort-regeling>wet</soort-regeling>
+    <identificatienummer>BWBR0052753</identificatienummer>
+    <rechtsgebieden>
+      <rechtsgebied>
+        <hoofdgebied>Wonen, onroerend goed, bouwrecht</hoofdgebied>
+      </rechtsgebied>
+    </rechtsgebieden>
+    <overheidsdomeinen>
+      <overheidsdomein>Bouwen, wonen en leefomgeving</overheidsdomein>
+    </overheidsdomeinen>
+  </algemene-informatie>
+  <gerelateerde-regelgeving gegenereerd="2026-12-09T04:13:26">
+    <regeling>
+      <wetsfamilie>
+        <gerelateerde-regeling bwb-id="BWBR0052753" geldig-tot="9999-12-31" geldig-van="2026-07-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-07-01">
+          <extref doc="jci1.3:c:BWBR0052753" bwb-id="BWBR0052753">Wet versterking regie volkshuisvesting</extref>
+        </gerelateerde-regeling>
+      </wetsfamilie>
+    </regeling>
+    <regelingelementen>
+      <regelingelement label-id="17794924" groep="artikel" label="Artikel II">
+        <verwijzing-door>
+          <gerelateerd-regelingelement bwb-id="BWBR0053366" geldig-tot="9999-12-31" geldig-van="2027-01-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2027-01-01">
+            <extref label="Fiscale verzamelwet 2027" groep="artikel" doc="jci1.3:c:BWBR0053366&amp;artikel=XXIX" bwb-id="BWBR0053366" label-id="17934104">XXIX</extref>
+          </gerelateerd-regelingelement>
+        </verwijzing-door>
+      </regelingelement>
+    </regelingelementen>
+  </gerelateerde-regelgeving>
+  <wijzigingen gegenereerd="2026-12-09T04:13:26">
+    <regeling>
+      <datum>
+        <details>
+          <betreft>wijziging</betreft>
+          <ontstaansbron>
+            <bron type="oorspronkelijk">
+              <dossiernummer>36512</dossiernummer>
+              <ondertekening>2026-06-24</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                <publicatiedatum>2026-06-26</publicatiedatum>
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienummer>156</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </ontstaansbron>
+        </details>
+        <details>
+          <betreft>wijziging</betreft>
+          <ontstaansbron>
+            <bron type="oorspronkelijk">
+              <dossiernummer>36881</dossiernummer>
+              <ondertekening>2026-06-24</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2026-155">
+                <publicatiedatum>2026-06-26</publicatiedatum>
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienummer>155</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </ontstaansbron>
+        </details>
+      </datum>
+      <datum waarde="2026-07-01">
+        <details>
+          <betreft>nieuwe-regeling</betreft>
+          <ontstaansbron>
+            <bron type="oorspronkelijk">
+              <dossiernummer>36512</dossiernummer>
+              <ondertekening>2026-06-24</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                <publicatiedatum>2026-06-26</publicatiedatum>
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienummer>156</publicatienummer>
+              </bekendmaking>
+            </bron>
+            <bron type="juncto">
+              <dossiernummer>36881</dossiernummer>
+              <ondertekening>2026-06-24</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2026-155">
+                <publicatiedatum>2026-06-26</publicatiedatum>
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienummer>155</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </ontstaansbron>
+          <inwerkingtreding>
+            <bron xsi:type="bron_groot" type="oorspronkelijk">
+              <ondertekening>2026-06-24</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                <publicatiedatum>2026-06-26</publicatiedatum>
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienummer>157</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </inwerkingtreding>
+        </details>
+        <details>
+          <betreft>wijziging</betreft>
+          <ontstaansbron>
+            <bron type="oorspronkelijk">
+              <dossiernummer>36881</dossiernummer>
+              <ondertekening>2026-06-24</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2026-155">
+                <publicatiedatum>2026-06-26</publicatiedatum>
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienummer>155</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </ontstaansbron>
+          <inwerkingtreding>
+            <bron xsi:type="bron_groot" type="oorspronkelijk">
+              <ondertekening>2026-06-24</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                <publicatiedatum>2026-06-26</publicatiedatum>
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienummer>157</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </inwerkingtreding>
+        </details>
+      </datum>
+    </regeling>
+    <regelingelementen>
+      <regelingelement label-id="17794884">
+        <datum waarde="2026-07-01" versie-id="31658932">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794894">
+        <datum waarde="2026-07-01" versie-id="31658942">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794904">
+        <datum waarde="2026-07-01" versie-id="31658952">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794914">
+        <datum label="Artikel I" versie-id="31664222">
+          <details isvoorafgaand="false">
+            <betreft>wijziging</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <opmerkingen>
+              <opmerking type="Alg">
+                <al>Onderdeel A.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+        </datum>
+        <datum waarde="2026-07-01" label="Artikel I" versie-id="31658962">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+            <opmerkingen>
+              <opmerking type="Alg">
+                <al>Onderdeel B.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794924">
+        <datum label="Artikel II" versie-id="31664402">
+          <details isvoorafgaand="false">
+            <betreft>wijziging</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <opmerkingen>
+              <opmerking type="Alg">
+                <al>Onderdelen B, onder 2 en F, onder 3.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+          <details isvoorafgaand="false">
+            <betreft>wijziging</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36881</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-155">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>155</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <opmerkingen>
+              <opmerking type="Inwtr">
+                <al>De wijziging op onderdeel F, onder 3, vanuit Stb. 2026/155 is in
+    werking getreden op 1 juli 2026 door Stb. 2026/157. Onderdeel F,
+    onder 3,  van Stb. 2026/156 is nog niet in werking getreden.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+        </datum>
+        <datum waarde="2026-07-01" label="Artikel II" versie-id="31658972">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+            <opmerkingen>
+              <opmerking type="Alg">
+                <al>Onderdelen A, B, onderdeel 1, C tot en met E, F, onderdelen     1
+    en 2, en G tot en met K.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794934">
+        <datum label="Artikel III" versie-id="31664252">
+          <details isvoorafgaand="false">
+            <betreft>wijziging</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <opmerkingen>
+              <opmerking type="Alg">
+                <al>Onderdelen HA, artikel 16.83b, en M.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+        </datum>
+        <datum waarde="2026-07-01" label="Artikel III" versie-id="31664422">
+          <details isvoorafgaand="false">
+            <betreft>wijziging</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36881</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-155">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>155</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+          <details isvoorafgaand="true">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+            <opmerkingen>
+              <opmerking type="Alg">
+                <al>Onderdelen A tot en  met H, Ha, artikel 16.83a,  I tot en met L,
+    en Ma tot en met O.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794944">
+        <datum waarde="2026-07-01" label="Artikel IV" versie-id="31658992">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794954">
+        <datum waarde="2026-07-01" label="Artikel V" versie-id="31659002">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794964">
+        <datum waarde="2026-07-01" label="Artikel VI" versie-id="31659012">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794974">
+        <datum waarde="2026-07-01" label="Artikel VII" versie-id="31659022">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+              <bron type="juncto">
+                <dossiernummer>36881</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-155">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>155</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794984">
+        <datum waarde="2026-07-01" label="Artikel VIIa" versie-id="31659032">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17794994">
+        <datum waarde="2026-07-01" label="Artikel VIII" versie-id="31659042">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17795004">
+        <datum waarde="2026-07-01" label="Artikel IX" versie-id="31659052">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17795014">
+        <datum waarde="2026-07-01" label="Artikel X" versie-id="31659062">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17795024">
+        <datum waarde="2026-07-01" label="Artikel XI" versie-id="31659072">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17795034">
+        <datum waarde="2026-07-01" versie-id="31659082">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17795044">
+        <datum waarde="2026-07-01" versie-id="31664272">
+          <details isvoorafgaand="true">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36512</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-156">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>156</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17797274">
+        <datum waarde="2026-07-01" label="Artikel IXa" versie-id="31664302">
+          <details isvoorafgaand="false">
+            <betreft>nieuw</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <dossiernummer>36881</dossiernummer>
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-155">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>155</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2026-06-24</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2026-157">
+                  <publicatiedatum>2026-06-26</publicatiedatum>
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienummer>157</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+    </regelingelementen>
+  </wijzigingen>
+  <owms:meta owms-version="4.0">
+    <owms:kern>
+      <dcterms:identifier>BWBR0052753</dcterms:identifier>
+      <dcterms:title xml:lang="nl">Wet versterking regie volkshuisvesting</dcterms:title>
+      <dcterms:language>nl</dcterms:language>
+      <dcterms:type>wet</dcterms:type>
+      <dcterms:modified>2026-12-09</dcterms:modified>
+      <overheid:authority>Binnenlandse Zaken en Koninkrijksrelaties</overheid:authority>
+    </owms:kern>
+  </owms:meta>
+</wetstechnische-informatie>

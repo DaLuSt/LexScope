@@ -15,7 +15,8 @@ Persoonsgegevens zijn niet opgevraagd: `ZaakActor` staat er zonder naam in; `Ste
 | `overheid/handelingen-zoeken.xml` | repository.overheid.nl SRU 2.0 | Drie stukken uit de Handelingen van de Eerste Kamer. Drie van de 22 records; het totaal is daarop aangepast. Opgehaald op 25 december 2026 |
 | `overheid/h-ek-*.xml` | repository.overheid.nl | Stemmingen en hamerstukken van de Eerste Kamer. Ingekort: alleen het onderwerp en de alinea met de uitkomst, zonder metadata, sprekers en namen van leden (ook niet in de naam van een fractie). Opgehaald op 25 december 2026 |
 | `bwb/sru-stb-2026-27.xml` | zoekservice.overheid.nl, BWB | Van Staatsbladnummer naar geraakte regeling |
-| `bwb/BWBR0052660.WTI` | BWB-repository | Gestructureerde inwerkingtredingsdatum |
+| `bwb/BWBR0052660.WTI` | BWB-repository | Gestructureerde inwerkingtredingsdatum en redactionele citeertitel |
+| `bwb/BWBR0052753.WTI` | BWB-repository | Officiële citeertitel. Opgehaald op 25 december 2026 |
 | `eu/voorstel-52021PC0206.csv` | Cellar SPARQL | Eigenschappen van een Commissievoorstel |
 | `eu/verordening-32024R1689.csv` | Cellar SPARQL | Eigenschappen van een vastgestelde verordening |
 | `eu/gebeurtenissen-2021-106.csv` | Cellar SPARQL | Gebeurtenissen van één procedure |

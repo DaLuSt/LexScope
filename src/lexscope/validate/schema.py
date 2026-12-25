@@ -12,7 +12,8 @@ MAYBE_DAY = {"anyOf": [DAY, {"type": "null"}]}
 SOURCE = {"enum": [TWEEDE_KAMER, STAATSBLAD, BWB, CELLAR]}
 URL = {
     "type": "string",
-    "pattern": r"^https://(www\.tweedekamer\.nl|zoek\.officielebekendmakingen\.nl|eur-lex\.europa\.eu)/",
+    "pattern": r"^https://(www\.tweedekamer\.nl|zoek\.officielebekendmakingen\.nl"
+    r"|wetten\.overheid\.nl|eur-lex\.europa\.eu)/",
 }
 
 

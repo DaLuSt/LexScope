@@ -107,7 +107,10 @@ class Dossier:
         self.quality_notes.append(note)
 
     def finish(self) -> None:
-        """Zet gebeurtenissen en documenten op datum. Onbekende datums komen achteraan."""
+        """Zet gebeurtenissen en documenten op datum, en relaties op soort en nummer.
+
+        Onbekende datums komen achteraan.
+        """
         self.events = sorted(
             dict.fromkeys(self.events),
             key=lambda e: (e.date is None, e.date or "", e.kind, e.label),
@@ -115,6 +118,7 @@ class Dossier:
         self.documents = sorted(
             dict.fromkeys(self.documents), key=lambda d: (d.date is None, d.date or "", d.id)
         )
+        self.relations = sorted(dict.fromkeys(self.relations), key=lambda r: (r.kind, r.target))
         self.sources = sorted({e.source for e in self.events} | {d.source for d in self.documents})
 
     def to_dict(self) -> dict:
