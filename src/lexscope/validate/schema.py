@@ -3,7 +3,7 @@
 from jsonschema import Draft202012Validator
 
 from lexscope.model import DateStatus, Phase, Quality
-from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
+from lexscope.normalize import BUDGET, BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
 
 TEXT = {"type": "string", "minLength": 1}
 TEXTS = {"type": "array", "items": TEXT, "uniqueItems": True}
@@ -33,10 +33,13 @@ def _list(**properties) -> dict:
 DOSSIER = _object(
     id={
         "type": "string",
-        "pattern": r"^(nl-(\d+|stb-\d{4}-\d+)|eu-(\d{4}-\d{4}-[a-z]+|\d{5}([RL]|PC)\d{4}))$",
+        "pattern": r"^(nl-(\d+(-[A-Z]+)?|stb-\d{4}-\d+)"
+        r"|eu-(\d{4}-\d{4}-[a-z]+|\d{5}([RL]|PC)\d{4}))$",
     },
     origin={"enum": ["nl", "eu"]},
-    kind={"enum": ["wet", "rijkswet", "amvb", "rijks-amvb", "verordening", "richtlijn"]},
+    kind={
+        "enum": ["wet", "rijkswet", "amvb", "rijks-amvb", BUDGET, "verordening", "richtlijn"],
+    },
     title=TEXT,
     url=URL,
     language={"enum": ["nl", "en"]},

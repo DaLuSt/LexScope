@@ -48,11 +48,12 @@ def index(
 def timeline(records: list[dict]) -> dict:
     """Gebeurtenissen als [datum, dossier, naam, verwacht], met dossiers en namen als verwijzing.
 
-    Alleen mijlpalen, en alles met een verwachte datum, zoals een gepland debat.
+    Alleen mijlpalen, en alles met een verwachte datum, zoals een gepland debat. Zonder
+    begrotingswetten.
     """
     ids, labels = {}, {}
     rows = set()
-    for record in records:
+    for record in figures.counted(records):
         for event in record["events"]:
             expected = event["date_status"] == DateStatus.EXPECTED
             if event["date"] and (expected or event["kind"] in figures.MILESTONES):

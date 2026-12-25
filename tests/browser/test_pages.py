@@ -580,7 +580,7 @@ def test_export_begint_niet_twee_keer_en_houdt_de_focus(open_page):
     waiting, downloads = [], []
     page.route("**/dossiers.csv", lambda route: waiting.append(route))
     page.on("download", lambda download: downloads.append(download))
-    button, notice = exporter(page), page.get_by_role("status").last
+    button, notice = exporter(page), page.locator("#export-melding")
     top = "item => item.getBoundingClientRect().top + scrollY"
     place, label = button.evaluate(top), button.inner_text()
     button.focus()
@@ -893,6 +893,144 @@ def test_onbekend_filter_uit_een_link_wordt_gemeld(open_page):
     expect(page.locator("#onbekend")).to_be_hidden()
 
 
+def test_begrotingswetten_alleen_als_iemand_erom_vraagt(open_page, dataset, site, tmp_path):
+    before = found(open_page("dossiers.html"))
+    budget = dataset.records["nl-stb-2026-1"] | {"id": "nl-36800-XV", "kind": "begrotingswet"}
+    dataset.records["nl-36800-XV"] = budget | {"identifiers": {"kamerstuk": ["36800-XV"]}}
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossiers.html")
+    assert found(page) == before
+    chosen = page.get_by_label("Type", exact=True)
+    assert chosen.locator("option:checked").text_content() == "Alle typen, zonder begrotingswetten"
+    chosen.select_option("Begrotingswet")
+    assert found(page) == 1
+    link = page.locator("#resultaten li a")
+    assert link.get_attribute("href") == "dossier/nl-36800-XV.html"
+    assert found(open_page("dossiers.html?type=begrotingswet&q=36800+XV")) == 1
+
+
+@pytest.fixture
+def with_budgets(dataset, site, tmp_path):
+    """Drie begrotingswetten: twee uit 2026 met de sector Zorg, en één uit 2025 zonder sector."""
+    for suffix, year, subjects in (
+        ("XV", "2026", ["Zorg en gezondheid | Organisatie en beleid"]),
+        ("XVI", "2026", ["Zorg en gezondheid | Organisatie en beleid"]),
+        ("V", "2025", ["Financiën | Begroting"]),
+    ):
+        budget = dataset.records["nl-stb-2026-1"] | {"id": f"nl-36800-{suffix}"}
+        budget |= {"kind": "begrotingswet", "title": f"Begrotingsstaat {suffix}"}
+        budget |= {"identifiers": {"kamerstuk": [f"36800-{suffix}"]}, "subjects": subjects}
+        budget |= {"alternative_titles": [], "documents": [], "relations": []}
+        budget["events"] = [budget["events"][0] | {"date": f"{year}-10-19"}]
+        dataset.records[budget["id"]] = budget
+    build(dataset, tmp_path / "www/LexScope")
+
+
+SHOW_BUDGETS = "Toon begrotingswetten"
+
+
+@pytest.mark.parametrize("size", SIZES)
+def test_zoeken_meldt_begrotingswetten_die_niet_in_de_lijst_staan(
+    open_page, with_budgets, site, size
+):
+    page = open_page("dossiers.html?herkomst=nl", size)
+    note = page.locator("#begrotingen")
+    expect(note).to_have_attribute("role", "status")
+    expect(note).to_be_empty()
+    page.get_by_role("searchbox").fill("36800 XV")
+    expect(note).to_contain_text("Wel 2 begrotingswetten gevonden.")
+    assert found(page) == 0
+    check_page(page)
+    page.get_by_role("searchbox").fill("begrotingsstaat XVI")
+    expect(note).to_contain_text("Wel 1 begrotingswet gevonden.")
+    expect(page).to_have_url(re.compile("XVI"))
+
+    button = page.get_by_role("button", name=SHOW_BUDGETS)
+    button.focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(
+        f"{site}/dossiers.html?q=begrotingsstaat+XVI&herkomst=nl&type=begrotingswet"
+    )
+    assert found(page) == 1
+    expect(note).to_be_empty()
+    link = page.locator("#resultaten li a")
+    expect(link).to_be_focused()
+    assert link.get_attribute("href") == "dossier/nl-36800-XVI.html"
+    page.go_back()
+    expect(note).to_contain_text("Wel 1 begrotingswet gevonden.")
+    expect(page.get_by_label("Type", exact=True)).to_have_value("")
+
+
+@pytest.mark.parametrize(
+    ("query", "text"),
+    [
+        ("", ""),
+        ("?jaar=2025", ""),
+        ("?q=36777", ""),
+        ("?q=36800&type=wet", ""),
+        ("?q=36800&type=begrotingswet", ""),
+        ("?q=36800&herkomst=eu", ""),
+        ("?q=36800&lijst=actief", ""),
+        ("?q=36800&jaar=2025", "Wel 1 begrotingswet"),
+        ("?q=36800&sector=zorg", "Wel 2 begrotingswetten"),
+        ("?q=36+800+XV,+nr.+2", "Wel 2 begrotingswetten"),
+        ("?q=Kamerstukken+II+2025/26,+36800-V-1", "Wel 1 begrotingswet"),
+        ("?q=begrotingsstaat", "Wel 3 begrotingswetten"),
+    ],
+)
+def test_melding_over_begrotingswetten_volgt_de_filters(open_page, with_budgets, query, text):
+    page = open_page(f"dossiers.html{query}")
+    note = page.locator("#begrotingen").inner_text()
+    assert note.replace("\n", " ").strip() == (f"{text} gevonden. {SHOW_BUDGETS}" if text else "")
+
+
+@pytest.mark.parametrize("reading", READING)
+def test_melding_over_begrotingswetten_past(browser, with_budgets, site, reading):
+    width, style = READING[reading]
+    page = browser.new_page(viewport={"width": width, "height": 800}, bypass_csp=True)
+    page.goto(f"{site}/dossiers.html?q=36800")
+    page.add_style_tag(content=style)
+    expect(page.get_by_role("button", name=SHOW_BUDGETS)).to_be_visible()
+    assert page.evaluate(OVERFLOWING) == []
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+def test_melding_over_begrotingswetten_naast_andere_treffers(open_page, with_budgets):
+    page = open_page("dossiers.html?q=nl")
+    page.get_by_role("searchbox").fill("e")
+    note = page.locator("#begrotingen")
+    expect(note).to_contain_text("Ook 3 begrotingswetten gevonden.")
+    assert found(page) > 0
+    # Een schermlezer hoort dezelfde melding niet nog eens als alleen de lijst verandert.
+    note.evaluate(
+        """item => {
+          window.changed = 0;
+          new MutationObserver((all) => { changed += all.length; })
+            .observe(item, { subtree: true, childList: true, characterData: true });
+        }"""
+    )
+    page.get_by_role("searchbox").fill("s")
+    expect(page).to_have_url(re.compile("q=s$"))
+    page.get_by_label("Herkomst").select_option("nl")
+    assert page.evaluate("changed") == 0
+
+
+def test_sector_van_een_begrotingswet(open_page, with_budgets, dataset):
+    """De aantallen per sector gaan over de andere dossiers, en de lijst zonder type ook."""
+    page = open_page("sectoren.html")
+    assert "Begrotingswetten tellen hierbij niet mee" in page.locator("main").inner_text()
+    assert page.locator('main a[href="dossiers.html?sector=zorg&herkomst=nl"]').count() == 0
+    page = open_page("dossiers.html?sector=zorg&herkomst=nl")
+    assert found(page) == 0
+    note = page.locator("#sector-uitleg")
+    expect(note).to_contain_text("Geen Nederlandse dossiers", use_inner_text=True)
+    page.get_by_label("Type", exact=True).select_option("begrotingswet")
+    assert found(page) == 2
+    expect(note).not_to_contain_text("Geen Nederlandse dossiers", use_inner_text=True)
+    expect(note).to_contain_text("Begrotingswetten tellen hierbij niet mee", use_inner_text=True)
+
+
 def test_toon_meer(open_page, dataset, site, tmp_path):
     for number in range(100, 130):
         copy = {**dataset.records["nl-stb-2026-1"], "id": f"nl-stb-2026-{number}"}
@@ -1129,6 +1267,28 @@ def test_mijn_overzicht_is_eerlijk_over_sectoren(open_page):
     expect(note).to_contain_text("kunnen wel een sector raken", use_inner_text=True)
 
 
+def test_mijn_overzicht_laat_begrotingswetten_weg(open_page, with_budgets, dataset):
+    page = open_page("mijn.html")
+    assert not page.get_by_role("checkbox", name="Begrotingswet", include_hidden=True).count()
+    others = [r for r in dataset.records.values() if r["kind"] != "begrotingswet"]
+    choose(page, "Nederland")
+    expected = sum(item["origin"] == "nl" for item in others)
+    expect(page.locator("#aantal")).to_have_text(f"{expected} dossiers passen bij je keuze.")
+    for section in ("recent", "komend", "lopend"):
+        while page.locator(f"#{section} button").is_visible():
+            page.locator(f"#{section} button").click()
+    assert not page.locator('main a[href*="36800"]').count()
+    # De sector heeft alleen Nederlandse begrotingswetten, en die staan hier niet.
+    choose(page, "Nederland", "Zorg en gezondheidszorg")
+    expect(page.locator("#aantal")).to_have_text("Geen dossiers bij deze keuze.")
+    note = page.locator("#sector-uitleg")
+    expect(note).to_contain_text("Geen Nederlandse dossiers", use_inner_text=True)
+    # Een keuze voor dit type kan in een bestand staan, maar bestaat hier niet.
+    upload(page, '{"herkomst": ["eu"], "type": ["begrotingswet"]}')
+    expect(page.locator("#melding")).to_contain_text("1 waarde uit het bestand kent LexScope niet")
+    assert kept(page) == '{"herkomst":["eu"]}'
+
+
 def test_keuze_blijft_alleen_in_de_browser(browser, site):
     """De aanvragen verraden niet wat, en ook niet dat er iets is gekozen."""
     context = browser.new_context(accept_downloads=True)
@@ -1281,6 +1441,7 @@ def test_zonder_opslag_werkt_de_pagina_en_zegt_ze_dat(browser, site, broken):
     [
         ("kapot", None, "De bewaarde keuze was niet te lezen"),
         ('{"sector": ["oud"]}', None, "De bewaarde keuze was niet te lezen"),
+        ('{"type": ["begrotingswet"]}', None, "De bewaarde keuze was niet te lezen"),
         ('{"sector": ["oud", "zorg"]}', '{"sector":["zorg"]}', "1 waarde uit je bewaarde keuze"),
     ],
 )

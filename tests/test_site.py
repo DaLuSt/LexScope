@@ -81,6 +81,55 @@ def test_kerncijfers_per_fase(phase, expected):
     assert set(figures.selections(record(phase=phase), TODAY)) == expected
 
 
+def test_begrotingswetten_staan_buiten_cijfers_lijsten_en_tijdlijn():
+    events = [
+        ("ingediend", "2026-12-01", FIXED),
+        ("gepubliceerd", "2026-12-20", FIXED),
+        ("in-werking", "2027-01-01", FIXED),
+    ]
+    laws = [record(phase=phase, events=events) for phase in ("ingediend", "gepubliceerd")]
+    budgets = [item | {"id": "nl-36800-XV", "kind": "begrotingswet"} for item in laws]
+    for figure in (
+        *(figures.key_figures, figures.recent, figures.new, figures.upcoming, figures.kinds),
+        *(lambda records, today: figures.phases(records), lambda r, today: search.timeline(r)),
+    ):
+        assert figure(laws + budgets, TODAY) == figure(laws, TODAY) != figure([], TODAY)
+    assert figures.selections(budgets[0], TODAY) == []
+
+
+def test_begrotingswet_beweert_niet_dat_zij_nog_niet_geldt():
+    """De bronnen geven haar ingangsdatum niet; meestal is die al bereikt."""
+    published = record("begrotingswet", "gepubliceerd", [("gepubliceerd", "2025-03-04", FIXED)])
+    assert figures.effect(published, TODAY) == ""
+    assert "Hierna" not in dict(figures.steps(published, TODAY))
+    assert figures.effect(published | {"status": {"phase": "ingediend"}}, TODAY) == "onbekend"
+
+
+def test_begrotingswet_op_de_website(tmp_path, dataset):
+    def contents(out):
+        build(dataset, out)
+        return {p.relative_to(out).as_posix(): p.read_text() for p in out.rglob("*.*ml")}
+
+    before = contents(tmp_path / "voor")
+    budget = dataset.records["nl-stb-2026-1"] | {"id": "nl-36800-XV", "kind": "begrotingswet"}
+    dataset.records["nl-36800-XV"] = budget | {"identifiers": {}, "relations": []}
+    after = contents(tmp_path / "na")
+    changed = {name for name in after if after[name] != before.get(name)}
+    pages = {"alle-dossiers.html", "dossiers.html", "tijdlijn.html", "mijn.html"}
+    assert changed == {"dossier/nl-36800-XV.html", *pages}
+    for name in ("tijdlijn.html", "mijn.html"):  # Alleen het adres van de zoekindex is anders.
+        words = before[name].split()
+        assert Counter(words) - Counter(after[name].split()) == {
+            next(word for word in words if "zoekindex" in word): 1
+        }
+        assert "begrotingswet" not in after[name]
+    assert "<dd>Begrotingswet</dd>" in after["dossier/nl-36800-XV.html"]
+    assert "Begrotingswetten: 1." in after["alle-dossiers.html"]
+    assert '<option value="begrotingswet">Begrotingswet</option>' in after["dossiers.html"]
+    rows = json.loads((tmp_path / "na/zoekindex.json").read_text())
+    assert [row["lijst"] for row in rows if row["type"] == "begrotingswet"] == [[]]
+
+
 def test_vergelijking_telt_publicaties_over_twaalf_maanden():
     days = ("2025-12-01", "2026-01-15", "2026-12-01")
     records = [record(events=[("gepubliceerd", day, FIXED)]) for day in days]

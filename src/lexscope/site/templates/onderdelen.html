@@ -47,7 +47,7 @@
 
 {# Van hoeveel dossiers de sector niet bekend is. Nodig: `sector_totals` en `sector_unknown`. #}
 {% macro without_sector() %}
-Bij {{ sector_unknown.nl|duizendtallen }} van de {{ sector_totals.nl|duizendtallen }} Nederlandse en {{ sector_unknown.eu|duizendtallen }} van de {{ sector_totals.eu|duizendtallen }} Europese dossiers is geen sector bekend. Ook kan een dossier meer sectoren raken dan uit de bron blijkt.
+Bij {{ sector_unknown.nl|duizendtallen }} van de {{ sector_totals.nl|duizendtallen }} Nederlandse en {{ sector_unknown.eu|duizendtallen }} van de {{ sector_totals.eu|duizendtallen }} Europese dossiers is geen sector bekend. Begrotingswetten tellen hierbij niet mee. Ook kan een dossier meer sectoren raken dan uit de bron blijkt.
 {%- endmacro %}
 
 {# Leeg betekent dat een passend onderwerp ontbreekt, niet dat er niets speelt. #}

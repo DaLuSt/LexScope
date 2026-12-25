@@ -68,7 +68,7 @@ def write(
     """Schrijf de RSS-feeds en de map `export`. `moment` is het moment van de dataset."""
     records = sorted(dataset.records.values(), key=lambda record: record["id"])
     (out / "export").mkdir()
-    _feeds(out, records, moment, short_title, sectors, base_url)
+    _feeds(out, figures.counted(records), moment, short_title, sectors, base_url)
     _json(out / "export/dossiers.json", records, dataset.meta, sectors, base_url)
     _csv(out / "export/dossiers.csv", records, moment, short_title, sectors, base_url)
 

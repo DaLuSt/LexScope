@@ -37,6 +37,19 @@ def test_geldig_dossier(record):
     assert rules.check([record], TODAY) == []
 
 
+def test_begrotingen_delen_een_nummer_maar_geen_dossier(record):
+    def budget(suffix, *numbers):
+        changes = {"id": f"nl-36800-{suffix}", "origin": "nl", "kind": "begrotingswet"}
+        return record | changes | {"identifiers": {"kamerstuk": list(numbers)}}
+
+    series = [budget("XV", "36800-XV"), budget("XVI", "36800-XVI"), budget("V", "36800")]
+    assert messages(*series) == []
+    twice = messages(budget("XV", "36800-XV"), budget("V", "36800-XV"))
+    assert twice == ["kamerstuk 36800-XV komt vaker voor: nl-36800-XV, nl-36800-V"]
+    kingdom = messages(budget("XV", "36932"), budget("V", "36932 (R2193)"))
+    assert kingdom == ["kamerstuk 36932 komt vaker voor: nl-36800-XV, nl-36800-V"]
+
+
 def change_status(**changes):
     return lambda record: record["status"].update(changes)
 

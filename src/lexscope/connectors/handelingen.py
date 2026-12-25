@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 
 from lexscope.connectors.sru import search
 from lexscope.connectors.staatsblad import URL, required
+from lexscope.connectors.tweede_kamer import BUDGET
 from lexscope.http import SourceError, fetch
 from lexscope.xmltools import find, parse_xml, texts
 
@@ -35,7 +36,8 @@ def add_votes(bills: list[dict], previous: list[dict], *, get=fetch) -> None:
     """Zet bij voorstellen met alleen onleesbare brieven de `Handelingen` over het besluit.
 
     Een stuk dat al is gelezen, wordt niet opnieuw opgehaald. Lukt het ophalen niet, dan blijft
-    staan wat al bekend was en probeert de volgende run het weer.
+    staan wat al bekend was en probeert de volgende run het weer. Begrotingen doen niet mee: hun
+    nummer is zonder toevoeging niet van één voorstel.
     """
     known = {bill["Id"]: bill["Handelingen"] for bill in previous if "Handelingen" in bill}
     pending: dict[str, dict] = {}
@@ -44,7 +46,7 @@ def add_votes(bills: list[dict], previous: list[dict], *, get=fetch) -> None:
             bill["Handelingen"] = list(known[bill["Id"]])
         read = [item["Uitkomst"] for item in bill.get("Document", []) if "Uitkomst" in item]
         read += [item["Uitkomst"] for item in bill.get("Handelingen", [])]
-        if read and not any(read):
+        if read and not any(read) and bill.get("Soort") != BUDGET:
             pending |= dict.fromkeys(_numbers(bill), bill)
     if not pending:
         return

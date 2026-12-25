@@ -55,12 +55,17 @@ export function dateEntry({ day, row, name, expected, ahead }) {
   return entry(row, make("time", { datetime: day }, dutchDate(day)), name, ...badge);
 }
 
+/** Begrotingswetten staan alleen in een lijst als iemand dit type kiest. */
+export const BUDGET = "begrotingswet";
+
 /** Zeg bij een sector dat de lijst niet volledig is, en waarom een herkomst ontbreekt. */
-export function explain(sectors = [], origins = []) {
+export function explain(sectors = [], origins = [], type = "") {
   for (const note of document.querySelectorAll("#sector-uitleg [data-sectoren]")) {
     const { sectoren, nietBij } = note.dataset;
     const fits = sectoren.split(" ").some((key) => sectors.includes(key));
-    note.toggleAttribute("hidden", !fits || (origins.length === 1 && origins[0] === nietBij));
+    // "Geen Nederlandse dossiers" gaat niet over begrotingswetten.
+    const other = nietBij && (type === BUDGET || (origins.length === 1 && origins[0] === nietBij));
+    note.toggleAttribute("hidden", !fits || Boolean(other));
   }
 }
 

@@ -46,6 +46,19 @@ Voor de lijst met voorhangzaken werkt het hetzelfde, met de keuze `voorhang`.
 
 Accepteren geldt voor één run. Een leeg of onvolledig antwoord en een ongeldig dossier zijn niet te accepteren. Bij een onvolledig antwoord helpt afwachten; voor een ongeldig dossier is een aanpassing van de code nodig.
 
+### Eenmalig: begrotingswetten (#5)
+
+Vanaf regelversie 12 vraagt LexScope de Tweede Kamer ook om begrotingen. De eerste keer zijn dat ongeveer 272 zaken extra op 427, meer dan de grens van 15%. Die grens blijft staan, dus een mens moet dit één keer goedkeuren:
+
+1. Start na het samenvoegen **Dagelijks** met de hand, met `accepteer` op `geen`. LexScope houdt het antwoord van de Tweede Kamer dan tegen en opent een storingsissue met het verschil, zoals "272 records meer dan de vorige 427".
+2. Vergelijk dat verschil met het [aantal begrotingen bij de bron](https://gegevensmagazijn.tweedekamer.nl/OData/v5/Zaak?$count=true&$top=0&$filter=Soort%20eq%20%27Begroting%27%20and%20Verwijderd%20eq%20false%20and%20%28Datum%20ge%202024-12-24T00:00:00Z%20or%20Afgedaan%20eq%20false%20or%20Document/any%28d:d/Datum%20ge%202024-12-24T00:00:00Z%29%29) (`@odata.count`). Zijn ze gelijk, dan is het aantal gewone voorstellen hetzelfde gebleven. Een klein verschil kan door nieuwe voorstellen komen; zoek dat eerst uit. Accepteer niet als je het niet kunt verklaren.
+3. Start **Dagelijks** opnieuw, met `accepteer` op `tweede-kamer`. Vink `accepteer_dossiers` niet aan; dat is niet nodig.
+4. Controleer het resultaat: ongeveer 336 dossiers erbij en dezelfde kerncijfers op het dashboard, op nieuwe ontwikkelingen van die dag na. Het issue sluit vanzelf.
+
+De goedkeuring geldt alleen voor de run waarin je die geeft. Heeft de Tweede Kamer juist dan een storing, dan is ze verbruikt en begin je opnieuw bij stap 3.
+
+Tot de goedkeuring weigert elke run het antwoord van de Tweede Kamer. Ook gewone wetsvoorstellen krijgen dan geen nieuwe stappen, en begrotingswetten uit het Staatsblad wachten. Wacht er dus niet te lang mee.
+
 ## Pagina te groot
 
 De website is dan gewoon gepubliceerd, maar een pagina haalt meer op dan de grens in [`config.toml`](config.toml).

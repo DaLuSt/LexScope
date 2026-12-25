@@ -4,7 +4,6 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 
 ## Wat ontbreekt
 
-- **Begrotingswetten.** Bewust niet opgenomen ([#5](https://github.com/DaLuSt/LexScope/issues/5)).
 - **Gedelegeerde en uitvoeringsverordeningen van de EU** ([#4](https://github.com/DaLuSt/LexScope/issues/4), [onderzoek](docs/onderzoek/fase-2-gedelegeerd.md)). Eén staat er toch in, als gewone verordening: `32025R1434` heeft in de EU-bron de verkeerde soort. LexScope leidt een soort niet uit de titel af.
 - **De voorfase van AMvB's.** Een AMvB verschijnt pas als ze in het Staatsblad staat ([onderzoek](docs/onderzoek/fase-2-amvb-voorfase.md)).
 - **Dossiers van vóór 24 december 2024,** behalve als ze toen nog liepen of daarna een document kregen ([#8](https://github.com/DaLuSt/LexScope/issues/8)).
@@ -19,6 +18,11 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 - **De wettelijke grondslag** staat alleen bij AMvB's die in het Basiswettenbestand een eigen regeling hebben, ongeveer 30%. Ontbreekt ze, dan betekent dat niet dat er geen is. Ook kan een wet ontbreken als het Basiswettenbestand die zonder nummer noemt. EU-regels en internationale besluiten staan er niet bij ([onderzoek](docs/onderzoek/fase-4-grondslag-amvb.md)).
 - **Voorhang:** de Tweede Kamer zegt niet of een ontwerp een AMvB, een ministeriële regeling of iets anders is, en ook niet welke publicatie eruit volgde. Of de einddatum wordt bijgewerkt na een verlenging, is niet vastgesteld.
 - **De koppeling van een wet aan haar wetsvoorstel** wacht soms op bevestiging. Tot die tijd staan het voorstel en de publicatie als twee dossiers in LexScope.
+- **Begrotingswetten** tellen niet mee in de cijfers en staan niet in Nieuw, de tijdlijn en de feeds. Bij Dossiers verschijnen ze pas als je dat type kiest; een zoekvraag meldt wel hoeveel er zijn ([#5](https://github.com/DaLuSt/LexScope/issues/5)).
+  - De ingangsdatum ontbreekt bijna altijd, want die staat alleen in de wettekst. De status blijft dan "gepubliceerd", ook als de wet al geldt. De uitzondering is `stb-2025-46`: die wijzigt ook de Wet forensische zorg, en daarvan geeft het Basiswettenbestand de datum.
+  - Bij zes publicaties geeft het Staatsblad in zijn gegevens geen of een verkeerd Kamerstuknummer. Vijf daarvan staan los van hun voorstel in LexScope: `stb-2026-134`, `stb-2026-135`, `stb-2026-240`, `stb-2026-323` en `stb-2026-408`. De voorstellen 36800-IIA, 36800-IV, 36915-XII, 36945-A en 37035-XVII lijken daardoor nog niet gepubliceerd. Van de zesde, `stb-2025-3`, volgt LexScope het voorstel niet, omdat het van vóór de begindatum is.
+  - Bij `stb-2025-47` en `stb-2025-55` volgt het type alleen uit de titel. Dat staat ook bij het dossier.
+  - Wet 36757 staat twee keer in het Staatsblad. `stb-2025-330` herhaalt `stb-2025-287`, met dezelfde datum van ondertekening en een uitgebreidere begrotingsstaat. De bron zegt niet waarom. De status noemt de laatste publicatie.
 - **Het advies van de Raad van State bij een AMvB** staat er alleen als het adviesnummer bij beide publicaties klopt. Bij ongeveer drie op de tien AMvB's staat er geen. Dat betekent niet dat er geen advies is: het verschijnt vaak later dan het Staatsblad, en soms ontbreekt het nummer of is het verkeerd.
 - **Nederlandse omzetting van richtlijnen** toont alleen wat Nederland bij de EU heeft gemeld. Geen vermelding betekent niet dat er geen omzetting is.
 - **Tegenstrijdige EU-gegevens** komen voor. Zulke dossiers zijn gemarkeerd.

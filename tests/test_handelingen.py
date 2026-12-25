@@ -129,6 +129,14 @@ def test_zonder_onleesbare_brief_geen_aanvraag(fixture_bytes):
     assert source.queries == []
 
 
+def test_begroting_zoekt_niet_in_de_handelingen(fixture_bytes):
+    """Haar nummer is zonder toevoeging niet van één voorstel."""
+    source = Source(fixture_bytes)
+    budget = bill(36797, None, suffix="XV") | {"Soort": "Begroting"}
+    handelingen.add_votes([budget], [], get=source)
+    assert source.queries == []
+
+
 def test_mislukt_stuk_houdt_de_rest_niet_tegen(fixture_bytes, capsys):
     bills = [bill(36704, None), bill(36671, None), bill(36797, None)]
     source = Source(fixture_bytes, broken=[OTHER_WORDS])

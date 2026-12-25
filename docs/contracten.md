@@ -74,6 +74,8 @@ def write(
 
 Alles is UTF-8. Deze paden veranderen niet meer na publicatie.
 
+**Begrotingswetten** staan wel in `export/dossiers.json` en `export/dossiers.csv`, herkenbaar aan `kind` en `type` `begrotingswet`. Ze staan niet in `rss.xml` en de feeds per sector. Zie [4.7](#47-begrotingswetten).
+
 ### 3.2 RSS
 
 RSS 2.0, gemaakt met `xml.etree.ElementTree`.
@@ -101,7 +103,7 @@ Volgorde: datum aflopend, daarna dossier-ID en `kind` aflopend.
 **Feed per sector** (`rss/{sleutel}.xml`, zoals `rss/zorg.xml`). De sleutel is die uit `sectoren.toml`.
 
 - **Zelfde berichten:** elk bericht is gelijk aan dat in `rss.xml`, met dezelfde `guid`, periode en volgorde. Een dossier met meer sectoren staat in meer feeds. Feedlezers die de `guid` over feeds heen vergelijken, tonen het dan één keer.
-- **Welke feeds bestaan:** elke sector met minstens één dossier heeft een feed, ook als er in de periode geen berichten zijn. Anders verdwijnt in een rustige maand een adres waarop iemand geabonneerd is. In Python: een sector heeft een feed als `sum(sector["counts"].values()) > 0` in `overview()["sectors"]` (zie [4.5](#45-sectoren)). Link alleen naar die feeds.
+- **Welke feeds bestaan:** elke sector met minstens één dossier dat geen begrotingswet is, heeft een feed, ook als er in de periode geen berichten zijn. Anders verdwijnt in een rustige maand een adres waarop iemand geabonneerd is. In Python: een sector heeft een feed als `sum(sector["counts"].values()) > 0` in `overview()["sectors"]` (zie [4.5](#45-sectoren)). Link alleen naar die feeds.
 - **Kanaal:** `title` is "LexScope: ontwikkelingen in wetgeving ({naam})" en `atom:link` wijst naar de feed zelf. `description` noemt de sector, en zegt dat het een indeling van LexScope is en dat de feed niet volledig is. De rest is gelijk aan `rss.xml`.
 - **Niet volledig:** een dossier zonder sector staat alleen in `rss.xml`. In de gegevens van 25 december 2026 gold dat voor alle 246 lopende Nederlandse voorstellen. Zeg dit ook bij de link.
 - **Vast adres:** een sleutel in `sectoren.toml` hernoemen of weghalen breekt de feed. Dat vraagt eerst een oplossing voor abonnees. Een andere naam bij dezelfde sleutel kan wel.
@@ -350,6 +352,19 @@ De relatie `vervalt-van-rechtswege` noemt een regeling die door de publicatie va
 - **Eigen regeling.** Een tijdelijke regeling die de publicatie zelf invoert en die later vanzelf vervalt, staat er niet bij.
 - **Alleen de regeling als geheel.** Losse artikelen die van rechtswege vervallen, geven geen relatie.
 - **Geen wijziging.** Deze soort hoort niet in `AMENDMENTS` en geeft geen pagina per regeling. `target` staat niet in `identifiers["bwb"]`, tenzij de publicatie die regeling ook zelf wijzigt. Er volgt geen gebeurtenis uit, en de relatie telt niet mee voor de status of `last_changed`. In de historie staat zij wel.
+
+### 4.7 Begrotingswetten
+
+Het type `begrotingswet` heeft de weergave "Begrotingswet" en een ID als `nl-36800-XV`, `nl-36757` of `nl-stb-2025-47`.
+
+- **Ze tellen niet mee** in de cijfers, Nieuw, de tijdlijn, de feeds, de sectoraantallen en Mijn overzicht. `figures.counted(records)` geeft alle dossiers zonder begrotingswetten. De functies in `figures.py`, `search.timeline` en de feeds doen dat zelf. `build.py` gebruikt `counted` voor `total` en de sectoraantallen.
+- **`zoekindex.json` bevat ze wel,** met `type` `begrotingswet` en een lege `lijst`. Dossiers toont ze alleen als dat type is gekozen, en de keuze "Alle typen" zegt dat ze ontbreken. Toon je ergens anders rijen uit de index, laat ze dan zelf weg. `mijn.html` doet dat, en biedt het type ook niet aan. Een bewaarde keuze met `begrotingswet` is daar dus een onbekende waarde.
+- **Op een regelingpagina staan ze wel.** Wijzigt een begrotingswet een gewone regeling, dan is dat een echte wijziging. Zo staat `nl-stb-2025-46` op `regeling/BWBR0040634.html` (Wet forensische zorg). Zo'n pagina kan ook alleen door een begrotingswet bestaan.
+- **De soort van de zaak gaat voor.** Hoort een publicatie volgens de gewone regels bij een zaak die de Tweede Kamer wetgeving noemt, dan is het geen begrotingswet, ook niet met het onderwerp `Financiën | Begroting`.
+- **Zoeken meldt ze wel.** Is er een zoekterm en geen type gekozen, dan zegt `#begrotingen` op Dossiers hoeveel begrotingswetten er bij de zoekterm en de andere filters horen. De knop kiest het type, zet dat in de URL en verplaatst de focus naar de eerste treffer. Zonder treffers staat er niets. De melding verandert alleen als haar tekst verandert, zodat een schermlezer haar niet herhaalt.
+- **Sectoren.** Een begrotingswet kan een sector hebben, op dezelfde manier als andere dossiers. De aantallen uit `overview()` op de website gaan over `counted`, en de lijst van een sector zonder gekozen type dus ook. In `export/`, op `alle-dossiers.html` en met het type `begrotingswet` staan ze er wel bij. Tel je per sector uit een export, laat dan type `begrotingswet` weg om op het aantal van `sectoren.html` te komen.
+- **`alle-dossiers.html` toont ze ook** en noemt hun aantal apart. Zonder JavaScript is dit de enige lijst.
+- **De ingangsdatum is meestal onbekend, maar de wet geldt vaak al.** Schrijf niet "nog niet in werking". `figures.effect` is dan leeg, en `figures.steps` heeft geen stap "Hierna".
 
 ## 5. Adressen en links
 

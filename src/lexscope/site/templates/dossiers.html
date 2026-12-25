@@ -8,7 +8,7 @@
 <form id="filters" class="filters many" role="search" autocomplete="off" data-index="{{ index }}" hidden>
   <div class="wide">{{ search_field() }}{{ search_hint() }}</div>
   {{ choose("herkomst", "Herkomst", origins.items(), "Alle") }}
-  {{ choose("type", "Type", types.items(), "Alle typen") }}
+  {{ choose("type", "Type", types.items(), "Alle typen, zonder begrotingswetten") }}
   {{ choose("sector", "Sector", sector_names.items(), "Alle sectoren") }}
   {{ choose("fase", "Huidige fase", phases, "Alle fasen") }}
   {{ choose("jaar", "Jaar van eerste datum", years, "Alle jaren") }}
@@ -38,6 +38,7 @@
     <button id="exporteer" type="button" data-peildatum="{{ today }}" data-export="{{ export }}" hidden></button>
   </div>
   <p id="export-melding" class="note" role="status"></p>
+  <div id="begrotingen" role="status"></div>
   <ol class="entries"></ol>
   <button type="button" hidden>Toon meer</button>
 </section>

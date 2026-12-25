@@ -1,7 +1,10 @@
 import { offer } from "./exporteer.js";
-import { dossierEntry, explain, failed, filters, load, readUrl, showList, showUnknown, writeUrl } from "./gedeeld.js";
+import {
+  BUDGET, dossierEntry, explain, failed, filters, load, make, readUrl, showList, showUnknown, writeUrl,
+} from "./gedeeld.js";
 
 const form = document.getElementById("filters");
+const budgets = document.getElementById("begrotingen");
 const count = document.getElementById("aantal");
 const results = document.getElementById("resultaten");
 
@@ -19,8 +22,9 @@ function wantedNumber(query) {
     .replace(/^\W*(kamerstuk(ken)?( ii?)?|dossier|zaak|document|celex)(-?nummer|-?nr)?\b\W*/, "")
     .replace(/^\W*(staatsblad|stb)\b/, "stb")
     .trim();
-  // Een Kamerstuk heeft vijf cijfers. Het vergaderjaar ervoor en het stuknummer erna tellen niet mee.
-  const paper = text.match(/^(?:\d{4}[/-]\d{2,4}\W+)?(\d{2}[ .]?\d{3})(?:\W*\(?r\d{4}\)?)?(?:,?\s*nr\b\W*\w+|-\d+)?\W*$/);
+  // Een Kamerstuk heeft vijf cijfers, en bij een begroting ook letters, zoals "36 800 XV". Het
+  // vergaderjaar ervoor en het stuknummer erna tellen niet mee.
+  const paper = text.match(/^(?:\d{4}[/-]\d{2,4}\W+)?(\d{2}[ .]?\d{3}(?:[ -]?(?!nr\b)[a-z]{1,5}\b)?)(?:\W*\(?r\d{4}\)?)?(?:,?\s*nr\b\W*\w+|-\d+)?\W*$/);
   return compact(paper ? paper[1] : text.replace(/\bnr\b/, ""));
 }
 
@@ -37,11 +41,23 @@ function search(row, query) {
 
 function matches(row, { q, lijst, sector, ...exact }) {
   return (
+    (exact.type || row.type !== BUDGET) &&
     Object.entries(exact).every(([name, value]) => row[name] === value) &&
     (!lijst || row.lijst.includes(lijst)) &&
     (!sector || (row.sector ?? ["onbekend"]).includes(sector)) &&
     (!q || search(row, q))
   );
+}
+
+/** Zeg bij een zoekvraag hoeveel begrotingswetten er ook zijn. Die staan niet in de lijst. */
+function mention(number, others, choose) {
+  const verb = others ? "Ook" : "Wel";
+  const text = number ? `${verb} ${number} ${number === 1 ? "begrotingswet" : "begrotingswetten"} gevonden.` : "";
+  // Verandert er niets, dan blijft de melding staan. Anders leest een schermlezer haar opnieuw voor.
+  if ((budgets.querySelector("span")?.textContent ?? "") === text) return;
+  const button = make("button", { type: "button" }, "Toon begrotingswetten");
+  button.addEventListener("click", choose);
+  budgets.replaceChildren(...(text ? [make("p", { class: "notice" }, make("span", {}, text), " ", button)] : []));
 }
 
 try {
@@ -55,7 +71,7 @@ try {
   const show = (start) => {
     const wanted = filters(form);
     const found = rows.filter((row) => matches(row, wanted));
-    explain([wanted.sector], wanted.herkomst && [wanted.herkomst]);
+    explain([wanted.sector], wanted.herkomst && [wanted.herkomst], wanted.type);
     if (wanted.q) {
       // Wie "stb-2026-3" zoekt, ziet die eerst en stb-2026-30 daarna.
       const number = wantedNumber(wanted.q);
@@ -65,6 +81,12 @@ try {
     const total = found.length === 1 ? "1 dossier" : `${found.length.toLocaleString("nl")} dossiers`;
     count.textContent = found.length ? total : "Geen dossiers gevonden. Pas je zoekvraag of filters aan.";
     offer(found, total, index);
+    const hidden = wanted.q && !wanted.type ? rows.filter((row) => matches(row, { ...wanted, type: BUDGET })) : [];
+    mention(hidden.length, found.length, () => {
+      form.elements.type.value = BUDGET;
+      update(true);
+      results.querySelector("li a").focus();
+    });
     const render = (row) => dossierEntry(row, form.querySelector(`#type [value="${row.type}"]`).text);
     showList(results, found, 50, render, start);
   };

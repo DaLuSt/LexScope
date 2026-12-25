@@ -5,7 +5,7 @@ from collections import defaultdict
 from urllib.parse import urlencode
 
 from lexscope.model import DateStatus, Document, Dossier, Event, Phase, Relation, Status
-from lexscope.normalize import BWB, LAPSES, STAATSBLAD, TWEEDE_KAMER
+from lexscope.normalize import BUDGET, BWB, LAPSES, STAATSBLAD, TWEEDE_KAMER
 from lexscope.normalize.effective import phase_in_force
 
 LAWS = {"Wet": "wet", "Rijkswet": "rijkswet"}
@@ -14,6 +14,9 @@ REGULATION = "https://wetten.overheid.nl/"
 INTRODUCED, REPEALED = "nieuwe-regeling", "intrekking-regeling"
 # Een onbekende soort geeft geen relatie: dan is niet zeker wat de publicatie deed.
 AMENDED = {"wijziging", "nieuw", "vervallen", "vernummering", "vernummerd-wijziging"}
+BUDGET_CASE = "Begroting"
+# Het nummer van een begroting, zoals 36800-XV. Zonder toevoeging hoort het bij een hele reeks.
+BUDGET_NUMBER = re.compile(r"(?:kst-)?(\d+)(?:[-;]([A-Z]+))?")
 BUDGET_SUBJECT = "Financiën | Begroting"
 BUDGET_TITLE = re.compile(r"begrotingssta(at|ten)|slotwet", re.IGNORECASE)
 
@@ -61,18 +64,27 @@ SENATE_OUTCOMES = {
     f"{SENATE_VOTE}: verworpen": Phase.REJECTED,
 }
 UNREAD_LETTER = "De uitkomst is niet automatisch uit de brief te lezen."
+NO_BUDGET_DATE = (
+    "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
+)
+ONLY_TITLE = (
+    "Het Staatsblad geeft bij deze wet een ander onderwerp dan begroting, en LexScope heeft geen "
+    "bijbehorende zaak van de Tweede Kamer. Het type volgt alleen uit de titel."
+)
 
 
 def is_budget(publication: dict) -> bool:
-    """Begrotings- en slotwetten vallen buiten de MVP (issue #5)."""
+    """Begrotings- en slotwetten, voor als er geen zaak van de Tweede Kamer bij is."""
     return BUDGET_SUBJECT in publication["subjects"] or bool(
         BUDGET_TITLE.search(publication["title"])
     )
 
 
 def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str) -> list[Dossier]:
+    bills = [bill for bill in bills if not _is_estimate(bill)]
     dossiers = [_bill(bill, today) for bill in bills]
     proposals = {dossier.id: dossier for dossier in dossiers}
+    budgets = {key: proposals.pop(key) for key in list(proposals) if proposals[key].kind == BUDGET}
     closed = {_number(bill): bill["Afgedaan"] for bill in bills}
     changes = _changes_by_publication(bwb)
     titles = bwb.get("titles", {})  # Ontbreekt in gegevens van vóór regelversie 7.
@@ -80,11 +92,17 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
     corrections = _corrections(publications)
 
     for item in publications:
-        if item["type"] in LAWS and not is_budget(item):
+        if item["type"] in LAWS:
             number, reason = _own_dossier(item, changes[item["id"]], closed)
-            dossier = proposals.get(f"nl-{number}") if number else None
+            # De soort van de zaak gaat voor: alleen zonder zaak tellen onderwerp en titel.
+            dossier = budgets.get(f"nl-{_budget_number(item)}") or proposals.get(f"nl-{number}")
             if dossier is None:
-                dossier = _published(item, LAWS[item["type"]])
+                budget = is_budget(item)
+                if budget and not budgets:
+                    continue  # Anders krijgt ze eerst een Staatsbladnummer als ID, later een ander.
+                dossier = _published(item, BUDGET if budget else LAWS[item["type"]])
+                if budget and BUDGET_SUBJECT not in item["subjects"]:
+                    dossier.quality_notes.append(ONLY_TITLE)
                 if reason:
                     dossier.quality_notes.append(reason)
                 dossiers.append(dossier)
@@ -105,24 +123,47 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
     return dossiers
 
 
+def _is_estimate(bill: dict) -> bool:
+    """De raming van de Tweede Kamer zelf heet ook een begroting, maar is geen wet."""
+    kinds = {document["Soort"] for document in bill["Document"]}
+    return bill["Soort"] == BUDGET_CASE and kinds.isdisjoint(PROPOSALS)
+
+
 def _number(bill: dict) -> str:
-    return str(bill["Kamerstukdossier"][0]["Nummer"])
+    """Het unieke nummer van het dossier."""
+    chamber = bill["Kamerstukdossier"][0]
+    if bill["Soort"] == BUDGET_CASE and chamber["Toevoeging"]:
+        return f"{chamber['Nummer']}-{chamber['Toevoeging']}"
+    return str(chamber["Nummer"])
+
+
+def _exact(number: str) -> str:
+    """Het nummer van een begroting in één schrijfwijze, of leeg."""
+    match = BUDGET_NUMBER.fullmatch(number)
+    return "-".join(filter(None, match.groups())) if match else ""
+
+
+def _budget_number(item: dict) -> str:
+    """Het nummer als de publicatie er precies één noemt, of leeg."""
+    numbers = {_exact(number) for number in item["dossiers"]}
+    return numbers.pop() if len(numbers) == 1 else ""
 
 
 def _bill(bill: dict, today: str) -> Dossier:
     number = _number(bill)
     chamber = bill["Kamerstukdossier"][0]
     kingdom = (chamber["Toevoeging"] or "").startswith("(R")
+    budget = bill["Soort"] == BUDGET_CASE
     actors = bill["ZaakActor"]
     dossier = Dossier(
         id=f"nl-{number}",
         origin="nl",
-        kind="rijkswet" if kingdom else "wet",
+        kind=BUDGET if budget else "rijkswet" if kingdom else "wet",
         title=bill["Titel"].strip(),
         url=f"https://zoek.officielebekendmakingen.nl/dossier/{number}",
         alternative_titles=[bill["Citeertitel"]] if bill["Citeertitel"] else [],
         identifiers={
-            "kamerstuk": [number + (f" {chamber['Toevoeging']}" if chamber["Toevoeging"] else "")],
+            "kamerstuk": [number if budget else f"{number} {chamber['Toevoeging'] or ''}".strip()],
             "zaak": [bill["Nummer"]],
         },
         responsible=sorted({_role(a["Functie"]) for a in actors if a["Rol"] == "Indiener"}),
@@ -426,8 +467,9 @@ def _add_publication(
         known = dossier.identifiers.get("bwb", [])
         dossier.identifiers["bwb"] = sorted({*known, *touched})
 
-    own = _base(dossier.id.removeprefix("nl-"))
-    for number in sorted({_base(n) for n in item["dossiers"]} - {own, ""}):
+    clean = _exact if dossier.kind == BUDGET else _base
+    own = clean(dossier.id.removeprefix("nl-"))
+    for number in sorted({clean(n) for n in item["dossiers"]} - {own, ""}):
         dossier.relations.append(
             Relation(
                 "genoemd-kamerstuk",
@@ -460,7 +502,10 @@ def _status(dossier: Dossier, closed: dict[str, bool], today: str) -> Status:
         dates = [e.date for e in dossier.events if e.kind == "in-werking"]
         if found := phase_in_force(dates, today):
             return Status(*found, BWB)
-        uncertainty = "" if any(dates) else "De ingangsdatum is nog niet bekend."
+        unknown = "De ingangsdatum is nog niet bekend."
+        if dossier.kind == BUDGET:
+            unknown = NO_BUDGET_DATE
+        uncertainty = "" if any(dates) else unknown
         return Status(Phase.PUBLISHED, latest["gepubliceerd"].date, STAATSBLAD, uncertainty)
     adopted = latest["tk-aangenomen"].date if "tk-aangenomen" in latest else ""
     letters = [d.date for d in dossier.documents if d.kind == SENATE_LETTER]

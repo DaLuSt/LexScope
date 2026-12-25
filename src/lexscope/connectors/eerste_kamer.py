@@ -9,6 +9,7 @@ import zlib
 from collections.abc import Iterator
 from itertools import islice
 
+from lexscope.connectors.tweede_kamer import BUDGET
 from lexscope.http import SourceError, fetch
 
 URL = "https://gegevensmagazijn.tweedekamer.nl/OData/v5/Document"
@@ -49,7 +50,10 @@ def add_outcomes(bills: list[dict], previous: list[dict], *, get=fetch) -> None:
                     print(f"brief {letter['Id']}: {exc}")
                     failures += 1
                 else:
-                    letter["Uitkomst"] = outcome(body, bill["Kamerstukdossier"][0]["Nummer"])
+                    chamber = bill["Kamerstukdossier"][0]
+                    # Een reeks begrotingen deelt één nummer; de toevoeging maakt het uniek.
+                    suffix = chamber["Toevoeging"] if bill.get("Soort") == BUDGET else None
+                    letter["Uitkomst"] = outcome(body, chamber["Nummer"], suffix)
                     failures = 0
 
 
@@ -57,10 +61,11 @@ def _letters(bill: dict) -> list[dict]:
     return [item for item in bill.get("Document", []) if item["Soort"] == LETTER]
 
 
-def outcome(pdf: bytes, number: int) -> str | None:
+def outcome(pdf: bytes, number: int, suffix: str | None = None) -> str | None:
     text = _text(pdf)
     # De tekst is met tekenherkenning gemaakt, dus alleen het nodige deel moet precies kloppen.
-    subject = rf"van wet betreffende {number // 1000} {number % 1000:03}\b"
+    title = f"{number // 1000} {number % 1000:03}" + (f" {suffix}" if suffix else "")
+    subject = rf"van wet betreffende {title}\b"
     sentence = r"aan haar door de Tweede Kamer toegezonden, " + DECISION.pattern + r"\."
     found = re.search(rf"{subject}.*{sentence}", text)
     return found[1] if found and len(DECISION.findall(text)) == 1 else None

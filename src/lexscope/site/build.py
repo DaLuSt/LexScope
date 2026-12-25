@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from lexscope.model import Phase
-from lexscope.normalize import BWB, CELLAR, LAPSES, STAATSBLAD, TWEEDE_KAMER
+from lexscope.normalize import BUDGET, BWB, CELLAR, LAPSES, STAATSBLAD, TWEEDE_KAMER
 from lexscope.site import exports, figures, search
 from lexscope.site import sectors as sector_table
 from lexscope.site.address import SITE_URL
@@ -49,6 +49,7 @@ KIND_NAMES = {
     "rijkswet": "Rijkswet",
     "amvb": "AMvB",
     "rijks-amvb": "Rijks-AMvB",
+    BUDGET: "Begrotingswet",
     "verordening": "Verordening",
     "richtlijn": "Richtlijn",
 }
@@ -106,7 +107,7 @@ def build(dataset: Dataset, out: Path) -> None:
     last_run = max((source["last_attempt"] for source in sources), default=moment)
     table = sector_table.load()
     sectors = {record["id"]: table.assign(record) for record in records}
-    division = sector_table.overview(records, table)
+    division = sector_table.overview(figures.counted(records), table)
     rows = search.index(records, today, short_title, list_title, sectors)
     environment = _environment()
     environment.globals.update(
@@ -117,7 +118,7 @@ def build(dataset: Dataset, out: Path) -> None:
         kinds=KIND_NAMES,
         source_names=SOURCE_NAMES,
         since=dataset.meta["since"],
-        total=_thousands(len(records)),
+        total=_thousands(len(figures.counted(records))),
         today=today,
         is_ahead=figures.is_ahead,
         notified=_notified(records),
@@ -127,6 +128,7 @@ def build(dataset: Dataset, out: Path) -> None:
     )
     sector_names = table.names | {"onbekend": "Geen sector bekend"}
     choices = {"phases": list(Phase), "types": KIND_NAMES}
+    countable = {kind: name for kind, name in KIND_NAMES.items() if kind != BUDGET}
     pages = {
         "index.html": {
             "figures": figures.key_figures(records, today),
@@ -141,7 +143,7 @@ def build(dataset: Dataset, out: Path) -> None:
             "recent": figures.recent(records, today, NEWS_DAYS),
             "days": NEWS_DAYS,
         },
-        "tijdlijn.html": choices,
+        "tijdlijn.html": choices | {"types": countable},
         "dossiers.html": choices
         | {
             "years": sorted({row["jaar"] for row in rows} - {""}, reverse=True),
@@ -153,6 +155,7 @@ def build(dataset: Dataset, out: Path) -> None:
         "mijn.html": {
             "sectors": division["sectors"],
             "sector_names": sector_names,
+            "types": countable,
             "days": figures.RECENT_DAYS,
             "from": (moment.date() - timedelta(days=figures.RECENT_DAYS)).isoformat(),
         },
