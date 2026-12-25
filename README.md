@@ -38,7 +38,7 @@ playwright install chromium
 
 ## Een grote afwijking nakijken
 
-De grenzen staan in [`config.toml`](config.toml). Wijkt een bron te veel af, dan blijven haar vorige gegevens staan. Verandert een groot deel van de dossiers tegelijk, dan wordt er niets opgeslagen. Klopt de afwijking na controle bij de bron toch, draai de opdracht dan eenmalig met `--accept` en de naam van de bron, of met `--accept dossiers`.
+De grenzen staan in [`config.toml`](config.toml). Wijkt een bron te veel af, dan blijven haar vorige gegevens staan. Verandert of verdwijnt een groot deel van de dossiers tegelijk, dan geldt hetzelfde als het aan één bron ligt; anders wordt er niets opgeslagen. Klopt de afwijking na controle bij de bron toch, draai de opdracht dan eenmalig met `--accept` en de naam van de bron, of met `--accept dossiers`. Soms zijn beide nodig: de optie mag meer dan één keer.
 
 ## Documentatie
 

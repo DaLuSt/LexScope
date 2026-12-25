@@ -78,3 +78,11 @@ def test_vreemd_id_komt_niet_in_de_vraag(fixture_bytes):
     get = pages(page(fixture_bytes, 0))
     with pytest.raises(ValueError, match="UUID"):
         fetch_bills(SINCE, known=["1) or (true"], get=get)
+
+
+def test_los_surrogaat_wordt_vervangen(fixture_bytes):
+    """Zo'n teken is niet op te slaan en mag de hele bron niet tegenhouden."""
+    answer = page(fixture_bytes, 1, "a")
+    answer["value"][0]["Titel"] = "Wet \ud800 \N{SCROLL}"
+    (bill,) = fetch_bills(SINCE, get=pages(answer))
+    assert bill["Titel"] == "Wet \ufffd \N{SCROLL}"

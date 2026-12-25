@@ -7,6 +7,7 @@ Afsluitcode: 0 is opgeslagen, 3 is geblokkeerd. Elke andere code is een programm
 import argparse
 import sys
 import traceback
+from collections import Counter
 from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -64,7 +65,7 @@ def update(
 
     `accept` noemt bronnen (of "dossiers") waarvan een mens een grote afwijking heeft nagekeken.
     """
-    today = now.astimezone(ZoneInfo("Europe/Amsterdam")).date().isoformat()
+    today = _day(now)
     old = files.read(root)
     outcomes = fetch_all(settings.since, old.raw)
     raw, sources, lines = _accept_sources(old, outcomes, settings.limits, now, accept)
@@ -73,12 +74,26 @@ def update(
         files.write_sources(root, sources)
         return Report(False, [*lines, f"geblokkeerd: nog geen gegevens van {', '.join(missing)}"])
 
-    try:
-        merged, notes, blocking = _process(old, raw, settings.limits, today, accept)
-    except Exception as exc:  # Ook dan moet de toestand van de bronnen bewaard blijven.
-        traceback.print_exc()
-        merged, notes = Merge({}), []
-        blocking = [f"verwerking mislukt: {type(exc).__name__}: {exc}"]
+    merged, notes, blocking = _attempt(old, raw, settings.limits, today, accept)
+    if blocking:
+        suspects = [
+            name
+            for name, state in sources.items()
+            if state["status"] == "in orde" and name in old.raw and name not in accept
+        ]
+        results = {
+            name: _attempt(old, raw | {name: old.raw[name]}, settings.limits, today, accept)
+            for name in suspects
+        }
+        solved = [name for name, result in results.items() if not result[-1]]
+        # Ligt het aan precies één bron, dan gaan de andere door met haar vorige gegevens.
+        if len(solved) == 1:
+            (name,) = solved
+            reason = _summary(blocking)
+            sources[name] = _state(name, old.sources.get(name, {}), now, "afwijking", reason)
+            lines.append(f"{name}: vorige gegevens blijven gelden: {reason}")
+            raw[name] = old.raw[name]
+            merged, notes, blocking = results[name]
     lines += notes
     if blocking:
         files.write_sources(root, sources)
@@ -102,6 +117,24 @@ def update(
     return Report(True, lines)
 
 
+def _day(moment: datetime) -> str:
+    return moment.astimezone(ZoneInfo("Europe/Amsterdam")).date().isoformat()
+
+
+def _summary(reasons: list[str]) -> str:
+    more = [f"en nog {len(reasons) - 5}"] if len(reasons) > 5 else []
+    return "; ".join(reasons[:5] + more)
+
+
+def _attempt(*arguments) -> tuple[Merge, list[str], list[str]]:
+    """Als `_process`, maar een onverwachte fout is ook een reden om niet op te slaan."""
+    try:
+        return _process(*arguments)
+    except Exception as exc:  # De toestand van de bronnen moet dan toch bewaard blijven.
+        traceback.print_exc()
+        return Merge({}), [], [f"verwerking mislukt: {type(exc).__name__}: {exc}"]
+
+
 def _process(
     old: Dataset, raw: dict[str, object], limits: Limits, today: str, accept: Collection[str]
 ) -> tuple[Merge, list[str], list[str]]:
@@ -109,16 +142,21 @@ def _process(
     dossiers = netherlands.normalize(
         raw[TWEEDE_KAMER], raw[STAATSBLAD], raw[BWB], today
     ) + europe.normalize(raw[CELLAR], today)
+    # Bij het samenvoegen zou een van beide dossiers ongemerkt verdwijnen.
+    count = Counter(dossier.id for dossier in dossiers)
+    blocking = [f"{key}: ID komt {n} keer voor" for key, n in count.items() if n > 1]
+    since = _day(datetime.fromisoformat(old.meta["generated"])) if old.meta else today
     merged = history.merge(
         old.records,
         [dossier.to_dict() for dossier in dossiers],
         today,
+        since=since,
         same_rules=old.meta.get("rules_version") == RULES_VERSION,
     )
     problems = rules.check(list(merged.records.values()), today)
-    blocking = [f"{p.dossier}: {p.message}" for p in problems if p.blocking]
+    blocking += [f"{p.dossier}: {p.message}" for p in problems if p.blocking]
     if "dossiers" not in accept:
-        blocking += anomalies.check_dossiers(old.records, merged.records, limits)
+        blocking += anomalies.check_dossiers(old.records, merged.records, limits, since, today)
     notes = [f"let op: {p.dossier}: {p.message}" for p in problems if not p.blocking]
     notes += [
         f"let op: {key} ontbreekt al {record['missing_checks']} keer in de bron"
@@ -137,44 +175,51 @@ def _accept_sources(
 ) -> tuple[dict[str, object], dict[str, dict], list[str]]:
     """Neem per bron de nieuwe gegevens over, of houd bij een probleem de vorige."""
     raw, sources, lines = dict(old.raw), {}, []
-    moment = now.isoformat(timespec="seconds")
-    for name, (title, url, content) in SOURCES.items():
+    for name in SOURCES:
         outcome = outcomes[name]
-        known = old.sources.get(name, {})
-        state = {
-            "name": title,
-            "url": url,
-            "content": content,
-            "last_success": None,
-            "last_structure_check": None,
-            "last_error": None,
-            "failures": 0,
-            "records": 0,
-            "data_from": known.get("last_success"),  # Voor een dataset zonder dit veld.
-            **known,
-            "last_attempt": moment,
-        }
         failure = "overgeslagen" if outcome.skipped else "storing"
         status, reason = (failure, outcome.error) if outcome.error else ("in orde", "")
         if not reason:
-            state["last_structure_check"] = moment
             if name in old.raw and name not in accept:
                 reason = anomalies.check_source(name, old.raw[name], outcome.data, limits)
             elif not anomalies.RECORD_IDS[name](outcome.data):
                 reason = "geen records ontvangen"
             status = "afwijking" if reason else "in orde"
-        state["status"] = status
-        if reason:
-            state["failures"] += 1
-            state["last_error"] = {"time": moment, "kind": status, "message": reason}
-        else:
+        sources[name] = _state(name, old.sources.get(name, {}), now, status, reason)
+        if not outcome.error:
+            sources[name]["last_structure_check"] = sources[name]["last_attempt"]
+        if not reason:
             raw[name] = outcome.data
-            state["failures"] = 0
-            state["last_success"] = moment
-            state["records"] = len(anomalies.RECORD_IDS[name](outcome.data))
-        sources[name] = state
+            sources[name]["records"] = len(anomalies.RECORD_IDS[name](outcome.data))
         lines.append(f"{name}: {reason or status} ({outcome.seconds:.0f} s)")
     return raw, sources, lines
+
+
+def _state(name: str, known: dict, now: datetime, status: str, reason: str) -> dict:
+    """De nieuwe toestand van een bron, uitgaand van de vorige. Zonder `reason` is alles goed."""
+    title, url, content = SOURCES[name]
+    moment = now.isoformat(timespec="seconds")
+    state = {
+        "name": title,
+        "url": url,
+        "content": content,
+        "last_success": None,
+        "last_structure_check": None,
+        "last_error": None,
+        "failures": 0,
+        "records": 0,
+        "data_from": known.get("last_success"),  # Voor een dataset zonder dit veld.
+        **known,
+        "last_attempt": moment,
+        "status": status,
+    }
+    if reason:
+        state["failures"] += 1
+        state["last_error"] = {"time": moment, "kind": status, "message": reason}
+    else:
+        state["failures"] = 0
+        state["last_success"] = moment
+    return state
 
 
 def main() -> int:

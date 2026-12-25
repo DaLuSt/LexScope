@@ -6,12 +6,16 @@ wanneer de bron het record wijzigde (`source_modified`) en wanneer LexScope het 
 
 from dataclasses import dataclass, field
 
+from lexscope.model import DateStatus
+
 TRACKED = ("title", "kind", "status", "transposition_deadlines", "quality")
 ITEMS = {
     "events": ("kind", "label", "date", "date_status", "source"),
     "documents": ("id",),
     "relations": ("kind", "target"),
 }
+# Hieraan is een dossier te herkennen als zijn ID verandert.
+STABLE = ("staatsblad", "celex", "zaak")
 SOURCE, RULES, CALENDAR = "bron", "normalisatie", "kalender"
 
 
@@ -23,16 +27,25 @@ class Merge:
 
 
 def merge(
-    previous: dict[str, dict], current: list[dict], today: str, *, same_rules: bool = True
+    previous: dict[str, dict],
+    current: list[dict],
+    today: str,
+    *,
+    since: str,
+    same_rules: bool = True,
 ) -> Merge:
-    """Voeg samen. Verdwenen dossiers blijven staan, met een teller."""
+    """Voeg samen. Verdwenen dossiers blijven staan, met een teller.
+
+    `since` is de dag van de vorige versie.
+    """
     result = Merge({})
     cause = SOURCE if same_rules else RULES
     for record in current:
         old = previous.get(record["id"])
         result.records[record["id"]] = _carry_over(old, record, today)
         if old:
-            found = _compare(old, record, cause)
+            calendar = same_rules and date_reached(old, record, since, today)
+            found = _compare(old, record, cause, calendar)
         else:
             found = [{"field": "dossier", "old": None, "new": record["title"], "cause": cause}]
         if found and previous:
@@ -44,7 +57,7 @@ def merge(
         (kind, value): record["id"]
         for record in current
         for kind, values in record["identifiers"].items()
-        if kind in ("staatsblad", "celex")
+        if kind in STABLE
         for value in values
     }
     for key, old in previous.items():
@@ -77,7 +90,20 @@ def _key(name: str, item: dict) -> tuple:
     return tuple(item[part] for part in ITEMS[name])
 
 
-def _compare(old: dict, new: dict, cause: str) -> list[dict]:
+def fixed_dates(record: dict) -> set[tuple[str, str]]:
+    return {
+        (event["kind"], event["date"])
+        for event in record["events"]
+        if event["date_status"] == DateStatus.ESTABLISHED
+    }
+
+
+def date_reached(old: dict, new: dict, since: str, today: str) -> bool:
+    """Of een datum die al vaststond sinds de vorige versie is bereikt."""
+    return any(since <= day <= today for _, day in fixed_dates(old) & fixed_dates(new))
+
+
+def _compare(old: dict, new: dict, cause: str, calendar: bool) -> list[dict]:
     found = []
     for name in ITEMS:
         before = {_key(name, item): item for item in old[name]}
@@ -89,8 +115,7 @@ def _compare(old: dict, new: dict, cause: str) -> list[dict]:
     events_changed = any(change["field"] == "events" for change in found)
     for name in TRACKED:
         if old[name] != new[name]:
-            # Zonder nieuwe gebeurtenis verandert een fase alleen doordat een datum is bereikt.
-            by_date = name == "status" and cause == SOURCE and not events_changed
+            by_date = name == "status" and calendar and not events_changed
             found.append(
                 {
                     "field": name,
@@ -121,10 +146,6 @@ def _entry(record: dict, change: dict, today: str) -> dict:
 
 def _successor(old: dict, owners: dict[tuple[str, str], str]) -> str | None:
     """Zoek het dossier dat alle officiële nummers van een verdwenen dossier overnam."""
-    numbers = [
-        (kind, value)
-        for kind in ("staatsblad", "celex")
-        for value in old["identifiers"].get(kind, [])
-    ]
+    numbers = [(kind, value) for kind in STABLE for value in old["identifiers"].get(kind, [])]
     found = {owners.get(number) for number in numbers}
     return found.pop() if len(found) == 1 else None

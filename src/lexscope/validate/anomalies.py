@@ -3,8 +3,8 @@
 from collections.abc import Callable
 
 from lexscope.config import Limits
-from lexscope.model import DateStatus
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER
+from lexscope.store.history import date_reached, fixed_dates
 
 # Zo herkennen we losse records in de ruwe gegevens van elke bron.
 RECORD_IDS: dict[str, Callable[[object], set[str]]] = {
@@ -30,28 +30,53 @@ def check_source(source: str, previous: object, current: object, limits: Limits)
 
 
 def check_dossiers(
-    previous: dict[str, dict], current: dict[str, dict], limits: Limits
+    previous: dict[str, dict], current: dict[str, dict], limits: Limits, since: str, today: str
 ) -> list[str]:
-    """Vergelijk dossiers die in beide versies voorkomen."""
-    shared = previous.keys() & current.keys()
-    # Op 1 januari treedt veel tegelijk in werking. Dat staat al in de tijdlijn en telt niet mee.
-    phases = sum(
-        previous[key]["status"]["phase"] != current[key]["status"]["phase"]
-        and _fixed(previous[key]) != _fixed(current[key])
-        for key in shared
+    """Vergelijk dossiers die in beide versies voorkomen. `since` is de dag van de vorige versie.
+
+    Verlies van gegevens telt ook per type, want een klein type valt weg in het geheel. Fasen
+    niet: na twee weken zonder publicatie heeft één op de tien wetsvoorstellen terecht een andere.
+    """
+    groups: dict[str, list[tuple[dict, dict]]] = {"": []}
+    for key in sorted(previous.keys() & current.keys()):
+        pair = previous[key], current[key]
+        groups[""].append(pair)
+        groups.setdefault(f" van type {pair[1]['kind']}", []).append(pair)
+
+    def new_phase(old: dict, new: dict) -> bool:
+        # Op 1 januari treedt veel tegelijk in werking. Dat staat al vast en telt niet mee.
+        changed = old["status"]["phase"] != new["status"]["phase"]
+        return changed and not date_reached(old, new, since, today)
+
+    checks = (
+        (limits.status_changes, "kregen een andere fase", new_phase),
+        (
+            limits.date_changes,
+            "verloren een vaststaande datum",
+            lambda old, new: fixed_dates(old) - fixed_dates(new),
+        ),
+        (
+            limits.date_changes,
+            "verloren een Nederlandse omzetting",
+            lambda old, new: _transpositions(old) - _transpositions(new),
+        ),
+        (
+            limits.decrease,
+            "ontbreken ineens in de bron",
+            lambda old, new: new["missing_checks"] and not old["missing_checks"],
+        ),
     )
-    dates = sum(bool(_fixed(previous[key]) - _fixed(current[key])) for key in shared)
     found = []
-    if phases > limits.status_changes * len(shared):
-        found.append(f"{phases} van de {len(shared)} dossiers kregen een andere fase")
-    if dates > limits.date_changes * len(shared):
-        found.append(f"bij {dates} van de {len(shared)} dossiers wijzigde een vaststaande datum")
+    for limit, message, applies in checks:
+        for name, pairs in groups.items():
+            if name and applies is new_phase:
+                continue
+            count = sum(bool(applies(old, new)) for old, new in pairs)
+            if count >= limits.min_dossiers and count > limit * len(pairs):
+                found.append(f"{count} van de {len(pairs)} dossiers{name} {message}")
+                break
     return found
 
 
-def _fixed(record: dict) -> set[tuple[str, str]]:
-    return {
-        (event["kind"], event["date"])
-        for event in record["events"]
-        if event["date_status"] == DateStatus.ESTABLISHED
-    }
+def _transpositions(record: dict) -> set[str]:
+    return {r["target"] for r in record["relations"] if r["kind"] == "nederlandse-omzetting"}

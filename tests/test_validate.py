@@ -1,11 +1,13 @@
 import copy
+from pathlib import Path
 
 import pytest
 
+from lexscope import config
 from lexscope.model import Phase
 from lexscope.normalize import europe
 from lexscope.store import history
-from lexscope.validate import rules
+from lexscope.validate import anomalies, rules
 from tests.test_normalize_europe import act, proposal
 
 TODAY = "2026-12-24"
@@ -20,7 +22,7 @@ def record():
         "labels": {},
     }
     (dossier,) = europe.normalize(data, TODAY)
-    return history.merge({}, [dossier.to_dict()], TODAY).records[dossier.id]
+    return history.merge({}, [dossier.to_dict()], TODAY, since=TODAY).records[dossier.id]
 
 
 def messages(record, *more):
@@ -84,6 +86,12 @@ def test_dubbele_nummers(record):
     assert any("celex 32026R0001 komt vaker voor" in m for m in messages(record, other))
 
 
+def test_dubbel_nummer_bij_een_ontbrekend_dossier_blokkeert_niet(record):
+    other = {**copy.deepcopy(record), "id": "eu-2025-0009-cod", "missing_checks": 1}
+    assert messages(record, other) == []
+    assert any("komt vaker voor" in p.message for p in rules.check([record, other], TODAY))
+
+
 def test_ongebruikelijke_volgorde_is_een_melding(record):
     for event in record["events"]:
         if event["kind"] == "vastgesteld":
@@ -97,3 +105,51 @@ def test_ontbrekend_dossier_houdt_andere_niet_tegen(record):
     in_force(record)["date_status"] = "verwacht"
     record["missing_checks"] = 1
     assert messages(record) == []
+
+
+LIMITS = config.load(Path(__file__).parent.parent / "config.toml").limits
+
+
+def compare(record, amount, affected, change, *, since=TODAY):
+    """Vergelijk `amount` richtlijnen, waarvan er `affected` wijzigen, naast veel wetten."""
+    previous = {f"wet-{n}": {**record, "kind": "wet"} for n in range(1000)}
+    previous |= {f"richtlijn-{n}": {**record, "kind": "richtlijn"} for n in range(amount)}
+    current = {key: copy.deepcopy(record) for key, record in previous.items()}
+    for n in range(affected):
+        change(current[f"richtlijn-{n}"])
+    return anomalies.check_dossiers(previous, current, LIMITS, since, TODAY)
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda r: r.update(missing_checks=1), "ontbreken ineens in de bron"),
+        (lambda r: r["events"].clear(), "verloren een vaststaande datum"),
+        (lambda r: r["relations"].clear(), "verloren een Nederlandse omzetting"),
+    ],
+)
+def test_verschil_binnen_een_klein_type(record, change, message):
+    relation = {"kind": "nederlandse-omzetting", "target": "72026L0001NLD_1"}
+    record["relations"] = [relation]
+    assert compare(record, 40, 5, change) == [f"5 van de 40 dossiers van type richtlijn {message}"]
+    assert compare(record, 40, 4, change) == []
+    assert compare(record, 1000, 5, change) == []
+
+
+def test_fasen_tellen_alleen_over_het_geheel(record):
+    change = change_status(phase=Phase.PUBLISHED)
+    assert compare(record, 120, 112, change) == []
+    message = "113 van de 1120 dossiers kregen een andere fase"
+    assert compare(record, 120, 113, change) == [message]
+
+
+def test_bereikte_datum_is_geen_afwijking(record):
+    """De handeling in dit dossier trad op 1 februari 2026 in werking."""
+    change = change_status(phase=Phase.PUBLISHED)
+    assert compare(record, 200, 200, change, since="2026-02-01") == []
+    assert compare(record, 200, 200, change, since="2026-02-02") != []
+
+
+def test_al_langer_ontbrekend_dossier_telt_niet_opnieuw(record):
+    record["missing_checks"] = 1
+    assert compare(record, 40, 40, lambda r: r.update(missing_checks=2)) == []

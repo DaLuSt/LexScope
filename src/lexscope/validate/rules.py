@@ -109,6 +109,8 @@ def _order(record: dict) -> list[str]:
 
 
 def _duplicates(records: list[dict]) -> list[Problem]:
+    """Een dossier dat in de bron ontbreekt, kan daar een nieuw ID hebben. Dat blokkeert niet."""
+    missing = {record.get("id", "?") for record in records if record.get("missing_checks")}
     seen: dict[tuple[str, str], list[str]] = defaultdict(list)
     for record in records:
         seen["id", record.get("id", "?")].append(record.get("id", "?"))
@@ -117,7 +119,11 @@ def _duplicates(records: list[dict]) -> list[Problem]:
                 key = re.sub(r"\D.*", "", value) if kind == "kamerstuk" else value
                 seen[kind, key].append(record.get("id", "?"))
     return [
-        Problem(owners[0], f"{kind} {value} komt vaker voor: {', '.join(owners)}")
+        Problem(
+            owners[0],
+            f"{kind} {value} komt vaker voor: {', '.join(owners)}",
+            blocking=missing.isdisjoint(owners),
+        )
         for (kind, value), owners in seen.items()
         if len(owners) > 1
     ]
