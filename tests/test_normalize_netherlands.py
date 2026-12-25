@@ -211,3 +211,16 @@ def test_voorstel_zonder_documenten_houdt_een_officiele_link(bill):
 def test_gepubliceerde_wet_linkt_naar_het_staatsblad(bill):
     dossier = normalize([{**bill, "Afgedaan": True}], [law()], bwb(None))["nl-36932"]
     assert dossier.url == "https://zoek.officielebekendmakingen.nl/stb-2026-1.html"
+
+
+@pytest.mark.parametrize(("day", "uncertain"), [("2026-07-15", True), ("2026-06-01", False)])
+def test_latere_brief_van_de_eerste_kamer_maakt_de_status_onzeker(fixture_bytes, day, uncertain):
+    """Zo'n brief kan het besluit zijn, maar niet elke brief zegt dat."""
+    (row,) = json.loads(fixture_bytes("tweedekamer/zaak-36777-verworpen.json"))["value"]
+    for decision in row["Besluit"]:
+        decision["Soort"] = decision["Soort"].replace("verworpen", "aangenomen")
+    letter = {"Id": "x", "Nummer": "2026D1", "Soort": "Brief Eerste Kamer", "Ondernummer": None}
+    row["Document"].append({**letter, "Titel": "Een wet", "Onderwerp": None, "Datum": day})
+    status = normalize([row])["nl-36777"].status
+    assert status.phase is Phase.TK_ADOPTED
+    assert bool(status.uncertainty) == uncertain
