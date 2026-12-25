@@ -2,6 +2,7 @@ import { dutchDate, entry, failed, filters, load, readUrl, showList, showUnknown
 
 const form = document.getElementById("filters");
 const count = document.getElementById("aantal");
+const results = document.getElementById("resultaten");
 
 const plain = (text) =>
   text.replace(/[‘’ʼ´`]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
@@ -48,7 +49,7 @@ try {
     row.text = plain([row.titel, ...(row.ook ?? []), ...row.nummers].join(" "));
   }
 
-  const show = () => {
+  const show = (start) => {
     const wanted = filters(form);
     const found = rows.filter((row) => matches(row, wanted));
     if (wanted.q) {
@@ -59,10 +60,17 @@ try {
     }
     const total = found.length === 1 ? "1 dossier" : `${found.length.toLocaleString("nl")} dossiers`;
     count.textContent = found.length ? total : "Geen dossiers gevonden. Pas je zoekvraag of filters aan.";
-    showList(document.getElementById("resultaten"), found, 50, (row) => {
+    const render = (row) => {
       const last = row.laatst ? `Meest recent: ${dutchDate(row.laatst)}` : "Nog geen datum bereikt";
       return entry(row, last, `${form.querySelector(`#type [value="${row.type}"]`).text}, ${row.fase}`);
-    });
+    };
+    showList(results, found, 50, render, start);
+  };
+  /** Wie terugkomt van een dossier, ziet evenveel rijen op dezelfde plek. */
+  const restore = () => {
+    showUnknown(readUrl(form));
+    show(history.state?.rows);
+    if (history.state) scrollTo(0, history.state.top);
   };
   const update = (push) => {
     writeUrl(filters(form), { push });
@@ -70,9 +78,12 @@ try {
     show();
   };
 
-  showUnknown(readUrl(form));
   form.hidden = false;
-  show();
+  restore();
+  results.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) return;
+    history.replaceState({ rows: results.querySelectorAll("li").length, top: scrollY }, "");
+  });
   let wait;
   form.elements.q.addEventListener("input", () => {
     clearTimeout(wait);
@@ -84,10 +95,7 @@ try {
     update();
   });
   form.addEventListener("reset", () => setTimeout(() => update(true)));
-  addEventListener("popstate", () => {
-    showUnknown(readUrl(form));
-    show();
-  });
+  addEventListener("popstate", restore);
 } catch (error) {
   failed();
   throw error;

@@ -412,6 +412,32 @@ def test_toon_meer(open_page, dataset, site, tmp_path):
     assert items.nth(50).locator("a").evaluate("link => link === document.activeElement")
 
 
+def test_terug_van_een_dossier_naar_dezelfde_plek(open_page, dataset, site, tmp_path):
+    for number in range(100, 230):
+        copy = {**dataset.records["nl-stb-2026-1"], "id": f"nl-stb-2026-{number}"}
+        dataset.records[copy["id"]] = copy
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossiers.html?herkomst=nl")
+    items = page.locator("#resultaten li")
+    page.get_by_role("button", name="Toon meer").click()
+    link = items.nth(80).locator("a")
+    link.scroll_into_view_if_needed()
+    position = page.evaluate("scrollY")
+    assert position > 1000
+    link.click()
+    expect(page).to_have_url(re.compile("/dossier/"))
+    page.go_back()
+    expect(items).to_have_count(100)
+    expect(page).to_have_url(f"{site}/dossiers.html?herkomst=nl")
+    assert page.evaluate("scrollY") == pytest.approx(position, abs=2)
+    expect(link).to_be_in_viewport()
+    # Een andere keuze begint weer bovenaan de lijst, en terug toont weer honderd rijen.
+    page.get_by_label("Type").select_option("amvb")
+    expect(items).to_have_count(50)
+    page.go_back()
+    expect(items).to_have_count(100)
+
+
 def test_tijdlijn_in_en_uitzoomen(open_page):
     page = open_page("tijdlijn.html")
     heading = page.locator("#periode")
