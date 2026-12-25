@@ -98,6 +98,13 @@ def test_omzetting_alleen_bij_richtlijn(record):
     assert messages(record) == ["Nederlandse omzetting bij iets anders dan een richtlijn"]
 
 
+def test_grondslag_alleen_bij_amvb(record):
+    link = "https://wetten.overheid.nl/BWBR0000001"
+    relation = {"kind": "grondslag", "target": "BWBR0000001", "source": "bwb", "note": "Wet"}
+    record["relations"] = [{**relation, "url": link}]
+    assert messages(record) == ["wettelijke grondslag bij iets anders dan een AMvB"]
+
+
 @pytest.mark.parametrize(
     ("identifier", "message"),
     [

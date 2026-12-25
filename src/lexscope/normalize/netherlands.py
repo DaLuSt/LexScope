@@ -10,6 +10,7 @@ from lexscope.normalize.effective import phase_in_force
 
 LAWS = {"Wet": "wet", "Rijkswet": "rijkswet"}
 DECREES = {"AMvB": "amvb", "RijksAMvB": "rijks-amvb"}
+REGULATION = "https://wetten.overheid.nl/"
 BUDGET_SUBJECT = "Financiën | Begroting"
 BUDGET_TITLE = re.compile(r"begrotingssta(at|ten)|slotwet", re.IGNORECASE)
 
@@ -72,6 +73,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
     closed = {_number(bill): bill["Afgedaan"] for bill in bills}
     changes = _changes_by_publication(bwb)
     titles = bwb.get("titles", {})  # Ontbreekt in gegevens van vóór regelversie 7.
+    grounds = _grounds_by_publication(bwb)
     corrections = _corrections(publications)
 
     for item in publications:
@@ -87,6 +89,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
             dossier = _published(item, DECREES[item["type"]])
             dossiers.append(dossier)
             _add_advice(dossier, item)
+            dossier.relations += grounds[item["id"]]
         else:
             continue
         _add_publication(dossier, item, changes[item["id"]], corrections[item["id"]])
@@ -232,6 +235,28 @@ def _changes_by_publication(bwb: dict) -> dict[str, list[dict]]:
     return found
 
 
+def _grounds_by_publication(bwb: dict) -> dict[str, list[Relation]]:
+    """De wettelijke grondslag bij de publicatie die de regeling invoerde.
+
+    De bron noemt bij een grondslag alleen een dag. Wijzigde op die dag ook een andere
+    publicatie de regeling, dan is niet zeker van welke van de twee de grondslag is.
+    """
+    found: dict[str, list[Relation]] = defaultdict(list)
+    # `grounds` ontbreekt in gegevens van vóór regelversie 8.
+    for regulation, first in bwb.get("grounds", {}).items():
+        introduced = {
+            change["publication"]
+            for change in bwb["changes"][regulation]
+            if change["change"] == "nieuwe-regeling" and change["date"] == first["visible"]
+        }
+        if len(introduced) == 1 and first["publications"] == list(introduced):
+            found[introduced.pop()] += [
+                Relation("grondslag", number, BWB, REGULATION + number, name)
+                for number, name in first["laws"].items()
+            ]
+    return found
+
+
 def _is_appendix(identifier: str) -> bool:
     return re.fullmatch(r"stb-\d{4}-\d+", identifier) is None
 
@@ -292,7 +317,7 @@ def _amendments(changes: list[dict], titles: dict[str, dict]) -> list[Relation]:
             "trekt-in" if "intrekking-regeling" in found else "wijzigt",
             regulation,
             BWB,
-            f"https://wetten.overheid.nl/{regulation}",
+            REGULATION + regulation,
             _regulation_title(titles.get(regulation)) or regulation,
         )
         for regulation, found in kinds.items()

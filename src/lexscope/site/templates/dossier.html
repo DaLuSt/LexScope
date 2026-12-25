@@ -91,6 +91,32 @@
 </section>
 {% endif %}
 
+{% macro regulation(relation, target) %}
+{% set name = relation|regelingtitel %}
+<a href="{{ relation.url }}">{{ name or relation.target }}</a>{% if name %} <span class="note">{{ relation.target }}</span>{% endif %}
+{% if target and target.id != record.id %}<br><a class="small" href="{{ root }}dossier/{{ target.id }}.html">Dossier over {{ relation.target }}</a>{% endif %}
+{% endmacro %}
+{% macro named(relation) %}{% set name = relation|regelingtitel %}{{ name ~ " (" ~ relation.target ~ ")" if name else relation.target }}{% endmacro %}
+
+{% if grounds %}
+<section aria-labelledby="grondslag">
+  <h2 id="grondslag">Grondslag</h2>
+  <p>Volgens het Basiswettenbestand rust deze {{ kinds[record.kind] }} op:</p>
+  {% call(relation, target) few(grounds) %}{{ regulation(relation, target) }}{% endcall %}
+  <p class="note">Dit is de grondslag bij de invoering. De lijst kan onvolledig zijn.</p>
+</section>
+{% endif %}
+
+{% if grounded %}
+<section aria-labelledby="rust-hierop">
+  <h2 id="rust-hierop">AMvB's die hierop rusten</h2>
+  {% call(relation, origin) few(grounded) %}
+  {{ title(origin, root) }}<br><span class="note">Rust op {{ named(relation) }}. Bron: {{ source(relation) }}</span>
+  {% endcall %}
+  <p class="note">Er kunnen er meer zijn: niet van elke AMvB is de grondslag bekend.</p>
+</section>
+{% endif %}
+
 {% macro amendment_note() %}<p class="note">Een wijziging of intrekking hoeft nog niet te gelden. De lijst kan onvolledig zijn.</p>{% endmacro %}
 {% if amends %}
 <section aria-labelledby="wijzigt">
@@ -99,11 +125,7 @@
   {% set items = amends|selectattr("0.kind", "equalto", kind)|list %}
   {% if items %}
   <p>Volgens {{ "het Basiswettenbestand" if record.origin == "nl" else "EUR-Lex" }} {{ intro }}</p>
-  {% call(relation, target) few(items) %}
-  {% set name = relation|regelingtitel %}
-  <a href="{{ relation.url }}">{{ name or relation.target }}</a>{% if name %} <span class="note">{{ relation.target }}</span>{% endif %}
-  {% if target and target.id != record.id %}<br><a class="small" href="{{ root }}dossier/{{ target.id }}.html">Dossier over {{ relation.target }}</a>{% endif %}
-  {% endcall %}
+  {% call(relation, target) few(items) %}{{ regulation(relation, target) }}{% endcall %}
   {% endif %}
   {% endfor %}
   {{ amendment_note() }}
@@ -114,8 +136,7 @@
 <section aria-labelledby="gewijzigd-door">
   <h2 id="gewijzigd-door">Publicaties die dit wijzigen{% if "trekt-in" in amended_by|map(attribute="0.kind") %} of intrekken{% endif %}</h2>
   {% call(relation, origin) few(amended_by) %}
-  {% set name = relation|regelingtitel if record.origin == "nl" else "" %}
-  {% set regulation = name ~ " (" ~ relation.target ~ ")" if name else relation.target %}
+  {% set regulation = named(relation) if record.origin == "nl" else relation.target %}
   {{ title(origin, root) }}<br><span class="note">{% if relation.kind == "trekt-in" %}Trekt {{ regulation }} in{% else %}Wijzigt {% if record.origin == "eu" %}of verbetert de tekst van {% endif %}{{ regulation }}{% endif %}. Bron: {{ source(relation) }}</span>
   {% endcall %}
   {{ amendment_note() }}

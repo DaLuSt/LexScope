@@ -63,6 +63,7 @@ RELATIONS = {
     "vastgesteld-voorstel": "Komt voort uit voorstel",
 }
 AMENDMENTS = ("wijzigt", "trekt-in")
+GROUNDS = ("grondslag",)
 EDITORIAL = " (redactionele titel)"  # Een titel van het BWB zelf, zie contract 4.3.
 # De Tweede Kamer gebruikt een paar soortnamen met alle varianten erin.
 DOCUMENTS = {
@@ -168,7 +169,8 @@ def build(dataset: Dataset, out: Path) -> None:
     owners = _owners(records)
     mentions = _mentions(records, owners)
     regulations = _regulations(records)
-    amended_by = _amended_by(records, regulations)
+    amended_by = _incoming(records, regulations, AMENDMENTS)
+    grounded = _incoming(records, regulations, GROUNDS)
     for record in records:
         write(
             f"dossier/{record['id']}.html",
@@ -180,10 +182,9 @@ def build(dataset: Dataset, out: Path) -> None:
                 if relation["kind"] in RELATIONS
             ],
             mentions=mentions[record["id"]],
-            amends=[
-                (relation, regulations.get(relation["target"]))
-                for relation in sorted(_amendments(record), key=lambda item: item["note"].lower())
-            ],
+            grounds=_outgoing(record, regulations, GROUNDS),
+            grounded=grounded[record["id"]],
+            amends=_outgoing(record, regulations, AMENDMENTS),
             amended_by=amended_by[record["id"]],
             steps=figures.steps(record, today),
             documents=[
@@ -277,8 +278,13 @@ def _mentions(records: list[dict], owners: dict[str, dict]) -> dict[str, list]:
     return found
 
 
-def _amendments(record: dict) -> list[dict]:
-    return [relation for relation in record["relations"] if relation["kind"] in AMENDMENTS]
+def _outgoing(record: dict, regulations: dict[str, dict], kinds: tuple[str, ...]) -> list[tuple]:
+    """De relaties met andere regelingen, op naam, elk met het dossier van die regeling."""
+    found = [relation for relation in record["relations"] if relation["kind"] in kinds]
+    return [
+        (relation, regulations.get(relation["target"]))
+        for relation in sorted(found, key=lambda item: item["note"].lower())
+    ]
 
 
 def regulation_title(relation: dict) -> str:
@@ -298,7 +304,9 @@ def _regulations(records: list[dict]) -> dict[str, dict]:
     """
     found = defaultdict(list)
     for record in records:
-        touched = {relation["target"] for relation in _amendments(record)}
+        touched = {
+            relation["target"] for relation in record["relations"] if relation["kind"] in AMENDMENTS
+        }
         for number in record["identifiers"].get("celex", []):
             found[number].append(record)
         for number in set(record["identifiers"].get("bwb", [])) - touched:
@@ -306,12 +314,13 @@ def _regulations(records: list[dict]) -> dict[str, dict]:
     return {number: owners[0] for number, owners in found.items() if len(owners) == 1}
 
 
-def _amended_by(records: list[dict], regulations: dict[str, dict]) -> dict[str, list]:
-    """Per dossier de publicaties die het wijzigen of intrekken: de omgekeerde richting."""
+def _incoming(
+    records: list[dict], regulations: dict[str, dict], kinds: tuple[str, ...]
+) -> dict[str, list]:
+    """Per dossier de relaties die ernaar wijzen: de omgekeerde richting van `_outgoing`."""
     found = defaultdict(list)
     for record in records:
-        for relation in _amendments(record):
-            owner = regulations.get(relation["target"])
+        for relation, owner in _outgoing(record, regulations, kinds):
             if owner and owner is not record:
                 found[owner["id"]].append((relation, record))
     return found

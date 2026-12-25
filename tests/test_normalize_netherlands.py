@@ -217,6 +217,70 @@ def test_gewijzigde_en_ingetrokken_regelingen_zijn_relaties():
     assert [r.kind for r in dossier.relations[:2]] == ["genoemd-kamerstuk"] * 2
 
 
+def founded(*changes, visible="2027-01-01", kind="AMvB"):
+    """De grondslagen bij een publicatie die BWBR0000001 raakt met deze (soort, dag, publicatie)."""
+    (template,) = bwb("2027-01-01")["changes"]["BWBR0000001"]
+    found = [
+        {**template, "change": change, "date": day, "publication": publication}
+        for change, day, publication in changes
+    ]
+    first = {
+        "visible": visible,
+        "publications": sorted({item[2] for item in changes if item[1] == visible}),
+        "laws": {"BWBR0000009": "Wet negen", "BWBR0000008": "BWBR0000008"},
+    }
+    # Net als de koppeling: wijzigingen door de Staatscourant staan er niet in.
+    found = [item for item in found if item["publication"].startswith("stb-")]
+    data = {"changes": {"BWBR0000001": found}, "grounds": {"BWBR0000001": first}}
+    (dossier,) = normalize([], [law(type=kind, dossiers=[])], data).values()
+    return [r for r in dossier.relations if r.kind == "grondslag"]
+
+
+NEW = ("nieuwe-regeling", "2027-01-01", "stb-2026-1")
+
+
+def test_grondslag_van_een_amvb_met_een_eigen_regeling():
+    relations = founded(NEW, ("wijziging", "2027-01-01", "stb-2026-1"))
+    assert [(r.target, r.source, r.url, r.note) for r in relations] == [
+        ("BWBR0000008", "bwb", "https://wetten.overheid.nl/BWBR0000008", "BWBR0000008"),
+        ("BWBR0000009", "bwb", "https://wetten.overheid.nl/BWBR0000009", "Wet negen"),
+    ]
+    assert relations == founded(NEW, kind="RijksAMvB")
+
+
+@pytest.mark.parametrize(
+    ("changes", "options"),
+    [
+        ([NEW], {"kind": "Wet"}),
+        ([("wijziging", "2027-01-01", "stb-2026-1")], {}),
+        ([NEW], {"visible": "2027-07-01"}),
+        ([NEW, ("wijziging", "2027-07-01", "stb-2026-2")], {"visible": "2027-07-01"}),
+        ([NEW, ("wijziging", "2027-01-01", "stb-2026-2")], {}),
+        ([NEW, ("wijziging", "2027-01-01", "stcrt-2026-2")], {}),
+        ([NEW, ("nieuwe-regeling", "2027-01-01", "stb-2026-2")], {}),
+        ([("nieuwe-regeling", None, "stb-2026-1")], {}),
+    ],
+    ids=[
+        "wet",
+        "alleen wijziging",
+        "later toegevoegd",
+        "door een andere publicatie",
+        "andere wijziging op dezelfde dag",
+        "ministeriële wijziging op dezelfde dag",
+        "twee publicaties voeren in",
+        "datum onbekend",
+    ],
+)
+def test_grondslag_die_niet_zeker_bij_deze_publicatie_hoort_valt_weg(changes, options):
+    assert founded(*changes, **options) == []
+
+
+def test_gegevens_zonder_grondslag_blijven_bruikbaar():
+    data = {"changes": bwb("2027-01-01")["changes"]}
+    (dossier,) = normalize([], [law(type="AMvB", dossiers=[])], data).values()
+    assert [r.kind for r in dossier.relations] == ["wijzigt"]
+
+
 @pytest.mark.parametrize("titles", [None, {}, {"BWBR0000001": {"text": "Iets", "status": ""}}])
 def test_zonder_bruikbare_titel_staat_het_nummer_er(titles):
     """Zoals bij gegevens die nog zonder titels zijn opgeslagen."""

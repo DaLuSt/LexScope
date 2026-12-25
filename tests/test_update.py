@@ -422,6 +422,26 @@ def test_titels_van_regelingen_worden_aangevuld_en_blijven_bij_een_storing(tmp_p
     assert changes(tmp_path) == []
 
 
+def test_grondslag_wordt_aangevuld_en_blijft_bij_een_storing(tmp_path, raw):
+    def grounds():
+        relations = files.read(tmp_path).records["nl-stb-2026-1"]["relations"]
+        return [(r["target"], r["note"]) for r in relations if r["kind"] == "grondslag"]
+
+    raw["bwb"]["changes"]["BWBR0000002"] = [
+        {**raw["bwb"]["changes"]["BWBR0000001"][0], "change": "nieuwe-regeling"}
+    ]
+    run(tmp_path, raw)
+    assert grounds() == []
+    laws = {"BWBR0000009": "Wet negen"}
+    raw["bwb"]["grounds"] = {
+        "BWBR0000002": {"visible": "2027-01-01", "publications": ["stb-2026-1"], "laws": laws}
+    }
+    run(tmp_path, raw, days=1)
+    assert grounds() == [("BWBR0000009", "Wet negen")]
+    run(tmp_path, raw, days=2, failing=["bwb"])
+    assert grounds() == [("BWBR0000009", "Wet negen")]
+
+
 def test_moment_van_de_gebruikte_gegevens(tmp_path, raw):
     def moments():
         return {name: s["data_from"] for name, s in files.read(tmp_path).sources.items()}

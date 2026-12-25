@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 import pytest
 
 from lexscope.site import figures, search
-from lexscope.site.build import build, document_title, dutch_date, short_title
+from lexscope.site.build import _regulations, build, document_title, dutch_date, short_title
 from lexscope.store import files
 from lexscope.validate import schema
 from tests.test_update import run
@@ -424,7 +424,79 @@ def test_zonder_bekende_relatie_beweert_het_dossier_niets(tmp_path, dataset):
         assert "Onbekende soort" not in html
 
 
-def test_wijzigingsrelaties_veranderen_alleen_dossierpagina_en_volledige_export(tmp_path, dataset):
+def test_amvb_toont_de_grondslag_en_de_wet_de_amvb(tmp_path, dataset):
+    for item in dataset.records.values():
+        item["relations"] = []
+    decree, law = dataset.records["nl-stb-2026-1"], dataset.records["nl-36777"]
+    decree["kind"] = "amvb"
+    law["identifiers"]["bwb"] = ["BWBR0050714"]
+    decree["relations"] = [
+        amends("BWBR0004541", "Kadasterwet", kind="grondslag"),
+        amends("BWBR0050714", "<b>Energiewet</b>", kind="grondslag"),
+        amends("BWBR0000009", kind="grondslag"),
+        amends("BWBR0050714", "Energiewet"),
+    ]
+    html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
+    text, links = section(html, "grondslag")
+    assert text.startswith("Grondslag Volgens het Basiswettenbestand rust deze AMvB op:")
+    assert "Kadasterwet BWBR0004541" in text and "<b>Energiewet</b> BWBR0050714" in text
+    assert text.count("BWBR0000009") == 1 and "<b>Energie" not in html
+    assert text.endswith("Dit is de grondslag bij de invoering. De lijst kan onvolledig zijn.")
+    assert links == [
+        "https://wetten.overheid.nl/BWBR0050714",
+        "../dossier/nl-36777.html",
+        "https://wetten.overheid.nl/BWBR0000009",
+        "https://wetten.overheid.nl/BWBR0004541",
+    ]
+    assert html.index('id="grondslag"') < html.index('id="wijzigt"')
+
+    other = (tmp_path / "site/dossier/nl-36777.html").read_text()
+    text, links = section(other, "rust-hierop")
+    assert text.startswith("AMvB's die hierop rusten ")
+    assert "Rust op <b>Energiewet</b> (BWBR0050714). Bron: Basiswettenbestand" in text
+    assert text.endswith("Er kunnen er meer zijn: niet van elke AMvB is de grondslag bekend.")
+    assert links == ["../dossier/nl-stb-2026-1.html", "https://wetten.overheid.nl/BWBR0050714"]
+    # Wijzigen en rusten op zijn twee verschillende dingen.
+    assert "Wijzigt Energiewet (BWBR0050714)" in section(other, "gewijzigd-door")[0]
+    assert "Kadasterwet" not in section(html, "wijzigt")[0]
+
+
+def test_grondslag_bepaalt_niet_wie_een_regeling_invoert(tmp_path, dataset):
+    """Ook niet als de AMvB dezelfde regeling wijzigt, en die dus bij haar nummers staat."""
+    for item in dataset.records.values():
+        item["relations"], item["identifiers"]["bwb"] = [], ["BWBR0000099"]
+    law, decree = dataset.records["nl-36777"], dataset.records["nl-stb-2026-1"]
+    law["identifiers"]["bwb"] = ["BWBR0050714"]
+    decree["identifiers"]["bwb"] = ["BWBR0060000"]
+    before = _regulations(list(dataset.records.values()))
+    assert before == {"BWBR0050714": law, "BWBR0060000": decree} | {
+        number: item
+        for item in dataset.records.values()
+        for number in item["identifiers"].get("celex", [])
+    }
+    ground = amends("BWBR0050714", "Energiewet", kind="grondslag")
+    decree["relations"] = [ground]
+    assert _regulations(list(dataset.records.values())) == before
+    decree["identifiers"]["bwb"].append("BWBR0050714")
+    decree["relations"] = [ground, amends("BWBR0050714", "Energiewet")]
+    assert _regulations(list(dataset.records.values())) == before
+    # Voeren twee dossiers de wet in, dan is niet zeker welk dossier het is.
+    dataset.records["nl-stb-2026-2"]["identifiers"]["bwb"] = ["BWBR0050714"]
+    html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
+    assert section(html, "grondslag")[1] == ["https://wetten.overheid.nl/BWBR0050714"]
+    assert 'id="rust-hierop"' not in (tmp_path / "site/dossier/nl-36777.html").read_text()
+
+
+def test_amvb_zonder_grondslag_zegt_er_niets_over(tmp_path, dataset):
+    dataset.records["nl-stb-2026-1"].update(kind="amvb", relations=[])
+    html = page(dataset, tmp_path / "site", "dossier/nl-stb-2026-1.html")
+    assert "grondslag" not in html and "rust" not in main_part(html).lower()
+
+
+@pytest.mark.parametrize("kind", ["wijzigt", "grondslag"])
+def test_regelingrelaties_veranderen_alleen_dossierpagina_en_volledige_export(
+    tmp_path, dataset, kind
+):
     for item in dataset.records.values():
         item["relations"] = []
 
@@ -437,7 +509,9 @@ def test_wijzigingsrelaties_veranderen_alleen_dossierpagina_en_volledige_export(
         }
 
     before = contents(tmp_path / "voor")
-    dataset.records["nl-stb-2026-1"]["relations"] = [amends("BWBR0002471", "Loonbelasting")]
+    dataset.records["nl-stb-2026-1"]["relations"] = [
+        amends("BWBR0002471", "Loonbelasting", kind=kind)
+    ]
     after = contents(tmp_path / "na")
     changed = {name for name in before | after if before.get(name) != after.get(name)}
     assert changed == {"dossier/nl-stb-2026-1.html", "export/dossiers.json"}

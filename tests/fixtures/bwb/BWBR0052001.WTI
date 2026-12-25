@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wetstechnische-informatie xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:overheid="http://standaarden.overheid.nl/owms/terms/" xmlns:owms="http://standaarden.overheid.nl/bwb/owms/" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-WTI/2016-1/xsd/wti_2016-1.xsd" bwb-id="BWBR0052001">
+  <algemene-informatie gegenereerd="2025-12-23T04:51:25">
+    <eerstverantwoordelijke>Sociale Zaken en Werkgelegenheid</eerstverantwoordelijke>
+    <citeertitel status="redactioneel">Wijzigingsbesluit Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling, enz. (uitvoering pensioentransitie)</citeertitel>
+    <citeertitels>
+      <citeertitel status="redactioneel" geldig-tot="9999-12-31" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">Wijzigingsbesluit Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling, enz. (uitvoering pensioentransitie)</citeertitel>
+    </citeertitels>
+    <soort-regeling>AMvB</soort-regeling>
+    <identificatienummer>BWBR0052001</identificatienummer>
+    <rechtsgebieden>
+      <rechtsgebied>
+        <hoofdgebied>Arbeidsrecht en sociaal-zekerheidsrecht</hoofdgebied>
+        <specifiekgebied>Pensioenrecht</specifiekgebied>
+      </rechtsgebied>
+    </rechtsgebieden>
+    <overheidsdomeinen>
+      <overheidsdomein>Subsidies, uitkeringen en toeslagen</overheidsdomein>
+      <overheidsdomein>Werk- en loopbaan</overheidsdomein>
+    </overheidsdomeinen>
+  </algemene-informatie>
+  <gerelateerde-regelgeving gegenereerd="2025-12-23T04:51:25">
+    <regeling>
+      <grondslagen>
+        <grondslag bwb-id="BWBR0020871" geldig-tot="2026-01-01" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+          <extref label="Besluit financieel toetsingskader pensioenfondsen" groep="artikel" doc="jci1.3:c:BWBR0020871&amp;artikel=15c" bwb-id="BWBR0020871" verwijzing-id="3409259">Artikel 15c, achtste lid</extref>, Besluit financieel toetsingskader pensioenfondsen</grondslag>
+        <grondslag bwb-id="BWBR0020809" geldig-tot="2026-01-01" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+          <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=10a" bwb-id="BWBR0020809" verwijzing-id="3409260">Artikelen 10a, zevende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=10d" bwb-id="BWBR0020809" verwijzing-id="3409261">10d, vijfde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=10e" bwb-id="BWBR0020809" verwijzing-id="3409262">10e, zesde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=51" bwb-id="BWBR0020809" verwijzing-id="3409263">51, elfde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=52a" bwb-id="BWBR0020809" verwijzing-id="3409264">52a, zesde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=71" bwb-id="BWBR0020809" verwijzing-id="3409265">71, zevende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=76" bwb-id="BWBR0020809" verwijzing-id="3409266">76, zevende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=131" bwb-id="BWBR0020809" verwijzing-id="3409267">131, tweede lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=150e" bwb-id="BWBR0020809" verwijzing-id="3409268">150e, zesde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=150h" bwb-id="BWBR0020809" verwijzing-id="3409269">150h, vierde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=150l" bwb-id="BWBR0020809" verwijzing-id="3409270">150l, achtste lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=150n" bwb-id="BWBR0020809" verwijzing-id="3409271">150n, tiende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=151" bwb-id="BWBR0020809" verwijzing-id="3409272">151, zevende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=179" bwb-id="BWBR0020809" verwijzing-id="3409273">179, eerste en tweede lid</extref>, Pensioenwet</grondslag>
+        <grondslag bwb-id="BWBR0018831" geldig-tot="2026-01-01" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+          <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=28a" bwb-id="BWBR0018831" verwijzing-id="3409274">Artikelen 28a, zevende lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=28d" bwb-id="BWBR0018831" verwijzing-id="3409275">28d, vijfde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=28e" bwb-id="BWBR0018831" verwijzing-id="3409276">28e, zesde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=62" bwb-id="BWBR0018831" verwijzing-id="3409277">62, elfde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=63a" bwb-id="BWBR0018831" verwijzing-id="3409278">63a, zesde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=82" bwb-id="BWBR0018831" verwijzing-id="3409279">82, zevende lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=126" bwb-id="BWBR0018831" verwijzing-id="3409280">126, tweede lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=145d" bwb-id="BWBR0018831" verwijzing-id="3409281">145d, zesde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=145g" bwb-id="BWBR0018831" verwijzing-id="3409282">145g, vierde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=145k" bwb-id="BWBR0018831" verwijzing-id="3409283">145k, achtste lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=145m" bwb-id="BWBR0018831" verwijzing-id="3409284">145m, tiende lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=146" bwb-id="BWBR0018831" verwijzing-id="3409285">146, zevende lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=174" bwb-id="BWBR0018831" verwijzing-id="3409286">174, eerste en tweede lid</extref>, Wet verplichte beroepspensioenregeling</grondslag>
+        <grondslag bwb-id="BWBR0002368" geldig-tot="2026-01-01" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+          <extref label="Algemene Kinderbijslagwet" groep="artikel" doc="jci1.3:c:BWBR0002368&amp;artikel=13" bwb-id="BWBR0002368" verwijzing-id="3409287">Artikel 13, achtste lid</extref>, Algemene Kinderbijslagwet</grondslag>
+        <grondslag bwb-id="BWBR0020809" geldig-tot="9999-12-31" geldig-van="2026-01-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-01-01">
+          <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=10a" bwb-id="BWBR0020809" verwijzing-id="3409260">Artikelen 10a, zevende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=10d" bwb-id="BWBR0020809" verwijzing-id="3409261">10d, vijfde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=10e" bwb-id="BWBR0020809" verwijzing-id="3409262">10e, zesde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=51" bwb-id="BWBR0020809" verwijzing-id="3409263">51, elfde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=52a" bwb-id="BWBR0020809" verwijzing-id="3409264">52a, zesde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=71" bwb-id="BWBR0020809" verwijzing-id="3409265">71, zevende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=76" bwb-id="BWBR0020809" verwijzing-id="3409266">76, zevende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=131" bwb-id="BWBR0020809" verwijzing-id="3409267">131, tweede lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=150e" bwb-id="BWBR0020809" verwijzing-id="3409268">150e, zesde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=150h" bwb-id="BWBR0020809" verwijzing-id="3409269">150h, vierde lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=150l" bwb-id="BWBR0020809" verwijzing-id="3409270">150l, achtste lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=150n" bwb-id="BWBR0020809" verwijzing-id="3409271">150n, tiende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=151" bwb-id="BWBR0020809" verwijzing-id="3409272">151, zevende lid</extref>, <extref label="Pensioenwet" groep="artikel" doc="jci1.3:c:BWBR0020809&amp;artikel=179" bwb-id="BWBR0020809" verwijzing-id="3409273">179, eerste en tweede lid</extref>, Pensioenwet</grondslag>
+        <grondslag bwb-id="BWBR0018831" geldig-tot="9999-12-31" geldig-van="2026-01-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-01-01">
+          <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=28a" bwb-id="BWBR0018831" verwijzing-id="3409274">Artikelen 28a, zevende lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=28d" bwb-id="BWBR0018831" verwijzing-id="3409275">28d, vijfde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=28e" bwb-id="BWBR0018831" verwijzing-id="3409276">28e, zesde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=62" bwb-id="BWBR0018831" verwijzing-id="3409277">62, elfde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=63a" bwb-id="BWBR0018831" verwijzing-id="3409278">63a, zesde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=82" bwb-id="BWBR0018831" verwijzing-id="3409279">82, zevende lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=126" bwb-id="BWBR0018831" verwijzing-id="3409280">126, tweede lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=145d" bwb-id="BWBR0018831" verwijzing-id="3409281">145d, zesde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=145g" bwb-id="BWBR0018831" verwijzing-id="3409282">145g, vierde lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=145k" bwb-id="BWBR0018831" verwijzing-id="3409283">145k, achtste lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=145m" bwb-id="BWBR0018831" verwijzing-id="3409284">145m, tiende lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=146" bwb-id="BWBR0018831" verwijzing-id="3409285">146, zevende lid</extref>, <extref label="Wet verplichte beroepspensioenregeling" groep="artikel" doc="jci1.3:c:BWBR0018831&amp;artikel=174" bwb-id="BWBR0018831" verwijzing-id="3409286">174, eerste en tweede lid</extref>, Wet verplichte beroepspensioenregeling</grondslag>
+        <grondslag bwb-id="BWBR0002368" geldig-tot="9999-12-31" geldig-van="2026-01-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-01-01">
+          <extref label="Algemene Kinderbijslagwet" groep="artikel" doc="jci1.3:c:BWBR0002368&amp;artikel=13" bwb-id="BWBR0002368" verwijzing-id="3409287">Artikel 13, achtste lid</extref>, Algemene Kinderbijslagwet</grondslag>
+      </grondslagen>
+      <wetsfamilie>
+        <gerelateerde-regeling bwb-id="BWBR0052001" geldig-tot="9999-12-31" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+          <extref doc="jci1.3:c:BWBR0052001" bwb-id="BWBR0052001">Wijzigingsbesluit Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling, enz. (uitvoering pensioentransitie)</extref>
+        </gerelateerde-regeling>
+        <gerelateerde-regeling bwb-id="BWBR0020871" geldig-tot="2026-01-01" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+          <extref doc="jci1.3:c:BWBR0020871" bwb-id="BWBR0020871">Besluit financieel toetsingskader pensioenfondsen</extref>
+        </gerelateerde-regeling>
+        <gerelateerde-regeling bwb-id="BWBR0020809" geldig-tot="2026-01-01" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+          <extref doc="jci1.3:c:BWBR0020809" bwb-id="BWBR0020809">Pensioenwet</extref>
+        </gerelateerde-regeling>
+        <gerelateerde-regeling bwb-id="BWBR0018831" geldig-tot="2026-01-01" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+          <extref doc="jci1.3:c:BWBR0018831" bwb-id="BWBR0018831">Wet verplichte beroepspensioenregeling</extref>
+        </gerelateerde-regeling>
+        <gerelateerde-regeling bwb-id="BWBR0002368" geldig-tot="2026-01-01" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+          <extref doc="jci1.3:c:BWBR0002368" bwb-id="BWBR0002368">Algemene Kinderbijslagwet</extref>
+        </gerelateerde-regeling>
+        <gerelateerde-regeling bwb-id="BWBR0020809" geldig-tot="9999-12-31" geldig-van="2026-01-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-01-01">
+          <extref doc="jci1.3:c:BWBR0020809" bwb-id="BWBR0020809">Pensioenwet</extref>
+        </gerelateerde-regeling>
+        <gerelateerde-regeling bwb-id="BWBR0018831" geldig-tot="9999-12-31" geldig-van="2026-01-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-01-01">
+          <extref doc="jci1.3:c:BWBR0018831" bwb-id="BWBR0018831">Wet verplichte beroepspensioenregeling</extref>
+        </gerelateerde-regeling>
+        <gerelateerde-regeling bwb-id="BWBR0002368" geldig-tot="9999-12-31" geldig-van="2026-01-01" zichtbaar-tot="9999-12-31" zichtbaar-van="2026-01-01">
+          <extref doc="jci1.3:c:BWBR0002368" bwb-id="BWBR0002368">Algemene Kinderbijslagwet</extref>
+        </gerelateerde-regeling>
+      </wetsfamilie>
+    </regeling>
+    <regelingelementen>
+      <regelingelement label-id="17587324" groep="artikel" label="Artikel I">
+        <verwijzing-door>
+          <gerelateerd-regelingelement bwb-id="BWBR0052001" geldig-tot="9999-12-31" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+            <extref label="Wijzigingsbesluit Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling, enz. (uitvoering pensioentransitie)" groep="artikel" doc="jci1.3:c:BWBR0052001&amp;artikel=VI" bwb-id="BWBR0052001" label-id="17587374">VI</extref>
+          </gerelateerd-regelingelement>
+        </verwijzing-door>
+      </regelingelement>
+      <regelingelement label-id="17587344" groep="artikel" label="Artikel III">
+        <verwijzing-door>
+          <gerelateerd-regelingelement bwb-id="BWBR0052001" geldig-tot="9999-12-31" geldig-van="2025-12-20" zichtbaar-tot="9999-12-31" zichtbaar-van="2025-12-20">
+            <extref label="Wijzigingsbesluit Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling, enz. (uitvoering pensioentransitie)" groep="artikel" doc="jci1.3:c:BWBR0052001&amp;artikel=VI" bwb-id="BWBR0052001" label-id="17587374">VI</extref>
+          </gerelateerd-regelingelement>
+        </verwijzing-door>
+      </regelingelement>
+    </regelingelementen>
+  </gerelateerde-regelgeving>
+  <wijzigingen gegenereerd="2025-12-23T04:51:27">
+    <regeling>
+      <datum waarde="2026-01-01">
+        <details>
+          <betreft>wijziging</betreft>
+          <ontstaansbron>
+            <bron type="oorspronkelijk">
+              <ondertekening>2025-12-16</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                <publicatiedatum>2025-12-19</publicatiedatum>
+                <publicatiejaar>2025</publicatiejaar>
+                <publicatienummer>439</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </ontstaansbron>
+          <inwerkingtreding>
+            <bron xsi:type="bron_groot" type="oorspronkelijk">
+              <ondertekening>2025-12-04</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2025-423">
+                <publicatiedatum>2025-12-10</publicatiedatum>
+                <publicatiejaar>2025</publicatiejaar>
+                <publicatienummer>423</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </inwerkingtreding>
+        </details>
+      </datum>
+      <datum waarde="2025-12-20">
+        <details>
+          <terugwerkende-kracht>
+            <terugwerkende-kracht-datum datum-scope="tot-en-met" waarde="2025-07-01">
+              <artikelen betreftalleonderdelen="false">
+                <label>Artikel I</label>
+              </artikelen>
+            </terugwerkende-kracht-datum>
+          </terugwerkende-kracht>
+          <betreft>nieuwe-regeling</betreft>
+          <ontstaansbron>
+            <bron type="oorspronkelijk">
+              <ondertekening>2025-12-16</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                <publicatiedatum>2025-12-19</publicatiedatum>
+                <publicatiejaar>2025</publicatiejaar>
+                <publicatienummer>439</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </ontstaansbron>
+          <inwerkingtreding>
+            <bron xsi:type="bron_groot" type="oorspronkelijk">
+              <ondertekening>2025-12-16</ondertekening>
+              <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                <publicatiedatum>2025-12-19</publicatiedatum>
+                <publicatiejaar>2025</publicatiejaar>
+                <publicatienummer>439</publicatienummer>
+              </bekendmaking>
+            </bron>
+          </inwerkingtreding>
+        </details>
+      </datum>
+    </regeling>
+    <regelingelementen>
+      <regelingelement label-id="17587294">
+        <datum waarde="2025-12-20" versie-id="31212082">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587304">
+        <datum waarde="2025-12-20" versie-id="31212092">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587314">
+        <datum waarde="2025-12-20" versie-id="31212102">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587324">
+        <datum waarde="2025-12-20" label="Artikel I" versie-id="31212112">
+          <details isvoorafgaand="false">
+            <terugwerkende-kracht>
+              <terugwerkende-kracht-datum datum-scope="tot-en-met" waarde="2025-07-01" />
+            </terugwerkende-kracht>
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+            <opmerkingen>
+              <opmerking type="Inwtr">
+                <al>Onderdeel M is van toepassing met ingang van 1 januari 2026.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587334">
+        <datum waarde="2025-12-20" label="Artikel II" versie-id="31212122">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587344">
+        <datum waarde="2026-01-01" label="Artikel III" versie-id="31214242">
+          <details isvoorafgaand="false">
+            <betreft>wijziging</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-04</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-423">
+                  <publicatiedatum>2025-12-10</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>423</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+            <opmerkingen>
+              <opmerking type="Alg">
+                <al>Onderdeel 2.</al>
+              </opmerking>
+              <opmerking type="Inwtr">
+                <al>Treedt in werking op het tijdstip waarop de Wet van 4 december
+    2025 tot wijziging van de Pensioenwet, de Wet op de loonbelasting
+    1964 en enige andere wetten in verband met de verlenging van de
+    transitieperiode naar het nieuwe pensioenstelsel (Stb. 2025/422) in
+    werking treedt.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+        </datum>
+        <datum waarde="2025-12-20" label="Artikel III" versie-id="31212132">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+            <opmerkingen>
+              <opmerking type="Alg">
+                <al>Onderdeel 1.</al>
+              </opmerking>
+            </opmerkingen>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587354">
+        <datum waarde="2025-12-20" label="Artikel IV" versie-id="31212142">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587364">
+        <datum waarde="2025-12-20" label="Artikel V" versie-id="31212152">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587374">
+        <datum waarde="2025-12-20" label="Artikel VI" versie-id="31212162">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587384">
+        <datum waarde="2025-12-20" versie-id="31212172">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+      <regelingelement label-id="17587394">
+        <datum waarde="2025-12-20" versie-id="31212182">
+          <details isvoorafgaand="false">
+            <betreft>nieuwe-regeling</betreft>
+            <ontstaansbron>
+              <bron type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </ontstaansbron>
+            <inwerkingtreding>
+              <bron xsi:type="bron_groot" type="oorspronkelijk">
+                <ondertekening>2025-12-16</ondertekening>
+                <bekendmaking soort="Stb" urlidentifier="stb-2025-439">
+                  <publicatiedatum>2025-12-19</publicatiedatum>
+                  <publicatiejaar>2025</publicatiejaar>
+                  <publicatienummer>439</publicatienummer>
+                </bekendmaking>
+              </bron>
+            </inwerkingtreding>
+          </details>
+        </datum>
+      </regelingelement>
+    </regelingelementen>
+  </wijzigingen>
+  <owms:meta owms-version="4.0">
+    <owms:kern>
+      <dcterms:identifier>BWBR0052001</dcterms:identifier>
+      <dcterms:title xml:lang="nl">Wijzigingsbesluit Besluit uitvoering Pensioenwet en Wet verplichte beroepspensioenregeling, enz. (uitvoering pensioentransitie)</dcterms:title>
+      <dcterms:language>nl</dcterms:language>
+      <dcterms:type>AMvB</dcterms:type>
+      <dcterms:modified>2025-12-23</dcterms:modified>
+      <overheid:authority>Sociale Zaken en Werkgelegenheid</overheid:authority>
+    </owms:kern>
+  </owms:meta>
+</wetstechnische-informatie>

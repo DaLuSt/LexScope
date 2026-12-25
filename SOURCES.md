@@ -7,7 +7,7 @@ LexScope gebruikt alleen officiële bronnen met een open koppeling. Er wordt nie
 | Tweede Kamer | Primair | OData v5, JSON | Wetsvoorstellen, stukken, vergaderingen, besluiten, voorhangzaken | CC0 1.0 |
 | Officiële publicaties | Primair | SRU 2.0, XML | Staatsblad: wetten en AMvB's; Staatscourant: adviezen van de Raad van State; Handelingen: besluiten van de Eerste Kamer | CC0 1.0 |
 | Publicatiebureau van de EU (Cellar) | Primair | SPARQL, CSV | Voorstellen, procedures, verordeningen en richtlijnen, en welke handelingen die wijzigen | CC BY 4.0 |
-| Basiswettenbestand (BWB) | Aanvullend | SRU 1.2 en XML-bestanden | Ingangsdatums, gewijzigde en ingetrokken regelingen, en het eigen Kamerstukdossier van een wet | CC0 1.0 |
+| Basiswettenbestand (BWB) | Aanvullend | SRU 1.2 en XML-bestanden | Ingangsdatums, gewijzigde en ingetrokken regelingen, de wettelijke grondslag van AMvB's, en het eigen Kamerstukdossier van een wet | CC0 1.0 |
 
 De code staat per bron in [`connectors/`](src/lexscope/connectors).
 
