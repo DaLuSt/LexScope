@@ -19,7 +19,7 @@ De centrale eenheid is het **dossier**: één wetgevingstraject met zijn gebeurt
 | `transposition_deadlines` | Omzettingstermijnen van een richtlijn |
 | `sources`, `source_modified` | Gebruikte bronnen en de laatste wijziging volgens de bron |
 | `quality`, `quality_notes` | `in orde` of `tegenstrijdig`, met uitleg |
-| `first_fetched`, `last_changed` | Eerste keer gezien en laatste wijziging in LexScope |
+| `first_fetched`, `last_changed` | Eerste keer gezien en laatste wijziging in LexScope. Relaties die er alleen door een nieuwe regel van LexScope bijkomen, tellen niet als wijziging |
 | `missing_checks` | Hoe vaak op rij het dossier in de bron ontbrak |
 
 **ID's** zijn afgeleid van officiële nummers en vormen het adres van de dossierpagina:

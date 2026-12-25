@@ -316,6 +316,19 @@ def test_dossier_toont_wat_het_wijzigt_en_intrekt(tmp_path, dataset):
     assert "<b>tarieven" not in html and 'id="verwant"' not in html
 
 
+def test_gegevens_noemen_alleen_de_eigen_regeling(tmp_path, dataset):
+    """Wat de publicatie wijzigt, staat al in de lijst. Zonder lijst blijven alle nummers staan."""
+    item = dataset.records["nl-stb-2026-1"]
+    item["identifiers"]["bwb"] = ["BWBR0002471", "BWBR0050714"]
+    item["relations"] = []
+    path = "dossier/nl-stb-2026-1.html"
+    assert "<dd>BWBR0002471, BWBR0050714</dd>" in page(dataset, tmp_path / "zonder", path)
+    item["relations"] = [amends("BWBR0002471", "Wet op de loonbelasting 1964")]
+    assert "<dd>BWBR0050714</dd>" in page(dataset, tmp_path / "met", path)
+    item["identifiers"]["bwb"] = ["BWBR0002471"]
+    assert "Regeling in het Basiswettenbestand" not in page(dataset, tmp_path / "alleen", path)
+
+
 def test_europese_wijziging_kan_ook_een_verbetering_zijn(tmp_path, dataset):
     title = "Verordening (EG) nr. 396/2005 " + "tot vaststelling van maximumgehalten " * 8
     dataset.records["eu-2025-0001-cod"]["relations"] = [amends("32005R0396", title.strip())]

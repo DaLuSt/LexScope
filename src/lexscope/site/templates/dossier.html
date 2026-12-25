@@ -60,8 +60,11 @@
     {% for label, values in (("Verantwoordelijk", record.responsible), ("Betrokken", record.institutions|reject("in", record.responsible)|list), ("Onderwerpen", record.subjects)) if values %}
     <dt>{{ label }}</dt>{% for value in values %}<dd>{{ value|hoofdletter }}</dd>{% endfor %}
     {% endfor %}
-    {% for kind, values in record.identifiers.items() %}
-    <dt>{{ identifier_names[kind] }}</dt><dd>{{ values|join(", ") }}</dd>
+    {# Regelingen die de publicatie wijzigt, staan al met hun titel onder "Wijzigt andere regels". #}
+    {% set listed = amends|map(attribute="0.target")|list %}
+    {% for kind, numbers in record.identifiers.items() %}
+    {% set values = numbers|reject("in", listed)|list if kind == "bwb" else numbers %}
+    {% if values %}<dt>{{ identifier_names[kind] }}</dt><dd>{{ values|join(", ") }}</dd>{% endif %}
     {% endfor %}
   </dl>
 </section>

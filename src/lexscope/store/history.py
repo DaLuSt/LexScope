@@ -50,7 +50,8 @@ def merge(
             found = [{"field": "dossier", "old": None, "new": record["title"], "cause": cause}]
         if found and previous:
             result.changes += [_entry(record, change, today) for change in found]
-        if found:
+        # Relaties die er door een nieuwe regel bijkomen, zijn geen nieuws over het dossier.
+        if any((change["field"], change["cause"]) != ("relations", RULES) for change in found):
             result.records[record["id"]]["last_changed"] = today
 
     owners = {

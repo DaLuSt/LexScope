@@ -292,6 +292,29 @@ def test_wijziging_bewaart_oude_waarde_en_drie_datums(tmp_path, raw):
     assert (record["first_fetched"], record["last_changed"]) == ("2026-12-24", "2026-12-25")
 
 
+def test_nieuwe_soort_relatie_is_geen_wijziging_van_het_dossier(tmp_path, raw):
+    """Een nieuwe regel die alleen relaties toevoegt, zegt niet dat er iets met de wet gebeurde."""
+    celex = next(iter(raw["eu-cellar"]["acts"]))
+    act = raw["eu-cellar"]["acts"][celex]
+
+    def dossier():
+        records = files.read(tmp_path).records.values()
+        return next(r for r in records if celex in r["identifiers"].get("celex", []))
+
+    act["amends"] = []
+    run(tmp_path, raw)
+    meta = files._load(tmp_path / "meta.json")
+    files._save(tmp_path / "meta.json", {**meta, "rules_version": 0})
+    act["amends"] = ["32005R0396"]
+    run(tmp_path, raw, days=1)
+    assert [(c["field"], c["cause"]) for c in changes(tmp_path)] == [("relations", "normalisatie")]
+    assert dossier()["last_changed"] == "2026-12-24"
+
+    act["amends"] = ["32005R0396", "32006R1907"]
+    run(tmp_path, raw, days=2)
+    assert dossier()["last_changed"] == "2026-12-26"
+
+
 def test_wijziging_door_eigen_regels_is_herkenbaar(tmp_path, raw):
     run(tmp_path, raw)
     meta = files._load(tmp_path / "meta.json")

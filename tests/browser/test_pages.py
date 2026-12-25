@@ -138,8 +138,8 @@ def dataset(tmp_path, raw):
     ]
     dataset.records["nl-stb-2026-2"]["title"] = HOSTILE
     dataset.records["nl-stb-2026-2"]["alternative_titles"] = []
-    assert not [error for record in dataset.records.values() for error in schema.errors(record)]
     add_amendments(dataset.records)
+    assert not [error for record in dataset.records.values() for error in schema.errors(record)]
     return dataset
 
 
