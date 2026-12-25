@@ -50,9 +50,9 @@
 Bij {{ sector_unknown.nl|duizendtallen }} van de {{ sector_totals.nl|duizendtallen }} Nederlandse en {{ sector_unknown.eu|duizendtallen }} van de {{ sector_totals.eu|duizendtallen }} Europese dossiers is nog geen sector bekend.
 {%- endmacro %}
 
-{# Leeg betekent dat de bron geen onderwerp gaf, niet dat er niets speelt. #}
+{# Leeg betekent dat een passend onderwerp ontbreekt, niet dat er niets speelt. #}
 {% macro empty_sector(origin) %}
-{{ {"nl": "Nederlandse", "eu": "Europese"}[origin] }} dossiers ontbreken: {{ {"nl": "het Staatsblad", "eu": "EUR-Lex"}[origin] }} gaf sinds {{ since|datum }} geen onderwerp dat hierbij past. Dat betekent niet dat er niets speelt.
+Geen {{ {"nl": "Nederlandse", "eu": "Europese"}[origin] }} dossiers: LexScope vond daarbij geen onderwerp in {{ {"nl": "het Staatsblad", "eu": "EUR-Lex"}[origin] }} dat bij deze sector past. Dat betekent niet dat er niets speelt.
 {%- endmacro %}
 
 {# Voor een filterwaarde in de URL die niet bestaat. #}

@@ -13,7 +13,9 @@
   <h2 id="werkwijze">Zo bepaalt LexScope een sector</h2>
   <ul>
     <li>Nederlandse dossiers krijgen een sector via het onderwerp in het Staatsblad, Europese via het onderwerp in EUR-Lex.</li>
-    <li>Die onderwerpen zijn soms te grof. Voor {{ by_keyword|join(", ") }} tellen daarom ook trefwoorden mee uit EuroVoc, de trefwoordenlijst van de EU.</li>
+    <li>De onderwerpen in EUR-Lex zijn soms te grof. Bij deze sectoren tellen daarom ook trefwoorden mee uit EuroVoc, de trefwoordenlijst van de EU:
+      <ul>{% for name in by_keyword %}<li>{{ name }}</li>{% endfor %}</ul>
+    </li>
     <li>Een vaste tabel zegt welk onderwerp bij welke sector hoort. De titel van een dossier telt nooit mee.</li>
     <li>Een dossier kan bij meer sectoren horen.</li>
   </ul>
@@ -23,10 +25,15 @@
   <h2 id="ontbreekt">Wat ontbreekt</h2>
   <p>{{ without_sector() }} Zo'n dossier kan wel een sector raken.</p>
   <ul>
-    <li>Een lopend Nederlands voorstel heeft nog geen onderwerp. Dat komt pas als het in het Staatsblad verschijnt.</li>
+    <li>Een Nederlands voorstel krijgt pas een onderwerp als het in het Staatsblad verschijnt.</li>
     <li>Sommige onderwerpen passen bij geen sector. Ze staan <a href="#zonder-sector">onder aan deze pagina</a>.</li>
   </ul>
   <p class="more">Bekijk {{ amount(sector_unknown.nl, "nl", "onbekend") }} en {{ amount(sector_unknown.eu, "eu", "onbekend") }} zonder sector.</p>
+</section>
+
+<section class="narrow" aria-labelledby="volgen">
+  <h2 id="volgen">Een sector volgen</h2>
+  <p>Bij elke sector met dossiers staat een RSS-feed voor een feedlezer. Zo'n feed is niet volledig: dossiers zonder sector ontbreken, zoals lopende Nederlandse voorstellen. In de <a href="rss.xml">feed van LexScope als geheel</a> staan die wel.</p>
 </section>
 
 <section class="narrow" aria-labelledby="alle">
@@ -35,9 +42,12 @@
     {% for sector in sectors %}
     <li>
       <h3 id="{{ sector.key }}">{{ sector.name }}</h3>
-      {% for origin in origins if sector.counts[origin] %}
-      {% if not loop.first %} · {% endif %}{{ amount(sector.counts[origin], origin, sector.key) }}
-      {% endfor %}
+      {% if sector.counts.values()|sum %}
+      <p class="jump">
+        {% for origin in origins if sector.counts[origin] %}{{ amount(sector.counts[origin], origin, sector.key) }} {% endfor %}
+        <a href="rss/{{ sector.key }}.xml">RSS-feed {{ sector.name }}</a>
+      </p>
+      {% endif %}
       {% for origin in origins if not sector.counts[origin] %}
       <p class="what">{{ empty_sector(origin) }}</p>
       {% endfor %}
@@ -57,7 +67,7 @@
 
 <section class="narrow" aria-labelledby="zonder-sector">
   <h2 id="zonder-sector">Onderwerpen zonder sector</h2>
-  <p>Deze onderwerpen komen voor in dossiers, maar wijzen niet naar één of meer sectoren.</p>
+  <p>LexScope koppelt deze onderwerpen uit de dossiers niet aan een sector.</p>
   {% for origin, name in origins.items() if unmatched[origin] %}
   <details>
     <summary>{{ name }}, {{ unmatched[origin]|length }}</summary>

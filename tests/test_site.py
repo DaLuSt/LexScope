@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 import pytest
 
-from lexscope.site import figures, search
+from lexscope.site import figures, search, sectors
 from lexscope.site.build import _regulations, build, document_title, dutch_date, short_title
 from lexscope.store import files
 from lexscope.validate import schema
@@ -533,11 +533,16 @@ def test_dossier_zonder_sector_zegt_waarom(tmp_path, dataset):
     dataset.records["nl-stb-2026-1"]["subjects"] = ["Financiën | Belasting"]
     out = tmp_path / "site"
     text = facts(page(dataset, out, "dossier/nl-stb-2026-1.html"))
-    assert "Nog geen sector bekend" in text and "past bij geen sector in LexScope" in text
+    assert (
+        "Nog geen sector bekend" in text and "Het onderwerp van dit dossier past bij geen" in text
+    )
     text = facts((out / "dossier/nl-stb-2026-2.html").read_text())
-    assert "De bron gaf nog geen onderwerp." in text and "Staatsblad verschijnt" not in text
+    assert "De bron gaf nog geen onderwerp." in text and "voorstel" not in text
     text = facts((out / "dossier/nl-36777.html").read_text())
-    assert "komt pas als het in het Staatsblad verschijnt" in text
+    assert "krijgt pas een onderwerp als het in het Staatsblad verschijnt" in text
+    dataset.records["nl-stb-2026-1"]["subjects"].append("Recht | Strafrecht")
+    text = facts(page(dataset, out, "dossier/nl-stb-2026-1.html"))
+    assert "De onderwerpen van dit dossier passen bij geen sector" in text
 
 
 def test_sectorpagina_noemt_aantallen_onderwerpen_en_wat_ontbreekt(tmp_path, dataset):
@@ -554,11 +559,13 @@ def test_sectorpagina_noemt_aantallen_onderwerpen_en_wat_ontbreekt(tmp_path, dat
     assert "2 Nederlandse dossiers" in text
     assert "dossiers.html?sector=mobiliteit&amp;herkomst=nl" in links
     assert "Verkeer: Spoor" in text and "Verkeer: Weg" in text
-    assert "EUR-Lex gaf sinds 24 december 2024 geen onderwerp dat hierbij past" in text
+    assert "Geen Europese dossiers: LexScope vond daarbij geen onderwerp in EUR-Lex" in text
     text, links = sector_part(html, "automotive")
     assert "1 Europees dossier" in text and "motorvoertuig (EuroVoc-trefwoord)" in text
-    assert "het Staatsblad gaf sinds 24 december 2024 geen onderwerp dat hierbij past" in text
-    assert len(links) == 1
+    assert "Geen Nederlandse dossiers: LexScope vond daarbij geen onderwerp in het Staats" in text
+    assert links == ["dossiers.html?sector=automotive&amp;herkomst=eu", "rss/automotive.xml"]
+    assert "Dat betekent niet dat er niets speelt" in sector_part(html, "zorg")[0]
+    assert sector_part(html, "zorg")[1] == []
     text, _ = section(html, "zonder-sector")
     assert "Recht: <i>Strafrecht</i>" in text
     totals = Counter(item["origin"] for item in records.values())
@@ -568,6 +575,24 @@ def test_sectorpagina_noemt_aantallen_onderwerpen_en_wat_ontbreekt(tmp_path, dat
     assert "dossiers.html?sector=onbekend&amp;herkomst=nl" in links
     assert missing in (out / "dossiers.html").read_text()
     assert 'href="sectoren.html"' in (out / "over.html").read_text()
+
+
+def test_onbekend_is_geen_sleutel_van_een_sector():
+    """Het filter op Dossiers gebruikt die waarde voor dossiers zonder sector."""
+    assert "onbekend" not in sectors.load().names
+
+
+def test_sectorpagina_linkt_naar_precies_de_feeds_die_bestaan(tmp_path, dataset):
+    dataset.records["nl-stb-2026-1"]["subjects"] = ["Verkeer | Weg", "Werk | Ontslag"]
+    out = tmp_path / "site"
+    html = page(dataset, out, "sectoren.html")
+    feeds = re.findall(r'<a href="(rss/[^"]+)">([^<]+)</a>', html)
+    assert {link for link, _ in feeds} == {f"rss/{path.name}" for path in (out / "rss").iterdir()}
+    names = [name for _, name in feeds]
+    assert "RSS-feed Mobiliteit en transport" in names and len(set(names)) == len(names) == 2
+    text, links = section(html, "volgen")
+    assert "Zo'n feed is niet volledig" in text and "rss.xml" in links
+    assert html.count("feed is niet volledig") == 1
 
 
 @pytest.mark.parametrize("kind", ["wijzigt", "grondslag"])

@@ -17,8 +17,9 @@
   <button type="reset">Wis filters</button>
 </form>
 {{ unknown_notice() }}
-{# dossiers.js toont wat bij de gekozen sector en herkomst hoort. #}
-<div id="sector-uitleg" class="narrow" role="status">
+{# dossiers.js toont wat bij de gekozen sector en herkomst hoort. Een schermlezer leest alleen wat
+   erbij komt; zonder `aria-atomic` begint hij elke keer opnieuw. #}
+<div id="sector-uitleg" class="narrow" role="status" aria-atomic="false">
   {% set keys = sectors|map(attribute="key")|join(" ") %}
   <div class="notice" data-sectoren="{{ keys }} onbekend" hidden>
     <p data-sectoren="{{ keys }}" hidden><strong>Deze lijst is niet volledig.</strong> {{ without_sector() }}</p>

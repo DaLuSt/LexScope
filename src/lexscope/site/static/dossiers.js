@@ -50,7 +50,7 @@ function explain({ sector, herkomst }) {
   for (const note of sectorNotes) {
     const { dataset } = note;
     const fits = dataset.sectoren.split(" ").includes(sector);
-    note.hidden = !fits || (herkomst && dataset.nietBij === herkomst);
+    note.toggleAttribute("hidden", !fits || Boolean(herkomst && dataset.nietBij === herkomst));
   }
 }
 

@@ -332,13 +332,14 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | Adres | Status | Parameters |
 |---|---|---|
 | `index.html`, `nieuw.html`, `alle-dossiers.html`, `over.html` | bestaand | – |
-| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst` |
+| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `sector` (een sleutel uit `sectoren.toml`, of `onbekend`: nog geen sector bekend), `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst` |
 | `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode` |
 | `dossier/{id}.html` | bestaand | – |
 | `regeling/{nummer}.html` | bestaand; ankers `komt`, `onbekend`, `voorbij` en `rust-hierop`. Niet in het menu; dossierpagina's linken ernaar. Geen vast adres | – |
 | `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |
 | `bronnen.html` | nieuw (F2) | – |
 | `omzetting.html` | bestaand; ankers `komt`, `voorbij` en `onbekend` | – |
+| `sectoren.html` | bestaand; per sector een anker met de sleutel, en `zonder-sector`. Niet in het menu; `over.html`, `dossiers.html` en elke dossierpagina linken ernaar | – |
 | `voorhang.html` | bestaand; ankers `loopt`, `onbekend` en `voorbij`. Niet in het menu; `index.html` en `over.html` linken ernaar zodra er een lijst is | – |
 | `404.html` | bestaand; niet in het menu, niet in zoekmachines | – |
 | `rss.xml`, `export/dossiers.json`, `export/dossiers.csv` | nieuw (B2, zichtbaar na K) | – |
@@ -367,6 +368,15 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - **Nederland:** de datum komt uit de gebeurtenissen `in-werking` van het BWB waarvan `note` het nummer noemt. **EU:** de datums `in-werking` en `toepassing` van de hele publicatie, met die uitleg erbij.
 - Groepen: de eerste datum die nog komt, anders een onbekende datum, anders de laatste datum die voorbij is. Alle andere datums staan bij hetzelfde dossier.
 - `[page_size]` heeft geen eigen grens voor deze map, dus `other` geldt.
+
+### 5.3 Sectoren (`sectoren.html`)
+
+- De pagina zegt dat een sector een indeling van LexScope is, en toont per sector de aantallen, de onderwerpen en trefwoorden waaruit hij volgt, en de feed. Alles komt uit `overview()` ([4.5](#45-sectoren)); er staat geen vast aantal in de tekst.
+- Elk aantal linkt naar `dossiers.html` met `sector` en `herkomst`, en die lijst heeft precies zoveel dossiers.
+- **Een lege lijst betekent niet dat er niets speelt.** Heeft een sector voor een herkomst geen dossiers, dan staat er waarom. Dat gebeurt hier en bij het filter op `dossiers.html`. Dat filter zegt ook altijd dat de lijst niet volledig is.
+- De tekst noemt geen periode: LexScope volgt ook dossiers van vóór `meta["since"]` die toen nog liepen.
+- `onbekend` is een waarde van het filter en mag dus geen sleutel in `sectoren.toml` zijn.
+- Alleen sectoren met een feed krijgen een feedlink ([3.2](#32-rss)). Dat zo'n feed niet volledig is, staat één keer op de pagina.
 
 ## 6. Opdrachten en afsluitcodes
 

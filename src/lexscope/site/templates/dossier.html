@@ -64,7 +64,7 @@
     {% for sector in sectors %}
     <dd>{{ sector.name }} <span class="note">volgens {{ sector.reasons|waaruit }}</span></dd>
     {% else %}
-    <dd>Nog geen sector bekend. <span class="note">{% if record.subjects %}Het onderwerp van dit dossier past bij geen sector in LexScope.{% elif record.origin == "nl" and "staatsblad" not in record.identifiers %}Een Nederlands voorstel heeft nog geen onderwerp. Dat komt pas als het in het Staatsblad verschijnt.{% else %}De bron gaf nog geen onderwerp.{% endif %}</span></dd>
+    <dd>Nog geen sector bekend. <span class="note">{% if record.subjects %}{{ "Het onderwerp van dit dossier past" if record.subjects|length == 1 else "De onderwerpen van dit dossier passen" }} bij geen sector in LexScope.{% elif record.origin == "nl" and "staatsblad" not in record.identifiers %}Een Nederlands voorstel krijgt pas een onderwerp als het in het Staatsblad verschijnt.{% else %}De bron gaf nog geen onderwerp.{% endif %}</span></dd>
     {% endfor %}
     <dd><a class="small" href="{{ root }}sectoren.html">Hoe LexScope een sector bepaalt</a></dd>
     {# Regelingen die de publicatie wijzigt, staan al met hun titel onder "Wijzigt andere regels". #}
