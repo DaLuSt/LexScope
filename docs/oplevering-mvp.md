@@ -45,7 +45,7 @@ Na de MVP kwamen erbij: de uitkomst van besluiten van de Eerste Kamer, de pagina
 | Uitgevoerd | Uitkomst |
 |---|---|
 | Tests zonder netwerk | 350 geslaagd |
-| Browsertests, met toegankelijkheid, licht en donker | 113 geslaagd. In één eerdere ronde faalden er drie; de oorzaak wordt onderzocht |
+| Browsertests, met toegankelijkheid, licht en donker | 113 geslaagd. In één eerdere ronde faalden er drie. Dat was in ongeveer vijftien nieuwe rondes niet te herhalen; de oorzaak is onbekend |
 | Contracttests tegen de echte bronnen | Geslaagd, ook vanaf GitHub |
 | Wekelijkse controle, voor het eerst met de hand gestart | Contracttests en controle van de dataset geslaagd. De linkcontrole liep nog bij het schrijven |
 | Onafhankelijke controle door een QA-agent | Twee rondes. De belangrijke bevindingen zijn hersteld |
