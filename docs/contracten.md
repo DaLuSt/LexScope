@@ -275,7 +275,7 @@ De relaties `wijzigt` en `trekt-in` zeggen welke bestaande regeling een publicat
 - **Geen datum in de relatie.** Zie [DATA_MODEL.md](../DATA_MODEL.md#gebeurtenis).
 - **Andere richting.** Wijst `target` naar een dossier in LexScope, dan volgt "gewijzigd door" daaruit. Dat wordt niet opgeslagen.
 
-### 4.4 Wettelijke grondslag (`relations`)
+### 4.4 Grondslag (`relations`)
 
 De relatie `grondslag` noemt een regeling waarop een AMvB rust ("Gelet op …"):
 

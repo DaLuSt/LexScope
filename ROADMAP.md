@@ -43,7 +43,6 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#15 AMvB koppelen aan wettelijke grondslag](https://github.com/DaLuSt/LexScope/issues/15) | medium | Middel | MVP |
 | [#16 Interactieve relatievisualisatie](https://github.com/DaLuSt/LexScope/issues/16) | medium | Groot | MVP |
 
 ## Phase 5 – Personal monitoring

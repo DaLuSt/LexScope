@@ -61,7 +61,7 @@ Een **document** heeft een nummer, titel, soort, datum, taal, bron en link. Bij 
 
 `wijzigt` en `trekt-in` zeggen niet dat dit al geldt; dat volgt uit de ingangsdatums. Een regeling die de publicatie zelf invoert, staat er niet bij. Wat een EU-handeling intrekt, wordt niet opgenomen ([onderzoek](docs/onderzoek/fase-4-wijzigingsrelaties.md)). De vorm staat in [docs/contracten.md](docs/contracten.md#43-wijzigingsrelaties-relations).
 
-`grondslag` staat er alleen als de AMvB een eigen regeling invoert en het Basiswettenbestand de grondslag met een nummer noemt. Het gaat om de grondslag op de dag van invoering, en alleen als op die dag geen andere publicatie de regeling wijzigde. De vorm staat in [docs/contracten.md](docs/contracten.md#44-wettelijke-grondslag-relations).
+`grondslag` staat er alleen als de AMvB een eigen regeling invoert en het Basiswettenbestand de grondslag met een nummer noemt. Het gaat om de grondslag op de dag van invoering, en alleen als op die dag geen andere publicatie de regeling wijzigde. De vorm staat in [docs/contracten.md](docs/contracten.md#44-grondslag-relations).
 
 Een relatie heeft geen eigen datum. Ze komt uit de publicatie, en de datum daarvan staat in het dossier. Eén publicatie kan dezelfde regeling op meer dan één datum wijzigen. Wanneer LexScope een relatie voor het eerst zag, staat in de [historie](#historie); bij een nieuw dossier is dat de dag waarop het dossier voor het eerst is gezien (`first_fetched`).
 

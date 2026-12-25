@@ -1,10 +1,10 @@
 # Wettelijke grondslag van AMvB's
 
-Onderzoek voor issue [#15](https://github.com/DaLuSt/LexScope/issues/15), uitgevoerd op 25 december 2026. De aantallen gaan over de dataset van die dag (280 AMvB's, waarvan 5 rijks-AMvB's) en zijn momentopnames. Bij dit onderzoek is niets gebouwd.
+Onderzoek voor issue [#15](https://github.com/DaLuSt/LexScope/issues/15), uitgevoerd op 25 december 2026. De aantallen gaan over de dataset van die dag (280 AMvB's, waarvan 5 rijks-AMvB's) en zijn momentopnames. De vorm die is gebouwd, staat in [docs/contracten.md](../contracten.md#44-grondslag-relations).
 
 ## Conclusie
 
-**Bouwen, maar alleen uit het BWB, en pas na een vergelijking met de tekst van 50 besluiten.** Het BWB noemt de grondslag met een BWB-nummer, in bestanden die LexScope al leest. Vrije tekst is niet nodig.
+**Bouwen, maar alleen uit het BWB.** Het BWB noemt de grondslag met een BWB-nummer, in bestanden die LexScope al leest. Vrije tekst is niet nodig.
 
 | | BWB (`grondslagen`) | Vrije tekst (`dcterms:source`) |
 |---|---|---|
@@ -14,7 +14,7 @@ Onderzoek voor issue [#15](https://github.com/DaLuSt/LexScope/issues/15), uitgev
 | Gemist, bij dezelfde 50 | 2 wetten | 18 wetten |
 | Extra aanvragen per run | Geen | Ongeveer 3, voor een lijst met wetten |
 
-**Wat nog niet is gemeten.** De tekst van de besluiten zelf ("Gelet op …") was niet op te halen: `repository.overheid.nl` had een storing. De meting hierboven vergelijkt het BWB met `dcterms:source`, een officieel veld bij de publicatie. De nauwkeurigheid is dus bij 50 AMvB's gemeten met dat veld, maar nog niet met de besluittekst.
+**Vergeleken met de besluittekst.** Die vergelijking kon eerst niet, omdat `repository.overheid.nl` een storing had. Ze is later dezelfde dag gedaan, voor dezelfde 50 AMvB's. Er zat geen foute regeling bij; zie [Uitkomst voor de besluittekst](#uitkomst-voor-de-besluittekst). Daarna is de relatie gebouwd.
 
 ## Vraag 1: welke velden zijn er
 
@@ -70,7 +70,20 @@ De trekking zegt dus niets over de 195 AMvB's zonder eigen regeling. Bij de 21 z
 - **Alleen Nederlandse regelingen.** Drie besluiten noemen ook EU-verordeningen of resoluties. Die staan niet in dit onderdeel van het BWB.
 - **Onzekerheid.** Nul fouten bij 50 besluiten sluit een fout bij ongeveer één op de zeventien niet uit.
 - **Artikelnummers.** Die waren bij 119 van de 132 gelezen vermeldingen letterlijk gelijk. De andere 13 zijn niet beoordeeld.
-- **Besluittekst.** Van vijf AMvB's was de tekst er al. Bij de drie met `dcterms:source` is die gelijk aan de alinea in het besluit. Bij de vier met een eigen regeling klopt het BWB met de Nederlandse wetten in de tekst. Dat is te weinig om op te bouwen.
+
+### Uitkomst voor de besluittekst
+
+De alinea "Gelet op …" uit de XML van alle 50 besluiten, vergeleken met de namen die het BWB geeft:
+
+| Oordeel | Aantal | Toelichting |
+|---|---|---|
+| Naam staat letterlijk in de alinea | 102 relaties | |
+| Andere schrijfwijze, na lezen dezelfde regeling | 5 relaties | Dezelfde vijf als hierboven. De toelichting bij `stb-2025-309` noemt voluit "artikel 26, vierde lid, van de Archiefwet 1995" |
+| Fout | 0 relaties | |
+| Gemist | 2 wetten | Dezelfde twee als hierboven |
+
+- **De nummers.** Een besluit noemt geen BWB-nummers. Daarom is bij elk nummer ook de citeertitel uit het eigen WTI-bestand van die regeling vergeleken met de naam. Bij 89 van de 107 relaties was die titel er, en steeds gelijk. Bij de andere 18 is het nummer niet apart nagekeken.
+- **Geen onafhankelijke trekking.** Het zijn dezelfde 50 besluiten, alle met `dcterms:source`. De andere 35 AMvB's met een eigen regeling zijn niet op deze manier vergeleken.
 
 ### Uitkomst voor vrije tekst
 
@@ -111,14 +124,14 @@ Het bestaande model volstaat, met één nieuwe soort:
 **Bouwen**, met deze grenzen:
 
 1. Alleen `grondslagen` met een BWB-nummer, uit het WTI-bestand van een regeling die de AMvB zelf invoert, en alleen de oudste versie.
-2. Eerst de besluittekst van de 50 AMvB's hieronder vergelijken zodra `repository.overheid.nl` weer werkt. Dat kost 48 aanvragen, want twee teksten zijn er al. Vindt die vergelijking een foute wet, bouw dan niet zonder nieuw onderzoek.
+2. Eerst de besluittekst van de 50 AMvB's hieronder vergelijken. Dat is gedaan, zonder foute regeling.
 3. Vermeld op de website dat een ontbrekende grondslag niet betekent dat er geen is. Bij zeven van de tien AMvB's zal ze ontbreken.
 
 **Niet bouwen:** vrije tekst. Die geeft meer bereik, maar is alleen gemeten bij besluiten waar het BWB de grondslag al geeft. Voor de andere 195 is er geen tweede bron om hem mee te bevestigen.
 
 ## Niet onderzocht
 
-- De tekst van de besluiten, op vijf na. Er waren 50 besluiten uit alle 280 getrokken om te lezen, maar dat is door de storing niet gebeurd.
+- De besluittekst van AMvB's buiten de 50 hieronder, op enkele na.
 - 9 AMvB's met een eigen regeling maar zonder `dcterms:source`; het WTI-bestand daarvan is niet gelezen. Van de 64 met `dcterms:source` zijn er 14 niet getrokken.
 - Of het BWB de grondslag altijd meteen invult bij een nieuwe publicatie.
 - Wetten en ministeriële regelingen; dit gaat alleen over AMvB's.
