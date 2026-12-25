@@ -192,6 +192,43 @@ def test_onbruikbaar_antwoord_wordt_opnieuw_gevraagd(bad):
     assert len(waits) == 2
 
 
+def test_weigering_van_de_bron_krijgt_een_langere_pauze():
+    good, refusals = FakeCellar(stale=(False,)), ["HTTP 202", "HTTP 202"]
+    waits = []
+
+    def get(url, params):
+        if refusals:
+            raise SourceError(refusals.pop())
+        return good(url, params)
+
+    assert cellar._Client(1, get, waits.append).members("", SINCE) == {OLD, NEW}
+    assert len(waits) == 2
+
+
+def test_blijvende_weigering_is_een_fout():
+    def get(url, params):
+        raise SourceError("HTTP 202")
+
+    with pytest.raises(SourceError, match="HTTP 202"):
+        cellar._Client(1, get, lambda _: None).members("", SINCE)
+
+
+def test_vragen_worden_over_de_tijd_verdeeld():
+    now, waits = [100.0], []
+
+    def sleep(seconds):
+        waits.append(seconds)
+        now[0] += seconds
+
+    pace = cellar._Pace(0.25, clock=lambda: now[0], sleep=sleep)
+    for _ in range(3):
+        pace()
+    assert waits == [0.25, 0.25]
+    now[0] += 10
+    pace()
+    assert len(waits) == 2
+
+
 def test_blijvend_onbruikbaar_antwoord_geeft_een_fout():
     client = cellar._Client(1, lambda url, params: b"", lambda _: None)
     with pytest.raises(SourceError, match="geen CSV-antwoord"):
