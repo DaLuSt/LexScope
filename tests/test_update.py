@@ -404,6 +404,85 @@ def test_regelversie_blijft_staan_zolang_een_bron_wordt_geweigerd(tmp_path, raw)
     assert versions() == dict.fromkeys(SOURCES, RULES_VERSION)
 
 
+def own_regulations(raw):
+    """Elke publicatie voert een regeling in, met grondslag, en wijzigt BWBR0000001."""
+    amended = raw["bwb"]["changes"]["BWBR0000001"]
+    new = {
+        f"BWBR{number}": [{**item, "change": "nieuwe-regeling"}]
+        for number, item in enumerate(amended, 1000001)
+    }
+    raw["bwb"]["changes"] |= new
+    raw["bwb"]["titles"] = {"BWBR0000001": {"text": "Wet een", "status": "officieel"}}
+    raw["bwb"]["grounds"] = {
+        number: {
+            "visible": item["date"],
+            "publications": [item["publication"]],
+            "laws": {"BWBR0000009": "Wet negen"},
+        }
+        for number, (item,) in new.items()
+    }
+
+
+def set_change(numbers, value):
+    def apply(raw):
+        for number, items in raw["bwb"]["changes"].items():
+            for item in items if number.startswith(numbers) else ():
+                item["change"] = value
+
+    return apply
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (
+            set_change("BWBR0", "intrekking-regeling"),
+            "30 dossiers verloren een relatie wijzigt uit bwb, van de 30 met zo'n relatie; "
+            "30 dossiers kregen zonder nieuw nummer een relatie trekt-in uit bwb, "
+            "van de 0 met zo'n relatie",
+        ),
+        (
+            set_change("BWBR1", ""),
+            "30 dossiers kregen zonder nieuw nummer een relatie wijzigt uit bwb",
+        ),
+        (
+            lambda raw: raw["bwb"].pop("titles"),
+            "30 dossiers verloren de naam bij een relatie wijzigt uit bwb",
+        ),
+        (
+            lambda raw: raw["bwb"].pop("grounds"),
+            "30 dossiers verloren een relatie grondslag uit bwb",
+        ),
+    ],
+    ids=["andere soort", "geen soort", "geen titels", "geen grondslagen"],
+)
+def test_massaal_andere_relaties_houden_alleen_die_bron_tegen(tmp_path, raw, change, message):
+    own_regulations(raw)
+    run(tmp_path, raw)
+    before = files.read(tmp_path)
+    change(raw)
+    raw["tweede-kamer"][0]["Titel"] = "Andere titel"
+    assert run(tmp_path, raw, days=1).published
+    after = files.read(tmp_path)
+    assert after.sources["bwb"]["status"] == "afwijking"
+    assert message in after.sources["bwb"]["last_error"]["message"]
+    assert after.raw["bwb"] == before.raw["bwb"]
+    assert after.records["nl-stb-2026-1"] == before.records["nl-stb-2026-1"]
+    assert after.records["nl-36932"]["title"] == "Andere titel"
+    assert run(tmp_path, raw, days=2, accept=["dossiers"]).published
+    assert files.read(tmp_path).raw["bwb"] == raw["bwb"]
+
+
+def test_andere_relaties_door_nieuwe_regels_houden_niets_tegen(tmp_path, raw):
+    own_regulations(raw)
+    run(tmp_path, raw)
+    previous_rules(tmp_path)
+    run(tmp_path, raw, days=1, failing=["bwb"])
+    raw["bwb"].pop("grounds")
+    run(tmp_path, raw, days=2)
+    assert files.read(tmp_path).sources["bwb"]["status"] == "in orde"
+
+
 def test_wijziging_door_eigen_regels_is_herkenbaar(tmp_path, raw):
     run(tmp_path, raw)
     meta = files._load(tmp_path / "meta.json")

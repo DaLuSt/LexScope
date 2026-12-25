@@ -161,15 +161,94 @@ def compare(record, amount, affected, change, *, since=TODAY):
     [
         (lambda r: r.update(missing_checks=1), "ontbreken ineens in de bron"),
         (lambda r: r["events"].clear(), "verloren een vaststaande datum"),
-        (lambda r: r["relations"].clear(), "verloren een Nederlandse omzetting"),
     ],
 )
 def test_verschil_binnen_een_klein_type(record, change, message):
-    relation = {"kind": "nederlandse-omzetting", "target": "72026L0001NLD_1"}
-    record["relations"] = [relation]
     assert compare(record, 40, 5, change) == [f"5 van de 40 dossiers van type richtlijn {message}"]
     assert compare(record, 40, 4, change) == []
     assert compare(record, 1000, 5, change) == []
+
+
+def relation(kind="wijzigt", source="eu-cellar", target="32020R0001", note="Verordening"):
+    return {"kind": kind, "source": source, "target": target, "note": note}
+
+
+def compare_relations(amount, affected, change, *, relations=None, new_rules=()):
+    """Vergelijk `amount` dossiers met dezelfde relaties, waarvan er `affected` wijzigen."""
+    record = {
+        "kind": "richtlijn",
+        "title": "Titel",
+        "status": {"phase": "gepubliceerd"},
+        "events": [],
+        "identifiers": {"celex": ["32026L0001"]},
+        "relations": [relation()] if relations is None else relations,
+        "missing_checks": 0,
+    }
+    previous = {str(n): copy.deepcopy(record) for n in range(amount)}
+    current = copy.deepcopy(previous)
+    for n in range(affected):
+        change(current[str(n)])
+    return anomalies.check_dossiers(previous, current, LIMITS, TODAY, TODAY, new_rules)
+
+
+def add_relation(record):
+    record["relations"].append(relation(target="32020R0002"))
+
+
+def lose_names(record):
+    for item in record["relations"]:
+        item["note"] = item["target"]
+
+
+@pytest.mark.parametrize(
+    ("change", "most", "message"),
+    [
+        (lambda r: r["relations"].clear(), 5, "verloren een relatie"),
+        (add_relation, 5, "kregen zonder nieuw nummer een relatie"),
+        (lose_names, 10, "verloren de naam bij een relatie"),
+    ],
+)
+def test_massaal_andere_relaties(change, most, message):
+    assert compare_relations(100, most, change) == []
+    reason = f"{most + 1} dossiers {message} wijzigt uit eu-cellar, van de 100 met zo'n relatie"
+    assert compare_relations(100, most + 1, change) == [reason]
+    assert compare_relations(4, 4, change) == []
+    # Onder andere regels verwerkt: dan kan het verschil van onszelf komen.
+    assert compare_relations(100, 100, change, new_rules=["eu-cellar"]) == []
+    assert compare_relations(100, 100, change, new_rules=["bwb"]) != []
+
+
+def test_kleine_soort_relatie_valt_niet_weg_in_het_geheel():
+    relations = [relation(), relation("nederlandse-omzetting", target="72026L0001NLD_1", note="")]
+    previous = [relations] * 5 + [relations[:1]] * 1000
+    records = [
+        {
+            "kind": "richtlijn",
+            "title": "Titel",
+            "status": {"phase": "gepubliceerd"},
+            "events": [],
+            "identifiers": {},
+            "relations": items,
+            "missing_checks": 0,
+        }
+        for items in previous
+    ]
+    old = {str(n): record for n, record in enumerate(records)}
+    new = {key: {**record, "relations": relations[:1]} for key, record in old.items()}
+    (reason,) = anomalies.check_dossiers(old, new, LIMITS, TODAY, TODAY)
+    assert reason.startswith("5 dossiers verloren een relatie nederlandse-omzetting uit eu-cellar")
+
+
+def test_verzamelwet_en_late_publicaties_zijn_geen_afwijking():
+    """Een nieuwe publicatie of regeling geeft het dossier ook een nieuw nummer."""
+
+    def publish(record):
+        record["identifiers"]["celex"].append("32026L0002")
+        record["relations"] += [relation(target=f"32020R{n:04}") for n in range(2, 80)]
+
+    assert compare_relations(100, 40, publish) == []
+    assert compare_relations(100, 40, publish, relations=[]) == []
+    assert compare_relations(100, 4, add_relation, relations=[]) == []
 
 
 def test_fasen_tellen_alleen_over_het_geheel(record):

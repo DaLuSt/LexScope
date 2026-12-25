@@ -225,7 +225,9 @@ def _process(
     problems = rules.check(list(merged.records.values()), today)
     blocking += [f"{p.dossier}: {p.message}" for p in problems if p.blocking]
     if "dossiers" not in accept:
-        blocking += anomalies.check_dossiers(old.records, merged.records, limits, since, today)
+        blocking += anomalies.check_dossiers(
+            old.records, merged.records, limits, since, today, new_rules
+        )
     notes = [f"let op: {p.dossier}: {p.message}" for p in problems if not p.blocking]
     return merged, notes, blocking
 
