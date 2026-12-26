@@ -46768,6 +46768,63 @@
    ],
    "application": []
   },
+  "32024R2903": {
+   "celex": "32024R2903",
+   "authors": [
+    "CONSIL"
+   ],
+   "document_date": [
+    "2024-11-18"
+   ],
+   "end_of_validity": [
+    "2025-10-31",
+    "2025-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/133",
+    "http://eurovoc.europa.eu/1871",
+    "http://eurovoc.europa.eu/2282",
+    "http://eurovoc.europa.eu/2308",
+    "http://eurovoc.europa.eu/2437",
+    "http://eurovoc.europa.eu/2879",
+    "http://eurovoc.europa.eu/4788",
+    "http://eurovoc.europa.eu/5256",
+    "http://eurovoc.europa.eu/544",
+    "http://eurovoc.europa.eu/598"
+   ],
+   "identifiers": [
+    "celex:32024R2903",
+    "eli:reg/2024/2903/oj",
+    "immc:ST 14775 2024 INIT",
+    "oj:L_202402903"
+   ],
+   "published": [
+    "2024-11-19"
+   ],
+   "subjects": [
+    "PECH"
+   ],
+   "type": [
+    "REG"
+   ],
+   "titles": {
+    "ENG": "Council Regulation (EU) 2024/2903 of 18 November 2024 fixing the fishing opportunities for certain fish stocks and groups of fish stocks applicable in the Baltic Sea for 2025 and amending Regulation (EU) 2024/257 as regards certain fishing opportunities in other waters",
+    "NLD": "Verordening (EU) 2024/2903 van de Raad van 18 november 2024 tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren"
+   },
+   "adopts": [
+    "52024PC0386"
+   ],
+   "amends": [
+    "32024R0257"
+   ],
+   "in_force": [
+    "2024-11-20"
+   ],
+   "application": [
+    "2024-11-01",
+    "2025-01-01"
+   ]
+  },
   "32024R3171": {
    "celex": "32024R3171",
    "authors": [

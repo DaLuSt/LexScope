@@ -60950,5 +60950,375 @@
   "date": "2026-12-18",
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "nl-36618",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "gepubliceerd",
+   "label": "Gepubliceerd in het Staatsblad (stb-2024-369)",
+   "date": "2024-12-02",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-12-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-03-05T15:55:05.957+01:00"
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "nl-36618",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2025-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+   "note": "Betreft BWBR0004054, BWBR0050495"
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-01",
+  "source": "bwb",
+  "source_modified": "2025-03-05T15:55:05.957+01:00"
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "nl-36618",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2025-12-09",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+   "note": "Betreft BWBR0004054"
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-09",
+  "source": "bwb",
+  "source_modified": "2025-03-05T15:55:05.957+01:00"
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "nl-36618",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2030-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+   "note": "Betreft BWBR0004054"
+  },
+  "cause": "normalisatie",
+  "date": "2030-01-01",
+  "source": "bwb",
+  "source_modified": "2025-03-05T15:55:05.957+01:00"
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "nl-36618",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+   "note": "Betreft BWBR0004054, BWBR0050495"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-03-05T15:55:05.957+01:00"
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "nl-36618",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ondertekend",
+   "label": "Ondertekend",
+   "date": "2024-11-20",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-11-20",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-03-05T15:55:05.957+01:00"
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "nl-36618",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stb-2024-369",
+   "title": "Wet van 20 november 2024 tot wijziging van de Meststoffenwet in verband met de voorwaarden over de maximale mestproductie in de derogatiebeschikking 2022–2025 (Wet wijziging Meststoffenwet in verband met de maximale mestproductie)",
+   "kind": "Staatsblad",
+   "date": "2024-12-02",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html"
+  },
+  "cause": "normalisatie",
+  "date": "2024-12-02",
+  "source": "officiele-publicaties",
+  "source_modified": "2025-03-05T15:55:05.957+01:00"
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "nl-36618",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0004054",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004054",
+   "note": "Meststoffenwet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-03-05T15:55:05.957+01:00"
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "nl-36618",
+  "field": "status",
+  "old": {
+   "phase": "aangenomen door de Tweede Kamer",
+   "date": "2024-10-15",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2025-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-01",
+  "source": "bwb",
+  "source_modified": "2025-03-05T15:55:05.957+01:00"
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "einde-geldigheid",
+   "label": "Einde van de geldigheid van een deel",
+   "date": "2025-10-31",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-10-31",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "einde-geldigheid",
+   "label": "Einde van de geldigheid",
+   "date": "2025-12-31",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-31",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "gepubliceerd",
+   "label": "Gepubliceerd in het Publicatieblad",
+   "date": "2024-11-19",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-11-19",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2024-11-20",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-11-20",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "toepassing",
+   "label": "Van toepassing",
+   "date": "2024-11-01",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-11-01",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "toepassing",
+   "label": "Van toepassing",
+   "date": "2025-01-01",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-01",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "vastgesteld",
+   "label": "Datum van de handeling",
+   "date": "2024-11-18",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2024-11-18",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "32024R2903",
+   "title": "Verordening (EU) 2024/2903 van de Raad van 18 november 2024 tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren",
+   "kind": "Vastgestelde verordening",
+   "date": "2024-11-19",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903"
+  },
+  "cause": "normalisatie",
+  "date": "2024-11-19",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "32024R0257",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R0257",
+   "note": "Verordening (EU) 2024/257 van de Raad van 10 januari 2024 tot vaststelling, voor 2024, 2025 en 2026, van de vangstmogelijkheden voor bepaalde visbestanden welke in de wateren van de Unie en, voor vissersvaartuigen van de Unie, in bepaalde wateren buiten de Unie van toepassing zijn, en tot wijziging van Verordening (EU) 2023/194"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "title",
+  "old": "Voorstel voor een VERORDENING VAN DE RAAD tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren",
+  "new": "Verordening (EU) 2024/2903 van de Raad van 18 november 2024 tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren",
+  "cause": "normalisatie",
+  "date": null,
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2024-0213-nle",
+  "field": "status",
+  "old": {
+   "phase": "in behandeling bij Parlement en Raad",
+   "date": "2024-10-04",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "niet meer geldig",
+   "date": "2025-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-12-31",
+  "source": "eu-cellar",
+  "source_modified": null
  }
 ]

@@ -1426,16 +1426,19 @@
   "id": "eu-2024-0213-nle",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Voorstel voor een VERORDENING VAN DE RAAD tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0386",
+  "title": "Verordening (EU) 2024/2903 van de Raad van 18 november 2024 tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN DE RAAD tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren"
+  ],
   "identifiers": {
    "procedure": [
     "2024/0213/NLE"
    ],
    "celex": [
-    "52024PC0386"
+    "52024PC0386",
+    "32024R2903"
    ],
    "com": [
     "COM(2024) 386"
@@ -1464,8 +1467,8 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "in behandeling bij Parlement en Raad",
-   "date": "2024-10-04",
+   "phase": "niet meer geldig",
+   "date": "2025-12-31",
    "source": "eu-cellar",
    "uncertainty": ""
   },
@@ -1499,6 +1502,76 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0386",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2024-11-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+    "note": "",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2024-11-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+    "note": "",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2024-11-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+    "note": "",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2024-11-20",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+    "note": "",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2025-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+    "note": "",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid van een deel",
+    "date": "2025-10-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+    "note": "",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2025-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+    "note": "",
+    "discovered": "2026-12-26"
    }
   ],
   "documents": [
@@ -1510,9 +1583,26 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52024PC0386",
     "language": "nl"
+   },
+   {
+    "id": "32024R2903",
+    "title": "Verordening (EU) 2024/2903 van de Raad van 18 november 2024 tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2025 en tot wijziging van Verordening (EU) 2024/257 wat betreft bepaalde vangstmogelijkheden in andere wateren",
+    "kind": "Vastgestelde verordening",
+    "date": "2024-11-19",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2903",
+    "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32024R0257",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R0257",
+    "note": "Verordening (EU) 2024/257 van de Raad van 10 januari 2024 tot vaststelling, voor 2024, 2025 en 2026, van de vangstmogelijkheden voor bepaalde visbestanden welke in de wateren van de Unie en, voor vissersvaartuigen van de Unie, in bepaalde wateren buiten de Unie van toepassing zijn, en tot wijziging van Verordening (EU) 2023/194"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -1521,7 +1611,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-26",
   "missing_checks": 0
  },
  {

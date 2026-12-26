@@ -10712,7 +10712,7 @@
   "origin": "nl",
   "kind": "wet",
   "title": "Wijziging van de Meststoffenwet in verband met de voorwaarden over de maximale mestproductie in de derogatiebeschikking 2022-2025 (Wet wijziging Meststoffenwet in verband met de maximale mestproductie)",
-  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024D34463&did=2024D34463",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
   "language": "nl",
   "alternative_titles": [
    "Wet wijziging Meststoffenwet in verband met de maximale mestproductie"
@@ -10723,20 +10723,30 @@
    ],
    "zaak": [
     "2024Z14035"
+   ],
+   "staatsblad": [
+    "stb-2024-369"
+   ],
+   "bwb": [
+    "BWBR0004054",
+    "BWBR0050495"
    ]
   },
-  "subjects": [],
+  "subjects": [
+   "Landbouw | Organisatie en beleid"
+  ],
   "eurovoc": [],
   "responsible": [
-   "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+   "Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur"
   ],
   "institutions": [
    "Vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur "
   ],
   "status": {
-   "phase": "aangenomen door de Tweede Kamer",
-   "date": "2024-10-15",
-   "source": "tweede-kamer",
+   "phase": "gedeeltelijk in werking",
+   "date": "2025-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -10799,6 +10809,66 @@
     "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A07161",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2024-11-20",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+    "note": "",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2024-369)",
+    "date": "2024-12-02",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+    "note": "",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-01-01",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+    "note": "Betreft BWBR0004054, BWBR0050495",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2025-12-09",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+    "note": "Betreft BWBR0004054",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2030-01-01",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+    "note": "Betreft BWBR0004054",
+    "discovered": "2026-12-26"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding, datum nog niet bekend",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+    "note": "Betreft BWBR0004054, BWBR0050495",
+    "discovered": "2026-12-26"
    }
   ],
   "documents": [
@@ -10911,6 +10981,15 @@
     "language": "nl"
    },
    {
+    "id": "stb-2024-369",
+    "title": "Wet van 20 november 2024 tot wijziging van de Meststoffenwet in verband met de voorwaarden over de maximale mestproductie in de derogatiebeschikking 2022–2025 (Wet wijziging Meststoffenwet in verband met de maximale mestproductie)",
+    "kind": "Staatsblad",
+    "date": "2024-12-02",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2024-369.html",
+    "language": "nl"
+   },
+   {
     "id": "2025D09040",
     "title": "Verslag van een wetgevingsoverleg, gehouden op 7 oktober 2024, over Wijziging van de Meststoffenwet in verband met de voorwaarden over de maximale mestproductie in de derogatiebeschikking 2022-2025 (Wet wijziging Meststoffenwet in verband met de maximale mestproductie)",
     "kind": "Verslag van een wetgevingsoverleg",
@@ -10920,16 +10999,26 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0004054",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004054",
+    "note": "Meststoffenwet"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
+   "bwb",
+   "officiele-publicaties",
    "tweede-kamer"
   ],
   "source_modified": "2025-03-05T15:55:05.957+01:00",
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-26",
   "missing_checks": 0
  },
  {
