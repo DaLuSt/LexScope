@@ -130,6 +130,10 @@ BROWSER = {
         "phases": PHASES,
         "latest": "Meest recent: %(datum)s",
         "noDateYet": "Nog geen datum bereikt",
+        "older": (
+            "Er is ook 1 ouder, afgerond dossier.",
+            "Er zijn ook %(aantal)s oudere, afgeronde dossiers.",
+        ),
         "expected": "verwachte datum",
         "established": "vastgestelde datum",
         "loadFailed": (

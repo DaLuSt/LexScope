@@ -107,16 +107,78 @@ export function failed() {
   document.getElementById("aantal").replaceChildren(...parts(texts.loadFailed, { dossiers: link }));
 }
 
+/** Wat pas nodig is als iemand erom vraagt. Na een storing mag dat opnieuw, maar dan niet uit de cache. */
+let cache;
+export const hasFailed = () => Boolean(cache);
+export function once(read) {
+  let request;
+  return () =>
+    (request ??= read({ cache, signal: AbortSignal.timeout?.(30_000) }).catch((error) => {
+      request = null;
+      cache = "reload";
+      throw error;
+    }));
+}
+
+// Wacht zo nodig op gegevens voordat `region` verandert. De functie die je krijgt, geeft `true` als
+// de lijst meteen kan verschijnen, en anders een belofte die zegt of dat na het wachten nog mag.
+// `line` met het aantal houdt zijn hoogte, want anders verschuift het vakje voor oudere dossiers.
+export function waiter(region, line, clear) {
+  let turn = 0;
+  let slow;
+  const settle = () => {
+    clearTimeout(slow);
+    slow = null;
+    line.style.minHeight = "";
+    region.removeAttribute("aria-busy");
+    return true;
+  };
+  return (work) => {
+    const mine = ++turn;
+    if (!work) return settle();
+    region.setAttribute("aria-busy", "true");
+    // Even blijft de vorige lijst staan, zodat er op een gewone verbinding niets flikkert.
+    slow ??= setTimeout(() => {
+      line.style.minHeight = `${line.offsetHeight}px`;
+      clear();
+    }, 300);
+    return work.then(
+      () => mine === turn && settle(),
+      (error) => {
+        if (mine !== turn) return false;
+        console.error(error);
+        clear();
+        failed();
+        return !settle();
+      },
+    );
+  };
+}
+
+/** Zeg hoeveel oudere dossiers er zijn, en dat ze ontbreken zolang het vakje uit staat. */
+export function mentionOlder({ ouder, type }) {
+  if (!ouder) return;
+  const part = document.getElementById("ouder");
+  const [line, note] = part.querySelectorAll("span, .note");
+  const amount = Number(type.value === BUDGET ? line.dataset.begrotingswetten : line.dataset.dossiers);
+  line.textContent = plural(amount, texts.older);
+  part.hidden = !amount;
+  note.hidden = ouder.checked;
+}
+
 /** Zet de filters uit de URL in het formulier en geef terug wat niet bestaat. */
 export function readUrl(form) {
   const wanted = new URLSearchParams(location.search);
   const unknown = [];
   for (const field of form.elements) {
     if (!field.name) continue;
-    field.value = wanted.get(field.name) ?? "";
-    if (field.selectedIndex === -1) {
-      field.value = "";
-      unknown.push([field.labels[0].textContent, wanted.get(field.name)]);
+    const value = wanted.get(field.name) ?? "";
+    const box = field.type === "checkbox";
+    if (box) field.checked = value === field.value;
+    else field.value = value;
+    if (value && (box ? !field.checked : field.selectedIndex === -1)) {
+      if (!box) field.value = "";
+      unknown.push([field.labels[0].textContent.trim(), value]);
     }
   }
   return unknown;

@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import in_dutch, unknown_notice, choose with context %}
+{% from "onderdelen.html" import in_dutch, unknown_notice, choose, choose_older with context %}
 {% block title %}{{ _("Tijdlijn") }}{% endblock %}
 {% block head %}<script type="module" src="static/tijdlijn.js?v={{ version }}"></script>{% endblock %}
 {% macro list(id, title) %}
@@ -14,7 +14,7 @@
 <p class="lead">{{ _("Belangrijke datums en geplande vergaderingen. Alle andere datums staan bij het dossier zelf.") }}</p>
 {{ in_dutch() }}
 <noscript><p class="notice">{% trans %}De tijdlijn werkt alleen met JavaScript. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.{% endtrans %}</p></noscript>
-<form id="filters" class="filters" autocomplete="off" data-index="{{ index }}" data-tijdlijn="{{ timeline }}" hidden>
+<form id="filters" class="filters" autocomplete="off" data-index="{{ files.index }}" data-tijdlijn="{{ files.timeline }}"{% if older_count %} data-ouder-index="{{ files.older.index }}" data-ouder-tijdlijn="{{ files.older.timeline }}"{% endif %} hidden>
   {{ choose("herkomst", _("Herkomst"), origins.items(), _("Alle")) }}
   {{ choose("type", _("Type"), types.items(), _("Alle typen")) }}
   {{ choose("fase", _("Huidige fase"), phase_names.items(), _("Alle fasen")) }}
@@ -32,6 +32,7 @@
   <div id="staven" class="columns-chart" role="group" aria-labelledby="periode"></div>
 </section>
 <p id="aantal" class="count" role="status"></p>
+{{ choose_older() }}
 {{ list("toekomst", _("Nog te komen")) }}
 {{ list("verleden", _("Geweest")) }}
 {% endblock %}

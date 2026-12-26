@@ -1,5 +1,6 @@
 import {
-  dateEntry, datesOf, dutchDate, failed, fill, filters, load, make, number, plural, readUrl, showList, showUnknown, writeUrl,
+  dateEntry, datesOf, dutchDate, failed, fill, filters, load, make, mentionOlder, number, once, plural, readUrl,
+  showList, showUnknown, waiter, writeUrl,
 } from "./gedeeld.js";
 import texts from "./teksten-tijdlijn.js";
 
@@ -54,26 +55,34 @@ function drawBar(slot, { nl, eu }, highest, zoom) {
   return bar;
 }
 
-try {
-  const [index, timeline] = await Promise.all([load(form.dataset.index), load(form.dataset.tijdlijn)]);
-  const events = datesOf(index, timeline, today);
-  const known = [today, ...events.map(({ day }) => day)].sort();
-  const first = Number(known[0].slice(0, 4));
-  const last = Number(known.at(-1).slice(0, 4));
-  const years = Array.from({ length: last - first + 1 }, (_, i) => String(first + i));
-  form.elements.jaar.append(...years.toReversed().map((year) => make("option", {}, year)));
+const datesFrom = async (index, timeline, options) =>
+  datesOf(...(await Promise.all([load(index, "json", options), load(timeline, "json", options)])), today);
 
+try {
+  const { index, tijdlijn, ouderIndex, ouderTijdlijn } = form.dataset;
+  let older;
+  const loadOlder = once(async (options) => {
+    older = await datesFrom(ouderIndex, ouderTijdlijn, options);
+  });
+  const prepare = () => (form.elements.ouder?.checked && !older ? loadOlder() : null);
+  // Tegelijk met de andere datums. Een fout blijkt bij het tonen.
+  readUrl(form);
+  prepare()?.catch(() => {});
+  const current = await datesFrom(index, tijdlijn);
+  let events = [];
+  let years = [];
   let period = "";
 
-  /** Zonder iets in de URL begint de pagina bij dit jaar. */
-  const readState = () => {
-    const unknown = readUrl(form);
-    const wanted = new URLSearchParams(location.search).get("periode") ?? (location.search ? "" : today.slice(0, 4));
-    const valid = /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(wanted) && years.includes(wanted.slice(0, 4));
-    period = valid ? wanted : "";
-    form.elements.jaar.value = period.slice(0, 4);
-    if (wanted && wanted !== "alles" && !valid) unknown.push([texts.period, wanted]);
-    showUnknown(unknown);
+  /** Kies de datums, met de jaren die daarbij horen. */
+  const collect = () => {
+    const all = form.elements.ouder?.checked ? [...current, ...older] : current;
+    if (all.length === events.length) return;
+    events = all.sort((a, b) => (a.day < b.day ? -1 : Number(a.day > b.day)));
+    const first = Math.min(today.slice(0, 4), events[0]?.day.slice(0, 4) ?? Infinity);
+    const last = Math.max(today.slice(0, 4), events.at(-1)?.day.slice(0, 4) ?? 0);
+    years = Array.from({ length: last - first + 1 }, (_, i) => String(first + i));
+    const { jaar } = form.elements;
+    jaar.replaceChildren(jaar.options[0], ...years.toReversed().map((year) => make("option", {}, year)));
   };
 
   const draw = () => {
@@ -89,6 +98,8 @@ try {
     for (const { day, row } of chosen) counts.get(day.slice(0, SLOT_LENGTH[period.length]))[row.herkomst] += 1;
     const highest = Math.max(1, ...[...counts.values()].map(({ nl, eu }) => nl + eu));
 
+    form.elements.jaar.value = period.slice(0, 4);
+    chart.hidden = false;
     heading.textContent = period ? dutchDate(period) : texts.allYears;
     document.getElementById("uit").hidden = !period;
     document.getElementById("uitleg").hidden = period.length === 7;
@@ -117,16 +128,39 @@ try {
     }
   };
 
-  const save = () => {
+  const count = document.getElementById("aantal");
+  const ready = waiter(chart, count, () => {
+    count.replaceChildren();
+    bars.replaceChildren();
+    for (const id of ["toekomst", "verleden"]) document.getElementById(id).hidden = true;
+  });
+  /** Uit de URL komen `unknown`, de waarden die niet bestaan, en `wanted`, de periode die er staat. */
+  const show = async (unknown, wanted) => {
+    mentionOlder(form.elements);
+    const now = ready(prepare());
+    if (now !== true && !(await now)) return;
+    collect();
+    if (!years.includes(period.slice(0, 4))) period = "";
+    if (wanted && wanted !== "alles" && wanted !== period) unknown.push([texts.period, wanted]);
+    if (unknown) showUnknown(unknown);
+    draw();
+  };
+  /** Zonder iets in de URL begint de pagina bij dit jaar. */
+  const restore = () => {
+    const unknown = readUrl(form);
+    const wanted = new URLSearchParams(location.search).get("periode") ?? (location.search ? "" : today.slice(0, 4));
+    period = /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(wanted) ? wanted : "";
+    return show(unknown, wanted);
+  };
+  const update = () => {
     showUnknown();
     const { jaar, ...values } = filters(form);
     writeUrl({ ...values, periode: period || "alles" }, { push: true });
+    show();
   };
   function zoom(to) {
     period = to;
-    form.elements.jaar.value = period.slice(0, 4);
-    save();
-    draw();
+    update();
     heading.tabIndex = -1;
     heading.focus();
   }
@@ -134,25 +168,24 @@ try {
   document.getElementById("uit").addEventListener("click", () => zoom(period.length === 7 ? period.slice(0, 4) : ""));
   form.addEventListener("change", (event) => {
     if (event.target.name === "jaar") period = event.target.value;
-    save();
-    draw();
+    update();
+  });
+  // Staat buiten het formulier. Zonder oudere dossiers kan de gekozen periode vervallen.
+  form.elements.ouder?.addEventListener("change", ({ target }) => {
+    if (!target.checked) collect();
+    if (!years.includes(period.slice(0, 4))) period = "";
+    update();
   });
   form.addEventListener("reset", () =>
     setTimeout(() => {
       period = "";
-      save();
-      draw();
+      update();
     }),
   );
-  addEventListener("popstate", () => {
-    readState();
-    draw();
-  });
+  addEventListener("popstate", restore);
 
-  readState();
   form.hidden = false;
-  chart.hidden = false;
-  draw();
+  await restore();
 } catch (error) {
   failed();
   throw error;

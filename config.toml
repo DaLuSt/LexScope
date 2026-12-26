@@ -30,9 +30,11 @@ missing_checks = 3
 [page_size]
 dossiers = 120         # 88, zonder zoekvraag
 dossiers-zoeken = 250  # 180, met alles wat er bij een zoekvraag bij komt
-tijdlijn = 140         # 103
+dossiers-ouder = 250   # 182, met zoeken en ook de oudere, afgeronde dossiers
+tijdlijn = 140         # 104
+tijdlijn-ouder = 250   # 105, met de oudere, afgeronde dossiers erbij
 mijn = 140             # 105, met dezelfde gegevens als de tijdlijn
-alle-dossiers = 90     # 71
+alle-dossiers = 90     # 70, en voor elke pagina met oudere dossiers uit één jaar
 voorhang = 40          # 24
 dossier = 15           # 9, het grootste dossier
 other = 20             # 11, de grootste van de overige pagina's

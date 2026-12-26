@@ -17,10 +17,11 @@ from pathlib import Path
 
 import pytest
 
-from lexscope.site import size
+from lexscope.site import figures, size
 from lexscope.site.build import HERE, build, dutch_date
 from lexscope.store import files
 from lexscope.validate import schema
+from tests.test_older import OLD, add_older
 from tests.test_texts import PSEUDO, data_of, forgotten
 from tests.test_update import run
 
@@ -423,7 +424,7 @@ def test_zonder_javascript(open_page):
     # Zoeken kan niet zonder JavaScript, maar loopt ook niet dood.
     page.get_by_role("button", name="Zoek").click()
     assert not page.locator("#filters").is_visible()
-    page.get_by_role("link", name="alle dossiers op één pagina").click()
+    page.get_by_role("link", name="alle dossiers").click()
     page.get_by_role("link", name="Wet vrij en veilig onderwijs").click()
     expect(page.get_by_role("heading", level=1)).to_have_text("Wet vrij en veilig onderwijs")
     page = open_page("voorhang.html", java_script_enabled=False)
@@ -2218,3 +2219,475 @@ def test_export_van_de_engelse_pagina_is_die_van_de_nederlandse(open_page):
     for name in ("dossiers.html?herkomst=eu", "en/dossiers.html?herkomst=eu"):
         files.append(exported(open_page(name)))
     assert files[0] == files[1]
+
+
+@pytest.fixture
+def older(dataset):
+    """Vijf oudere dossiers, waarvan twee begrotingswetten. Vraag dit vóór `open_page`."""
+    add_older(dataset.records)
+    directive = dataset.records["eu-32023R0009"]
+    directive.update(kind="verordening", title="Verordening van toen " * 9, eurovoc=["4654"])
+    dataset.records["nl-stb-2023-7"]["subjects"] = ["Verkeer | Weg"]
+
+
+OLDER_PAGES = tuple(
+    f"{folder}{name}"
+    for folder in ("", "en/")
+    for name in (
+        *("dossiers.html", "dossiers.html?ouder=ja", "dossiers.html?q=bestaat-niet&ouder=ja"),
+        *("tijdlijn.html", "tijdlijn.html?ouder=ja", "alle-dossiers.html"),
+        "alle-dossiers-2023.html",
+    )
+)
+RECENT_ONLY = "Je ziet dossiers die nog lopen of waarin de laatste 24 maanden iets gebeurde."
+ALSO_OLDER = "Er zijn ook 3 oudere, afgeronde dossiers."
+
+
+def older_box(page):
+    return page.get_by_role("checkbox", name="Toon die ook")
+
+
+def older_text(page):
+    """Wat er bij de resultaten over oudere dossiers staat, zonder het vakje."""
+    lines = page.locator("#ouder").inner_text().replace("Toon die ook", "").split("\n")
+    return [line.strip() for line in lines if line.strip()]
+
+
+def whole(dataset, out, monkeypatch):
+    """Dezelfde website zonder splitsing, zoals ze was."""
+    with monkeypatch.context() as patch:
+        patch.setattr(figures, "older", lambda record, today: False)
+        build(dataset, out)
+
+
+@pytest.mark.parametrize(("size", "scheme"), [("mobiel", "dark"), ("desktop", "light")])
+@pytest.mark.parametrize("name", OLDER_PAGES)
+def test_oudere_dossiers_toegankelijk_en_passend(older, open_page, name, size, scheme):
+    check_page(open_page(name, size, scheme))
+
+
+@pytest.mark.parametrize("reading", READING)
+def test_oudere_dossiers_passen_met_aangepaste_tekst(older, browser, site, reading):
+    width, style = READING[reading]
+    page = browser.new_page(viewport={"width": width, "height": 800}, bypass_csp=True)
+    for name in OLDER_PAGES:
+        page.goto(f"{site}/{name}")
+        if "alle" not in name:
+            expect(page.locator("#ouder")).to_be_visible()
+        page.add_style_tag(content=style)
+        assert page.evaluate(OVERFLOWING) == [], name
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+    page.close()
+
+
+def test_oudere_dossiers_vergeten_geen_vaste_tekst(older, open_page, dataset, tmp_path):
+    build(dataset, tmp_path / "www/LexScope", PSEUDO)
+    for name in OLDER_PAGES[:7]:
+        assert forgotten(open_page(name).content(), data_of(dataset)) == set(), name
+
+
+@pytest.mark.parametrize("name", OLDER_PAGES)
+def test_meting_telt_ook_wat_de_browser_voor_oudere_dossiers_ophaalt(
+    older, browser, site, tmp_path, name
+):
+    page = browser.new_page()
+    loaded = set()
+    page.on("response", lambda response: loaded.add(plain(response.url, site)))
+    page.goto(f"{site}/{name}", wait_until="networkidle")
+    page.close()
+    name, _, query = name.partition("?")
+    asked = {"searching": "q=" in query, "older": "ouder=ja" in query}
+    assert loaded == size.fetched(tmp_path / "www/LexScope", name, **asked)
+
+
+@pytest.mark.parametrize("folder", ["", "en/"])
+def test_oudere_bestanden_komen_pas_als_iemand_erom_vraagt(older, open_page, site, folder):
+    loaded = []
+    page = open_page(f"{folder}dossiers.html")
+    page.on("request", lambda request: loaded.append(plain(request.url, site)))
+    old = lambda: sorted(name for name in loaded if "ouder" in name)  # noqa: E731
+    for name in ("mijn.html", "tijdlijn.html", "dossiers.html?q=toen"):
+        page.goto(f"{site}/{folder}{name}", wait_until="networkidle")
+    assert old() == []
+    # De zoektekst van de oudere alleen bij een zoekvraag, en alles één keer.
+    page.goto(f"{site}/{folder}dossiers.html", wait_until="networkidle")
+    box = page.locator("#ouder input")
+    for _ in range(3):
+        box.click()
+    settled(page)
+    assert old() == [f"{folder}zoekindex-ouder.json"]
+    page.get_by_role("searchbox").fill("toen")
+    expect(page.locator("#aantal")).to_have_text("2 dossiers")
+    assert old() == [f"{folder}zoekindex-ouder.json", f"{folder}zoektekst-ouder.json"]
+
+
+def test_oudere_dossiers_aan_en_uit(older, open_page, dataset, site):
+    page = open_page("dossiers.html")
+    current = shown(page)
+    assert older_text(page) == [ALSO_OLDER, RECENT_ONLY] and not OLD & set(current)
+    box = older_box(page)
+    expect(box).to_have_accessible_description(ALSO_OLDER)
+    box.focus()
+    page.keyboard.press("Space")
+    expect(page).to_have_url(f"{site}/dossiers.html?ouder=ja")
+    expect(box).to_be_focused()
+    assert older_text(page) == [ALSO_OLDER]
+    budgets = {name for name in OLD if "36400" in name}
+    assert set(shown(page)) == {*current, *OLD} - budgets and found(page) == len(current) + 3
+
+    page.get_by_label("Herkomst").select_option("eu")
+    expect(page).to_have_url(f"{site}/dossiers.html?herkomst=eu&ouder=ja")
+    assert "eu-32023R0009" in shown(page)
+    page.go_back()
+    page.go_back()
+    expect(page).to_have_url(f"{site}/dossiers.html")
+    expect(box).not_to_be_checked()
+    assert shown(page) == current and older_text(page) == [ALSO_OLDER, RECENT_ONLY]
+    page.go_forward()
+    expect(box).to_be_checked()
+    assert found(page) == len(current) + 3
+    page.reload()
+    expect(box).to_be_checked()
+    assert found(page) == len(current) + 3
+    page.get_by_role("button", name="Wis filters").click()
+    expect(page).to_have_url(f"{site}/dossiers.html")
+    expect(box).not_to_be_checked()
+    assert found(page) == len(current)
+
+
+@pytest.mark.parametrize("folder", ["", "en/"])
+@pytest.mark.parametrize(
+    "query",
+    [
+        *("", "q=toen", "q=besluit", "q=bestaat-niet", "q=oud-nl", "q=e&herkomst=nl"),
+        *("jaar=2023", "type=begrotingswet", "sector=mobiliteit", "q=begroting"),
+    ],
+)
+def test_met_oudere_is_de_lijst_die_van_voor_de_splitsing(
+    older, open_page, dataset, tmp_path, monkeypatch, folder, query
+):
+    def everything(address):
+        page = open_page(address)
+        rows = shown(page)
+        parts = ("#aantal", "#begrotingen", "#exporteer")
+        return rows, [page.locator(name).text_content() for name in parts]
+
+    split = everything(f"{folder}dossiers.html?{query}&ouder=ja")
+    whole(dataset, tmp_path / "www/LexScope", monkeypatch)
+    assert everything(f"{folder}dossiers.html?{query}") == split
+
+
+def test_de_zinnen_over_oudere_staan_er_altijd(older, open_page):
+    page = open_page("dossiers.html?q=bestaat-niet")
+    expect(page.locator("#aantal")).to_contain_text("Geen dossiers gevonden")
+    assert older_text(page) == [ALSO_OLDER, RECENT_ONLY]
+    # Het aantal volgt de filters niet. Alleen begrotingswetten hebben een eigen aantal.
+    page.get_by_label("Herkomst").select_option("eu")
+    assert older_text(page) == [ALSO_OLDER, RECENT_ONLY]
+    page.get_by_label("Type").select_option("begrotingswet")
+    budgets = "Er zijn ook 2 oudere, afgeronde dossiers."
+    assert older_text(page) == [budgets, RECENT_ONLY]
+    page.goto(page.url.partition("?")[0] + "?type=begrotingswet&ouder=ja")
+    assert found(page) == 2
+    assert older_text(page) == [budgets]
+
+
+def test_zoeken_meldt_oudere_begrotingswetten_pas_als_die_meedoen(older, open_page):
+    page = open_page("dossiers.html?q=begroting+vijf")
+    expect(page.locator("#begrotingen")).to_be_empty()
+    older_box(page).click()
+    expect(page.locator("#begrotingen")).to_contain_text("Wel 1 begrotingswet gevonden.")
+    page.get_by_role("button", name=SHOW_BUDGETS).click()
+    expect(page.locator("#resultaten li a")).to_be_focused()
+    assert shown(page) == ["nl-36400-V"]
+
+
+def test_een_of_geen_ouder_dossier(older, open_page, dataset, site, tmp_path):
+    for name in ("nl-stb-2023-7", "nl-stb-2024-8"):
+        del dataset.records[name]
+    build(dataset, tmp_path / "www/LexScope")
+    one = "Er is ook 1 ouder, afgerond dossier."
+    for name in ("dossiers.html", "tijdlijn.html"):
+        assert older_text(open_page(name)) == [one, RECENT_ONLY]
+    english = open_page("en/dossiers.html").locator("#ouder").inner_text()
+    assert english.startswith("There is also 1 older, closed dossier.")
+    # Zijn alleen begrotingswetten ouder, dan is de gewone lijst volledig.
+    del dataset.records["eu-32023R0009"]
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossiers.html")
+    expect(page.locator("#ouder")).to_be_hidden()
+    page.get_by_label("Type").select_option("begrotingswet")
+    expect(page.locator("#ouder")).to_be_visible()
+    assert open_page("tijdlijn.html?ouder=ja").locator("#ouder").count() == 0
+
+
+@pytest.mark.parametrize("name", ["dossiers.html", "tijdlijn.html"])
+def test_andere_waarde_bij_ouder_wordt_gemeld(older, open_page, name):
+    page = open_page(f"{name}?ouder=nee&herkomst=nl")
+    expect(page.locator("#onbekend")).to_have_text(
+        "De link bevat een onbekende waarde bij Toon die ook: “nee”. Dat filter is niet toegepast."
+    )
+    expect(older_box(page)).not_to_be_checked()
+    expect(page.get_by_label("Herkomst")).to_have_value("nl")
+    older_box(page).click()
+    expect(page.locator("#onbekend")).to_be_hidden()
+    for query in ("ouder=", "ouder=ja"):
+        page.goto(page.url.partition("?")[0] + f"?{query}")
+        expect(page.locator("#aantal")).not_to_be_empty()
+        expect(page.locator("#onbekend")).to_be_hidden()
+
+
+OLDER_FILES = "**/*-ouder.json*"
+CHANGING = {"dossiers.html": "#resultaten", "tijdlijn.html?periode=alles": "#grafiek"}
+TOP = "item => item.getBoundingClientRect().top + scrollY"
+
+
+@pytest.mark.parametrize("size", SIZES)
+@pytest.mark.parametrize("name", CHANGING)
+def test_vakje_verschuift_niet_en_een_oud_aantal_verdwijnt(older, browser, site, name, size):
+    width, height = SIZES[size]
+    page = browser.new_page(viewport={"width": width, "height": height})
+    waiting = []
+    page.route(OLDER_FILES, lambda route: waiting.append(route))
+    page.clock.install(time=0)
+    page.clock.pause_at(1000)
+    page.goto(f"{site}/{name}")
+    count, box = page.locator("#aantal"), older_box(page)
+    expect(count).not_to_be_empty()
+    before, place = count.inner_text(), box.evaluate(TOP)
+    box.click()
+    region = page.locator(CHANGING[name])
+    expect(region).to_have_attribute("aria-busy", "true")
+    page.clock.run_for(299)
+    assert (count.inner_text(), box.evaluate(TOP)) == (before, place)
+    page.clock.run_for(1)
+    expect(count).to_be_empty()
+    assert page.locator("main li h3").filter(visible=True).count() == 0
+    assert box.evaluate(TOP) == pytest.approx(place, abs=1)
+    # Wie zich bedenkt, ziet de vorige lijst meteen weer.
+    box.click()
+    assert (count.inner_text(), box.evaluate(TOP)) == (before, place)
+    box.click()
+    for route in waiting:
+        route.continue_()
+    expect(region).not_to_have_attribute("aria-busy", "true")
+    assert count.inner_text() != before and box.evaluate(TOP) == place
+    page.close()
+
+
+@pytest.mark.parametrize("folder", ["", "en/"])
+@pytest.mark.parametrize(
+    ("name", "file"),
+    [
+        ("dossiers.html?ouder=ja", "zoekindex-ouder"),
+        ("dossiers.html?q=besluit&ouder=ja", "zoekindex-ouder"),
+        ("dossiers.html?q=besluit&ouder=ja", "zoektekst-ouder"),
+        ("tijdlijn.html?ouder=ja", "zoekindex-ouder"),
+        ("tijdlijn.html?ouder=ja", "tijdlijn-ouder"),
+    ],
+)
+def test_zonder_oudere_bestanden_geen_halve_lijst(older, browser, site, folder, name, file):
+    page = browser.new_page()
+    page.route(f"**/{file}.json*", lambda route: route.fulfill(status=503))
+    message = "could not be loaded" if folder else "konden niet worden geladen"
+    page.goto(f"{site}/{folder}{name}")
+    count, box = page.locator("#aantal"), page.locator("#ouder input")
+    expect(count).to_contain_text(message)
+    expect(box).to_be_checked()
+    assert page.locator("main li h3").filter(visible=True).count() == 0
+    assert not exporter(page).count() and not page.locator("#staven > *").count()
+    check_page(page)
+    # Zonder de oudere werkt de pagina gewoon, en daarna mag het opnieuw.
+    box.click()
+    expect(count).to_contain_text(re.compile("dossier|datum|date"))
+    expect(count).not_to_contain_text(message)
+    without = count.inner_text()
+    box.click()
+    expect(count).to_contain_text(message)
+    page.unroute(f"**/{file}.json*")
+    box.click()
+    expect(count).to_have_text(without)
+    box.click()
+    expect(count).to_contain_text(re.compile("dossier|datum|date"))
+    expect(count).not_to_contain_text(message)
+    expect(count).not_to_have_text(without)
+    page.close()
+
+
+def test_export_met_oudere_dossiers(older, open_page, site):
+    page = open_page("dossiers.html?ouder=ja")
+    ids = [row["id"] for row in table(exported(page)[1])]
+    assert ids == shown(page) and "nl-stb-2023-7" in ids
+    page.goto(f"{site}/dossiers.html?q=toen&ouder=ja")
+    ids = [row["id"] for row in table(exported(page)[1])]
+    assert ids == shown(page) == ["eu-32023R0009", "nl-stb-2023-7"]
+
+
+@pytest.mark.parametrize("file", ["zoekindex-ouder", "zoektekst-ouder"])
+def test_export_met_een_oud_bestand_van_oudere_geeft_geen_bestand(
+    older, browser, site, tmp_path, file
+):
+    path = tmp_path / f"www/LexScope/{file}.json"
+    current = path.read_text()
+    path.write_text(current + " ")
+    page = browser.new_page()
+    downloads, fresh = [], []
+    page.on("download", lambda download: downloads.append(download))
+    page.goto(f"{site}/dossiers.html?q=toen")
+    expect(page.locator("#aantal")).to_contain_text("Geen dossiers")
+    older_box(page).click()
+    expect(page.locator("#aantal")).to_have_text("2 dossiers")
+    exporter(page).click()
+    notice = page.locator("#export-melding")
+    expect(notice).to_contain_text("Er is geen bestand gemaakt.")
+    assert downloads == []
+    path.write_text(current)
+    page.on("request", lambda request: fresh.append(plain(request.url, site)))
+    notice.get_by_role("button", name="Laad de pagina opnieuw").click()
+    expect(notice).to_be_empty()
+    names = {f"{name}{part}.json" for name in ("zoekindex", "zoektekst") for part in ("", "-ouder")}
+    assert set(fresh[:4]) == names and fresh[4] == "dossiers.html"
+    assert len(table(exported(page)[1])) == 2
+    page.close()
+
+
+def test_elk_aantal_met_oudere_op_de_sectorpagina_klopt(older, open_page, site):
+    page = open_page("sectoren.html")
+    links = {
+        link.get_attribute("href"): int(re.match(r"\d+", link.inner_text())[0])
+        for link in page.locator("main a[href*='sector=']").all()
+    }
+    assert {"ouder=ja" in link for link in links} == {True, False}
+    for link, value in links.items():
+        page.goto(f"{site}/{link}")
+        expect(page.locator("#aantal")).not_to_be_empty()
+        assert found(page) == value, link
+
+
+def test_elk_cijfer_op_het_dashboard_klopt_ook_met_oudere(older, open_page, site):
+    page = open_page()
+    links = page.locator("main a[href*='lijst='], main a[href*='fase=']")
+    for link in {link.get_attribute("href") for link in links.all()}:
+        page.goto(f"{site}/{link}")
+        expect(page.locator("#aantal")).not_to_be_empty()
+        without = shown(page)
+        older_box(page).click()
+        assert shown(page) == without, link
+
+
+def test_tijdlijn_krijgt_de_oudere_jaren(older, open_page, site, dataset, tmp_path, monkeypatch):
+    dates = """() => ({
+      bars: [...document.querySelectorAll("#staven .visually-hidden")].map((e) => e.textContent),
+      years: [...document.querySelectorAll("#jaar option")].map((e) => e.textContent),
+      count: document.getElementById("aantal").textContent,
+      items: [...document.querySelectorAll("main li")].map((e) => e.textContent),
+    })"""
+    page = open_page("tijdlijn.html?periode=2024-05&ouder=ja")
+    expect(page.locator("#periode")).to_have_text("mei 2024")
+    expect(page.locator("#verleden li")).to_contain_text("Besluit van later")
+    page.get_by_role("button", name="Zoom uit").click()
+    page.get_by_role("button", name="Zoom uit").click()
+    split = page.evaluate(dates)
+    assert "2023" in split["years"]
+    page.get_by_label("Jaar").select_option("2023")
+    expect(page).to_have_url(f"{site}/tijdlijn.html?ouder=ja&periode=2023")
+    assert found(page) == 2 and older_text(page) == [ALSO_OLDER]
+
+    # Zonder de oudere bestaat 2023 hier niet; dan staat alles er weer.
+    older_box(page).click()
+    expect(page).to_have_url(f"{site}/tijdlijn.html?periode=alles")
+    expect(page.locator("#periode")).to_have_text("Alle jaren")
+    assert "2023" not in page.evaluate(dates)["years"]
+    expect(page.get_by_label("Jaar")).to_have_value("")
+    assert older_text(page) == [ALSO_OLDER, RECENT_ONLY]
+    page.go_back()
+    expect(page.locator("#periode")).to_have_text("2023")
+    expect(page.get_by_label("Jaar")).to_have_value("2023")
+    expect(older_box(page)).to_be_checked()
+    page.get_by_role("button", name="Wis filters").click()
+    expect(older_box(page)).not_to_be_checked()
+    expect(page).to_have_url(f"{site}/tijdlijn.html?periode=alles")
+
+    whole(dataset, tmp_path / "www/LexScope", monkeypatch)
+    page = open_page("tijdlijn.html?periode=alles")
+    assert page.evaluate(dates) == split
+
+
+def test_tijdlijn_houdt_de_periode_als_oudere_erbij_komen(older, open_page):
+    page = open_page("tijdlijn.html")
+    before = page.locator("#aantal").inner_text()
+    older_box(page).click()
+    expect(page).to_have_url(re.compile(r"\?ouder=ja&periode=2026$"))
+    expect(page.get_by_label("Jaar").locator("option", has_text="2023")).to_have_count(1)
+    expect(page.locator("#periode")).to_have_text("2026")
+    assert page.locator("#aantal").inner_text() == before
+
+
+def test_periode_uit_de_url_blijft_bij_een_keuze_tijdens_het_laden(older, browser, site):
+    page = browser.new_page()
+    waiting = []
+    page.route(OLDER_FILES, lambda route: waiting.append(route))
+    page.goto(f"{site}/tijdlijn.html?periode=2023&ouder=ja")
+    expect(page.locator("#filters")).to_be_visible()
+    assert page.locator("#aantal").inner_text() == "" and not page.locator("#grafiek").is_visible()
+    page.get_by_label("Herkomst").select_option("nl")
+    expect(page).to_have_url(re.compile(r"\?herkomst=nl&ouder=ja&periode=2023$"))
+    while len(waiting) < 2:
+        page.wait_for_timeout(20)
+    for route in waiting:
+        route.continue_()
+    expect(page.locator("#periode")).to_have_text("2023")
+    assert found(page) == 1
+    page.close()
+
+
+@pytest.mark.parametrize("folder", ["", "en/"])
+def test_mijn_overzicht_is_met_en_zonder_splitsing_gelijk(
+    older, open_page, dataset, site, tmp_path, monkeypatch, folder
+):
+    """Een ouder dossier telt mee in het totaal, maar staat in geen enkele lijst."""
+    choices = (
+        *({"herkomst": ["nl"]}, {"herkomst": ["eu"], "type": ["verordening"]}),
+        *({"sector": ["mobiliteit"]}, {"sector": ["automotive"], "type": ["verordening"]}),
+        *({"sector": ["onbekend", "mobiliteit"], "type": ["amvb"]}, {"type": ["rijkswet"]}),
+    )
+
+    def everything():
+        found = []
+        page = open_page(f"{folder}mijn.html")
+        for choice in choices:
+            page.evaluate(
+                "text => localStorage.setItem('lexscope-overzicht', text)", json.dumps(choice)
+            )
+            page.reload()
+            expect(page.locator("#aantal")).to_have_text(re.compile("keuze|selection"))
+            found.append(page.locator("main").inner_text())
+            assert not page.locator("#ouder").count()
+            links = page.locator("main h3 a").evaluate_all("all => all.map((a) => a.pathname)")
+            assert not [link for link in links if Path(link).stem in OLD]
+        return found
+
+    split = everything()
+    whole(dataset, tmp_path / "www/LexScope", monkeypatch)
+    assert everything() == split
+
+
+def test_oudere_dossiers_zonder_javascript(older, open_page):
+    page = open_page("dossiers.html", java_script_enabled=False)
+    assert not page.locator("#ouder").is_visible()
+    page.get_by_role("link", name="alle dossiers").click()
+    assert page.get_by_text(RECENT_ONLY).is_visible()
+    page.get_by_role("link", name="Oudere dossiers uit 2024").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Oudere dossiers uit 2024")
+    page.get_by_role("link", name="Besluit van later").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Besluit van later")
+    assert not open_page("tijdlijn.html", java_script_enabled=False).locator("#ouder").is_visible()
+
+
+def test_taalkeuze_houdt_de_oudere_dossiers_erbij(older, open_page, site):
+    page = open_page("dossiers.html?q=toen&ouder=ja")
+    names = shown(page)
+    page.get_by_role("link", name="English").click()
+    expect(page).to_have_url(f"{site}/en/dossiers.html?q=toen&ouder=ja")
+    expect(page.locator("#ouder input")).to_be_checked()
+    assert shown(page) == names

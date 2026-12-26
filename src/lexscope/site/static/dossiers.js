@@ -1,6 +1,7 @@
 import { offer } from "./exporteer.js";
 import {
-  BUDGET, dossierEntry, explain, failed, filters, load, make, plural, readUrl, showList, showUnknown, writeUrl,
+  BUDGET, dossierEntry, explain, failed, filters, hasFailed, load, make, mentionOlder, once, plural, readUrl,
+  showList, showUnknown, waiter, writeUrl,
 } from "./gedeeld.js";
 import texts from "./teksten-dossiers.js";
 
@@ -41,7 +42,7 @@ function search(row, query) {
   return words.some(Boolean) && words.every((word) => row.text.includes(word));
 }
 
-function matches(row, { q, lijst, sector, ...exact }) {
+function matches(row, { q, lijst, sector, ouder, ...exact }) {
   return (
     (exact.type || row.type !== BUDGET) &&
     Object.entries(exact).every(([name, value]) => row[name] === value) &&
@@ -61,66 +62,68 @@ function mention(number, others, choose) {
   budgets.replaceChildren(...(text ? [make("p", { class: "notice" }, make("span", {}, text), " ", button)] : []));
 }
 
-try {
-  const { index, zoektekst } = form.dataset;
-  const indexed = load(index, "text").then((content) => ({ content, rows: JSON.parse(content) }));
-  let text, request, cache;
-  /** Haal op waarin iemand zoekt. Na een storing mag dat opnieuw, maar dan niet uit de cache. */
-  const prepare = () =>
-    (request ??= Promise.all([load(zoektekst, "text", { cache, signal: AbortSignal.timeout?.(30_000) }), indexed])
-      .then(([content, { rows }]) => {
-        const byId = JSON.parse(content);
-        for (const row of rows) {
-          // Ontbreekt een dossier, dan is dit een fout: liever geen lijst dan een onvolledige.
-          const [numbers, titles] = byId[row.id];
-          // Een titel in een lijst is het vervolg op de lijsttitel, zonder " …".
-          const whole = titles.map((title) => (Array.isArray(title) ? row.titel.slice(0, -2) + title[0] : title));
-          row.codes = numbers.map(compact);
-          row.text = plain([row.titel, ...whole, ...numbers].join(" "));
-        }
-        text = content;
-      })
-      .catch((error) => {
-        request = null;
-        cache = "reload";
-        throw error;
-      }));
-  // Tegelijk met de index. Een fout blijkt bij het tonen.
-  if (new URLSearchParams(location.search).get("q")?.trim()) prepare().catch(() => {});
-  const { content, rows } = await indexed;
+/** Een index en de zoektekst die erbij hoort. `sources` zijn adres en inhoud, voor de download. */
+function part(index, zoektekst, readIndex) {
+  const own = {};
+  own.index = readIndex(async (options) => {
+    const content = await load(index, "text", options);
+    own.rows = JSON.parse(content);
+    own.sources = [[index, content]];
+  });
+  own.text = once(async (options) => {
+    const [content] = await Promise.all([load(zoektekst, "text", options), own.index()]);
+    const byId = JSON.parse(content);
+    for (const row of own.rows) {
+      // Ontbreekt een dossier, dan is dit een fout: liever geen lijst dan een onvolledige.
+      const [numbers, titles] = byId[row.id];
+      // Een titel in een lijst is het vervolg op de lijsttitel, zonder " …".
+      const whole = titles.map((title) => (Array.isArray(title) ? row.titel.slice(0, -2) + title[0] : title));
+      row.codes = numbers.map(compact);
+      row.text = plain([row.titel, ...whole, ...numbers].join(" "));
+    }
+    own.searchable = [[zoektekst, content]];
+  });
+  return own;
+}
 
-  /** Haal alles weg wat bij de vorige lijst hoort. */
-  const clear = () => {
+try {
+  const { index, zoektekst, ouderIndex, ouderZoektekst } = form.dataset;
+  // De index is altijd nodig: lukt die niet, dan werkt de pagina niet.
+  const current = part(index, zoektekst, (read) => {
+    const request = read();
+    return () => request;
+  });
+  const older = part(ouderIndex, ouderZoektekst, once);
+  const partsFor = ({ ouder }) => (ouder ? [current, older] : [current]);
+  /** Haal op wat er voor deze keuze nog ontbreekt. */
+  const prepare = (wanted) => {
+    const missing = partsFor(wanted).filter((own) => !(wanted.q ? own.searchable : own.rows));
+    return missing.length ? Promise.all(missing.map((own) => (wanted.q ? own.text() : own.index()))) : null;
+  };
+  // Tegelijk met de index. Een fout blijkt bij het tonen.
+  readUrl(form);
+  prepare(filters(form))?.catch(() => {});
+  await current.index();
+
+  // Bij lang wachten verdwijnt alles wat bij de vorige lijst hoort.
+  const ready = waiter(results, count.parentElement, () => {
     explain();
     count.replaceChildren();
     offer([], "");
     mention(0);
     showList(results, [], 50, dossierEntry);
-  };
-  let turn = 0;
-  let slow;
-  const settle = () => {
-    clearTimeout(slow);
-    slow = null;
-    results.removeAttribute("aria-busy");
-  };
+  });
   /** Met `state` ziet wie terugkomt van een dossier evenveel rijen op dezelfde plek. */
   const show = async (state) => {
-    const mine = ++turn;
     const wanted = filters(form);
-    if (wanted.q && !text) {
-      results.setAttribute("aria-busy", "true");
-      // Even blijft de vorige lijst staan, zodat er op een gewone verbinding niets flikkert.
-      slow ??= setTimeout(clear, 300);
-      const error = await prepare().catch((reason) => reason);
-      if (mine !== turn) return;
-      if (error) {
-        console.error(error);
-        clear();
-        failed();
-        return settle();
-      }
-    }
+    mentionOlder(form.elements);
+    const now = ready(prepare(wanted));
+    if (now !== true && !(await now)) return;
+    const parts = partsFor(wanted);
+    const rows = parts.flatMap((own) => own.rows);
+    // Dezelfde volgorde als in elk bestand apart.
+    const order = (row) => `${row.laatst} ${row.id}`;
+    if (wanted.ouder) rows.sort((a, b) => (order(a) < order(b) ? 1 : -1));
     const found = rows.filter((row) => matches(row, wanted));
     explain([wanted.sector], wanted.herkomst && [wanted.herkomst], wanted.type);
     if (wanted.q) {
@@ -131,7 +134,7 @@ try {
     }
     const total = plural(found.length, texts.dossiers);
     count.textContent = found.length ? total : texts.noDossiers;
-    offer(found, total, [[index, content], ...(wanted.q ? [[zoektekst, text]] : [])]);
+    offer(found, total, parts.flatMap((own) => (wanted.q ? [...own.sources, ...own.searchable] : own.sources)));
     const hidden = wanted.q && !wanted.type ? rows.filter((row) => matches(row, { ...wanted, type: BUDGET })) : [];
     mention(hidden.length, found.length, () => {
       form.elements.type.value = BUDGET;
@@ -140,7 +143,6 @@ try {
     });
     const render = (row) => dossierEntry(row, form.querySelector(`#type [value="${row.type}"]`).text);
     showList(results, found, 50, render, state?.rows);
-    settle();
     if (state) scrollTo(0, state.top);
   };
   const restore = () => {
@@ -161,11 +163,13 @@ try {
   let wait;
   form.elements.q.addEventListener("input", ({ target }) => {
     // Na een fout pas als het typen even stopt, niet bij elke toets.
-    if (target.value.trim() && !cache) prepare().catch(() => {});
+    if (target.value.trim() && !hasFailed()) prepare(filters(form))?.catch(() => {});
     clearTimeout(wait);
     wait = setTimeout(update, 150);
   });
   form.addEventListener("change", (event) => event.target.name !== "q" && update(true));
+  // Staat buiten het formulier.
+  form.elements.ouder?.addEventListener("change", () => update(true));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     update();

@@ -14,6 +14,7 @@ from lexscope.site.texts import Translate, translated
 RECENT_DAYS = 30
 SOON_DAYS = 90
 YEAR_DAYS = 365
+OLD_YEARS = 2
 
 NL_PHASES = (
     *(Phase.SUBMITTED, Phase.TK_PENDING, Phase.TK_ADOPTED),
@@ -27,6 +28,7 @@ IN_PARLIAMENT = {
     *(Phase.EU_PENDING, Phase.PROVISIONAL),
 }
 STOPPED = {Phase.REJECTED, Phase.WITHDRAWN, Phase.ENDED}
+CLOSED = {Phase.IN_FORCE, Phase.EXPIRED, *STOPPED}
 PUBLICATION = {"gepubliceerd", "PUB_OJ"}
 DIRECTIVE = re.compile(r"3\d{4}L")  # CELEX-nummer van een vastgestelde richtlijn
 # Deze datums volgen uit de inhoud van de regeling en kunnen vóór het voorstel liggen.
@@ -72,6 +74,19 @@ class KindRow:
 def counted(records: Iterable[dict]) -> list[dict]:
     """Alles behalve begrotingswetten: die tellen nergens mee en staan in geen enkele tijdlijst."""
     return [record for record in records if record["kind"] != BUDGET]
+
+
+def older(record: dict, today: str) -> bool:
+    """Afgerond, en alle datums liggen meer dan 24 maanden terug. De website laadt die apart.
+
+    Zo'n dossier zit nooit in een kerncijfer of een lijst met recente of komende datums.
+    """
+    days = [event["date"] for event in record["events"] if event["date"]]
+    return (
+        (record["status"]["phase"] in CLOSED or _without_date(record))
+        and bool(days)
+        and max(days + record["transposition_deadlines"]) < _years_ago(today, OLD_YEARS)
+    )
 
 
 def started(record: dict) -> str:
@@ -289,6 +304,11 @@ def _by_day(events: list[dict]) -> dict[str, list[str]]:
 
 def _shift(day: str, days: int) -> str:
     return (date.fromisoformat(day) + timedelta(days=days)).isoformat()
+
+
+def _years_ago(day: str, years: int) -> str:
+    """Alleen om mee te vergelijken: 29 februari bestaat dat jaar niet altijd."""
+    return f"{int(day[:4]) - years}{day[4:]}"
 
 
 def _days(day: str) -> int:

@@ -23,7 +23,7 @@
 <p class="lead">{{ _("Kies wat je wilt volgen. Je ziet dan wat er gebeurde, wat eraan komt en wat nog loopt.") }}</p>
 {{ in_dutch() }}
 <noscript><p class="notice">{% trans %}Mijn overzicht werkt alleen met JavaScript, omdat je keuze in je eigen browser blijft. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.{% endtrans %}</p></noscript>
-<section id="keuze" class="narrow" aria-labelledby="keuze-kop" data-index="{{ index }}" data-tijdlijn="{{ timeline }}" data-vandaag="{{ today }}" data-sinds="{{ from }}" data-dagen="{{ days }}" hidden>
+<section id="keuze" class="narrow" aria-labelledby="keuze-kop" data-index="{{ files.index }}" data-tijdlijn="{{ files.timeline }}"{% if older %} data-ouder="{{ older|tojson|forceescape }}"{% endif %} data-vandaag="{{ today }}" data-sinds="{{ from }}" data-dagen="{{ days }}" hidden>
   <h2 id="keuze-kop" tabindex="-1">{{ _("Je keuze") }}</h2>
   <p class="note">{% trans %}Je keuze staat in deze browser, op dit apparaat. LexScope verstuurt die niet. Wie die daar kan lezen, staat bij <a href="over.html#privacy">Privacy</a>.{% endtrans %}</p>
   <ul id="gekozen"></ul>

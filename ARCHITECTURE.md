@@ -113,7 +113,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `nieuw.html` | Ontwikkelingen van 7 dagen en nieuwe dossiers van 30 dagen | Volledig |
 | `tijdlijn.html` | Mijlpalen per jaar, maand en dag, met lijst | Verwijst naar andere pagina's |
 | `dossiers.html` | Zoeken en filteren; de keuze staat in de URL | Verwijst naar `alle-dossiers.html` |
-| `alle-dossiers.html` | Eén lijst met alle dossiers | Volledig |
+| `alle-dossiers.html`, `alle-dossiers-{jaar}.html` | Eén lijst met alle dossiers; de oudere, afgeronde per jaar op een eigen pagina | Volledig |
 | `dossier/{id}.html` | Eén dossier, of een verwijzing als het in een ander dossier is opgegaan | Volledig |
 | `regeling/{nummer}.html` | De dossiers die één regeling wijzigen, intrekken of als grondslag noemen, op ingangsdatum. Alleen bij twee of meer dossiers | Volledig |
 | `omzetting.html` | Vastgestelde EU-richtlijnen met uiterste datum en de Nederlandse meldingen | Volledig |
@@ -124,7 +124,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `bronnen.html` | Toestand per bron | Volledig, behalve de melding dat de controle zelf stilligt |
 | `404.html` | Foutpagina voor elk onbekend adres, met links naar zoeken en het dashboard | Volledig |
 
-De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op. Daar komt op Dossiers `zoektekst.json` bij als iemand zoekt, en `export/dossiers.csv` als iemand een selectie downloadt. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen, en `404.html` krijgt links met het basispad. Het adres staat op één plek: `site/address.py`.
+De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op. Oudere, afgeronde dossiers staan in eigen bestanden, die pas komen als iemand erom vraagt. Daar komt op Dossiers `zoektekst.json` bij als iemand zoekt, en `export/dossiers.csv` als iemand een selectie downloadt. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen, en `404.html` krijgt links met het basispad. Het adres staat op één plek: `site/address.py`.
 
 Elke pagina is er twee keer: in het Nederlands, en in het Engels onder `en/` met dezelfde bestandsnaam. Alleen `404.html` en `export/` staan er één keer. Elke vaste tekst op de pagina's gaat bij het bouwen langs één functie, `translate`. In het Nederlands geeft die de tekst zelf terug, in het Engels de goedgekeurde vertaling. De scripts krijgen hun teksten uit `static/teksten-*.js`, één per pagina en één gedeeld. Die maakt de build. Gegevens uit de bronnen en de vaste zinnen in de dossiers gaan er niet langs; daarvoor zorgt `english.localize`. De exports zijn alleen Nederlands.
 

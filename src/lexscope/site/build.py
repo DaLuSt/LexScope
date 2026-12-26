@@ -124,7 +124,17 @@ def _write(
     division = sector_table.overview(
         figures.counted(original.records.values()), table, lambda name: subjects.get(name, name)
     )
-    rows = search.index(records, today, list_title, sectors, language.code)
+    # Oudere, afgeronde dossiers staan in eigen bestanden, en op een eigen pagina per jaar.
+    current, older = [], []
+    for record in records:
+        (older if figures.older(record, today) else current).append(record)
+    rows, old_rows = (
+        search.index(part, today, list_title, sectors, language.code) for part in (current, older)
+    )
+    years = defaultdict(list)
+    for row in old_rows:
+        years[row["jaar"]].append(row)
+    counted_older = figures.counted(older)
     engine = environment(replace(language, translate=translate), dutch, subjects)
     kinds = translated(texts.KINDS, translate)
     sector_names = translated(table.names, translate)
@@ -146,6 +156,9 @@ def _write(
         voorhang=bool(dataset.voorhang.get("data_from")),
         sector_totals=division["totals"],
         sector_unknown=division["without"],
+        older_count=len(counted_older),
+        older_budgets=len(older) - len(counted_older),
+        older_years=sorted(years, reverse=True),
     )
     sector_choices = sector_names | {"onbekend": translate(texts.NO_SECTOR)}
     countable = {kind: name for kind, name in kinds.items() if kind != BUDGET}
@@ -166,7 +179,7 @@ def _write(
         "tijdlijn.html": {"types": countable},
         "dossiers.html": {
             "types": kinds,
-            "years": sorted({row["jaar"] for row in rows} - {""}, reverse=True),
+            "years": sorted({row["jaar"] for row in rows + old_rows} - {""}, reverse=True),
             "effects": translated(texts.EFFECTS, translate),
             "sectors": division["sectors"],
             "sector_choices": sector_choices,
@@ -178,13 +191,19 @@ def _write(
             "types": countable,
             "days": figures.RECENT_DAYS,
             "from": (moment.date() - timedelta(days=figures.RECENT_DAYS)).isoformat(),
+            "older": search.summary(old_rows),
         },
-        "alle-dossiers.html": {"rows": rows},
+        "alle-dossiers.html": {"rows": rows, "year": ""},
         "omzetting.html": {"groups": figures.transposition(records, today)},
         "voorhang.html": _voorhang(dataset.voorhang),
         "sectoren.html": {
             "sectors": division["sectors"],
             "unmatched": division["unmatched"],
+            "with_older": {
+                (key, row["herkomst"])
+                for row in search.summary(old_rows)
+                for key in row.get("sector", ["onbekend"])
+            },
             "by_keyword": [
                 name
                 for key, name in sector_names.items()
@@ -206,14 +225,21 @@ def _write(
             sectors=sectors,
             translate=translate,
         )
-    index = _json(out / "zoekindex.json", rows)
-    text = _json(out / "zoektekst.json", search.texts(records, short_title, list_title))
-    timeline = _json(out / "tijdlijn.json", search.timeline(records, dutch))
+
+    def data(selected: list[dict], index: list[dict], suffix: str = "") -> dict[str, str]:
+        text = search.texts(selected, short_title, list_title)
+        return {
+            "index": _json(out / f"zoekindex{suffix}.json", index),
+            "text": _json(out / f"zoektekst{suffix}.json", text),
+            "timeline": _json(out / f"tijdlijn{suffix}.json", search.timeline(selected, dutch)),
+        }
+
+    files = data(current, rows)
+    files["older"] = data(older, old_rows, "-ouder") if older else None
+    for name in ("dossiers.html", "tijdlijn.html", "mijn.html"):
+        pages[name]["files"] = files
     # Hieraan ziet de browser of het bestand bij deze pagina hoort.
-    export = _mark((site / "export/dossiers.csv").read_bytes())
-    pages["dossiers.html"] |= {"index": index, "text": text, "export": export}
-    for name in ("tijdlijn.html", "mijn.html"):
-        pages[name] |= {"index": index, "timeline": timeline}
+    pages["dossiers.html"]["export"] = _mark((site / "export/dossiers.csv").read_bytes())
 
     others = [other for other in languages if other != language]
 
@@ -225,6 +251,8 @@ def _write(
 
     for name, context in pages.items():
         write(name, name, **context)
+    for year, rows in years.items():
+        write(f"alle-dossiers-{year}.html", "alle-dossiers.html", rows=rows, year=year)
     if language == languages[0]:
         # GitHub Pages toont deze pagina op elk onbekend adres, ook onder `en/`. Relatieve links
         # kloppen daar niet, en de tekst staat er in elke taal.

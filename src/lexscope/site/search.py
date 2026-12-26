@@ -1,6 +1,7 @@
 """Compacte gegevens waarmee de browser kan zoeken, filteren en de tijdlijn kan tonen."""
 
 from lexscope.model import DateStatus
+from lexscope.normalize import BUDGET
 from lexscope.site import figures
 from lexscope.site.sectors import Assignment
 
@@ -35,6 +36,17 @@ def index(
             row["taal"] = record["language"]
         rows.append(row)
     return sorted(rows, key=lambda row: (row["laatst"], row["id"]), reverse=True)
+
+
+def summary(rows: list[dict]) -> list[dict]:
+    """Hoeveel dossiers er per herkomst, type en sectoren zijn, zonder begrotingswetten.
+
+    Mijn overzicht telt hiermee ook de dossiers die het niet laadt.
+    """
+    names = ("herkomst", "type", "sector")
+    kept = [{n: row[n] for n in names if n in row} for row in rows if row["type"] != BUDGET]
+    unique = [row for i, row in enumerate(kept) if row not in kept[:i]]
+    return [row | {"aantal": kept.count(row)} for row in unique]
 
 
 def texts(records: list[dict], short_title, list_title) -> dict[str, list]:
