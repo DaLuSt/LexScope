@@ -877,6 +877,21 @@ def test_zoeken_op_documentnummer(open_page, dataset):
     assert page.locator("#resultaten a").get_attribute("href") == "dossier/nl-36777.html"
 
 
+@pytest.mark.parametrize(
+    "query", ["32026R1380", "CELEX 32026R1380", "36777 (R2211)", "36777 R2211"]
+)
+def test_verordening_is_geen_rijkswet(open_page, dataset, tmp_path, query):
+    """Het CELEX-nummer 32026R1380 lijkt op Kamerstuk 32026 (R1380)."""
+    dataset.records["nl-36777"]["identifiers"]["kamerstuk"] = ["36777 (R2211)"]
+    source = dataset.records["nl-stb-2026-1"]
+    for number in ("32026R1380", "32026R1381"):
+        record = {**source, "id": f"eu-{number}", "identifiers": {"celex": [number]}}
+        dataset.records[record["id"]] = record
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page(f"dossiers.html?q={query}")
+    assert shown(page) == ["eu-32026R1380" if "32026" in query else "nl-36777"]
+
+
 def test_het_exacte_nummer_staat_bovenaan(open_page):
     page = open_page("dossiers.html?q=stb-2026-3")
     links = [item.get_attribute("href") for item in page.locator("#resultaten li a").all()]

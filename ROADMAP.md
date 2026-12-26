@@ -30,6 +30,23 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | [#9 Uitgebreid zoeken, ook in documenttekst](https://github.com/DaLuSt/LexScope/issues/9) | medium | Groot | #8 |
 | [#28 Regel voor dossiers die uit de bron verdwijnen](https://github.com/DaLuSt/LexScope/issues/28) | medium | Klein | MVP |
 
+### Verbeteringen van de website
+
+Gevonden bij een meting van de website op 26 december 2026.
+
+| Issue | Prioriteit | Omvang | Afhankelijk van |
+|---|---|---|---|
+| [#91 EU-titels in lijsten: onderwerp eerst](https://github.com/DaLuSt/LexScope/issues/91) | high | Klein | – |
+| [#98 Browsertests ook in Firefox en Safari (WebKit)](https://github.com/DaLuSt/LexScope/issues/98) | high | Middel | – |
+| [#92 Dossiers, Tijdlijn en Mijn overzicht sneller openen](https://github.com/DaLuSt/LexScope/issues/92) | medium | Klein | – |
+| [#93 Telefoon: resultaten zichtbaar zonder te scrollen](https://github.com/DaLuSt/LexScope/issues/93) | medium | Middel | – |
+| [#94 Lijst met dossiers sorteren](https://github.com/DaLuSt/LexScope/issues/94) | medium | Klein | Liefst na #93 |
+| [#95 Tijdlijn van een dossier: herhaalde stappen samenvatten](https://github.com/DaLuSt/LexScope/issues/95) | medium | Middel | – |
+| [#96 Dashboard en Nieuw: minder herhaling](https://github.com/DaLuSt/LexScope/issues/96) | medium | Klein | – |
+| [#97 Vindbaarheid in zoekmachines en bij delen](https://github.com/DaLuSt/LexScope/issues/97) | medium | Klein | – |
+| [#99 Een fout in de gegevens kunnen melden](https://github.com/DaLuSt/LexScope/issues/99) | medium | Klein | Keuze van het kanaal |
+| [#101 Printweergave voor dossiers](https://github.com/DaLuSt/LexScope/issues/101) | low | Klein | – |
+
 ## Phase 3 – Sector intelligence
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
@@ -43,7 +60,11 @@ Alles wat hier gepland was, is gebouwd.
 
 ## Phase 5 – Personal monitoring
 
-Alles wat hier gepland was, is gebouwd of onderzocht. Het advies is om e-mailmeldingen voorlopig niet te bouwen ([onderzoek](docs/onderzoek/fase-5-e-mailmeldingen.md)).
+Wat hier eerder gepland was, is gebouwd of onderzocht. Het advies is om e-mailmeldingen voorlopig niet te bouwen ([onderzoek](docs/onderzoek/fase-5-e-mailmeldingen.md)).
+
+| Issue | Prioriteit | Omvang | Afhankelijk van |
+|---|---|---|---|
+| [#100 Agenda met ingangsdatums en omzettingstermijnen](https://github.com/DaLuSt/LexScope/issues/100) | low | Klein | – |
 
 ## Phase 6 – Advanced intelligence & AI
 
