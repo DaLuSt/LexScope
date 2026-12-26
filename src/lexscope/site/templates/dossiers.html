@@ -5,7 +5,7 @@
 {% block content %}
 <h1>{{ _("Dossiers") }}</h1>
 <noscript><p class="notice">{% trans %}Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers op één pagina</a> bekijken.{% endtrans %}</p></noscript>
-<form id="filters" class="filters many" role="search" autocomplete="off" data-index="{{ index }}" hidden>
+<form id="filters" class="filters many" role="search" autocomplete="off" data-index="{{ index }}" data-zoektekst="{{ text }}" hidden>
   <div class="wide">{{ search_field() }}{{ search_hint() }}</div>
   {{ choose("herkomst", _("Herkomst"), origins.items(), _("Alle")) }}
   {{ choose("type", _("Type"), types.items(), _("Alle typen, zonder begrotingswetten")) }}

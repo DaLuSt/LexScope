@@ -52,7 +52,7 @@ Accepteren geldt voor één run. Heeft de bron juist dan een storing, dan is de 
 
 De website is dan gewoon gepubliceerd, maar een pagina haalt meer op dan de grens in [`config.toml`](config.toml).
 
-1. Zoek eerst uit wat er groeide. De stap "Omvang van de pagina's meten" toont elke pagina. Vergelijk die met een oudere run. Dossiers en Tijdlijn bestaan bijna helemaal uit `zoekindex.json`.
+1. Zoek eerst uit wat er groeide. De stap "Omvang van de pagina's meten" toont elke pagina. Vergelijk die met een oudere run. Dossiers, Tijdlijn en Mijn overzicht bestaan voor het grootste deel uit `zoekindex.json`. Bij "dossiers.html met zoeken" komt `zoektekst.json` erbij.
 2. Komt het door de code of door een veld dat niet nodig is, los dat dan op.
 3. Zijn het alleen meer dossiers, kijk dan of de pagina op een trage verbinding nog snel genoeg is. Zo niet, maak dan een issue om de zoekindex te verkleinen of te splitsen.
 4. Verhoog de grens alleen als de pagina snel genoeg blijft, met de nieuwe meting en de reden in het pull request. Verhoog haar nooit alleen om de waarschuwing kwijt te raken.

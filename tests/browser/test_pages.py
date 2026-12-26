@@ -90,6 +90,7 @@ HOSTILE = '<img src="x" onerror="alert(1)"><b>vet</b>'
 BUDGET = {
     "index.html": 10,
     "dossiers.html": 16,
+    "dossiers.html?q=wet": 16,
     "tijdlijn.html": 17,
     "mijn.html": 18,
     "omzetting.html": 8,
@@ -269,8 +270,14 @@ def plain(url, site):
     return url.removeprefix(f"{site}/").partition("?")[0]
 
 
+def settled(page):
+    """Wacht tot de zoektekst er is. Tot dan staat de vorige lijst er nog."""
+    page.locator("#resultaten[aria-busy]").wait_for(state="detached")
+
+
 def found(page):
     """Het aantal gevonden dossiers volgens de pagina."""
+    settled(page)
     text = page.locator("#aantal").inner_text()
     return 0 if text.startswith(("Geen", "No ")) else int(re.sub("[.,]", "", text.split()[0]))
 
@@ -365,22 +372,26 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
     responses = []
     page.on("response", lambda response: responses.append(response))
     page.goto(f"{site}/{name}")
-    if name in ("dossiers.html", "tijdlijn.html", "mijn.html"):
+    if name.startswith(SCRIPTED):
         expect(page.locator("#aantal")).not_to_be_empty()
     sizes = {
         f"/{plain(response.url, site)}": len(gzip.compress(response.body(), mtime=0))
         for response in responses
     }
     page.close()
-    assert {f"/{name}", "/static/stijl.css", "/static/thema.js"} <= set(sizes)
-    if name in ("dossiers.html", "tijdlijn.html", "mijn.html"):
-        assert "/zoekindex.json" in sizes
+    assert {f"/{plain(name, site)}", "/static/stijl.css", "/static/thema.js"} <= set(sizes)
+    assert ("/zoekindex.json" in sizes) == name.startswith(SCRIPTED)
+    assert ("/zoektekst.json" in sizes) == ("?q=" in name)
     assert sum(sizes.values()) <= BUDGET[name] * 1000, sizes
 
 
 @pytest.mark.parametrize(
     "name",
-    [*(name for name in PAGES if "?" not in name), "en/dossiers.html", "en/dossier/nl-36777.html"],
+    [
+        *(name for name in PAGES if "?" not in name),
+        *("en/dossiers.html", "en/dossier/nl-36777.html"),
+        *("dossiers.html?q=wet", "en/dossiers.html?q=wet"),
+    ],
 )
 def test_meting_van_de_omvang_telt_wat_de_browser_ophaalt(browser, site, tmp_path, name):
     page = browser.new_page()
@@ -388,7 +399,8 @@ def test_meting_van_de_omvang_telt_wat_de_browser_ophaalt(browser, site, tmp_pat
     page.on("response", lambda response: loaded.add(plain(response.url, site)))
     page.goto(f"{site}/{name}", wait_until="networkidle")
     page.close()
-    assert loaded == size.fetched(tmp_path / "www/LexScope", name)
+    name, _, query = name.partition("?")
+    assert loaded == size.fetched(tmp_path / "www/LexScope", name, searching=bool(query))
 
 
 def test_themakeuze_blijft_bewaard(open_page):
@@ -518,6 +530,7 @@ def table(content):
 
 def shown(page):
     """De dossiers in de lijst, van boven naar beneden, nadat alles is uitgeklapt."""
+    settled(page)
     more = page.locator("#resultaten > button")
     while more.is_visible():
         more.click()
@@ -868,6 +881,291 @@ def test_het_exacte_nummer_staat_bovenaan(open_page):
     page = open_page("dossiers.html?q=stb-2026-3")
     links = [item.get_attribute("href") for item in page.locator("#resultaten li a").all()]
     assert links == ["dossier/nl-stb-2026-3.html", "dossier/nl-stb-2026-30.html"]
+
+
+TEXT = "**/zoektekst.json*"
+
+
+@pytest.fixture
+def searching(browser, site):
+    """Een pagina Dossiers waarop een test bepaalt wanneer en of de zoektekst er komt."""
+    contexts, errors = [], []
+
+    def searching(name="dossiers.html", hold=True):
+        context = browser.new_context(viewport={"width": 1280, "height": 900})
+        contexts.append(context)
+        page = context.new_page()
+        waiting = []
+        if hold:
+            page.route(TEXT, lambda route: waiting.append(route))
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(f"{site}/{name}")
+        expect(page.locator("#filters")).to_be_visible()
+        return page, waiting
+
+    yield searching
+    for context in contexts:
+        context.close()
+    assert errors == []
+
+
+def released(page, waiting):
+    """Laat wat er wacht door. Een tweede aanvraag hoort er niet te zijn."""
+    expect(page.locator("#resultaten")).to_have_attribute("aria-busy", "true")
+    while not waiting:
+        page.wait_for_timeout(20)
+    (route,) = waiting
+    route.continue_()
+    settled(page)
+
+
+@pytest.mark.parametrize("folder", ["", "en/"])
+def test_zoektekst_komt_pas_als_iemand_zoekt(open_page, site, folder):
+    page = open_page(f"{folder}dossiers.html")
+    loaded = []
+    page.on("request", lambda request: loaded.append(plain(request.url, site)))
+    text = f"{folder}zoektekst.json"
+    for name in ("tijdlijn.html", "mijn.html", "dossiers.html?herkomst=eu"):
+        page.goto(f"{site}/{folder}{name}", wait_until="networkidle")
+    assert f"{folder}zoekindex.json" in loaded
+    field = page.get_by_role("searchbox")
+    page.locator("#type").select_option("verordening")
+    field.focus()
+    field.press_sequentially("  ")
+    page.wait_for_timeout(300)
+    assert text not in loaded and page.locator("[aria-busy]").count() == 0
+
+    field.fill("52025PC0002")
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    field.fill("2025")
+    expect(page).to_have_url(re.compile("q=2025&"))
+    assert loaded.count(text) == 1
+    page.goto(f"{site}/{folder}dossiers.html?q=36777")
+    assert shown(page) == ["nl-36777"]
+
+
+def test_zoekvraag_in_het_adres_haalt_beide_bestanden_tegelijk(browser, site):
+    page = browser.new_page()
+    waiting = []
+    page.route("**/zoekindex.json*", lambda route: waiting.append(route))
+    with page.expect_response(TEXT):
+        page.goto(f"{site}/dossiers.html?q=36777")
+    assert page.locator("#aantal").inner_text() == ""
+    waiting[0].continue_()
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    page.close()
+
+
+def test_tijdens_het_laden_blijft_de_vorige_lijst_heel(searching):
+    page, waiting = searching("dossiers.html?herkomst=eu")
+    before = (page.locator("#aantal").inner_text(), exporter(page).inner_text())
+    names = page.locator("#resultaten h3 a").all_inner_texts()
+    page.get_by_role("searchbox").fill("COM(2025) 2")
+    expect(page).to_have_url(re.compile("q=COM"))
+    expect(page.locator("#resultaten")).to_have_attribute("aria-busy", "true")
+    assert (page.locator("#aantal").inner_text(), exporter(page).inner_text()) == before
+    assert page.locator("#resultaten h3 a").all_inner_texts() == names and len(names) > 1
+    check_page(page)
+    # De download is die van de lijst die er staat.
+    assert len(table(exported(page)[1])) == len(names)
+    released(page, waiting)
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    assert shown(page) == ["eu-2025-0002-cod"]
+    assert [row["id"] for row in table(exported(page)[1])] == ["eu-2025-0002-cod"]
+
+
+def test_zonder_vorige_lijst_staat_er_geen_aantal(searching):
+    page, waiting = searching("dossiers.html?q=36777")
+    expect(page.locator("#resultaten")).to_have_attribute("aria-busy", "true")
+    assert page.locator("#aantal").inner_text() == ""
+    assert not exporter(page).count() and not page.locator("#resultaten li").count()
+    released(page, waiting)
+    assert shown(page) == ["nl-36777"]
+
+
+def test_alleen_de_laatste_toestand_telt(searching):
+    page, waiting = searching()
+    everything = page.locator("#aantal").inner_text()
+    field = page.get_by_role("searchbox")
+    field.fill("36777")
+    expect(page).to_have_url(re.compile("q=36777"))
+    # Wie de zoekvraag wist, ziet de lijst meteen.
+    page.locator("#herkomst").select_option("nl")
+    field.fill("")
+    expect(page.locator("#aantal")).not_to_have_text(everything)
+    expect(page.locator("#resultaten[aria-busy]")).to_have_count(0)
+    dutch = page.locator("#aantal").inner_text()
+    field.fill("36777")
+    expect(page).to_have_url(re.compile("q=36777"))
+    field.fill("stb-2026-3")
+    expect(page).to_have_url(re.compile("q=stb-2026-3&"))
+    assert page.locator("#aantal").inner_text() == dutch
+    page.evaluate(
+        """() => {
+          window.counts = [];
+          new MutationObserver(() => counts.push(document.getElementById("aantal").textContent))
+            .observe(document.getElementById("aantal"), { childList: true });
+        }"""
+    )
+    released(page, waiting)
+    assert shown(page) == ["nl-stb-2026-3", "nl-stb-2026-30"]
+    assert page.evaluate("counts") == ["2 dossiers"]
+
+
+def test_gewiste_zoekvraag_verandert_niet_meer_als_de_zoektekst_komt(searching):
+    page, waiting = searching()
+    everything = page.locator("#aantal").inner_text()
+    field = page.get_by_role("searchbox")
+    field.fill("36777")
+    expect(page).to_have_url(re.compile("q=36777"))
+    page.get_by_role("button", name="Wis filters").click()
+    expect(page).to_have_url(re.compile("dossiers.html$"))
+    with page.expect_response(TEXT):
+        waiting[0].continue_()
+    page.wait_for_timeout(200)
+    assert page.locator("#aantal").inner_text() == everything
+
+
+def broken_text(kind, content):
+    """Hoe de zoektekst kan ontbreken: niet te halen, of met een dossier te weinig."""
+    if kind == "storing":
+        return {"status": 503}
+    text = json.loads(content)
+    del text["nl-36777"]
+    return {"json": text}
+
+
+@pytest.mark.parametrize("folder", ["", "en/"])
+@pytest.mark.parametrize("kind", ["storing", "dossier ontbreekt"])
+def test_zonder_volledige_zoektekst_geen_lijst(searching, tmp_path, kind, folder):
+    content = (tmp_path / f"www/LexScope/{folder}zoektekst.json").read_text()
+    answer = broken_text(kind, content)
+    page, _ = searching(f"{folder}dossiers.html?sector=automotive", hold=False)
+    page.route(TEXT, lambda route: route.fulfill(**answer))
+    field = page.get_by_role("searchbox")
+    everything = page.locator("#aantal").inner_text()
+    message = "could not be loaded" if folder else "konden niet worden geladen"
+    # Ook een zoekvraag die het ontbrekende dossier niet raakt, geeft geen aantal.
+    for _ in range(2):
+        field.fill("52025PC0001")
+        expect(page.locator("#aantal")).to_contain_text(message)
+        settled(page)
+        assert not page.locator("#resultaten li").count()
+        assert not page.locator("#resultaten button").filter(visible=True).count()
+        assert page.locator("#sector-uitleg").inner_text().strip() == ""
+        check_page(page)
+        field.fill("")
+        expect(page.locator("#aantal")).to_have_text(everything)
+    page.unroute(TEXT)
+    field.fill("2025/0001/COD")
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+
+
+@pytest.mark.parametrize("kind", ["storing", "dossier ontbreekt"])
+def test_gedeelde_zoekvraag_zonder_volledige_zoektekst(browser, site, tmp_path, kind):
+    content = (tmp_path / "www/LexScope/zoektekst.json").read_text()
+    answer = broken_text(kind, content)
+    page = browser.new_page()
+    page.route(TEXT, lambda route: route.fulfill(**answer))
+    page.goto(f"{site}/dossiers.html?q=52025PC0002")
+    expect(page.locator("#aantal")).to_contain_text("konden niet worden geladen")
+    assert not page.locator("#resultaten li").count() and not exporter(page).count()
+    page.unroute(TEXT)
+    page.get_by_role("searchbox").fill("52025PC0002 ")
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    page.close()
+
+
+def test_terugknop_tijdens_het_laden(searching, dataset, tmp_path):
+    for number in range(100, 230):
+        copy = {**dataset.records["nl-stb-2026-1"], "id": f"nl-stb-2026-{number}"}
+        dataset.records[copy["id"]] = copy
+    build(dataset, tmp_path / "www/LexScope")
+    page, waiting = searching("dossiers.html?herkomst=nl")
+    items = page.locator("#resultaten li")
+    everything = page.locator("#aantal").inner_text()
+    page.locator("#type").select_option("amvb")
+    decrees = page.locator("#aantal").inner_text()
+    page.get_by_role("searchbox").fill("stb-2026-3")
+    expect(page).to_have_url(re.compile("q=stb-2026-3"))
+    assert page.locator("#aantal").inner_text() == decrees != everything
+    # Terug naar een lijst zonder zoekvraag: die staat er meteen.
+    page.go_back()
+    expect(page.locator("#aantal")).to_have_text(everything)
+    expect(page.locator("#resultaten[aria-busy]")).to_have_count(0)
+    page.go_forward()
+    expect(page.locator("#resultaten")).to_have_attribute("aria-busy", "true")
+    released(page, waiting)
+    assert shown(page) == ["nl-stb-2026-3", "nl-stb-2026-30"]
+    # Met een zoekvraag komt ook de plek terug, zodra de lijst er staat.
+    waiting.clear()
+    page.goto(page.url.partition("?")[0] + "?q=stb-2026")
+    released(page, waiting)
+    assert items.count() == 50
+    page.get_by_role("button", name="Toon meer").click()
+    link = items.nth(80).locator("a")
+    link.scroll_into_view_if_needed()
+    position = page.evaluate("scrollY")
+    assert position > 1000
+    waiting.clear()
+    link.click()
+    expect(page).to_have_url(re.compile("/dossier/"))
+    page.go_back()
+    released(page, waiting)
+    expect(items).to_have_count(100)
+    assert page.evaluate("scrollY") == pytest.approx(position, abs=2)
+
+
+def test_link_tijdens_het_laden_onthoudt_geen_verkeerde_plek(searching):
+    click = """link => {
+      link.addEventListener("click", (event) => event.preventDefault());
+      link.click();
+    }"""
+    page, waiting = searching()
+    page.get_by_role("searchbox").fill("36777")
+    expect(page).to_have_url(re.compile("q=36777"))
+    page.locator("#resultaten li a").first.evaluate(click)
+    assert page.evaluate("history.state") is None
+    released(page, waiting)
+    page.locator("#resultaten li a").first.evaluate(click)
+    assert page.evaluate("history.state.rows") == 1
+
+
+def test_export_met_een_oude_zoektekst_geeft_geen_bestand(searching, tmp_path):
+    """De index is nieuw, maar er is gezocht in een titel van gisteren."""
+    path = tmp_path / "www/LexScope/zoektekst.json"
+    current = path.read_text()
+    text = json.loads(current)
+    text["nl-36777"][1].append("Oude naam")
+    path.write_text(json.dumps(text, ensure_ascii=False, separators=(",", ":")))
+    page, _ = searching("dossiers.html?q=oude+naam", hold=False)
+    page.on("download", lambda download: pytest.fail("er kwam toch een bestand"))
+    assert shown(page) == ["nl-36777"]
+    exporter(page).click()
+    notice = page.locator("#export-melding")
+    expect(notice).to_contain_text("Er is geen bestand gemaakt.")
+    path.write_text(current)
+    notice.get_by_role("button", name="Laad de pagina opnieuw").click()
+    expect(page.locator("#aantal")).to_have_text(re.compile("^Geen dossiers"))
+
+
+def test_zoeken_rond_de_plek_waar_een_titel_is_afgekapt(open_page, dataset, site, tmp_path):
+    start = "Wijziging van " + "de wet " * 21
+    title = f"{start}en EU-regelgeving over slotwoorden in verband met het milieu"
+    dataset.records["nl-36777"].update(title=title, alternative_titles=[])
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossiers.html?q=36777")
+    listed = page.locator("#resultaten h3 a").inner_text()
+    assert listed.endswith(" …") and title.startswith(listed[:-2])
+    cut = len(listed) - 2
+    for query in (title[cut - 9 : cut + 9], title[cut : cut + 12], "EU-regelgeving", title):
+        page.goto(f"{site}/dossiers.html")
+        page.get_by_role("searchbox").fill(query)
+        page.get_by_role("button", name="Zoek").or_(page.get_by_role("searchbox")).first.press(
+            "Enter"
+        )
+        expect(page.locator("#aantal")).to_have_text("1 dossier")
+        assert shown(page) == ["nl-36777"], query
 
 
 def test_filters_staan_in_de_url(open_page, site):

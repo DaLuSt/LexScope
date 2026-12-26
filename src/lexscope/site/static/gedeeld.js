@@ -96,8 +96,8 @@ export function showList(section, items, size, render, start = size) {
   more.onclick = () => next(size).querySelector("a").focus();
 }
 
-export async function load(name, form = "json") {
-  const response = await fetch(name);
+export async function load(name, form = "json", options) {
+  const response = await fetch(name, options);
   if (!response.ok) throw new Error(`${name}: ${response.status}`);
   return response[form]();
 }

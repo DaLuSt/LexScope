@@ -155,7 +155,9 @@ def test_dezelfde_filters_geven_dezelfde_dossiers(site):
     assert [[row.get(key) for key in SAME] for row in dutch] == [
         [row.get(key) for key in SAME] for row in translated
     ]
-    assert [row["nummers"] for row in dutch] == [row["nummers"] for row in translated]
+    texts = in_both(site, "zoektekst.json")
+    numbers = [{name: found for name, (found, _) in text.items()} for text in texts]
+    assert numbers[0] == numbers[1] and numbers[0].keys() == {row["id"] for row in dutch}
     assert any(row.get("sector") for row in dutch)
     dates = [
         {(day, data["dossiers"][item], sure) for day, item, _, sure in data["gebeurtenissen"]}

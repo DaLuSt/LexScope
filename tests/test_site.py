@@ -9,6 +9,7 @@ import pytest
 from lexscope.site import figures, search, sectors, texts
 from lexscope.site.build import (
     DUTCH,
+    HERE,
     _regulations,
     build,
     document_title,
@@ -298,8 +299,47 @@ def test_lange_titel_is_ingekort_in_lijsten_maar_vindbaar(tmp_path, dataset):
     (row,) = [row for row in rows if row["id"] == "nl-36777"]
     assert len(row["titel"]) <= 180
     assert row["titel"].endswith(" …")
-    assert row["ook"] == [title, "Trefwoord"]
+    assert "nummers" not in row and "ook" not in row
+    text = json.loads((tmp_path / "site/zoektekst.json").read_text())
+    assert text.keys() == {row["id"] for row in rows}
+    numbers, (rest, other) = text["nl-36777"]
+    assert "36777" in numbers and other == "Trefwoord"
+    assert row["titel"].removesuffix(" …") + rest[0] == title
     assert title in (tmp_path / "site/dossier/nl-36777.html").read_text()
+
+
+@pytest.mark.parametrize(
+    ("listed", "titles", "kept"),
+    [
+        ("Wet A", ["Wet A"], []),
+        ("Wet A en B …", ["Wet A en B, C"], [[", C"]]),
+        ("Wet A en B …", ["Wet  A en\nB en C"], [[" en C"]]),
+        # Een streepje op de grens hoort bij het woord dat volgt.
+        ("Wet EU- …", ["Wet EU-regels"], [["regels"]]),
+        # Al te vinden in de lijsttitel of in een andere titel.
+        ("Wet A en B …", ["Wet A en B", "A en", "Wet A en B en C", "en B en C"], [[" en C"]]),
+        (
+            "Wet A en B …",
+            ["Besluit D", "Wet A en B en C", "Besluit D (2)"],
+            [[" en C"], "Besluit D (2)"],
+        ),
+        # Niet afgekapt: dan is er geen vervolg.
+        ("Wet A", ["Wet A en B"], ["Wet A en B"]),
+        ("…", ["Langwoord en B"], ["Langwoord en B"]),
+    ],
+)
+def test_andere_titels_staan_er_een_keer(listed, titles, kept):
+    assert search.other_titles(listed, titles) == kept
+
+
+def test_scripts_gaan_zonder_commentaar_naar_de_bezoeker(tmp_path, dataset):
+    build(dataset, tmp_path / "site")
+    for path in (HERE / "static").glob("*.js"):
+        lines = [line for line in path.read_text().splitlines() if line.strip()]
+        code = [line for line in lines if not line.strip().startswith(("//", "/**"))]
+        sent = re.sub(r"[?]v=\w+", "", (tmp_path / "site/static" / path.name).read_text())
+        assert [line for line in sent.splitlines() if line.strip()] == code, path.name
+        assert len(code) < len(lines), path.name
 
 
 def test_genoemd_kamerstuk_verwijst_naar_het_dossier(tmp_path, dataset):

@@ -5,12 +5,12 @@ from lexscope.site import figures
 from lexscope.site.sectors import Assignment
 
 SEARCHABLE = ("kamerstuk", "staatsblad", "celex", "com", "procedure", "bwb", "zaak")
+CUT = " …"  # Zo eindigt een titel die voor de lijst is afgekapt.
 
 
 def index(
     records: list[dict],
     today: str,
-    short_title,
     list_title,
     sectors: dict[str, list[Assignment]],
     language: str = "nl",
@@ -18,8 +18,6 @@ def index(
     """Eén rij per dossier, met de meest recente bovenaan. `language` is de taal van de pagina."""
     rows = []
     for record in records:
-        numbers = [n for kind in SEARCHABLE for n in record["identifiers"].get(kind, [])]
-        numbers += [document["id"] for document in record["documents"]]
         row = {
             "id": record["id"],
             "herkomst": record["origin"],
@@ -30,20 +28,46 @@ def index(
             "lijst": figures.selections(record, today),
             "laatst": _last(record, today),
             "titel": list_title(record),
-            "nummers": sorted(set(numbers)),
         }
         if keys := [item.key for item in sectors[record["id"]]]:
             row["sector"] = keys
-        # Andere titels zijn wel te vinden, maar staan niet in de lijst. Bij de EU is dat alleen
-        # de titel van het voorstel, die bijna gelijk is.
-        others = [short_title(record), record["title"]]
-        others += record["alternative_titles"] if record["origin"] == "nl" else []
-        if others := [title for title in dict.fromkeys(others) if title != row["titel"]]:
-            row["ook"] = others
         if record["language"] != language:
             row["taal"] = record["language"]
         rows.append(row)
     return sorted(rows, key=lambda row: (row["laatst"], row["id"]), reverse=True)
+
+
+def texts(records: list[dict], short_title, list_title) -> dict[str, list]:
+    """Per dossier `[nummers, titels]`: wat wel te vinden is, maar niet in de lijst staat."""
+    found = {}
+    for record in records:
+        numbers = {n for kind in SEARCHABLE for n in record["identifiers"].get(kind, [])}
+        numbers |= {document["id"] for document in record["documents"]}
+        titles = [short_title(record), record["title"]]
+        # Bij de EU is een andere titel die van het voorstel, en die is bijna gelijk.
+        titles += record["alternative_titles"] if record["origin"] == "nl" else []
+        found[record["id"]] = [sorted(numbers), other_titles(list_title(record), titles)]
+    return found
+
+
+def other_titles(listed: str, titles: list[str]) -> list[str | list[str]]:
+    """De titels waarin iets staat dat nog niet in de lijsttitel of een andere titel te vinden is.
+
+    Is de lijsttitel afgekapt, dan staat van een titel die zo begint alleen het vervolg er, in een
+    lijst van één. Dat begint precies waar de lijsttitel ophoudt: met een spatie, of midden in een
+    woord met een streepje.
+    """
+    start = listed.removesuffix(CUT)
+    known = list(dict.fromkeys(" ".join(title.split()) for title in titles))
+    new = [
+        title
+        for title in known
+        if title not in start and not any(title in other for other in known if other != title)
+    ]
+    return [
+        [title.removeprefix(start)] if start != listed and title.startswith(start) else title
+        for title in new
+    ]
 
 
 def timeline(records: list[dict], dutch: frozenset[str] = frozenset()) -> dict:

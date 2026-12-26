@@ -21,7 +21,7 @@ def site(tmp_path):
     contents = {
         "index.html": '<link rel="stylesheet" href="static/a.css">',
         "zoek.html": '<script type="module" src="static/zoek.js?v=1"></script>'
-        '<form data-index="index.json?v=2">',
+        '<form data-index="index.json?v=2" data-zoektekst="tekst.json?v=3">',
         "404.html": '<link rel="stylesheet" href="/LexScope/static/a.css">',
         "dossier/nl-1.html": style,
         "dossier/nl-2.html": style + os.urandom(300).hex(),
@@ -31,6 +31,7 @@ def site(tmp_path):
         "static/zoek.js": 'import { load } from "./deel.js?v=1";',
         "static/deel.js": "",
         "index.json": os.urandom(1000).hex(),
+        "tekst.json": os.urandom(2000).hex(),
         "export/dossiers.csv": os.urandom(9000).hex(),
     }
     for name, text in contents.items():
@@ -44,6 +45,10 @@ def test_telt_alles_wat_de_pagina_ophaalt(site):
     assert size.fetched(site, "zoek.html") == {
         *("zoek.html", "static/zoek.js", "static/deel.js", "index.json")
     }
+    assert size.fetched(site, "zoek.html", searching=True) == {
+        *size.fetched(site, "zoek.html"),
+        "tekst.json",
+    }
     for name in ("index.html", "404.html", "dossier/nl-1.html"):
         assert size.fetched(site, name) == {name, "static/a.css"}
     packed = sum(
@@ -55,10 +60,22 @@ def test_telt_alles_wat_de_pagina_ophaalt(site):
 
 def test_waarschuwt_alleen_boven_de_grens(site):
     lines = size.report(site, LIMITS)
-    (warning,) = [line for line in lines if line.startswith("::")]
+    warning, searching = [line for line in lines if line.startswith("::")]
+    assert "zoek.html met zoeken" in searching  # Zonder eigen grens geldt `other`.
     assert warning.startswith("::warning ") and "zoek.html haalt 1," in warning
     assert "grens van 1 kB" in warning
-    assert not [line for line in size.report(site, {**LIMITS, "zoek": 2}) if "::" in line]
+    limits = {**LIMITS, "zoek": 2, "zoek-zoeken": 4}
+    assert not [line for line in size.report(site, limits) if "::" in line]
+
+
+def test_meet_een_pagina_ook_met_zoeken(site):
+    """Zoektekst komt pas bij een zoekvraag, maar telt altijd mee in een eigen regel."""
+    limits = {**LIMITS, "zoek": 2, "zoek-zoeken": 4}
+    lines = [line for line in size.report(site, limits) if "zoek.html" in line]
+    assert ["zoek.html met zoeken haalt 3," in line for line in lines] == [False, True]
+    assert ["(grens: 2 kB)" in lines[0], "(grens: 4 kB)" in lines[1]] == [True, True]
+    (warning,) = [line for line in size.report(site, {**limits, "zoek-zoeken": 3}) if "::" in line]
+    assert "zoek.html met zoeken" in warning
 
 
 def test_noemt_per_map_alleen_de_grootste_pagina(site):
@@ -66,7 +83,8 @@ def test_noemt_per_map_alleen_de_grootste_pagina(site):
     assert "regeling/A2.html" in line and "grens: 1 kB" in line
     lines = [line for line in size.report(site, LIMITS) if "dossier" in line]
     assert len(lines) == 1 and "dossier/nl-2.html" in lines[0] and "2 pagina's" in lines[0]
-    warnings = [line for line in size.report(site, {**LIMITS, "dossier": 0}) if "::" in line]
+    limits = {**LIMITS, "zoek-zoeken": 4, "dossier": 0}
+    warnings = [line for line in size.report(site, limits) if "::" in line]
     assert ["dossier/nl-2.html" in line for line in warnings] == [False, True]
 
 
@@ -95,5 +113,5 @@ def test_elke_grens_hoort_bij_een_pagina(tmp_path, raw):
     build(files.read(tmp_path / "data"), tmp_path / "site")
     limits = config.load(ROOT / "config.toml").page_size
     pages = {path.stem for path in (tmp_path / "site").glob("*.html")}
-    assert set(limits) - pages == {"other", "dossier"}
+    assert set(limits) - pages == {"other", "dossier", "dossiers-zoeken"}
     assert not [line for line in size.report(tmp_path / "site", limits) if "::" in line]

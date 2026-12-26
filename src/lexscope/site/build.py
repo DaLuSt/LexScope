@@ -58,6 +58,9 @@ MOMENTS = {
     *(Phase.ADOPTED, Phase.WITHDRAWN, Phase.PUBLISHED),
 }
 
+# Een regel met alleen commentaar. Dat is voor wie de code leest, niet voor de bezoeker.
+COMMENT = re.compile(r"^ *(?://.*|/\*\*(?:(?!\*/).)*\*/)\n", re.MULTILINE)
+
 
 @dataclass(frozen=True)
 class Language:
@@ -120,7 +123,7 @@ def _write(
     division = sector_table.overview(
         figures.counted(original.records.values()), table, lambda name: subjects.get(name, name)
     )
-    rows = search.index(records, today, short_title, list_title, sectors, language.code)
+    rows = search.index(records, today, list_title, sectors, language.code)
     engine = environment(replace(language, translate=translate), dutch, subjects)
     kinds = translated(texts.KINDS, translate)
     sector_names = translated(table.names, translate)
@@ -203,10 +206,11 @@ def _write(
             translate=translate,
         )
     index = _json(out / "zoekindex.json", rows)
+    text = _json(out / "zoektekst.json", search.texts(records, short_title, list_title))
     timeline = _json(out / "tijdlijn.json", search.timeline(records, dutch))
     # Hieraan ziet de browser of het bestand bij deze pagina hoort.
     export = _mark((site / "export/dossiers.csv").read_bytes())
-    pages["dossiers.html"] |= {"index": index, "export": export}
+    pages["dossiers.html"] |= {"index": index, "text": text, "export": export}
     for name in ("tijdlijn.html", "mijn.html"):
         pages[name] |= {"index": index, "timeline": timeline}
 
@@ -438,6 +442,8 @@ def _mark(content: bytes) -> str:
 def _static(folder: Path, translate: Translate) -> str:
     """Kopieer de vaste bestanden en geef hun gezamenlijke kenmerk, dat ook in elke import komt."""
     shutil.copytree(HERE / "static", folder)
+    for script in folder.glob("*.js"):
+        script.write_text(COMMENT.sub("", script.read_text("utf-8")), "utf-8")
     for name, words in translated(texts.BROWSER, translate).items():
         content = json.dumps(words, ensure_ascii=False, indent=1)
         (folder / f"teksten-{name}.js").write_text(f"export default {content};\n", "utf-8")
@@ -579,7 +585,7 @@ def short_title(record: dict) -> str:
 
 def list_title(record: dict) -> str:
     """De korte titel, voor lijsten afgekapt op een heel woord."""
-    return textwrap.shorten(short_title(record), TITLE_LENGTH, placeholder=" …")
+    return textwrap.shorten(short_title(record), TITLE_LENGTH, placeholder=search.CUT)
 
 
 def _clean(title: str) -> str:
