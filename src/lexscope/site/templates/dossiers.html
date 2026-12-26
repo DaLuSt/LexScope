@@ -1,11 +1,11 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import in_dutch, unknown_notice, choose, search_field, search_hint, without_sector, empty_sector, unknown_sector with context %}
+{% from "onderdelen.html" import in_dutch, unknown_notice, choose, search_field, search_hint, without_sector, empty_sector, unknown_sector, choose_older with context %}
 {% block title %}{{ _("Dossiers") }}{% endblock %}
 {% block head %}<script type="module" src="static/dossiers.js?v={{ version }}"></script>{% endblock %}
 {% block content %}
 <h1>{{ _("Dossiers") }}</h1>
-<noscript><p class="notice">{% trans %}Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers op één pagina</a> bekijken.{% endtrans %}</p></noscript>
-<form id="filters" class="filters many" role="search" autocomplete="off" data-index="{{ index }}" data-zoektekst="{{ text }}" hidden>
+<noscript><p class="notice">{% trans %}Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers</a> bekijken.{% endtrans %}</p></noscript>
+<form id="filters" class="filters many" role="search" autocomplete="off" data-index="{{ files.index }}" data-zoektekst="{{ files.text }}"{% if files.older %} data-ouder-index="{{ files.older.index }}" data-ouder-zoektekst="{{ files.older.text }}"{% endif %} hidden>
   <div class="wide">{{ search_field() }}{{ search_hint() }}</div>
   {{ choose("herkomst", _("Herkomst"), origins.items(), _("Alle")) }}
   {{ choose("type", _("Type"), types.items(), _("Alle typen, zonder begrotingswetten")) }}
@@ -44,6 +44,7 @@
     {% endif %}
   </div>
   <p id="export-melding" class="note" role="status"></p>
+  {{ choose_older(older_budgets) }}
   <div id="begrotingen" role="status"></div>
   <ol class="entries"></ol>
   <button type="button" hidden>{{ _("Toon meer") }}</button>

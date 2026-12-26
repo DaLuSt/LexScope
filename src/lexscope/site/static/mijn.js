@@ -15,6 +15,9 @@ const tip = document.getElementById("tip");
 const adjust = document.getElementById("aanpassen");
 const [download, clear] = panel.querySelectorAll("button");
 const { index, tijdlijn, vandaag, sinds } = panel.dataset;
+// Hoeveel oudere, afgeronde dossiers er zijn. Die tellen alleen mee in het totaal: ze hebben geen
+// recente of komende datum en lopen niet meer.
+const older = JSON.parse(panel.dataset.ouder ?? "[]");
 const groups = new Map(
   [...panel.querySelectorAll("fieldset")].map((group) => [group.dataset.groep, [...group.querySelectorAll("input")]]),
 );
@@ -154,8 +157,10 @@ function overview(rows, dates) {
       return;
     }
     const found = rows.filter((row) => fits(row, choice));
-    count.textContent = found.length ? plural(found.length, texts.matches) : texts.noMatches;
-    if (!found.length) return;
+    const others = older.filter((row) => fits(row, choice)).reduce((sum, { aantal }) => sum + aantal, 0);
+    const total = found.length + others;
+    count.textContent = total ? plural(total, texts.matches) : texts.noMatches;
+    if (!total) return;
 
     const chosenDates = dates.filter(({ row }) => fits(row, choice));
     const recent = chosenDates.filter(({ day, ahead }) => !ahead && day >= sinds).reverse();

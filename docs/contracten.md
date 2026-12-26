@@ -177,7 +177,7 @@ UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`
 
 - De regels zijn ongewijzigd overgenomen, in de getoonde volgorde. Kolommen, BOM, regeleinden en de regel voor formules volgen dus vanzelf uit `exports.py`. Achteraan komt één kolom: `peildatum`, de dag van `moment`.
 - Regels worden gescheiden met oog voor aanhalingstekens. De eerste kolom blijft `id`.
-- `dossiers.html` noemt het kenmerk van `dossiers.csv` en, in het adres, dat van `zoekindex.json` en `zoektekst.json` (zie [5](#5-adressen-en-links)). Dat laatste telt alleen bij een selectie met een zoekvraag. Komt er één niet overeen met wat de browser kreeg, of ontbreekt een dossier uit de selectie, dan horen de pagina, haar gegevens en het bestand niet bij dezelfde publicatie. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
+- `dossiers.html` noemt het kenmerk van `dossiers.csv` en, in het adres, dat van `zoekindex.json` en `zoektekst.json` (zie [5](#5-adressen-en-links)). Dat laatste telt alleen bij een selectie met een zoekvraag. Doen [oudere dossiers](#59-oudere-afgeronde-dossiers) mee, dan tellen hun bestanden net zo. Komt er één niet overeen met wat de browser kreeg, of ontbreekt een dossier uit de selectie, dan horen de pagina, haar gegevens en het bestand niet bij dezelfde publicatie. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
 
 ### 3.5 Licentie en bronvermelding
 
@@ -378,7 +378,7 @@ De relatie `vervalt-van-rechtswege` noemt een regeling die door de publicatie va
 Het type `begrotingswet` heeft de weergave "Begrotingswet" en een ID als `nl-36800-XV`, `nl-36757` of `nl-stb-2025-47`.
 
 - **Ze tellen niet mee** in de cijfers, Nieuw, de tijdlijn, de feeds, de sectoraantallen en Mijn overzicht. `figures.counted(records)` geeft alle dossiers zonder begrotingswetten. De functies in `figures.py`, `search.timeline` en de feeds doen dat zelf. `build.py` gebruikt `counted` voor `total` en de sectoraantallen.
-- **`zoekindex.json` bevat ze wel,** met `type` `begrotingswet` en een lege `lijst`. Dossiers toont ze alleen als dat type is gekozen, en de keuze "Alle typen" zegt dat ze ontbreken. Toon je ergens anders rijen uit de index, laat ze dan zelf weg. `mijn.html` doet dat, en biedt het type ook niet aan. Een bewaarde keuze met `begrotingswet` is daar dus een onbekende waarde.
+- **`zoekindex.json` bevat ze wel** (of `zoekindex-ouder.json`), met `type` `begrotingswet` en een lege `lijst`. Dossiers toont ze alleen als dat type is gekozen, en de keuze "Alle typen" zegt dat ze ontbreken. Toon je ergens anders rijen uit de index, laat ze dan zelf weg. `mijn.html` doet dat, en biedt het type ook niet aan. Een bewaarde keuze met `begrotingswet` is daar dus een onbekende waarde.
 - **Op een regelingpagina staan ze wel.** Wijzigt een begrotingswet een gewone regeling, dan is dat een echte wijziging. Zo staat `nl-stb-2025-46` op `regeling/BWBR0040634.html` (Wet forensische zorg). Zo'n pagina kan ook alleen door een begrotingswet bestaan.
 - **De soort van de zaak gaat voor.** Hoort een publicatie volgens de gewone regels bij een zaak die de Tweede Kamer wetgeving noemt, dan is het geen begrotingswet, ook niet met het onderwerp `Financiën | Begroting`.
 - **Zoeken meldt ze wel.** Is er een zoekterm en geen type gekozen, dan zegt `#begrotingen` op Dossiers hoeveel begrotingswetten er bij de zoekterm en de andere filters horen. De knop kiest het type, zet dat in de URL en verplaatst de focus naar de eerste treffer. Zonder treffers staat er niets. De melding verandert alleen als haar tekst verandert, zodat een schermlezer haar niet herhaalt.
@@ -393,11 +393,12 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | Adres | Status | Parameters |
 |---|---|---|
 | `index.html`, `nieuw.html`, `alle-dossiers.html`, `over.html` | bestaand | – |
-| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `sector` (een sleutel uit `sectoren.toml`, of `onbekend`: geen sector bekend), `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst` |
-| `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode` |
+| `alle-dossiers-{jaar}.html` | bestaand als er uit dat jaar oudere dossiers zijn; zie [5.9](#59-oudere-afgeronde-dossiers). Geen vast adres: een dossier kan weer gaan lopen | – |
+| `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `sector` (een sleutel uit `sectoren.toml`, of `onbekend`: geen sector bekend), `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst`, `ouder` (alleen `ja`) |
+| `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode`, `ouder` (alleen `ja`) |
 | `dossier/{id}.html` | bestaand | – |
 | `regeling/{nummer}.html` | bestaand; ankers `komt`, `onbekend`, `voorbij` en `rust-hierop`. Niet in het menu; dossierpagina's linken ernaar. Geen vast adres | – |
-| `zoekindex.json`, `zoektekst.json`, `tijdlijn.json` | bestaand, intern; zie [5.8](#58-zoekindex-en-zoektekst) | – |
+| `zoekindex.json`, `zoektekst.json`, `tijdlijn.json`, en elk met `-ouder` | bestaand, intern; zie [5.8](#58-zoekindex-en-zoektekst) en [5.9](#59-oudere-afgeronde-dossiers) | – |
 | `bronnen.html` | nieuw (F2) | – |
 | `omzetting.html` | bestaand; ankers `komt`, `voorbij` en `onbekend` | – |
 | `mijn.html` | bestaand; geen parameters, want de keuze komt nooit in een adres. Niet in het menu; `index.html`, `dossiers.html` en `over.html` linken ernaar | – |
@@ -410,7 +411,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - Een link mag alleen in de site staan als het doel in dezelfde build bestaat. `test_interne_links_bestaan` bewaakt dat, ook voor dossierpagina's en links met een `?`.
 - [Verval van rechtswege](#46-verval-van-rechtswege-relations) staat alleen op de dossierpagina, in een eigen blok met anker `vervalt`. Een dag vanaf vandaag heet "Vervalt op", een eerdere "Vervallen op", en een ontbrekende dag staat er in woorden.
 
-**Kenmerk in het adres.** Een pagina vraagt `zoekindex.json`, `zoektekst.json`, `tijdlijn.json`, scripts en stylesheet op met `?v=` en de eerste twaalf tekens van een SHA-256. Zo gebruikt een nieuwe pagina nooit een oude kopie uit de browser.
+**Kenmerk in het adres.** Een pagina vraagt `zoekindex.json`, `zoektekst.json`, `tijdlijn.json`, die van de oudere dossiers, scripts en stylesheet op met `?v=` en de eerste twaalf tekens van een SHA-256. Zo gebruikt een nieuwe pagina nooit een oude kopie uit de browser.
 
 - `build()` maakt het kenmerk van een gegevensbestand uit zijn inhoud. De bestanden in `static/` delen er één, dat ook in elke `import` komt. Een nieuw script laadt dus geen oude module uit de browser.
 - In de scripts van de website staan geen regels met alleen commentaar; de build laat die weg. Ze staan wel in `static/` in de repository.
@@ -436,7 +437,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 ### 5.3 Sectoren (`sectoren.html`)
 
 - De pagina zegt dat een sector een indeling van LexScope is, en toont per sector de aantallen, de onderwerpen en trefwoorden waaruit hij volgt, en de feed. Alles komt uit `overview()` ([4.5](#45-sectoren)); er staat geen vast aantal in de tekst.
-- Elk aantal linkt naar `dossiers.html` met `sector` en `herkomst`, en die lijst heeft precies zoveel dossiers.
+- Elk aantal linkt naar `dossiers.html` met `sector` en `herkomst`, en die lijst heeft precies zoveel dossiers. Zitten er [oudere](#59-oudere-afgeronde-dossiers) bij, dan heeft de link ook `ouder=ja`.
 - **Een lege lijst betekent niet dat er niets speelt.** Heeft een sector voor een herkomst geen dossiers, dan staat er waarom. Dat gebeurt hier en bij het filter op `dossiers.html`. Dat filter zegt ook altijd dat de lijst niet volledig is.
 - De tekst noemt geen periode: LexScope volgt ook dossiers van vóór `meta["since"]` die toen nog liepen.
 - `onbekend` is een waarde van het filter en mag dus geen sleutel in `sectoren.toml` zijn.
@@ -444,7 +445,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 
 ### 5.4 Mijn overzicht (`mijn.html`)
 
-- De bezoeker kiest sectoren, herkomst en type. De pagina toont daarbij de datums van de afgelopen 30 dagen, de komende datums en de dossiers van kerncijfer `actief`, onder de kop “Actieve dossiers”. Die kop zegt niet “voorstellen”: ook een vastgestelde EU-handeling zonder bevestigde publicatie telt mee. Alles komt uit `zoekindex.json` en `tijdlijn.json`; er is geen score en geen oordeel.
+- De bezoeker kiest sectoren, herkomst en type. De pagina toont daarbij de datums van de afgelopen 30 dagen, de komende datums en de dossiers van kerncijfer `actief`, onder de kop “Actieve dossiers”. Die kop zegt niet “voorstellen”: ook een vastgestelde EU-handeling zonder bevestigde publicatie telt mee. Alles komt uit `zoekindex.json` en `tijdlijn.json`; er is geen score en geen oordeel. Alleen het totaal bij de keuze telt ook de [oudere dossiers](#59-oudere-afgeronde-dossiers) mee.
 - Binnen een groep hoeft één waarde te passen. Tussen groepen moet alles passen, en een groep zonder keuze telt niet mee.
 - **De keuze blijft in de browser**, in `localStorage` onder `lexscope-overzicht`. Ze staat nooit in een adres, een verwijzer of een aanvraag. De vakjes staan daarom niet in een `form` en hebben geen `name`. De pagina haalt altijd dezelfde bestanden op, ook zonder keuze. Andere websites op `dalust.github.io` delen de opslag; dat staat bij Privacy op `over.html`.
 - **Tabbladen volgen elkaar.** Een tabblad neemt over wat een ander bewaart of wist (`storage`), en ook wat veranderde terwijl de browser de pagina bewaarde (`pageshow`). De pagina meldt dat. Overnemen schrijft niets, dus tabbladen blijven niet op elkaar reageren.
@@ -499,7 +500,7 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 
 | Per taal | Eén keer, in de hoofdmap |
 |---|---|
-| Pagina's, `static/`, `zoekindex.json`, `zoektekst.json`, `tijdlijn.json`, `rss.xml` en `rss/` | `export/` en `404.html` |
+| Pagina's, `static/`, `zoekindex.json`, `zoektekst.json`, `tijdlijn.json`, die van de oudere dossiers, `rss.xml` en `rss/` | `export/` en `404.html` |
 
 - **De Nederlandse pagina's veranderen niet** door de Engelse, op de taalkeuze en de `hreflang`-regels na. `test_languages.py` vergelijkt daarvoor alle bestanden met een build zonder Engels.
 - **Taalkeuze:** een gewone link naar dezelfde pagina in de andere taal, met `lang` en `hreflang`. `thema.js` geeft de filters en het anker mee, bij een klik, een nieuw tabblad en het contextmenu. Het thema en de keuze van [Mijn overzicht](#54-mijn-overzicht-mijnhtml) staan in de browser en gelden in beide talen; ze komen nooit in de link.
@@ -513,7 +514,7 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 
 ### 5.8 Zoekindex en zoektekst
 
-`zoekindex.json` heeft één rij per dossier, met wat een lijst en een filter nodig hebben. Dossiers, Tijdlijn en Mijn overzicht halen die op. Waarin iemand zoekt, staat apart in `zoektekst.json`, want de meeste bezoekers zoeken niet. Alleen `dossiers.html` noemt dat bestand, in `data-zoektekst`.
+`zoekindex.json` heeft één rij per dossier, behalve de [oudere](#59-oudere-afgeronde-dossiers), met wat een lijst en een filter nodig hebben. Dossiers, Tijdlijn en Mijn overzicht halen die op. Waarin iemand zoekt, staat apart in `zoektekst.json`, want de meeste bezoekers zoeken niet. Alleen `dossiers.html` noemt dat bestand, in `data-zoektekst`.
 
 ```json
 {"{id}": [["{nummer}", "{nummer}"], [["{vervolg op de lijsttitel}"], "{hele titel}"]]}
@@ -527,6 +528,33 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 - **Alleen de laatste keuze telt.** Zonder zoekvraag staat de lijst er meteen weer. Een klik op een dossier onthoudt tijdens het laden geen plek, want de lijst hoort nog bij de vorige keuze.
 - **Mislukt het, duurt het langer dan 30 seconden, of ontbreekt een dossier,** dan staan er de melding `loadFailed`, geen lijst en geen download. Een volgende zoekvraag probeert het opnieuw, langs de cache van de browser. Dat gebeurt pas als het typen even stopt, niet bij elke toets. Een browser zonder `AbortSignal.timeout`, zoals Safari 15, kent de grens van 30 seconden niet. Het leegmaken werkt daar wel.
 - **Grens:** een verouderde zoektekst met dezelfde dossiers valt bij het zoeken niet op. Een nieuw nummer of een nieuwe titel is dan nog niet te vinden. Alleen de [download](#34-csv) controleert het kenmerk en geeft dan geen bestand.
+
+### 5.9 Oudere, afgeronde dossiers
+
+Zo blijven de pagina's klein als er oudere jaren bij komen. `figures.older` is de enige plek met de regel. Een dossier is ouder als dit allemaal klopt:
+
+- de fase is in werking, niet meer geldig, verworpen, ingetrokken of beëindigd, of het is een begrotingswet met de fase gepubliceerd;
+- de status heeft een datum. Een intrekking blijkt soms alleen uit een brief, en dan is niet bekend wanneer het voorstel is afgerond;
+- er is een gebeurtenis met een datum, en alle datums liggen vóór vandaag min 24 maanden, ook die van documenten, omzettingstermijnen en datums in de toekomst.
+
+Al het andere is standaard zichtbaar. Een ouder dossier zit dus nooit in een kerncijfer, Nieuw of Binnenkort; `tests/test_older.py` legt dat vast voor elke fase.
+
+| | Standaard | Pas met `ouder=ja` |
+|---|---|---|
+| Dossiers | `zoekindex.json`, en bij een zoekvraag `zoektekst.json` | `zoekindex-ouder.json`, en bij een zoekvraag `zoektekst-ouder.json` |
+| Tijdlijn | `zoekindex.json`, `tijdlijn.json` | `zoekindex-ouder.json`, `tijdlijn-ouder.json` |
+| Mijn overzicht | `zoekindex.json`, `tijdlijn.json` | nooit |
+
+- **Dezelfde vorm.** Samen zijn twee bestanden precies wat één bestand zonder splitsing zou zijn. Dossiers voegt de rijen samen op `laatst` en `id`, van hoog naar laag, net als `search.index`.
+- **Het vakje** staat bij de resultaten, buiten het formulier maar met `form="filters"`. Het hoort dus bij de filters, het adres en “Wis filters”. De tekst met het aantal is de omschrijving van het vakje. Een andere waarde dan `ja` is een onbekende waarde.
+- **Het aantal** volgt de filters niet. Begrotingswetten tellen niet mee, behalve als Dossiers dat type toont; dan gaat het aantal alleen daarover. Is het aantal nul, dan staat er niets, want dan is de lijst volledig.
+- **Laden** volgt de regels van de zoektekst uit 5.8: na 300 ms verdwijnt de vorige lijst, en bij een storing staan er een melding, geen lijst en geen download. Wie het vakje uitzet, ziet de gewone lijst meteen weer. Het vakje verschuift niet als iemand het aan- of uitzet.
+- **Tijdlijn:** met de oudere dossiers erbij komen er jaren bij. Valt de gekozen periode weg als het vakje uitgaat, dan toont de pagina alle jaren.
+- **Mijn overzicht** toont alleen recente en komende datums en lopende dossiers. De pagina haalt oudere dossiers niet op en noemt ze niet. Het totaal bij de keuze moet wel kloppen. Daarom staan in `data-ouder` de aantallen per herkomst, type en sectoren (`search.summary`).
+- **Alle dossiers** toont de standaarddossiers, met links naar `alle-dossiers-{jaar}.html`. Het jaar is dat van het filter Jaar (`figures.started`). Daar staan begrotingswetten wel bij.
+- **Zonder oudere dossiers** zijn er geen extra bestanden of pagina's, en staat er nergens iets over.
+- **Volledig blijven** `dossier/{id}.html`, `export/`, de feeds, `sectoren.html` en het totaal op het dashboard.
+- **Grens:** vlak na een publicatie kan een browser bestanden uit twee publicaties krijgen. Een dossier kan dan kort in allebei staan of in geen van beide. De download controleert de kenmerken en geeft dan geen bestand.
 
 ## 6. Opdrachten en afsluitcodes
 
@@ -619,7 +647,7 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron. 
 - **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen`, de vier bronnen en `voorhang`, en een vinkje `accepteer_dossiers`. Ze zijn te combineren en gaan via omgevingsvariabelen naar `--accept`. Zonder deze keuzes is een terechte grote afwijking op `data` niet door te laten.
 - **Alleen publiceren:** met het vinkje `alleen_publiceren` maakt `verwerken` de site uit de laatste versie op `data`, zonder `update`. `opslaan` en `storingen` worden overgeslagen, dus `data` en de issues veranderen niet.
 - **Opnieuw starten:** de naam van elk artifact eindigt op het nummer van de poging. Latere taken gebruiken de poging waarin `verwerken` slaagde.
-- **Omvang:** `lexscope.site.size` meet na `build` per pagina wat een bezoeker ophaalt, gecomprimeerd en met alles erbij. Van de dossiers telt alleen de grootste. Dossiers staat er twee keer: bij het openen, en met alles wat er bij een zoekvraag bij komt (grens `dossiers-zoeken`). Boven een grens uit `[page_size]` in `config.toml` volgt een `::warning`. De code blijft 0 en de stap heeft `continue-on-error`, dus de publicatie gaat altijd door. De stap staat niet in `afgeschermd.sh`, want dan leest GitHub de waarschuwing niet; de uitvoer bevat daarom geen tekst van bronnen.
+- **Omvang:** `lexscope.site.size` meet na `build` per pagina wat een bezoeker ophaalt, gecomprimeerd en met alles erbij. Van de dossiers telt alleen de grootste. Dossiers staat er ook met alles wat er bij een zoekvraag bij komt (grens `dossiers-zoeken`), en dan nog eens met de oudere dossiers erbij (`dossiers-ouder`). Tijdlijn staat er ook met de oudere dossiers (`tijdlijn-ouder`). Een pagina per jaar heeft de grens van `alle-dossiers`. Boven een grens uit `[page_size]` in `config.toml` volgt een `::warning`. De code blijft 0 en de stap heeft `continue-on-error`, dus de publicatie gaat altijd door. De stap staat niet in `afgeschermd.sh`, want dan leest GitHub de waarschuwing niet; de uitvoer bevat daarom geen tekst van bronnen.
 - **Uitvoer van `update`** kan tekst van bronnen bevatten. Zet er `::stop-commands::` met een willekeurige sleutel omheen, zodat GitHub die nooit als opdracht leest.
 - `storingen` geeft `--result success` alleen als geen taak `failure` of `cancelled` is.
 

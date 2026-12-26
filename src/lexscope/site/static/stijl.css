@@ -187,12 +187,15 @@ input[type="file"]::file-selector-button { display: block; margin: 0 0 0.3rem; }
 .filters .wide { grid-column: 1 / -1; }
 .filters button { min-height: 2.6rem; }
 #begrotingen { overflow-wrap: anywhere; }
-.count { font-weight: 600; margin-top: 1rem; }
+.count { font-weight: 600; margin-top: 1rem; min-height: 1.6em; }
 .count + section, .count + .narrow { margin-top: 1.5rem; }
 .found { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
 .found [hidden] + p { display: none; }
 .found + .note:not(:empty) { margin-bottom: 1rem; }
 [aria-disabled="true"] { cursor: progress; }
+.older { margin-bottom: 1.5rem; }
+.older label { display: inline-flex; gap: 0.5rem; align-items: baseline; font-size: inherit; margin: 0; }
+.older .note { margin-top: 0.25rem; }
 .narrow { max-width: 52rem; }
 .narrow section + section, .narrow + .narrow { margin-top: 2.5rem; }
 .narrow + .notice { margin-top: 1rem; }
