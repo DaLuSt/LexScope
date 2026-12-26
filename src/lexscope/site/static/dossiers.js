@@ -24,8 +24,9 @@ function wantedNumber(query) {
     .replace(/^\W*(staatsblad|stb)\b/, "stb")
     .trim();
   // Een Kamerstuk heeft vijf cijfers, en bij een begroting ook letters, zoals "36 800 XV". Het
-  // vergaderjaar ervoor en het stuknummer erna tellen niet mee.
-  const paper = text.match(/^(?:\d{4}[/-]\d{2,4}\W+)?(\d{2}[ .]?\d{3}(?:[ -]?(?!nr\b)[a-z]{1,5}\b)?)(?:\W*\(?r\d{4}\)?)?(?:,?\s*nr\b\W*\w+|-\d+)?\W*$/);
+  // vergaderjaar ervoor en het stuknummer erna tellen niet mee. Voor de R van een rijkswet staat iets:
+  // "36777 (R2211)". Zonder dat is het een CELEX-nummer, zoals "32026R1380".
+  const paper = text.match(/^(?:\d{4}[/-]\d{2,4}\W+)?(\d{2}[ .]?\d{3}(?:[ -]?(?!nr\b)[a-z]{1,5}\b)?)(?:\W+r\d{4}\)?)?(?:,?\s*nr\b\W*\w+|-\d+)?\W*$/);
   return compact(paper ? paper[1] : text.replace(/\bnr\b/, ""));
 }
 
