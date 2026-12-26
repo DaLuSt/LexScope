@@ -66,6 +66,7 @@ FILTER(?type IN (<{TYPE}/REG>, <{TYPE}/DIR>))
 FILTER(?day >= "SINCE"^^xsd:date)
 FILTER(regex(?celex, '^3[0-9]{{4}}[RL][0-9]{{4}}$'))
 """
+ACT_NUMBER = re.compile(r"3\d{4}[RL]\d{4}")
 WORK_FACTS = {
     "work_has_resource-type": "type",
     "work_date_document": "document_date",
@@ -114,6 +115,7 @@ OPTIONAL {{ ?m cdm:measure_national_implementing_name_official_journal ?journal 
 OPTIONAL {{ ?m cdm:measure_national_implementing_number_official_journal ?number }}
 OPTIONAL {{ ?m cdm:measure_national_implementing_date_official_journal ?date }}
 """
+ADOPTING = f"?a cdm:{ADOPTS} ?w ; cdm:resource_legal_id_celex ?act ."
 TITLES = f"""
 VALUES ?language {{ <{AUTHORITY}/language/NLD> <{AUTHORITY}/language/ENG> }}
 ?x cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language ?language ;
@@ -179,7 +181,12 @@ def fetch_proposals(
 
 
 def fetch_acts(
-    since: date, *, known: dict[str, dict] | None = None, runs: int = RUNS, get=fetch_any_server
+    since: date,
+    *,
+    known: dict[str, dict] | None = None,
+    proposals: dict[str, dict] | None = None,
+    runs: int = RUNS,
+    get=fetch_any_server,
 ) -> dict[str, dict]:
     """Verordeningen en richtlijnen die sinds `since` in het Publicatieblad staan.
 
@@ -188,13 +195,21 @@ def fetch_acts(
     vorige record een paar runs staan, met in `missing` hoe vaak. Anders lijkt een wet die al in
     werking is ineens weer ongepubliceerd. Een handeling waarvan de soort of de publicatiedatum
     niet meer past, geldt ook als weggebleven.
+
+    `proposals` zijn de voorstellen die LexScope volgt. Een voorstel van vóór `since` kan toen ook
+    al zijn vastgesteld; zonder die handeling lijkt het nog te lopen.
     """
     known = known or {}
     client = _Client(runs, get)
     acts = ACTS.replace("SINCE", since.isoformat())
-    found = client.members(acts, since)
+    older = [c for c, p in (proposals or {}).items() if p["document_date"][0] < since.isoformat()]
+    adopting = {act for _, act in client.details(older, ("act",), ADOPTING)}
+    found = client.members(acts, since) | {act for act in adopting if ACT_NUMBER.fullmatch(act)}
+    # Dit filter kent geen handelingen van vóór `since`. Daarnaar opnieuw vragen geeft dus niets.
+    start = since.isoformat()
+    recent = {celex for celex, act in known.items() if act.get("published", [start])[0] >= start}
     for wait in PAUSES:
-        if not (missing := known.keys() - found):
+        if not (missing := recent - found):
             break
         client.sleep(wait)
         found |= {celex for (celex,) in client.details(missing, (), acts)}

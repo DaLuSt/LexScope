@@ -61,6 +61,30 @@ def test_staatsblad_leest_echt_antwoord(fixture_bytes):
     assert items["stb-2026-338"]["url"].endswith("/stb-2026-338.html")
 
 
+def test_staatsblad_van_voor_de_begindatum(fixture_bytes):
+    get = answers(fixture_bytes("overheid/staatsblad-wet-amvb.xml"))
+    items = staatsblad.fetch_earlier(["36800-IV", "36618"], SINCE, get=get)
+    assert [(item["id"], item["earlier"]) for item in items] == [
+        ("stb-2026-334", True),
+        ("stb-2026-338", True),
+        ("stb-2026-484", True),
+    ]
+    (request,) = get.requests
+    assert request["query"].endswith(
+        "w.publicatienaam==Staatsblad AND dt.date<2024-12-24 AND "
+        '(w.behandeldDossier=="36618" OR w.behandeldDossier=="36800-IV"'
+        ' OR w.behandeldDossier=="36800;IV" OR w.behandeldDossier=="kst-36618"'
+        ' OR w.behandeldDossier=="kst-36800-IV")'
+    )
+
+
+def test_staatsblad_van_voor_de_begindatum_vraagt_in_delen():
+    get = answers(*[sru_page(0)] * 2)
+    assert staatsblad.fetch_earlier([str(n) for n in range(36000, 36026)], SINCE, get=get) == []
+    assert [r["query"].count("behandeldDossier") for r in get.requests] == [50, 2]
+    assert staatsblad.fetch_earlier([], SINCE, get=answers()) == []
+
+
 def test_staatsblad_ontbrekend_veld_is_een_fout():
     with pytest.raises(SourceError, match="veld ontbreekt: title"):
         staatsblad.fetch_publications(SINCE, get=answers(sru_page(1, "stb-2026-1")))

@@ -20,7 +20,7 @@ EU (Cellar) ──┘                                                           
 |---|---|
 | `http.py` | Ophalen via https, alleen bij bekende hosts, met herhaling en een maximale omvang |
 | `connectors/` | Eén module per bron; `sru.py` is gedeeld en `eerste_kamer.py` leest brieven bij de voorstellen van de Tweede Kamer. Een onverwachte structuur geeft een `SourceError` |
-| `ingest.py` | Alle bronnen parallel ophalen. Een fout bij één bron raakt de andere niet; alleen het BWB wacht op het Staatsblad |
+| `ingest.py` | De bronnen ophalen. Een fout bij één bron raakt de andere niet. De EU loopt naast de rest; het Staatsblad en de voorhang volgen op de Tweede Kamer, en het BWB op het Staatsblad |
 | `model.py` | Het gegevensmodel: dossier, gebeurtenis, document, relatie, status en fasen |
 | `normalize/` | Bronvelden omzetten naar dossiers. De status volgt uit gebeurtenissen |
 | `normalize/texts.py` | Alle teksten die LexScope zelf in een dossier zet, met invulplekken. De namen van de fasen staan in `model.py` |
@@ -78,6 +78,8 @@ Drie datums blijven gescheiden: wanneer iets gebeurde (`date`), wanneer de bron 
 Velden met namen van personen worden niet opgevraagd en dus ook niet in `ruw/` bewaard. Een naam kan wel voorkomen in de officiële titel van een Kamerstuk, zoals "Brief van het lid …". Van een brief van de Eerste Kamer wordt alleen de uitkomst bewaard (`Uitkomst` bij het document; `null` als die niet te lezen is), niet de brief met handtekening. Zo hoeft geen brief twee keer te worden opgehaald. Een mislukte brief houdt de bron niet tegen en komt de volgende run weer aan de beurt.
 
 Is geen brief te lezen, dan staat bij het wetsvoorstel in `ruw/` ook `Handelingen`: per stuk van de Eerste Kamer het nummer, de datum, het adres en de uitkomst (`null` als er geen vaste zin is). De tekst zelf, met namen van leden, wordt niet bewaard.
+
+In `ruw/officiele-publicaties.json` staat `earlier` bij een publicatie van vóór de begindatum. Die is alleen opgehaald omdat ze het dossiernummer van een gevolgd voorstel noemt ([SOURCES.md](SOURCES.md)).
 
 `ruw/bwb.json` bevat per gewijzigde regeling ook de citeertitel en haar status (`titles`). Die komen uit hetzelfde bestand als de ingangsdatums en kosten geen extra aanvragen. Ontbreekt een titel, dan toont de relatie het BWB-nummer. Van een regeling die een publicatie invoert, staat er ook de eerste versie van de wettelijke grondslag (`grounds`): de dag waarop die verscheen, de publicaties die de regeling op die dag wijzigden, en per BWB-nummer de naam.
 

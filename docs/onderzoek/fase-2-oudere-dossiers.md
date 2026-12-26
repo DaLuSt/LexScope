@@ -4,6 +4,8 @@ Vooronderzoek voor issue [#8](https://github.com/DaLuSt/LexScope/issues/8), uitg
 
 **Bijgewerkt op 26 december 2026:** de zoekindex is op inhoud gesplitst. De zoektekst staat in een eigen bestand, dat Dossiers pas ophaalt als iemand zoekt. Splitsen per periode is nog niet gedaan. De groottes hieronder zijn opnieuw gemeten.
 
+**Proef op 26 december 2026:** heel 2024 is ingeladen in een losse kopie van de gegevens, niet op de website. [De uitkomst](#proef-met-2024) staat onderaan.
+
 ## Conclusie
 
 **Technisch kan het, maar niet door alleen de begindatum te vervroegen.** Er zijn drie dingen die eerst moeten:
@@ -110,3 +112,24 @@ De bronnen worden tegelijk opgehaald, dus de langzaamste bepaalt de duur. Het Ba
 | Laadtijd blijft binnen de grens | Haalbaar met stap 1 |
 
 Oude dossiers mogen niet als "nieuw" op het dashboard, in de feeds of in de wijzigingen verschijnen. Dat vraagt bij stap 2 een eigen test. De grote stijging in het aantal dossiers wordt terecht tegengehouden door de controle op afwijkingen; een mens moet die per jaar goedkeuren.
+
+## Proef met 2024
+
+Uitgevoerd op 26 december 2026 met `since = 2024-01-01`, alle vier de bronnen en alle controles.
+
+| | Zonder 2024 | Met 2024 |
+|---|---|---|
+| Dossiers | 1.648 | 2.293 |
+| Duur van de run | Bijna 5 minuten | 6,5 minuut |
+| Alle dossiers (grens 90 kB) | 71 kB | **96 kB** |
+| Mijn overzicht (grens 140 kB) | 105 kB | **141 kB** |
+| Tijdlijn (grens 140 kB) | 103 kB | 140 kB |
+| Dossiers, bij het openen (grens 120 kB) | 88 kB | 116 kB |
+| Dossiers, met zoeken (grens 250 kB) | 180 kB | 241 kB |
+
+- **Geen adres gaat verloren.** 96 vastgestelde EU-handelingen gaan over in het dossier van hun procedure. Alle 96 oude adressen verwijzen door.
+- **"Nieuw" en "vastgesteld" op het dashboard blijven gelijk**, omdat die naar de officiële datum kijken. Er komen wel 14 omzettingstermijnen bij die nu nog voor ons liggen, en 5 dossiers onder "binnenkort".
+- **De feeds** krijgen acht recente datums van oudere EU-wetgeving erbij, zoals een omzettingstermijn die in december 2026 afliep. Dat is actueel nieuws over een ouder dossier.
+- **De proef vond een fout die er al was:** twee dossiers hadden een verkeerde status, omdat hun wet vóór de begindatum verscheen. Dat is apart hersteld. Het herstel werkt alleen als het Staatsblad het dossiernummer noemt. Controleer daarom bij elke nieuwe begindatum of er geen voorstel ten onrechte als lopend staat.
+
+Zonder splitsing per periode kan 2024 dus niet online: twee soorten pagina's gaan over hun grens, en op de andere is geen ruimte meer over.

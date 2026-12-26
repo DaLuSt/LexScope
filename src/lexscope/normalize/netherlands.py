@@ -72,7 +72,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
     dossiers = [_bill(bill, today) for bill in bills]
     proposals = {dossier.id: dossier for dossier in dossiers}
     budgets = {key: proposals.pop(key) for key in list(proposals) if proposals[key].kind == BUDGET}
-    closed = {_number(bill): bill["Afgedaan"] for bill in bills}
+    closed = {dossier_number(bill): bill["Afgedaan"] for bill in bills}
     changes = _changes_by_publication(bwb)
     titles = bwb.get("titles", {})  # Ontbreekt in gegevens van vóór regelversie 7.
     grounds = _grounds_by_publication(bwb)
@@ -84,6 +84,13 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
             # De soort van de zaak gaat voor: alleen zonder zaak tellen onderwerp en titel.
             dossier = budgets.get(f"nl-{_budget_number(item)}") or proposals.get(f"nl-{number}")
             if dossier is None:
+                if item.get("earlier"):
+                    # Van vóór de begindatum, en geen wet van een voorstel dat we volgen.
+                    if reason:
+                        print(
+                            f"let op: {item['id']} van vóór de begindatum telt niet mee: {reason}"
+                        )
+                    continue
                 budget = is_budget(item)
                 if budget and not budgets:
                     continue  # Anders krijgt ze eerst een Staatsbladnummer als ID, later een ander.
@@ -93,7 +100,7 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
                 if reason:
                     dossier.quality_notes.append(reason)
                 dossiers.append(dossier)
-        elif item["type"] in DECREES and not _is_appendix(item["id"]):
+        elif item["type"] in DECREES and not (_is_appendix(item["id"]) or item.get("earlier")):
             dossier = _published(item, DECREES[item["type"]])
             dossiers.append(dossier)
             _add_advice(dossier, item)
@@ -116,7 +123,7 @@ def _is_estimate(bill: dict) -> bool:
     return bill["Soort"] == BUDGET_CASE and kinds.isdisjoint(PROPOSALS)
 
 
-def _number(bill: dict) -> str:
+def dossier_number(bill: dict) -> str:
     """Het unieke nummer van het dossier."""
     chamber = bill["Kamerstukdossier"][0]
     if bill["Soort"] == BUDGET_CASE and chamber["Toevoeging"]:
@@ -137,7 +144,7 @@ def _budget_number(item: dict) -> str:
 
 
 def _bill(bill: dict, today: str) -> Dossier:
-    number = _number(bill)
+    number = dossier_number(bill)
     chamber = bill["Kamerstukdossier"][0]
     kingdom = (chamber["Toevoeging"] or "").startswith("(R")
     budget = bill["Soort"] == BUDGET_CASE

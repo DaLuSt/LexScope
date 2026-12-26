@@ -247,6 +247,46 @@ def test_leest_echt_voorstel(fixture_bytes):
     assert events[-1] == ("2025-04-22", "PUB_OJ")
 
 
+def test_vaststelling_van_voor_de_begindatum_komt_mee():
+    plain, asked = FakeCellar(stale=(False,)), []
+
+    def get(url, params):
+        query = params["query"]
+        if "?act WHERE" in query:
+            asked.append(re.findall(r'"(5\d{4}PC\d{4})"', query))
+            return csv_of(["celex", "act"], ["52024PC0386", NEW], ["52024PC0386", "32024D0009"])
+        if "VALUES ?celex" not in query:
+            return csv_of(["celex"], [OLD])
+        return plain(url, params)
+
+    proposals = {
+        "52024PC0386": {"celex": "52024PC0386", "document_date": ["2024-08-26"]},
+        "52025PC0001": {"celex": "52025PC0001", "document_date": ["2025-01-02"]},
+    }
+    assert set(cellar.fetch_acts(SINCE, runs=1, get=get)) == {OLD}
+    acts = cellar.fetch_acts(SINCE, proposals=proposals, runs=1, get=get)
+    assert set(acts) == {OLD, NEW}
+    assert asked == [["52024PC0386"]]  # Een nieuwer voorstel kan niet eerder zijn vastgesteld.
+    again = cellar.fetch_acts(SINCE, known=acts, proposals=proposals, runs=1, get=get)
+    assert again == acts
+
+
+@pytest.mark.parametrize(("published", "expected"), [("2026-01-03", 3), ("2024-11-19", 0)])
+def test_naar_een_oudere_handeling_wordt_niet_vergeefs_gevraagd(published, expected):
+    known = known_acts()
+    known[NEW]["published"] = [published]
+    server, repeated = FakeCellar(stale=(True,)), []
+
+    def get(url, params):
+        if "VALUES ?celex" in params["query"] and "act_date_publication ?day" in params["query"]:
+            repeated.append(params["query"])
+        return server(url, params)
+
+    acts = cellar.fetch_acts(SINCE, known=known, runs=1, get=get)
+    assert acts[NEW]["missing"] == 1
+    assert len(repeated) == expected
+
+
 def test_achterlopende_server_verbergt_niets():
     acts = cellar.fetch_acts(SINCE, runs=2, get=FakeCellar())
     assert set(acts) == {OLD, NEW}

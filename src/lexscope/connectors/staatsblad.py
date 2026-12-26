@@ -1,6 +1,7 @@
 """Staatsbladpublicaties, en adviezen van de Raad van State, uit de officiële publicaties."""
 
 import re
+from collections.abc import Iterable
 from datetime import date
 from functools import partial
 from xml.etree import ElementTree
@@ -30,6 +31,7 @@ REPEATED = {
     "replaces": "replaces",
 }
 
+BATCH = 50  # Dossiernummers per aanvraag
 ADVICE = "advice_documents"
 ADVICE_TYPE = "advies Raad van State"
 # Een advies heeft geen `issued`. `available` is de dag waarop het in de Staatscourant verscheen.
@@ -58,6 +60,27 @@ def fetch_publications(
     if len({record["id"] for record in records}) != len(records):
         raise SourceError("dubbele publicaties ontvangen")
     return sorted(records, key=lambda record: record["id"])
+
+
+def fetch_earlier(numbers: Iterable[str], since: date, *, get=fetch_patiently) -> list[dict]:
+    """Publicaties van vóór `since` die een van deze Kamerstukdossiers noemen.
+
+    Een voorstel dat LexScope nog volgt, kan toen al een wet zijn geworden. Zonder die publicatie
+    lijkt het nog te lopen. `earlier` zegt dat ze alleen bij een bekend voorstel meetelt.
+    De bron vergelijkt letterlijk, en schrijft een nummer soms als `kst-36560-XVI` of `37035;XV`.
+    """
+    spellings = ((n, f"kst-{n}", n.replace("-", ";")) for n in numbers)
+    wanted = sorted({number for group in spellings for number in group})
+    found = {}
+    for start in range(0, len(wanted), BATCH):
+        named = " OR ".join(
+            f'w.behandeldDossier=="{number}"' for number in wanted[start : start + BATCH]
+        )
+        query = f"{_scope('Staatsblad')} AND dt.date<{since.isoformat()} AND ({named})"
+        for record in search(URL, {"version": "2.0"}, query, get=get):
+            item = _read(record)
+            found[item["id"]] = item | {"earlier": True}
+    return [found[key] for key in sorted(found)]
 
 
 def add_advice(publications: list[dict], previous: list[dict], since: date, *, get=fetch) -> None:
@@ -108,8 +131,11 @@ def _conflict(advice: dict, publication: dict) -> bool:
 
 
 def _query(name: str, since: date, *more: str) -> str:
-    parts = ("c.product-area==officielepublicaties", f"w.publicatienaam=={name}", *more)
-    return " AND ".join((*parts, f"dt.date>={since.isoformat()}"))
+    return " AND ".join((_scope(name), *more, f"dt.date>={since.isoformat()}"))
+
+
+def _scope(name: str) -> str:
+    return f"c.product-area==officielepublicaties AND w.publicatienaam=={name}"
 
 
 def required(record: ElementTree.Element, element: str) -> str:
