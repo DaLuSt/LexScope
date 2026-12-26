@@ -177,7 +177,7 @@ UTF-8 met BOM, scheidingsteken `;`, regeleinde CRLF, gemaakt met de module `csv`
 
 - De regels zijn ongewijzigd overgenomen, in de getoonde volgorde. Kolommen, BOM, regeleinden en de regel voor formules volgen dus vanzelf uit `exports.py`. Achteraan komt één kolom: `peildatum`, de dag van `moment`.
 - Regels worden gescheiden met oog voor aanhalingstekens. De eerste kolom blijft `id`.
-- `dossiers.html` noemt het kenmerk van `dossiers.csv` en, in het adres, dat van `zoekindex.json` (zie [5](#5-adressen-en-links)). Komt er één niet overeen met wat de browser kreeg, of ontbreekt een dossier uit de selectie, dan horen pagina, zoekindex en bestand niet bij dezelfde publicatie. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
+- `dossiers.html` noemt het kenmerk van `dossiers.csv` en, in het adres, dat van `zoekindex.json` en `zoektekst.json` (zie [5](#5-adressen-en-links)). Dat laatste telt alleen bij een selectie met een zoekvraag. Komt er één niet overeen met wat de browser kreeg, of ontbreekt een dossier uit de selectie, dan horen de pagina, haar gegevens en het bestand niet bij dezelfde publicatie. Er komt dan geen bestand, maar een melding met een knop om de pagina opnieuw te laden.
 
 ### 3.5 Licentie en bronvermelding
 
@@ -397,7 +397,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode` |
 | `dossier/{id}.html` | bestaand | – |
 | `regeling/{nummer}.html` | bestaand; ankers `komt`, `onbekend`, `voorbij` en `rust-hierop`. Niet in het menu; dossierpagina's linken ernaar. Geen vast adres | – |
-| `zoekindex.json`, `tijdlijn.json` | bestaand, intern | – |
+| `zoekindex.json`, `zoektekst.json`, `tijdlijn.json` | bestaand, intern; zie [5.8](#58-zoekindex-en-zoektekst) | – |
 | `bronnen.html` | nieuw (F2) | – |
 | `omzetting.html` | bestaand; ankers `komt`, `voorbij` en `onbekend` | – |
 | `mijn.html` | bestaand; geen parameters, want de keuze komt nooit in een adres. Niet in het menu; `index.html`, `dossiers.html` en `over.html` linken ernaar | – |
@@ -410,9 +410,10 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - Een link mag alleen in de site staan als het doel in dezelfde build bestaat. `test_interne_links_bestaan` bewaakt dat, ook voor dossierpagina's en links met een `?`.
 - [Verval van rechtswege](#46-verval-van-rechtswege-relations) staat alleen op de dossierpagina, in een eigen blok met anker `vervalt`. Een dag vanaf vandaag heet "Vervalt op", een eerdere "Vervallen op", en een ontbrekende dag staat er in woorden.
 
-**Kenmerk in het adres.** Een pagina vraagt `zoekindex.json`, `tijdlijn.json`, scripts en stylesheet op met `?v=` en de eerste twaalf tekens van een SHA-256. Zo gebruikt een nieuwe pagina nooit een oude kopie uit de browser.
+**Kenmerk in het adres.** Een pagina vraagt `zoekindex.json`, `zoektekst.json`, `tijdlijn.json`, scripts en stylesheet op met `?v=` en de eerste twaalf tekens van een SHA-256. Zo gebruikt een nieuwe pagina nooit een oude kopie uit de browser.
 
 - `build()` maakt het kenmerk van een gegevensbestand uit zijn inhoud. De bestanden in `static/` delen er één, dat ook in elke `import` komt. Een nieuw script laadt dus geen oude module uit de browser.
+- In de scripts van de website staan geen regels met alleen commentaar; de build laat die weg. Ze staan wel in `static/` in de repository.
 - De adressen zonder kenmerk blijven werken. `rss.xml`, `export/` en `dossier/{id}.html` krijgen er geen.
 - **Grens:** GitHub Pages bewaart bestanden zelf ook, en leek op 25 december 2026 niet naar het deel achter `?` te kijken. Een nieuw adres kan dus kort de oude inhoud geven. Bij de ene publicatie die op één plek is gemeten, werd die kopie meteen ververst. De controle bij [Selectie downloaden](#34-csv) blijft daarom nodig.
 
@@ -458,7 +459,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 - **De Nederlandse tekst is de sleutel.** In een sjabloon staat die op zijn plek, in `_("…")` of `{% trans %}`. Alle andere vaste teksten staan in `site/texts.py`, per soort. Hoe je er een toevoegt, staat in [CONTRIBUTING](../CONTRIBUTING.md#een-tekst-toevoegen-of-wijzigen).
 - **Een invulplek is overal `%(naam)s`**, ook in de scripts. Een vertaling houdt dezelfde invulplekken en opmaak.
 - `build()` stuurt elke vaste tekst door `translate` van de taal (`Language` in `build.py`), behalve die van de Nederlandse feeds en de exports. In het Nederlands geeft die de tekst zelf terug.
-- Filterwaarden, ID's en `zoekindex.json` gaan niet door `translate`. Links met filters blijven dus in elke taal gelijk.
+- Filterwaarden, ID's, `zoekindex.json` en `zoektekst.json` gaan niet door `translate`. Links met filters blijven dus in elke taal gelijk.
 - **Wat van Backend komt, hoort hier niet bij:** namen van gebeurtenissen, toelichtingen bij een status, naam en inhoud van een bron, en foutmeldingen. Zie [5.6](#56-engelse-gegevens).
 - `static/teksten-*.js` staat niet in de repository. De build maakt één bestand per deel van `BROWSER` in `texts.py`: `gedeeld` en één per pagina.
 - `python -m lexscope.site.keys` geeft een CSV met `sleutel`, `plek` en `invulplekken`. Dat is de lijst voor een vertaling.
@@ -498,17 +499,34 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 
 | Per taal | Eén keer, in de hoofdmap |
 |---|---|
-| Pagina's, `static/`, `zoekindex.json`, `tijdlijn.json`, `rss.xml` en `rss/` | `export/` en `404.html` |
+| Pagina's, `static/`, `zoekindex.json`, `zoektekst.json`, `tijdlijn.json`, `rss.xml` en `rss/` | `export/` en `404.html` |
 
 - **De Nederlandse pagina's veranderen niet** door de Engelse, op de taalkeuze en de `hreflang`-regels na. `test_languages.py` vergelijkt daarvoor alle bestanden met een build zonder Engels.
 - **Taalkeuze:** een gewone link naar dezelfde pagina in de andere taal, met `lang` en `hreflang`. `thema.js` geeft de filters en het anker mee, bij een klik, een nieuw tabblad en het contextmenu. Het thema en de keuze van [Mijn overzicht](#54-mijn-overzicht-mijnhtml) staan in de browser en gelden in beide talen; ze komen nooit in de link.
 - **Voor zoekmachines** noemt elke pagina beide adressen. Nederlands is de standaard (`x-default`).
-- **Dezelfde filters geven dezelfde dossiers.** Filterwaarden, volgorde en nummers zijn in beide zoekindexen gelijk. Alleen de titels en de taal ervan verschillen: een EU-dossier is te vinden op de Engelse titel, een Nederlands dossier op de Nederlandse.
+- **Dezelfde filters geven dezelfde dossiers.** Filterwaarden en volgorde zijn in beide zoekindexen gelijk, en nummers in beide zoekteksten. Alleen de titels en de taal ervan verschillen: een EU-dossier is te vinden op de Engelse titel, een Nederlands dossier op de Nederlandse.
 - **Wat Nederlands blijft, heet zo.** Bij titels volgt `lang` uit `language`. Voor andere tekst uit de gegevens zet het filter `bron` `lang="nl"` om wat in de tweede waarde van `localize` staat. Sjablonen die tekst uit een bron tonen, gebruiken dat filter dus altijd. In `tijdlijn.json` staan zulke namen onder `nederlands`. Pagina's met Nederlandse titels zeggen in één zin dat die oorspronkelijk zijn.
 - **Uitleg alleen op Engelse pagina's:** dat titels uit Nederlandse bronnen, de downloads en de foutmeldingen Nederlands zijn, en in welke taal je een titel zoekt.
 - **`404.html`** is er één keer, omdat GitHub Pages die voor elk onbekend adres gebruikt. De tekst en de links staan er in beide talen. De pagina heeft daarom geen taalkeuze.
 - **Omvang:** een Engelse pagina heeft in `config.toml` dezelfde grens als de Nederlandse.
 - **Een ontbrekende vertaling stopt de build**, ook van de Nederlandse pagina's. De vorige website blijft dan staan.
+
+### 5.8 Zoekindex en zoektekst
+
+`zoekindex.json` heeft één rij per dossier, met wat een lijst en een filter nodig hebben. Dossiers, Tijdlijn en Mijn overzicht halen die op. Waarin iemand zoekt, staat apart in `zoektekst.json`, want de meeste bezoekers zoeken niet. Alleen `dossiers.html` noemt dat bestand, in `data-zoektekst`.
+
+```json
+{"{id}": [["{nummer}", "{nummer}"], [["{vervolg op de lijsttitel}"], "{hele titel}"]]}
+```
+
+- **Per dossier-ID `[nummers, titels]`,** voor elk dossier uit de index. Op ID en niet op volgorde, want de twee bestanden kunnen kort uit een andere publicatie komen.
+- **`titels` zijn de titels die niet in de lijst staan.** Een tekst is een hele titel. Een lijst met één tekst is het vervolg op een lijsttitel die is afgekapt en dus eindigt op ` …`: haal die twee tekens weg en plak het vervolg er direct achter. Het begint met een spatie, of midden in een woord als de titel na een streepje is afgekapt.
+- **Een titel ontbreekt als hij helemaal in de lijsttitel of in een andere titel van hetzelfde dossier staat.** Zoeken kijkt of een woord ergens voorkomt, dus alles blijft vindbaar.
+- **Wanneer:** zodra iemand iets in het zoekveld typt, of tegelijk met de index als het adres een `q` heeft. De focus op het veld telt niet.
+- **Tijdens het laden** staat er `aria-busy` op `#resultaten`. De eerste 300 ms blijven de vorige lijst, het aantal en de download staan, zodat er op een gewone verbinding niets flikkert. Daarna worden de lijst, het aantal, de download, de begrotingsmelding en de uitleg bij een sector leeggemaakt, want een oud aantal hoort niet onder een nieuwe zoekvraag. Doortypen begint die 300 ms niet opnieuw.
+- **Alleen de laatste keuze telt.** Zonder zoekvraag staat de lijst er meteen weer. Een klik op een dossier onthoudt tijdens het laden geen plek, want de lijst hoort nog bij de vorige keuze.
+- **Mislukt het, duurt het langer dan 30 seconden, of ontbreekt een dossier,** dan staan er de melding `loadFailed`, geen lijst en geen download. Een volgende zoekvraag probeert het opnieuw, langs de cache van de browser. Dat gebeurt pas als het typen even stopt, niet bij elke toets. Een browser zonder `AbortSignal.timeout`, zoals Safari 15, kent de grens van 30 seconden niet. Het leegmaken werkt daar wel.
+- **Grens:** een verouderde zoektekst met dezelfde dossiers valt bij het zoeken niet op. Een nieuw nummer of een nieuwe titel is dan nog niet te vinden. Alleen de [download](#34-csv) controleert het kenmerk en geeft dan geen bestand.
 
 ## 6. Opdrachten en afsluitcodes
 
@@ -601,7 +619,7 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron. 
 - **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen`, de vier bronnen en `voorhang`, en een vinkje `accepteer_dossiers`. Ze zijn te combineren en gaan via omgevingsvariabelen naar `--accept`. Zonder deze keuzes is een terechte grote afwijking op `data` niet door te laten.
 - **Alleen publiceren:** met het vinkje `alleen_publiceren` maakt `verwerken` de site uit de laatste versie op `data`, zonder `update`. `opslaan` en `storingen` worden overgeslagen, dus `data` en de issues veranderen niet.
 - **Opnieuw starten:** de naam van elk artifact eindigt op het nummer van de poging. Latere taken gebruiken de poging waarin `verwerken` slaagde.
-- **Omvang:** `lexscope.site.size` meet na `build` per pagina wat een bezoeker ophaalt, gecomprimeerd en met alles erbij. Van de dossiers telt alleen de grootste. Boven een grens uit `[page_size]` in `config.toml` volgt een `::warning`. De code blijft 0 en de stap heeft `continue-on-error`, dus de publicatie gaat altijd door. De stap staat niet in `afgeschermd.sh`, want dan leest GitHub de waarschuwing niet; de uitvoer bevat daarom geen tekst van bronnen.
+- **Omvang:** `lexscope.site.size` meet na `build` per pagina wat een bezoeker ophaalt, gecomprimeerd en met alles erbij. Van de dossiers telt alleen de grootste. Dossiers staat er twee keer: bij het openen, en met alles wat er bij een zoekvraag bij komt (grens `dossiers-zoeken`). Boven een grens uit `[page_size]` in `config.toml` volgt een `::warning`. De code blijft 0 en de stap heeft `continue-on-error`, dus de publicatie gaat altijd door. De stap staat niet in `afgeschermd.sh`, want dan leest GitHub de waarschuwing niet; de uitvoer bevat daarom geen tekst van bronnen.
 - **Uitvoer van `update`** kan tekst van bronnen bevatten. Zet er `::stop-commands::` met een willekeurige sleutel omheen, zodat GitHub die nooit als opdracht leest.
 - `storingen` geeft `--result success` alleen als geen taak `failure` of `cancelled` is.
 

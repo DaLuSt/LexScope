@@ -2,11 +2,13 @@
 
 Vooronderzoek voor issue [#8](https://github.com/DaLuSt/LexScope/issues/8), uitgevoerd op 25 december 2026. Aantallen komen rechtstreeks uit de bronnen en zijn momentopnames. Er is niets ingeladen of gebouwd.
 
+**Bijgewerkt op 26 december 2026:** de zoekindex is op inhoud gesplitst. De zoektekst staat in een eigen bestand, dat Dossiers pas ophaalt als iemand zoekt. Splitsen per periode is nog niet gedaan. De groottes hieronder zijn opnieuw gemeten.
+
 ## Conclusie
 
 **Technisch kan het, maar niet door alleen de begindatum te vervroegen.** Er zijn drie dingen die eerst moeten:
 
-1. **Splits de zoekindex per periode.** Er passen nog ongeveer 550 dossiers bij voordat twee pagina's over hun grens gaan. Eén extra jaar is waarschijnlijk al te veel.
+1. **Splits de zoekindex en Alle dossiers per periode.** Er passen nog ongeveer 480 dossiers bij voordat Alle dossiers over de grens gaat. Eén extra jaar is waarschijnlijk al te veel.
 2. **Haal afgesloten jaren niet elke dag opnieuw op.** Anders duurt de dagelijkse run per extra jaar ruim twee minuten langer.
 3. **Selecteer oudere EU-wetten op een andere datum.** Het veld dat LexScope nu gebruikt, is pas gevuld vanaf oktober 2023. Met een eerdere begindatum zouden oudere EU-wetten **zonder foutmelding ontbreken**.
 
@@ -71,12 +73,12 @@ Gemeten op de dataset van 25 december, met 1.648 dossiers. Groottes zijn gecompr
 
 | | Nu | Grens | Ruimte voor extra dossiers |
 |---|---|---|---|
-| Pagina Dossiers | 188 kB | 250 kB | Ongeveer 570 |
-| Alle dossiers | 67 kB | 90 kB | Ongeveer 550 |
-| Zoekindex, deel van Dossiers | 179 kB | | |
+| Dossiers, bij het openen | 88 kB | 120 kB | Ongeveer 800 |
+| Dossiers, met zoeken | 180 kB | 250 kB | Ongeveer 700 |
+| Alle dossiers | 71 kB | 90 kB | Ongeveer 480 |
 | Website, uitgepakt | 56 MB | 1 GB bij [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | Geen probleem |
 
-Dit is een schatting die ervan uitgaat dat een ouder dossier gemiddeld even groot is. De grenzen blijven staan; ze bewaken de laadtijd op een telefoon.
+Van de twee talen telt de grootste. Een eerdere versie noemde voor Alle dossiers 550, maar keek alleen naar de Nederlandse pagina. Dit is een schatting die ervan uitgaat dat een ouder dossier gemiddeld even groot is. De grenzen blijven staan; ze bewaken de laadtijd op een telefoon.
 
 ## Gevolgen voor de dagelijkse run
 
@@ -95,7 +97,7 @@ De bronnen worden tegelijk opgehaald, dus de langzaamste bepaalt de duur. Het Ba
 
 | Stap | Wat | Waarom |
 |---|---|---|
-| 1 | Zoekindex per periode. De pagina laadt standaard de laatste 24 maanden, en oudere jaren als iemand die kiest of daarin zoekt | Laadtijd blijft gelijk |
+| 1 | Zoekindex, zoektekst en Alle dossiers per periode. De pagina laadt standaard de laatste 24 maanden, en oudere jaren als iemand die kiest of daarin zoekt | Laadtijd blijft gelijk |
 | 2 | Aparte handmatige workflow die één jaar inlaadt en controleert | Dagelijkse run blijft even lang |
 | 3 | Afgesloten dossiers uit oude jaren alleen wekelijks of bij een wijziging ophalen | Zelfde reden, en minder druk op de bronnen |
 | 4 | EU-selectie voor oudere jaren, met een controle op het aantal per jaar | Voorkomt een ongemerkt gat |

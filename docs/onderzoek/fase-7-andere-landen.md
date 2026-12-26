@@ -44,12 +44,12 @@ Begin niet voordat de EU- en NL-gegevens een tijd stabiel zijn. Elk land voegt e
 
 **Omvang van het werk:** 15 Python-bestanden gebruiken nu `origin`. Ook sjablonen en scripts gaan op verschillende plekken uit van twee herkomsten. Het verstandigst is dat eerst los te maken, zonder dat er iets zichtbaar verandert, en pas daarna een land toe te voegen.
 
-**Grootte van de pagina's:** extra landen lopen tegen dezelfde grens aan als [oudere dossiers](fase-2-oudere-dossiers.md). Eerst moet de zoekindex worden gesplitst.
+**Grootte van de pagina's:** extra landen lopen tegen dezelfde grens aan als [oudere dossiers](fase-2-oudere-dossiers.md). Eerst moeten de zoekindex en Alle dossiers per periode worden gesplitst.
 
 ## Voorgestelde volgorde
 
 1. `origin`, fasen en soorten instelbaar maken, zonder zichtbare verandering.
-2. Zoekindex splitsen, samen met [#8](https://github.com/DaLuSt/LexScope/issues/8).
+2. Zoekindex per periode splitsen, samen met [#8](https://github.com/DaLuSt/LexScope/issues/8).
 3. Ierland toevoegen ([#88](https://github.com/DaLuSt/LexScope/issues/88)), met een beoordeling van de fasen door iemand die de procedure kent.
 4. Daarna pas beslissen over Oostenrijk.
 

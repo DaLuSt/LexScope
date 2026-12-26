@@ -18,15 +18,18 @@ from lexscope.site.address import SITE_URL
 # Bij het openen haalt de browser niets anders op dan dit; een browsertest vergelijkt dat.
 IN_HTML = re.compile(r'<(?:script|link rel="stylesheet")[^>]* (?:src|href)="([^"]+)"')
 IMPORTED = re.compile(r'\bfrom "([^"]+)"')
-LOADED = re.compile(r'\bdata-\w+="([^"]+[.]json[^"]*)"')
+LOADED = re.compile(r'\bdata-(\w+)="([^"]+[.]json[^"]*)"')
+ON_SEARCH = "zoektekst"  # Dit bestand komt er pas bij als iemand zoekt.
+SEARCHING = "?q="  # Achter een pagina in de meting: met alles wat zoeken ophaalt.
 
 
-def fetched(site: Path, page: str) -> set[str]:
+def fetched(site: Path, page: str, *, searching: bool = False) -> set[str]:
     """De pagina zelf en alles wat ze ophaalt, zonder het pictogram."""
     found = {page}
     start = SITE_URL + page
     html = (site / page).read_text("utf-8")
-    links = [urljoin(start, link) for link in (*IN_HTML.findall(html), *LOADED.findall(html))]
+    data = [link for name, link in LOADED.findall(html) if searching or name != ON_SEARCH]
+    links = [urljoin(start, link) for link in (*IN_HTML.findall(html), *data)]
     while links:
         link = links.pop()
         name = link.removeprefix(SITE_URL).partition("?")[0]  # Zonder kenmerk van de inhoud.
@@ -40,9 +43,16 @@ def fetched(site: Path, page: str) -> set[str]:
 
 
 def measure(site: Path) -> dict[str, int]:
-    """Per pagina het aantal bytes, elk bestand apart gecomprimeerd."""
+    """Per pagina het aantal bytes bij het openen, elk bestand apart gecomprimeerd.
+
+    Haalt een pagina bij een zoekvraag meer op, dan staat het totaal er ook, met `SEARCHING`.
+    """
     pages = [path.relative_to(site).as_posix() for path in sorted(site.rglob("*.html"))]
-    files = {page: fetched(site, page) for page in pages}
+    files = {}
+    for page in pages:
+        files[page] = fetched(site, page)
+        if (everything := fetched(site, page, searching=True)) != files[page]:
+            files[page + SEARCHING] = everything
     sizes = {
         name: len(gzip.compress((site / name).read_bytes(), mtime=0))
         for name in set().union(*files.values())
@@ -61,7 +71,11 @@ def report(site: Path, limits: dict[str, int]) -> list[str]:
     for page in sizes:
         folder, _, name = page.rpartition("/")
         if folder in ("", "en"):
-            rows.append((page, Path(name).stem, page))
+            kind = Path(name).stem
+            if page.endswith(SEARCHING):
+                rows.append((page, f"{kind}-zoeken", f"{page.removesuffix(SEARCHING)} met zoeken"))
+            else:
+                rows.append((page, kind, page))
         else:
             folders[folder].append(page)
     for folder, pages in folders.items():

@@ -28,7 +28,7 @@ EU (Cellar) ──┘                                                           
 | `store/files.py` | De dataset lezen en schrijven |
 | `validate/` | JSON-schema (`schema.py`), wetgevingslogica (`rules.py`) en afwijkingen (`anomalies.py`) |
 | `update.py` | De keten van ophalen tot opslaan, als opdracht |
-| `site/` | Website en zoekindex maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
+| `site/` | Website, zoekindex en zoektekst maken (`build.py`, `figures.py`, `search.py`, `templates/`, `static/`) |
 | `site/texts.py`, `site/keys.py` | De vaste teksten buiten de sjablonen, en een lijst van alle vaste teksten met hun plek |
 | `site/english.py`, `site/engels.toml` | De goedgekeurde Engelse teksten, en de dossiers zoals de Engelse pagina's ze tonen |
 | `site/exports.py` | RSS, JSON en CSV. `write_feeds` maakt de Engelse feeds |
@@ -122,7 +122,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `bronnen.html` | Toestand per bron | Volledig, behalve de melding dat de controle zelf stilligt |
 | `404.html` | Foutpagina voor elk onbekend adres, met links naar zoeken en het dashboard | Volledig |
 
-De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op, en `export/dossiers.csv` als iemand op Dossiers een selectie downloadt. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen, en `404.html` krijgt links met het basispad. Het adres staat op één plek: `site/address.py`.
+De browser haalt alleen `zoekindex.json` en `tijdlijn.json` van dezelfde website op. Daar komt op Dossiers `zoektekst.json` bij als iemand zoekt, en `export/dossiers.csv` als iemand een selectie downloadt. Links zijn relatief, zodat de site onder elk basispad werkt. Alleen RSS en exports krijgen volledige adressen, en `404.html` krijgt links met het basispad. Het adres staat op één plek: `site/address.py`.
 
 Elke pagina is er twee keer: in het Nederlands, en in het Engels onder `en/` met dezelfde bestandsnaam. Alleen `404.html` en `export/` staan er één keer. Elke vaste tekst op de pagina's gaat bij het bouwen langs één functie, `translate`. In het Nederlands geeft die de tekst zelf terug, in het Engels de goedgekeurde vertaling. De scripts krijgen hun teksten uit `static/teksten-*.js`, één per pagina en één gedeeld. Die maakt de build. Gegevens uit de bronnen en de vaste zinnen in de dossiers gaan er niet langs; daarvoor zorgt `english.localize`. De exports zijn alleen Nederlands.
 

@@ -10,7 +10,7 @@ const count = document.getElementById("aantal");
 const results = document.getElementById("resultaten");
 
 const plain = (text) =>
-  text.replace(/[‘’ʼ´`]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
+  text.replace(/[‘’ʼ´\x60]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
 /** Alleen letters en cijfers. "COM(2021) 206 final" en "COM(2021)0206" zijn hetzelfde nummer. */
 const compact = (text) =>
   plain(text)
@@ -61,15 +61,65 @@ function mention(number, others, choose) {
 }
 
 try {
-  const index = await load(form.dataset.index, "text");
-  const rows = JSON.parse(index);
-  for (const row of rows) {
-    row.codes = row.nummers.map(compact);
-    row.text = plain([row.titel, ...(row.ook ?? []), ...row.nummers].join(" "));
-  }
+  const { index, zoektekst } = form.dataset;
+  const indexed = load(index, "text").then((content) => ({ content, rows: JSON.parse(content) }));
+  let text, request, cache;
+  /** Haal op waarin iemand zoekt. Na een storing mag dat opnieuw, maar dan niet uit de cache. */
+  const prepare = () =>
+    (request ??= Promise.all([load(zoektekst, "text", { cache, signal: AbortSignal.timeout?.(30_000) }), indexed])
+      .then(([content, { rows }]) => {
+        const byId = JSON.parse(content);
+        for (const row of rows) {
+          // Ontbreekt een dossier, dan is dit een fout: liever geen lijst dan een onvolledige.
+          const [numbers, titles] = byId[row.id];
+          // Een titel in een lijst is het vervolg op de lijsttitel, zonder " …".
+          const whole = titles.map((title) => (Array.isArray(title) ? row.titel.slice(0, -2) + title[0] : title));
+          row.codes = numbers.map(compact);
+          row.text = plain([row.titel, ...whole, ...numbers].join(" "));
+        }
+        text = content;
+      })
+      .catch((error) => {
+        request = null;
+        cache = "reload";
+        throw error;
+      }));
+  // Tegelijk met de index. Een fout blijkt bij het tonen.
+  if (new URLSearchParams(location.search).get("q")?.trim()) prepare().catch(() => {});
+  const { content, rows } = await indexed;
 
-  const show = (start) => {
+  /** Haal alles weg wat bij de vorige lijst hoort. */
+  const clear = () => {
+    explain();
+    count.replaceChildren();
+    offer([], "");
+    mention(0);
+    showList(results, [], 50, dossierEntry);
+  };
+  let turn = 0;
+  let slow;
+  const settle = () => {
+    clearTimeout(slow);
+    slow = null;
+    results.removeAttribute("aria-busy");
+  };
+  /** Met `state` ziet wie terugkomt van een dossier evenveel rijen op dezelfde plek. */
+  const show = async (state) => {
+    const mine = ++turn;
     const wanted = filters(form);
+    if (wanted.q && !text) {
+      results.setAttribute("aria-busy", "true");
+      // Even blijft de vorige lijst staan, zodat er op een gewone verbinding niets flikkert.
+      slow ??= setTimeout(clear, 300);
+      const error = await prepare().catch((reason) => reason);
+      if (mine !== turn) return;
+      if (error) {
+        console.error(error);
+        clear();
+        failed();
+        return settle();
+      }
+    }
     const found = rows.filter((row) => matches(row, wanted));
     explain([wanted.sector], wanted.herkomst && [wanted.herkomst], wanted.type);
     if (wanted.q) {
@@ -80,7 +130,7 @@ try {
     }
     const total = plural(found.length, texts.dossiers);
     count.textContent = found.length ? total : texts.noDossiers;
-    offer(found, total, index);
+    offer(found, total, [[index, content], ...(wanted.q ? [[zoektekst, text]] : [])]);
     const hidden = wanted.q && !wanted.type ? rows.filter((row) => matches(row, { ...wanted, type: BUDGET })) : [];
     mention(hidden.length, found.length, () => {
       form.elements.type.value = BUDGET;
@@ -88,13 +138,13 @@ try {
       results.querySelector("li a").focus();
     });
     const render = (row) => dossierEntry(row, form.querySelector(`#type [value="${row.type}"]`).text);
-    showList(results, found, 50, render, start);
+    showList(results, found, 50, render, state?.rows);
+    settle();
+    if (state) scrollTo(0, state.top);
   };
-  /** Wie terugkomt van een dossier, ziet evenveel rijen op dezelfde plek. */
   const restore = () => {
     showUnknown(readUrl(form));
-    show(history.state?.rows);
-    if (history.state) scrollTo(0, history.state.top);
+    return show(history.state);
   };
   const update = (push) => {
     writeUrl(filters(form), { push });
@@ -102,14 +152,15 @@ try {
     show();
   };
 
-  form.hidden = false;
-  restore();
   results.addEventListener("click", (event) => {
-    if (!event.target.closest("a")) return;
+    // Tijdens het laden hoort de lijst niet bij het adres.
+    if (!event.target.closest("a") || results.hasAttribute("aria-busy")) return;
     history.replaceState({ rows: results.querySelectorAll("li").length, top: scrollY }, "");
   });
   let wait;
-  form.elements.q.addEventListener("input", () => {
+  form.elements.q.addEventListener("input", ({ target }) => {
+    // Na een fout pas als het typen even stopt, niet bij elke toets.
+    if (target.value.trim() && !cache) prepare().catch(() => {});
     clearTimeout(wait);
     wait = setTimeout(update, 150);
   });
@@ -120,6 +171,8 @@ try {
   });
   form.addEventListener("reset", () => setTimeout(() => update(true)));
   addEventListener("popstate", restore);
+  form.hidden = false;
+  await restore();
 } catch (error) {
   failed();
   throw error;
