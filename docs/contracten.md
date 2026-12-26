@@ -525,7 +525,7 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 - **Wanneer:** zodra iemand iets in het zoekveld typt, of tegelijk met de index als het adres een `q` heeft. De focus op het veld telt niet.
 - **Tijdens het laden** staat er `aria-busy` op `#resultaten`. De eerste 300 ms blijven de vorige lijst, het aantal en de download staan, zodat er op een gewone verbinding niets flikkert. Daarna worden de lijst, het aantal, de download, de begrotingsmelding en de uitleg bij een sector leeggemaakt, want een oud aantal hoort niet onder een nieuwe zoekvraag. Doortypen begint die 300 ms niet opnieuw.
 - **Alleen de laatste keuze telt.** Zonder zoekvraag staat de lijst er meteen weer. Een klik op een dossier onthoudt tijdens het laden geen plek, want de lijst hoort nog bij de vorige keuze.
-- **Mislukt het, duurt het langer dan 30 seconden, of ontbreekt een dossier,** dan staan er de melding `loadFailed`, geen lijst en geen download. Een volgende zoekvraag probeert het opnieuw, langs de cache van de browser. Dat gebeurt pas als het typen even stopt, niet bij elke toets.
+- **Mislukt het, duurt het langer dan 30 seconden, of ontbreekt een dossier,** dan staan er de melding `loadFailed`, geen lijst en geen download. Een volgende zoekvraag probeert het opnieuw, langs de cache van de browser. Dat gebeurt pas als het typen even stopt, niet bij elke toets. Een browser zonder `AbortSignal.timeout`, zoals Safari 15, kent de grens van 30 seconden niet. Het leegmaken werkt daar wel.
 - **Grens:** een verouderde zoektekst met dezelfde dossiers valt bij het zoeken niet op. Een nieuw nummer of een nieuwe titel is dan nog niet te vinden. Alleen de [download](#34-csv) controleert het kenmerk en geeft dan geen bestand.
 
 ## 6. Opdrachten en afsluitcodes

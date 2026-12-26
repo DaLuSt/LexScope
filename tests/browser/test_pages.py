@@ -1055,6 +1055,21 @@ def test_zoektekst_die_blijft_hangen_wordt_gemeld(browser, site, name):
     page.close()
 
 
+@pytest.mark.parametrize("name", ["dossiers.html", "dossiers.html?q=36777"])
+def test_zoeken_werkt_in_een_browser_zonder_tijdslimiet(browser, site, name):
+    """Safari 15 kent `AbortSignal.timeout` niet. Dan vervalt alleen de limiet."""
+    page = browser.new_page()
+    page.add_init_script("delete AbortSignal.timeout")
+    page.goto(f"{site}/{name}")
+    if "?" in name:
+        expect(page.locator("#aantal")).to_have_text("1 dossier")
+    page.get_by_role("searchbox").fill("52025PC0002")
+    expect(page).to_have_url(re.compile("q=52025PC0002"))
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    assert shown(page) == ["eu-2025-0002-cod"]
+    page.close()
+
+
 def test_na_een_fout_vraagt_niet_elke_toets_het_bestand_op(searching):
     page, _ = searching(hold=False, still=True)
     asked = []

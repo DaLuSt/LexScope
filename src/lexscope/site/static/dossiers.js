@@ -66,7 +66,7 @@ try {
   let text, request, cache;
   /** Haal op waarin iemand zoekt. Na een storing mag dat opnieuw, maar dan niet uit de cache. */
   const prepare = () =>
-    (request ??= Promise.all([load(zoektekst, "text", { cache, signal: AbortSignal.timeout(30_000) }), indexed])
+    (request ??= Promise.all([load(zoektekst, "text", { cache, signal: AbortSignal.timeout?.(30_000) }), indexed])
       .then(([content, { rows }]) => {
         const byId = JSON.parse(content);
         for (const row of rows) {
