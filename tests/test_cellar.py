@@ -247,6 +247,30 @@ def test_leest_echt_voorstel(fixture_bytes):
     assert events[-1] == ("2025-04-22", "PUB_OJ")
 
 
+def test_vaststelling_van_voor_de_begindatum_komt_mee():
+    plain, asked = FakeCellar(stale=(False,)), []
+
+    def get(url, params):
+        query = params["query"]
+        if "?act WHERE" in query:
+            asked.append(re.findall(r'"(5\d{4}PC\d{4})"', query))
+            return csv_of(["celex", "act"], ["52024PC0386", NEW])
+        if "VALUES ?celex" not in query:
+            return csv_of(["celex"], [OLD])
+        return plain(url, params)
+
+    proposals = {
+        "52024PC0386": {"celex": "52024PC0386", "document_date": ["2024-08-26"]},
+        "52025PC0001": {"celex": "52025PC0001", "document_date": ["2025-01-02"]},
+    }
+    assert set(cellar.fetch_acts(SINCE, runs=1, get=get)) == {OLD}
+    acts = cellar.fetch_acts(SINCE, proposals=proposals, runs=1, get=get)
+    assert set(acts) == {OLD, NEW}
+    assert asked == [["52024PC0386"]]  # Een nieuwer voorstel kan niet eerder zijn vastgesteld.
+    again = cellar.fetch_acts(SINCE, known=acts, proposals=proposals, runs=1, get=get)
+    assert again == acts
+
+
 def test_achterlopende_server_verbergt_niets():
     acts = cellar.fetch_acts(SINCE, runs=2, get=FakeCellar())
     assert set(acts) == {OLD, NEW}

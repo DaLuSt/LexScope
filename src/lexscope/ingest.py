@@ -10,6 +10,7 @@ from datetime import date
 from lexscope.connectors import bwb, cellar, eerste_kamer, handelingen, staatsblad, tweede_kamer
 from lexscope.http import SourceError
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
+from lexscope.normalize.netherlands import dossier_number
 from lexscope.site import sectors
 
 
@@ -41,15 +42,16 @@ def _load_bills(since: date, previous: list[dict]) -> list[dict]:
     return bills
 
 
-def _load_publications(since: date, previous: list[dict]) -> list[dict]:
-    publications = staatsblad.fetch_publications(since)
+def _load_publications(since: date, previous: list[dict], bills: list[dict]) -> list[dict]:
+    older = {dossier_number(bill) for bill in bills if bill["Datum"][:10] < since.isoformat()}
+    publications = staatsblad.fetch_publications(since) + staatsblad.fetch_earlier(older, since)
     staatsblad.add_advice(publications, previous, since)
     return publications
 
 
 def _load_eu(since: date, previous: dict) -> dict:
     proposals = cellar.fetch_proposals(since, known=previous.get("proposals", {}))
-    acts = cellar.fetch_acts(since, known=previous.get("acts", {}))
+    acts = cellar.fetch_acts(since, known=previous.get("acts", {}), proposals=proposals)
     codes = {f"event/{event['type']}" for item in proposals.values() for event in item["events"]}
     for item in (*proposals.values(), *acts.values()):
         codes |= {f"subject-matter/{code}" for code in item.get("subjects", [])}
@@ -68,14 +70,6 @@ def _load_eu(since: date, previous: dict) -> dict:
     }
 
 
-def _run_chamber(since: date, previous: list[dict]) -> list[Outcome]:
-    """Na elkaar, want beide vragen dezelfde dienst."""
-    return [
-        _run(TWEEDE_KAMER, lambda: _load_bills(since, previous)),
-        _run(VOORHANG, lambda: tweede_kamer.fetch_voorhang(since)),
-    ]
-
-
 def _run_bwb(publications: Outcome) -> Outcome:
     if publications.error:
         reason = "overgeslagen: Staatsblad is niet opgehaald"
@@ -89,9 +83,13 @@ def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
     decrees = previous.get(STAATSBLAD, [])
     legislation = previous.get(CELLAR, {})
     with ThreadPoolExecutor() as pool:
-        chamber = pool.submit(_run_chamber, since, bills)
         union = pool.submit(_run, CELLAR, lambda: _load_eu(since, legislation))
-        publications = _run(STAATSBLAD, lambda: _load_publications(since, decrees))
+        chamber = _run(TWEEDE_KAMER, lambda: _load_bills(since, bills))
+        # Pas na de wetsvoorstellen: beide vragen dezelfde dienst.
+        listed = pool.submit(_run, VOORHANG, lambda: tweede_kamer.fetch_voorhang(since))
+        # Bij een storing blijven de vorige voorstellen gelden, dus daar horen de wetten dan bij.
+        current = bills if chamber.data is None else chamber.data
+        publications = _run(STAATSBLAD, lambda: _load_publications(since, decrees, current))
         regulations = _run_bwb(publications)
-        outcomes = [*chamber.result(), union.result(), publications, regulations]
+        outcomes = [chamber, listed.result(), union.result(), publications, regulations]
     return {outcome.source: outcome for outcome in outcomes}

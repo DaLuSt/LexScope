@@ -666,3 +666,17 @@ def test_zonder_eenduidige_uitkomst_blijft_de_status_neutraal(fixture_bytes, out
 def test_leesbare_brief_gaat_voor(fixture_bytes):
     dossier = with_unread_letter(fixture_bytes, "verworpen", letter="aangenomen")
     assert dossier.status.phase is Phase.EK_ADOPTED
+
+
+def test_wet_van_voor_de_begindatum_telt_bij_een_bekend_voorstel(bill):
+    bill["Afgedaan"] = True
+    early = law(published="2024-12-02", signed="2024-11-20", earlier=True)
+    result = normalize([bill], [early], bwb("2025-01-01"))
+    assert list(result) == ["nl-36932"]
+    assert result["nl-36932"].status.phase is Phase.IN_FORCE
+
+
+@pytest.mark.parametrize("kind", ["Wet", "AMvB"])
+def test_publicatie_van_voor_de_begindatum_wordt_geen_eigen_dossier(bill, kind):
+    early = law(dossiers=["36932", "35001"], type=kind, earlier=True)
+    assert list(normalize([bill], [early])) == ["nl-36932"]

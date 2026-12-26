@@ -5,19 +5,24 @@ import pytest
 from lexscope import ingest
 from lexscope.http import SourceError
 
+NEW = "2026-01-05T00:00:00"  # Een voorstel van na de begindatum
+
 
 @pytest.fixture
 def sources(monkeypatch):
     monkeypatch.setattr(
-        ingest.tweede_kamer, "fetch_bills", lambda since, known: [{"Id": "a", "known": known}]
+        ingest.tweede_kamer,
+        "fetch_bills",
+        lambda since, known: [{"Id": "a", "Datum": NEW, "known": known}],
     )
     monkeypatch.setattr(
         ingest.staatsblad, "fetch_publications", lambda since: [{"id": "stb-2026-1"}]
     )
+    monkeypatch.setattr(ingest.staatsblad, "fetch_earlier", lambda numbers, since: [])
     monkeypatch.setattr(ingest.tweede_kamer, "fetch_voorhang", lambda since: [])
     monkeypatch.setattr(ingest.staatsblad, "add_advice", lambda items, previous, since: None)
     monkeypatch.setattr(ingest.cellar, "fetch_proposals", lambda since, known: {})
-    monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since, known: {})
+    monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since, known, proposals: {})
     monkeypatch.setattr(ingest.cellar, "fetch_english", lambda acts, codes, previous: {})
     monkeypatch.setattr(ingest.bwb, "fetch_all", lambda ids: {"ids": list(ids)})
     return monkeypatch
@@ -41,7 +46,7 @@ def test_alle_bronnen(sources):
 
 def test_bekende_handelingen_gaan_mee(sources):
     act = {"celex": "32026R0001", "type": ["REG"], "amends": []}
-    sources.setattr(ingest.cellar, "fetch_acts", lambda since, known: known)
+    sources.setattr(ingest.cellar, "fetch_acts", lambda since, known, proposals: known)
     sources.setattr(ingest.cellar, "fetch_labels", lambda codes: {})
     data = outcomes({"eu-cellar": {"proposals": {}, "acts": {"32026R0001": act}}})["eu-cellar"].data
     assert data["acts"] == {"32026R0001": act}
@@ -80,11 +85,42 @@ def test_bwb_wacht_op_staatsblad(sources):
 def test_gelezen_brief_van_de_eerste_kamer_blijft_bewaard(sources):
     letter = {"Id": "b", "Soort": "Brief Eerste Kamer"}
     sources.setattr(
-        ingest.tweede_kamer, "fetch_bills", lambda since, known: [{"Id": "a", "Document": [letter]}]
+        ingest.tweede_kamer,
+        "fetch_bills",
+        lambda since, known: [{"Id": "a", "Datum": NEW, "Document": [letter]}],
     )
-    previous = {"Id": "a", "Document": [{**letter, "Uitkomst": "verworpen"}]}
+    previous = {"Id": "a", "Datum": NEW, "Document": [{**letter, "Uitkomst": "verworpen"}]}
     result = outcomes({"tweede-kamer": [previous]})
     assert result["tweede-kamer"].data == [previous]
+
+
+def case(number, day, addition=None, kind="Wetgeving"):
+    dossier = {"Nummer": number, "Toevoeging": addition}
+    return {"Id": str(number), "Soort": kind, "Datum": day, "Kamerstukdossier": [dossier]}
+
+
+@pytest.mark.parametrize("failing", [False, True])
+def test_wetten_van_voor_de_begindatum_worden_gezocht_bij_oudere_voorstellen(sources, failing):
+    """Valt de Tweede Kamer uit, dan gelden de voorstellen van de vorige keer."""
+    bills = [
+        case(36618, "2024-09-20T00:00:00"),
+        case(36002, "2022-01-01T00:00:00", "(R2160)"),
+        case(36600, "2024-09-17T00:00:00", "IV", "Begroting"),
+        case(36700, "2025-03-01T00:00:00"),
+    ]
+    sources.setattr(
+        ingest.tweede_kamer, "fetch_bills", fail if failing else lambda since, known: bills
+    )
+    found = [{"id": "stb-2024-369", "earlier": True}]
+    asked = []
+    sources.setattr(
+        ingest.staatsblad, "fetch_earlier", lambda numbers, since: asked.append(numbers) or found
+    )
+    result = outcomes({"tweede-kamer": bills if failing else []})
+    assert sorted(asked[0]) == ["36002", "36600-IV", "36618"]
+    ids = [item["id"] for item in result["officiele-publicaties"].data]
+    assert ids == ["stb-2026-1", "stb-2024-369"]
+    assert result["bwb"].data == {"ids": ids}
 
 
 def test_adviezen_gaan_uit_van_de_vorige_publicaties(sources):
@@ -107,7 +143,9 @@ def test_titels_gaan_uit_van_de_vorige_gegevens(sources):
 
 def test_engels_staat_naast_het_nederlands_en_gaat_uit_van_de_vorige_gegevens(sources):
     act = {"type": ["REG"], "amends": [], "subjects": ["TRAN"], "authors": ["EP"]}
-    sources.setattr(ingest.cellar, "fetch_acts", lambda since, known: {"32026R0001": act})
+    sources.setattr(
+        ingest.cellar, "fetch_acts", lambda since, known, proposals: {"32026R0001": act}
+    )
     sources.setattr(ingest.cellar, "fetch_labels", lambda codes: {"dutch": sorted(codes)})
     seen = []
 
@@ -138,5 +176,5 @@ def test_bekende_dossiers_blijven_gevolgd(sources):
         "eu-cellar": {"proposals": {"52019PC0001": {}}, "acts": {}},
     }
     result = outcomes(previous)
-    assert result["tweede-kamer"].data == [{"Id": "a", "known": ["oud"]}]
+    assert result["tweede-kamer"].data == [{"Id": "a", "Datum": NEW, "known": ["oud"]}]
     assert seen == {"eu": {"52019PC0001": {}}}
