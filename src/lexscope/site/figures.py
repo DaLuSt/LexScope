@@ -79,13 +79,16 @@ def counted(records: Iterable[dict]) -> list[dict]:
 def older(record: dict, today: str) -> bool:
     """Afgerond, en alle datums liggen meer dan 24 maanden terug. De website laadt die apart.
 
-    Zo'n dossier zit nooit in een kerncijfer of een lijst met recente of komende datums.
+    Zo'n dossier zit nooit in een kerncijfer of een lijst met recente of komende datums. Zonder
+    datum bij de status is niet bekend wanneer het is afgerond, en blijft het gewoon zichtbaar.
     """
-    days = [event["date"] for event in record["events"] if event["date"]]
+    status = record["status"]
+    dated = [item["date"] for item in record["events"] + record["documents"] if item["date"]]
     return (
-        (record["status"]["phase"] in CLOSED or _without_date(record))
-        and bool(days)
-        and max(days + record["transposition_deadlines"]) < _years_ago(today, OLD_YEARS)
+        (status["phase"] in CLOSED or _without_date(record))
+        and any(event["date"] for event in record["events"])
+        and bool(status["date"])
+        and max(dated + record["transposition_deadlines"]) < _years_ago(today, OLD_YEARS)
     )
 
 

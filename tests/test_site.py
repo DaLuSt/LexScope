@@ -44,8 +44,9 @@ def record(kind="wet", phase="in werking", events=(), **changes):
         "id": "nl-1",
         "origin": "nl",
         "kind": kind,
-        "status": {"phase": phase},
+        "status": {"phase": phase, "date": "2024-01-01"},
         "events": [{**dict(zip(keys, e, strict=True)), "label": e[0]} for e in events],
+        "documents": [],
         "transposition_deadlines": [],
         **changes,
     }

@@ -57,6 +57,21 @@ def test_ouder_is_langer_dan_24_maanden_zonder_datum(events, deadlines, expected
     assert figures.older(item, TODAY) == expected
 
 
+def test_zonder_datum_bij_de_status_nooit_ouder():
+    """Een intrekking blijkt soms alleen uit een brief, en dan is niet bekend wanneer."""
+    item = closed("ingetrokken")
+    assert figures.older(item, TODAY)
+    item["status"]["date"] = None
+    assert not figures.older(item, TODAY)
+
+
+@pytest.mark.parametrize(("day", "expected"), [(DAY_BEFORE, True), (LIMIT, False), (None, True)])
+def test_een_recent_document_is_ook_een_ontwikkeling(day, expected):
+    item = closed()
+    item["documents"] = [{"id": "nr. 9", "date": day}]
+    assert figures.older(item, TODAY) == expected
+
+
 def test_grens_op_een_schrikkeldag():
     assert figures.older(closed(day="2026-02-28"), "2028-02-29")
     assert not figures.older(closed(day="2026-03-01"), "2028-02-29")
