@@ -5914,6 +5914,16 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0502",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "TABLAMEND_byEP_CMT",
+    "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+    "date": "2026-12-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0502",
+    "note": "",
+    "discovered": "2026-12-26"
    }
   ],
   "documents": [
@@ -5936,7 +5946,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-26",
   "missing_checks": 0
  },
  {

@@ -41026,6 +41026,11 @@
      "id": "5fd583fa-5f40-11f1-aa6d-01aa75ed71a1.0013",
      "date": "2026-12-01",
      "type": "DELIB_byCONSIL"
+    },
+    {
+     "id": "5fd583fa-5f40-11f1-aa6d-01aa75ed71a1.0015",
+     "date": "2026-12-18",
+     "type": "TABLAMEND_byEP_CMT"
     }
    ]
   },
@@ -67837,18 +67842,6 @@
   "32026R0467": "Regulation (EU) 2026/467 of the European Parliament and of the Council of 24 February 2026 implementing enhanced cooperation on the establishment of the Ukraine Support Loan for 2026 and 2027"
  },
  "labels_en": {
-  "eurovoc/17280": "cyber resilience",
-  "eurovoc/3027": "computer crime",
-  "eurovoc/3030": "artificial intelligence",
-  "eurovoc/3860": "telecommunications equipment",
-  "eurovoc/4654": "motor vehicle",
-  "eurovoc/4656": "electric vehicle",
-  "eurovoc/4658": "commercial vehicle",
-  "eurovoc/5188": "information technology",
-  "eurovoc/6139": "regulation of telecommunications",
-  "eurovoc/6774": "telecommunications policy",
-  "eurovoc/c_04ae3ba8": "information security",
-  "eurovoc/c_b3e9d826": "light-duty vehicle",
   "corporate-body/AGRI": "Directorate-General for Agriculture and Rural Development",
   "corporate-body/BUDG": "Directorate-General for Budget",
   "corporate-body/CLIMA": "Directorate-General for Climate Action",
@@ -67886,6 +67879,18 @@
   "corporate-body/SJ": "Legal Service",
   "corporate-body/TAXUD": "Directorate-General for Taxation and Customs Union",
   "corporate-body/TRADE": "Directorate-General for Trade and Economic Security",
+  "eurovoc/17280": "cyber resilience",
+  "eurovoc/3027": "computer crime",
+  "eurovoc/3030": "artificial intelligence",
+  "eurovoc/3860": "telecommunications equipment",
+  "eurovoc/4654": "motor vehicle",
+  "eurovoc/4656": "electric vehicle",
+  "eurovoc/4658": "commercial vehicle",
+  "eurovoc/5188": "information technology",
+  "eurovoc/6139": "regulation of telecommunications",
+  "eurovoc/6774": "telecommunications policy",
+  "eurovoc/c_04ae3ba8": "information security",
+  "eurovoc/c_b3e9d826": "light-duty vehicle",
   "event/ADP_ACT_byCOM": "Adoption of act by Commission",
   "event/ADP_APPRGEN_byCONSIL": "General approach by the Council",
   "event/ADP_CCPOSR1CONSIL_byCOM": "Adoption of a Commission’s communication on Council’s position at 1st reading",

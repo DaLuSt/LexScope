@@ -60910,5 +60910,45 @@
   "date": "2026-12-17",
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2025-0395-cod",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-23",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-12-26",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "kalender",
+  "date": "2026-12-26",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-26",
+  "dossier": "eu-2026-0138-cod",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "TABLAMEND_byEP_CMT",
+   "label": "Indiening van amendementen in de verantwoordelijke EP-commissie",
+   "date": "2026-12-18",
+   "date_status": "vastgesteld",
+   "source": "eu-cellar",
+   "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0502",
+   "note": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-18",
+  "source": "eu-cellar",
+  "source_modified": null
  }
 ]
