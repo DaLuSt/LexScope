@@ -10,7 +10,7 @@ const count = document.getElementById("aantal");
 const results = document.getElementById("resultaten");
 
 const plain = (text) =>
-  text.replace(/[‘’ʼ´`]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
+  text.replace(/[‘’ʼ´\x60]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
 /** Alleen letters en cijfers. "COM(2021) 206 final" en "COM(2021)0206" zijn hetzelfde nummer. */
 const compact = (text) =>
   plain(text)
@@ -66,7 +66,7 @@ try {
   let text, request, cache;
   /** Haal op waarin iemand zoekt. Na een storing mag dat opnieuw, maar dan niet uit de cache. */
   const prepare = () =>
-    (request ??= Promise.all([load(zoektekst, "text", { cache }), indexed])
+    (request ??= Promise.all([load(zoektekst, "text", { cache, signal: AbortSignal.timeout(30_000) }), indexed])
       .then(([content, { rows }]) => {
         const byId = JSON.parse(content);
         for (const row of rows) {
@@ -88,22 +88,39 @@ try {
   if (new URLSearchParams(location.search).get("q")?.trim()) prepare().catch(() => {});
   const { content, rows } = await indexed;
 
+  /** Haal alles weg wat bij de vorige lijst hoort. */
+  const clear = () => {
+    explain();
+    count.replaceChildren();
+    offer([], "");
+    mention(0);
+    showList(results, [], 50, dossierEntry);
+  };
   let turn = 0;
+  let slow;
+  const settle = () => {
+    clearTimeout(slow);
+    slow = null;
+    results.removeAttribute("aria-busy");
+  };
   /** Met `state` ziet wie terugkomt van een dossier evenveel rijen op dezelfde plek. */
   const show = async (state) => {
     const mine = ++turn;
     const wanted = filters(form);
-    let known = rows;
     if (wanted.q && !text) {
-      // Tot de zoektekst er is, blijven de vorige lijst, het aantal en de download staan.
       results.setAttribute("aria-busy", "true");
-      await prepare().catch((error) => {
-        console.error(error);
-        known = [];
-      });
+      // Even blijft de vorige lijst staan, zodat er op een gewone verbinding niets flikkert.
+      slow ??= setTimeout(clear, 300);
+      const error = await prepare().catch((reason) => reason);
       if (mine !== turn) return;
+      if (error) {
+        console.error(error);
+        clear();
+        failed();
+        return settle();
+      }
     }
-    const found = known.filter((row) => matches(row, wanted));
+    const found = rows.filter((row) => matches(row, wanted));
     explain([wanted.sector], wanted.herkomst && [wanted.herkomst], wanted.type);
     if (wanted.q) {
       // Wie "stb-2026-3" zoekt, ziet die eerst en stb-2026-30 daarna.
@@ -114,7 +131,7 @@ try {
     const total = plural(found.length, texts.dossiers);
     count.textContent = found.length ? total : texts.noDossiers;
     offer(found, total, [[index, content], ...(wanted.q ? [[zoektekst, text]] : [])]);
-    const hidden = wanted.q && !wanted.type ? known.filter((row) => matches(row, { ...wanted, type: BUDGET })) : [];
+    const hidden = wanted.q && !wanted.type ? rows.filter((row) => matches(row, { ...wanted, type: BUDGET })) : [];
     mention(hidden.length, found.length, () => {
       form.elements.type.value = BUDGET;
       update(true);
@@ -122,11 +139,7 @@ try {
     });
     const render = (row) => dossierEntry(row, form.querySelector(`#type [value="${row.type}"]`).text);
     showList(results, found, 50, render, state?.rows);
-    if (known !== rows) {
-      explain();
-      failed();
-    }
-    results.removeAttribute("aria-busy");
+    settle();
     if (state) scrollTo(0, state.top);
   };
   const restore = () => {
@@ -146,7 +159,8 @@ try {
   });
   let wait;
   form.elements.q.addEventListener("input", ({ target }) => {
-    if (target.value.trim()) prepare().catch(() => {});
+    // Na een fout pas als het typen even stopt, niet bij elke toets.
+    if (target.value.trim() && !cache) prepare().catch(() => {});
     clearTimeout(wait);
     wait = setTimeout(update, 150);
   });

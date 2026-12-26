@@ -58,7 +58,8 @@ MOMENTS = {
     *(Phase.ADOPTED, Phase.WITHDRAWN, Phase.PUBLISHED),
 }
 
-# Een regel met alleen commentaar. Dat is voor wie de code leest, niet voor de bezoeker.
+# Een regel met alleen commentaar. Dat is voor wie de code leest, niet voor de bezoeker. Een tekst
+# tussen backticks over meer regels herkent dit niet; een test houdt die uit `static/`.
 COMMENT = re.compile(r"^ *(?://.*|/\*\*(?:(?!\*/).)*\*/)\n", re.MULTILINE)
 
 

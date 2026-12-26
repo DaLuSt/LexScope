@@ -332,6 +332,18 @@ def test_andere_titels_staan_er_een_keer(listed, titles, kept):
     assert search.other_titles(listed, titles) == kept
 
 
+def open_lines(script):
+    """Regels waar een tekst tussen backticks op een andere regel eindigt."""
+    return [line for line in script.splitlines() if line.count("`") % 2]
+
+
+def test_geen_script_heeft_een_tekst_over_meer_regels():
+    """`COMMENT` kent die niet en kan er een regel uit weghalen."""
+    assert open_lines("a = `een\n// twee`;\nb = `${c}`;") == ["a = `een", "// twee`;"]
+    for path in (HERE / "static").glob("*.js"):
+        assert open_lines(path.read_text()) == [], path.name
+
+
 def test_scripts_gaan_zonder_commentaar_naar_de_bezoeker(tmp_path, dataset):
     build(dataset, tmp_path / "site")
     for path in (HERE / "static").glob("*.js"):

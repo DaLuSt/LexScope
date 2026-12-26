@@ -523,8 +523,10 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 - **`titels` zijn de titels die niet in de lijst staan.** Een tekst is een hele titel. Een lijst met één tekst is het vervolg op een lijsttitel die is afgekapt en dus eindigt op ` …`: haal die twee tekens weg en plak het vervolg er direct achter. Het begint met een spatie, of midden in een woord als de titel na een streepje is afgekapt.
 - **Een titel ontbreekt als hij helemaal in de lijsttitel of in een andere titel van hetzelfde dossier staat.** Zoeken kijkt of een woord ergens voorkomt, dus alles blijft vindbaar.
 - **Wanneer:** zodra iemand iets in het zoekveld typt, of tegelijk met de index als het adres een `q` heeft. De focus op het veld telt niet.
-- **Tijdens het laden** blijven de vorige lijst, het aantal en de download staan, met `aria-busy` op `#resultaten`. Alleen de laatste keuze telt. Zonder zoekvraag staat de lijst er meteen. Een klik op een dossier onthoudt dan geen plek, want de lijst hoort nog bij de vorige keuze.
-- **Mislukt het, of ontbreekt een dossier,** dan staan er de melding `loadFailed`, geen lijst en geen download. Een volgende zoekvraag probeert het opnieuw, langs de cache van de browser.
+- **Tijdens het laden** staat er `aria-busy` op `#resultaten`. De eerste 300 ms blijven de vorige lijst, het aantal en de download staan, zodat er op een gewone verbinding niets flikkert. Daarna worden de lijst, het aantal, de download, de begrotingsmelding en de uitleg bij een sector leeggemaakt, want een oud aantal hoort niet onder een nieuwe zoekvraag. Doortypen begint die 300 ms niet opnieuw.
+- **Alleen de laatste keuze telt.** Zonder zoekvraag staat de lijst er meteen weer. Een klik op een dossier onthoudt tijdens het laden geen plek, want de lijst hoort nog bij de vorige keuze.
+- **Mislukt het, duurt het langer dan 30 seconden, of ontbreekt een dossier,** dan staan er de melding `loadFailed`, geen lijst en geen download. Een volgende zoekvraag probeert het opnieuw, langs de cache van de browser. Dat gebeurt pas als het typen even stopt, niet bij elke toets.
+- **Grens:** een verouderde zoektekst met dezelfde dossiers valt bij het zoeken niet op. Een nieuw nummer of een nieuwe titel is dan nog niet te vinden. Alleen de [download](#34-csv) controleert het kenmerk en geeft dan geen bestand.
 
 ## 6. Opdrachten en afsluitcodes
 

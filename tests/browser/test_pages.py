@@ -888,10 +888,13 @@ TEXT = "**/zoektekst.json*"
 
 @pytest.fixture
 def searching(browser, site):
-    """Een pagina Dossiers waarop een test bepaalt wanneer en of de zoektekst er komt."""
+    """Een pagina Dossiers waarop een test bepaalt wanneer en of de zoektekst er komt.
+
+    Met `still` staat de klok van de pagina stil, tot de test haar vooruit zet.
+    """
     contexts, errors = [], []
 
-    def searching(name="dossiers.html", hold=True):
+    def searching(name="dossiers.html", hold=True, still=False):
         context = browser.new_context(viewport={"width": 1280, "height": 900})
         contexts.append(context)
         page = context.new_page()
@@ -899,6 +902,9 @@ def searching(browser, site):
         if hold:
             page.route(TEXT, lambda route: waiting.append(route))
         page.on("pageerror", lambda error: errors.append(str(error)))
+        if still:
+            page.clock.install(time=0)
+            page.clock.pause_at(1000)
         page.goto(f"{site}/{name}")
         expect(page.locator("#filters")).to_be_visible()
         return page, waiting
@@ -907,6 +913,23 @@ def searching(browser, site):
     for context in contexts:
         context.close()
     assert errors == []
+
+
+def search_for(page, query):
+    """Typ een zoekvraag op een pagina waarvan de klok stilstaat, tot en met de pauze erna."""
+    page.get_by_role("searchbox").fill(query)
+    page.clock.run_for(150)
+
+
+def listing(page):
+    """Alles wat bij de lijst hoort en dus samen verschijnt en verdwijnt."""
+    parts = [page.locator(name) for name in ("#aantal", "#begrotingen", "#sector-uitleg")]
+    texts = [part.inner_text().strip() for part in parts]
+    buttons = page.locator("#resultaten button").filter(visible=True).all_inner_texts()
+    return texts, buttons, page.locator("#resultaten h3 a").all_inner_texts()
+
+
+NOTHING = (["", "", ""], [], [])
 
 
 def released(page, waiting):
@@ -956,22 +979,109 @@ def test_zoekvraag_in_het_adres_haalt_beide_bestanden_tegelijk(browser, site):
     page.close()
 
 
-def test_tijdens_het_laden_blijft_de_vorige_lijst_heel(searching):
-    page, waiting = searching("dossiers.html?herkomst=eu")
-    before = (page.locator("#aantal").inner_text(), exporter(page).inner_text())
-    names = page.locator("#resultaten h3 a").all_inner_texts()
-    page.get_by_role("searchbox").fill("COM(2025) 2")
+def test_op_een_snelle_verbinding_blijft_de_vorige_lijst_heel(searching):
+    page, waiting = searching("dossiers.html?herkomst=eu", still=True)
+    before = listing(page)
+    search_for(page, "COM(2025) 2")
     expect(page).to_have_url(re.compile("q=COM"))
     expect(page.locator("#resultaten")).to_have_attribute("aria-busy", "true")
-    assert (page.locator("#aantal").inner_text(), exporter(page).inner_text()) == before
-    assert page.locator("#resultaten h3 a").all_inner_texts() == names and len(names) > 1
-    check_page(page)
+    page.clock.run_for(299)
+    assert listing(page) == before and len(before[2]) > 1
     # De download is die van de lijst die er staat.
-    assert len(table(exported(page)[1])) == len(names)
+    assert len(table(exported(page)[1])) == len(before[2])
     released(page, waiting)
     expect(page.locator("#aantal")).to_have_text("1 dossier")
     assert shown(page) == ["eu-2025-0002-cod"]
     assert [row["id"] for row in table(exported(page)[1])] == ["eu-2025-0002-cod"]
+    # Wat op tijd kwam, wordt daarna niet alsnog leeggemaakt.
+    page.clock.run_for(1000)
+    assert shown(page) == ["eu-2025-0002-cod"]
+
+
+def test_bij_traag_laden_staat_er_geen_oud_aantal(searching):
+    page, waiting = searching("dossiers.html?sector=automotive", still=True)
+    before = listing(page)
+    assert before[0][2] and before[1] and before[2]
+    status = page.locator("#aantal").element_handle()
+    search_for(page, "52025PC0001")
+    page.clock.run_for(100)
+    # Wie doortypt, begint niet opnieuw: het laden duurt al even.
+    search_for(page, "52025PC0002")
+    assert listing(page) == before
+    page.clock.run_for(50)
+    assert listing(page) == NOTHING
+    assert page.locator("#resultaten").get_attribute("aria-busy") == "true"
+    assert status.evaluate("item => item.isConnected && item.role === 'status'")
+
+    # Zonder zoekvraag staat de lijst er weer, ook met de terugknop.
+    search_for(page, "")
+    assert listing(page) == before
+    expect(page.locator("#resultaten[aria-busy]")).to_have_count(0)
+    page.locator("#herkomst").select_option("eu")
+    search_for(page, "52025PC0002")
+    page.clock.run_for(300)
+    assert listing(page) == NOTHING
+    page.go_back()
+    expect(page.locator("#resultaten[aria-busy]")).to_have_count(0)
+    assert listing(page) == before
+    page.go_forward()
+    page.clock.run_for(300)
+    assert listing(page) == NOTHING
+    released(page, waiting)
+    expect(page.locator("#aantal")).to_contain_text("Geen dossiers gevonden")
+
+
+@pytest.mark.parametrize("name", ["dossiers.html", "dossiers.html?q=36777"])
+def test_zoektekst_die_blijft_hangen_wordt_gemeld(browser, site, name):
+    """De grens is dertig seconden. In deze test gaat de klok daarvoor honderd keer zo snel."""
+    page = browser.new_page()
+    page.add_init_script(
+        """window.limits = [];
+        const timeout = AbortSignal.timeout.bind(AbortSignal);
+        AbortSignal.timeout = (time) => { limits.push(time); return timeout(time / 100); };"""
+    )
+    waiting = []
+    page.route(TEXT, lambda route: waiting.append(route))
+    page.goto(f"{site}/{name}")
+    page.get_by_role("searchbox").fill("36777")
+    expect(page.locator("#aantal")).to_contain_text("konden niet worden geladen")
+    settled(page)
+    assert set(page.evaluate("limits")) == {30_000}
+    assert not page.locator("#resultaten li").count() and not exporter(page).count()
+    page.unroute(TEXT)
+    page.get_by_role("searchbox").fill("36777 ")
+    page.get_by_role("searchbox").press("Enter")
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    page.close()
+
+
+def test_na_een_fout_vraagt_niet_elke_toets_het_bestand_op(searching):
+    page, _ = searching(hold=False, still=True)
+    asked = []
+
+    def fail(route):
+        asked.append(route)
+        route.abort()
+
+    page.route(TEXT, fail)
+    message = page.locator("#aantal").get_by_text("konden niet worden geladen")
+    search_for(page, "a")
+    expect(message).to_be_visible()
+    settled(page)
+    before = len(asked)
+    assert before <= 2
+    field = page.get_by_role("searchbox")
+    field.focus()
+    for letter in "bestaat niet yz":
+        field.press_sequentially(letter)
+        page.clock.run_for(20)
+    page.wait_for_timeout(100)
+    assert len(asked) == before
+    page.clock.run_for(150)
+    expect(page).to_have_url(re.compile("niet"))
+    settled(page)
+    expect(message).to_be_visible()
+    assert len(asked) == before + 1
 
 
 def test_zonder_vorige_lijst_staat_er_geen_aantal(searching):
@@ -984,20 +1094,19 @@ def test_zonder_vorige_lijst_staat_er_geen_aantal(searching):
 
 
 def test_alleen_de_laatste_toestand_telt(searching):
-    page, waiting = searching()
+    page, waiting = searching(still=True)
     everything = page.locator("#aantal").inner_text()
-    field = page.get_by_role("searchbox")
-    field.fill("36777")
+    search_for(page, "36777")
     expect(page).to_have_url(re.compile("q=36777"))
-    # Wie de zoekvraag wist, ziet de lijst meteen.
     page.locator("#herkomst").select_option("nl")
-    field.fill("")
-    expect(page.locator("#aantal")).not_to_have_text(everything)
+    assert page.locator("#aantal").inner_text() == everything
+    # Wie de zoekvraag wist, ziet de lijst meteen.
+    search_for(page, "")
     expect(page.locator("#resultaten[aria-busy]")).to_have_count(0)
     dutch = page.locator("#aantal").inner_text()
-    field.fill("36777")
-    expect(page).to_have_url(re.compile("q=36777"))
-    field.fill("stb-2026-3")
+    assert dutch != everything
+    search_for(page, "36777")
+    search_for(page, "stb-2026-3")
     expect(page).to_have_url(re.compile("q=stb-2026-3&"))
     assert page.locator("#aantal").inner_text() == dutch
     page.evaluate(
@@ -1085,10 +1194,9 @@ def test_terugknop_tijdens_het_laden(searching, dataset, tmp_path):
     items = page.locator("#resultaten li")
     everything = page.locator("#aantal").inner_text()
     page.locator("#type").select_option("amvb")
-    decrees = page.locator("#aantal").inner_text()
     page.get_by_role("searchbox").fill("stb-2026-3")
     expect(page).to_have_url(re.compile("q=stb-2026-3"))
-    assert page.locator("#aantal").inner_text() == decrees != everything
+    expect(page.locator("#aantal")).to_be_empty()
     # Terug naar een lijst zonder zoekvraag: die staat er meteen.
     page.go_back()
     expect(page.locator("#aantal")).to_have_text(everything)
