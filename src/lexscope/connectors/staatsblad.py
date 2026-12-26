@@ -31,7 +31,7 @@ REPEATED = {
     "replaces": "replaces",
 }
 
-BATCH = 30  # Dossiernummers per aanvraag
+BATCH = 50  # Dossiernummers per aanvraag
 ADVICE = "advice_documents"
 ADVICE_TYPE = "advies Raad van State"
 # Een advies heeft geen `issued`. `available` is de dag waarop het in de Staatscourant verscheen.
@@ -67,8 +67,10 @@ def fetch_earlier(numbers: Iterable[str], since: date, *, get=fetch_patiently) -
 
     Een voorstel dat LexScope nog volgt, kan toen al een wet zijn geworden. Zonder die publicatie
     lijkt het nog te lopen. `earlier` zegt dat ze alleen bij een bekend voorstel meetelt.
+    De bron vergelijkt letterlijk, en schrijft een nummer soms als `kst-36560-XVI` of `37035;XV`.
     """
-    wanted = sorted(set(numbers))
+    spellings = ((n, f"kst-{n}", n.replace("-", ";")) for n in numbers)
+    wanted = sorted({number for group in spellings for number in group})
     found = {}
     for start in range(0, len(wanted), BATCH):
         named = " OR ".join(

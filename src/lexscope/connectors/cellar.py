@@ -205,8 +205,11 @@ def fetch_acts(
     older = [c for c, p in (proposals or {}).items() if p["document_date"][0] < since.isoformat()]
     adopting = {act for _, act in client.details(older, ("act",), ADOPTING)}
     found = client.members(acts, since) | {act for act in adopting if ACT_NUMBER.fullmatch(act)}
+    # Dit filter kent geen handelingen van vóór `since`. Daarnaar opnieuw vragen geeft dus niets.
+    start = since.isoformat()
+    recent = {celex for celex, act in known.items() if act.get("published", [start])[0] >= start}
     for wait in PAUSES:
-        if not (missing := known.keys() - found):
+        if not (missing := recent - found):
             break
         client.sleep(wait)
         found |= {celex for (celex,) in client.details(missing, (), acts)}

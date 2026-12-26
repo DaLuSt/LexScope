@@ -130,6 +130,6 @@ Uitgevoerd op 26 december 2026 met `since = 2024-01-01`, alle vier de bronnen en
 - **Geen adres gaat verloren.** 96 vastgestelde EU-handelingen gaan over in het dossier van hun procedure. Alle 96 oude adressen verwijzen door.
 - **"Nieuw" en "vastgesteld" op het dashboard blijven gelijk**, omdat die naar de officiële datum kijken. Er komen wel 14 omzettingstermijnen bij die nu nog voor ons liggen, en 5 dossiers onder "binnenkort".
 - **De feeds** krijgen acht recente datums van oudere EU-wetgeving erbij, zoals een omzettingstermijn die in december 2026 afliep. Dat is actueel nieuws over een ouder dossier.
-- **De proef vond een fout die er al was:** twee dossiers hadden een verkeerde status, omdat hun wet vóór de begindatum verscheen. Dat is apart hersteld en geldt voor elke begindatum.
+- **De proef vond een fout die er al was:** twee dossiers hadden een verkeerde status, omdat hun wet vóór de begindatum verscheen. Dat is apart hersteld. Het herstel werkt alleen als het Staatsblad het dossiernummer noemt. Controleer daarom bij elke nieuwe begindatum of er geen voorstel ten onrechte als lopend staat.
 
 Zonder splitsing per periode kan 2024 dus niet online: twee soorten pagina's gaan over hun grens, en op de andere is geen ruimte meer over.

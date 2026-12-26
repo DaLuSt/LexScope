@@ -25,7 +25,7 @@ De code staat per bron in [`connectors/`](src/lexscope/connectors).
 
 Dossiers die LexScope al volgt, blijven meekomen als ze zijn afgedaan.
 
-**Publicaties van vóór de begindatum.** Een voorstel dat LexScope volgt, kan vóór de begindatum al een wet zijn geworden. Zonder die publicatie lijkt het nog te lopen. Daarom vraagt LexScope het Staatsblad ook naar oudere publicaties die het dossiernummer van zo'n voorstel noemen, en Cellar naar handelingen die zo'n voorstel vaststellen. Een oudere publicatie telt alleen mee bij een bekend voorstel, met dezelfde regels voor de koppeling, en wordt nooit een eigen dossier. Op 26 december 2026 stonden daardoor twee dossiers met een verkeerde status op de website: `nl-36618` en `eu-2024-0213-nle`.
+**Publicaties van vóór de begindatum.** Een voorstel dat LexScope volgt, kan vóór de begindatum al een wet zijn geworden. Zonder die publicatie lijkt het nog te lopen. Daarom vraagt LexScope het Staatsblad ook naar oudere publicaties die het dossiernummer van zo'n voorstel noemen, en Cellar naar handelingen die zo'n voorstel vaststellen. Een oudere Staatsbladpublicatie telt alleen mee bij een bekend voorstel, met dezelfde regels voor de koppeling, en wordt nooit een eigen dossier. Op 26 december 2026 stonden daardoor twee dossiers met een verkeerde status op de website: `nl-36618` en `eu-2024-0213-nle`.
 
 ## Synchronisatie
 

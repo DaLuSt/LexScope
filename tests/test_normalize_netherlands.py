@@ -677,6 +677,7 @@ def test_wet_van_voor_de_begindatum_telt_bij_een_bekend_voorstel(bill):
 
 
 @pytest.mark.parametrize("kind", ["Wet", "AMvB"])
-def test_publicatie_van_voor_de_begindatum_wordt_geen_eigen_dossier(bill, kind):
+def test_publicatie_van_voor_de_begindatum_wordt_geen_eigen_dossier(bill, kind, capsys):
     early = law(dossiers=["36932", "35001"], type=kind, earlier=True)
     assert list(normalize([bill], [early])) == ["nl-36932"]
+    assert ("let op: stb-2026-1 " in capsys.readouterr().out) == (kind == "Wet")

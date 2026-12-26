@@ -87,8 +87,9 @@ def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
         chamber = _run(TWEEDE_KAMER, lambda: _load_bills(since, bills))
         # Pas na de wetsvoorstellen: beide vragen dezelfde dienst.
         listed = pool.submit(_run, VOORHANG, lambda: tweede_kamer.fetch_voorhang(since))
-        # Bij een storing blijven de vorige voorstellen gelden, dus daar horen de wetten dan bij.
-        current = bills if chamber.data is None else chamber.data
+        # Bij een storing of een afgekeurd antwoord blijven de vorige voorstellen gelden, dus daar
+        # horen ook wetten bij.
+        current = bills + (chamber.data or [])
         publications = _run(STAATSBLAD, lambda: _load_publications(since, decrees, current))
         regulations = _run_bwb(publications)
         outcomes = [chamber, listed.result(), union.result(), publications, regulations]

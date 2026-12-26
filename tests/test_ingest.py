@@ -123,6 +123,27 @@ def test_wetten_van_voor_de_begindatum_worden_gezocht_bij_oudere_voorstellen(sou
     assert result["bwb"].data == {"ids": ids}
 
 
+def test_een_voorstel_dat_wegvalt_telt_ook_mee(sources):
+    """Keurt een latere controle het antwoord af, dan blijven de vorige voorstellen staan."""
+    asked = []
+    sources.setattr(
+        ingest.staatsblad, "fetch_earlier", lambda numbers, since: asked.append(numbers) or []
+    )
+    outcomes({"tweede-kamer": [case(36618, "2024-09-20T00:00:00")]})
+    assert asked == [{"36618"}]
+
+
+def test_handelingen_worden_gezocht_bij_de_opgehaalde_voorstellen(sources):
+    proposals = {"52024PC0386": {"events": []}}
+    seen = []
+    sources.setattr(ingest.cellar, "fetch_proposals", lambda since, known: proposals)
+    sources.setattr(
+        ingest.cellar, "fetch_acts", lambda since, known, proposals: seen.append(proposals) or {}
+    )
+    outcomes()
+    assert seen == [proposals]
+
+
 def test_adviezen_gaan_uit_van_de_vorige_publicaties(sources):
     def add_advice(items, previous, since):
         items[0]["advice_documents"] = previous
@@ -172,7 +193,7 @@ def test_bekende_dossiers_blijven_gevolgd(sources):
         ingest.cellar, "fetch_proposals", lambda since, known: seen.update(eu=known) or {}
     )
     previous = {
-        "tweede-kamer": [{"Id": "oud"}],
+        "tweede-kamer": [{"Id": "oud", "Datum": NEW}],
         "eu-cellar": {"proposals": {"52019PC0001": {}}, "acts": {}},
     }
     result = outcomes(previous)

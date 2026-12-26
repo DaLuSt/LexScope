@@ -85,7 +85,12 @@ def normalize(bills: list[dict], publications: list[dict], bwb: dict, today: str
             dossier = budgets.get(f"nl-{_budget_number(item)}") or proposals.get(f"nl-{number}")
             if dossier is None:
                 if item.get("earlier"):
-                    continue  # Van vóór de begindatum, en geen wet van een voorstel dat we volgen.
+                    # Van vóór de begindatum, en geen wet van een voorstel dat we volgen.
+                    if reason:
+                        print(
+                            f"let op: {item['id']} van vóór de begindatum telt niet mee: {reason}"
+                        )
+                    continue
                 budget = is_budget(item)
                 if budget and not budgets:
                     continue  # Anders krijgt ze eerst een Staatsbladnummer als ID, later een ander.
