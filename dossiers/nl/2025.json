@@ -16618,7 +16618,7 @@
    "phase": "gepubliceerd",
    "date": "2026-10-27",
    "source": "officiele-publicaties",
-   "uncertainty": "De ingangsdatum is nog niet bekend."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -16713,13 +16713,13 @@
    },
    {
     "kind": "in-werking",
-    "label": "Inwerkingtreding, datum nog niet bekend",
-    "date": null,
-    "date_status": "onbekend",
+    "label": "Inwerkingtreding",
+    "date": "2027-08-01",
+    "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-337.html",
     "note": "Betreft BWBR0002628, BWBR0003420, BWBR0003549, BWBR0013800, BWBR0030280, BWBR0030281, BWBR0044212",
-    "discovered": "2026-12-25"
+    "discovered": "2026-12-28"
    }
   ],
   "documents": [
@@ -16893,7 +16893,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-28",
   "missing_checks": 0
  },
  {

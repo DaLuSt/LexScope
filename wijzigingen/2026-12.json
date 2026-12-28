@@ -61320,5 +61320,199 @@
   "date": "2025-12-31",
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "nl-36745",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-337.html",
+   "note": "Betreft BWBR0002628, BWBR0003420, BWBR0003549, BWBR0013800, BWBR0030280, BWBR0030281, BWBR0044212"
+  },
+  "new": null,
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-01T13:40:09.43+02:00"
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "nl-36745",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-08-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-337.html",
+   "note": "Betreft BWBR0002628, BWBR0003420, BWBR0003549, BWBR0013800, BWBR0030280, BWBR0030281, BWBR0044212"
+  },
+  "cause": "bron",
+  "date": "2027-08-01",
+  "source": "bwb",
+  "source_modified": "2026-10-01T13:40:09.43+02:00"
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "nl-36745",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-27",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
+  },
+  "new": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-27",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "cause": "bron",
+  "date": "2026-10-27",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-01T13:40:09.43+02:00"
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "nl-stb-2026-464",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-45333",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit allocatie arbeidskrachten door intermediairs in verband met de introductie van een zorgplicht voor werkgevers in het kader van de correcte registratie van arbeidskrachten in de basisregistratie personen",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-45333.html"
+  },
+  "cause": "bron",
+  "date": "2026-12-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "nl-stb-2026-465",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-45343",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende de wijziging van het Maatregelenbesluit socialezekerheidswetten en enige andere besluiten vanwege de Wet handhaving sociale zekerheid en de Participatiewet in balans",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-45343.html"
+  },
+  "cause": "bron",
+  "date": "2026-12-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "nl-stb-2026-466",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-45340",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur, houdende de aanpassing van het Boetebesluit socialezekerheidswetten vanwege de Wet handhaving sociale zekerheid",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-45340.html"
+  },
+  "cause": "bron",
+  "date": "2026-12-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "nl-stb-2026-480",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stcrt-2026-45732",
+   "title": "Advies Raad van State inzake het ontwerp van een algemene maatregel van bestuur tot wijziging van het Besluit studiefinanciering 2000 en het Besluit register onderwijsdeelnemers in verband met de nadere uitwerking van de verstrekking van de tegemoetkoming en de aanvullende tegemoetkoming aan studenten die onder het studievoorschotstelsel hebben gestudeerd",
+   "kind": "Advies Raad van State (Staatscourant)",
+   "date": "2026-12-28",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-45732.html"
+  },
+  "cause": "bron",
+  "date": "2026-12-28",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-18"
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "eu-2025-0311-cod",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-08",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-12-28",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "kalender",
+  "date": "2026-12-28",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "eu-2025-0312-cod",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-08",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-12-28",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "kalender",
+  "date": "2026-12-28",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-28",
+  "dossier": "eu-32026R2694",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-08",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-12-28",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "kalender",
+  "date": "2026-12-28",
+  "source": "eu-cellar",
+  "source_modified": null
  }
 ]

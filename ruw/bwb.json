@@ -4480,7 +4480,15 @@
    "BWBR0002063",
    "BWBR0003245"
   ],
-  "stb-2026-479": [],
+  "stb-2026-479": [
+   "BWBR0002628",
+   "BWBR0003420",
+   "BWBR0003549",
+   "BWBR0013800",
+   "BWBR0030280",
+   "BWBR0030281",
+   "BWBR0044212"
+  ],
   "stb-2026-48": [],
   "stb-2026-480": [],
   "stb-2026-481": [],
@@ -7247,9 +7255,11 @@
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "wijziging",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
@@ -8470,18 +8480,22 @@
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "nieuw",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "wijziging",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
@@ -8898,18 +8912,22 @@
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "nieuw",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "wijziging",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
@@ -17845,9 +17863,11 @@
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "wijziging",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
@@ -26045,18 +26065,22 @@
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "nieuw",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "wijziging",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
@@ -26094,9 +26118,11 @@
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "wijziging",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
@@ -32556,18 +32582,22 @@
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "nieuw",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
    },
    {
     "publication": "stb-2026-337",
-    "date": null,
+    "date": "2027-08-01",
     "change": "wijziging",
-    "commencement": [],
+    "commencement": [
+     "stb-2026-479"
+    ],
     "dossiers": [
      "36745"
     ]
