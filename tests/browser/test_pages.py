@@ -1103,7 +1103,7 @@ def test_zoeken_werkt_in_een_browser_zonder_tijdslimiet(browser, site, name):
 
 def test_tijdlijn_en_download_werken_in_safari_15(older, browser, site):
     page = browser.new_page()
-    page.add_init_script("delete AbortSignal.timeout; delete Array.prototype.toReversed")
+    page.add_init_script("delete AbortSignal.timeout; delete Array.prototype.at; delete Array.prototype.toReversed")
     page.goto(f"{site}/tijdlijn.html?periode=alles&ouder=ja")
     expect(page.locator("#aantal")).to_contain_text("datums")
     assert page.locator("#jaar option").all_inner_texts()[-1] == "2023"
