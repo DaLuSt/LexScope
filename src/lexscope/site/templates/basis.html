@@ -8,6 +8,13 @@
 <meta name="description" content="{{ _("LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding.") }}">
 <title{% block title_lang %}{% endblock %}>{% block title %}{% endblock %} – LexScope</title>
 <link rel="icon" href="{{ root }}static/icoon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="LexScope">
+<meta property="og:title" content="LexScope">
+<meta property="og:description" content="{{ _("LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding.") }}">
+<meta property="og:image" content="{{ site_url }}static/voorbeeld.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="{{ _("LexScope: ontwikkelingen in wetgeving") }}" href="{{ root }}rss.xml">
 {% if others %}
 {% for item in languages %}
@@ -23,7 +30,16 @@
 <a class="skip" href="#inhoud">{{ _("Naar de inhoud") }}</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{{ root }}index.html"><strong>LexScope</strong> <span>{{ _("Wetgevingsmonitor Nederland &amp; Europa") }}</span></a>
+    <a class="brand" href="{{ root }}index.html"><svg viewBox="0 0 512 512" aria-hidden="true">
+<rect width="512" height="512" rx="112" fill="#14594c"/>
+<path d="M338 338 L412 412" stroke="#fff" stroke-width="52" stroke-linecap="round"/>
+<circle cx="226" cy="226" r="140" fill="#1f7463" stroke="#fff" stroke-width="36"/>
+<path d="M182 144 H242 L284 186 V296 A12 12 0 0 1 272 308 H182 A12 12 0 0 1 170 296 V156 A12 12 0 0 1 182 144 Z" fill="#fff"/>
+<path d="M242 144 V174 A12 12 0 0 0 254 186 H284 Z" fill="#a9d3c8"/>
+<path d="M194 188 H220 M194 216 H260" stroke="#14594c" stroke-width="14" stroke-linecap="round"/>
+<path d="M199 262 L219 281 L257 243" fill="none" stroke="#14594c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<strong>LexScope</strong> <span>{{ _("Wetgevingsmonitor Nederland &amp; Europa") }}</span></a>
     {% for other in others %}
     <a id="taal" href="{{ root }}{{ home }}{{ other.folder }}{{ page }}" lang="{{ other.code }}" hreflang="{{ other.code }}">{{ other.name }}</a>
     {% endfor %}
