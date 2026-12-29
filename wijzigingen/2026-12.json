@@ -61514,5 +61514,156 @@
   "date": "2026-12-28",
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-29",
+  "dossier": "nl-37098",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "2026D66490",
+   "title": "Koninklijke boodschap",
+   "kind": "Koninklijke boodschap",
+   "date": "2026-12-14",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D66490&did=2026D66490"
+  },
+  "cause": "bron",
+  "date": "2026-12-14",
+  "source": "tweede-kamer",
+  "source_modified": "2026-12-17T14:04:40.277+01:00"
+ },
+ {
+  "discovered": "2026-12-29",
+  "dossier": "nl-stb-2026-426",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0036702",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0036702",
+   "note": "Besluit toegelaten instellingen volkshuisvesting 2015"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-01"
+ },
+ {
+  "discovered": "2026-12-29",
+  "dossier": "nl-stb-2026-480",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-480.html",
+   "note": "Betreft BWBR0011545, BWBR0042639"
+  },
+  "cause": "bron",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-18"
+ },
+ {
+  "discovered": "2026-12-29",
+  "dossier": "nl-stb-2026-480",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0011545",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011545",
+   "note": "Besluit studiefinanciering 2000"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-18"
+ },
+ {
+  "discovered": "2026-12-29",
+  "dossier": "nl-stb-2026-480",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0042639",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0042639",
+   "note": "Besluit register onderwijsdeelnemers"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-18"
+ },
+ {
+  "discovered": "2026-12-29",
+  "dossier": "nl-stb-2026-480",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-18",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
+  },
+  "new": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-18",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-18",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-18"
+ },
+ {
+  "discovered": "2026-12-29",
+  "dossier": "eu-32026R2677",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-09",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-12-29",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "kalender",
+  "date": "2026-12-29",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2026-12-29",
+  "dossier": "eu-32026R2695",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-09",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-12-29",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "kalender",
+  "date": "2026-12-29",
+  "source": "eu-cellar",
+  "source_modified": null
  }
 ]

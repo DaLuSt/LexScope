@@ -4277,6 +4277,7 @@
   "stb-2026-424": [],
   "stb-2026-425": [],
   "stb-2026-426": [
+   "BWBR0036702",
    "BWBR0041297",
    "BWBR0041330"
   ],
@@ -4490,8 +4491,14 @@
    "BWBR0044212"
   ],
   "stb-2026-48": [],
-  "stb-2026-480": [],
-  "stb-2026-481": [],
+  "stb-2026-480": [
+   "BWBR0011545",
+   "BWBR0042639"
+  ],
+  "stb-2026-481": [
+   "BWBR0011545",
+   "BWBR0042639"
+  ],
   "stb-2026-482": [
    "BWBR0022735"
   ],
@@ -16440,6 +16447,15 @@
     "change": "wijziging",
     "commencement": [
      "stb-2026-129"
+    ],
+    "dossiers": []
+   },
+   {
+    "publication": "stb-2026-480",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-481"
     ],
     "dossiers": []
    }
@@ -28454,6 +28470,15 @@
      "stb-2026-373"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-426",
+    "date": "2026-12-02",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-426"
+    ],
+    "dossiers": []
    }
   ],
   "BWBR0036745": [
@@ -31651,6 +31676,15 @@
     "change": "wijziging",
     "commencement": [
      "stb-2026-199"
+    ],
+    "dossiers": []
+   },
+   {
+    "publication": "stb-2026-480",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-481"
     ],
     "dossiers": []
    },
