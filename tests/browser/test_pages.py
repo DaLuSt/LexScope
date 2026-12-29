@@ -2889,5 +2889,8 @@ def test_nieuw_kiezen_voor_een_herkomst_werkt_zonder_script(open_page, dataset, 
         expect(empty).to_have_count(lists.count([]))
         amounts = page.locator(".jump .amount").filter(visible=True).all_inner_texts()
         assert [amount == "0" for amount in amounts] == [not listed for listed in lists]
-    page.keyboard.press("ArrowRight")
+    # In WebKit springt pijl-rechts bij de laatste keuze niet naar de eerste.
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("ArrowLeft")
+    expect(choices.first).to_be_checked()
     assert shown() == [news, new]
