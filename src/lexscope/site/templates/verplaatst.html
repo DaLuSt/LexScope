@@ -3,6 +3,7 @@
 {% block title %}{{ _("Dossier verplaatst") }}{% endblock %}
 {% block head %}<meta http-equiv="refresh" content="0; url={{ target.id }}.html">
 <meta name="robots" content="noindex">{% endblock %}
+{% block canonical %}{% endblock %}
 {% block content %}
 <h1>{{ _("Dossier verplaatst") }}</h1>
 <p class="lead">{% trans dossier=title(target, root) %}Dit dossier is opgegaan in {{ dossier }}.{% endtrans %}</p>

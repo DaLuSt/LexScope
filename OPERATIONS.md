@@ -17,6 +17,8 @@ Maak de controle `bronnen` niet verplicht: een storing bij een bron zou dan ook 
 
 Start daarna onder Actions de workflow **Dagelijks** één keer met de hand. De allereerste run heeft alle vier de bronnen nodig; valt er een uit, start hem dan later opnieuw.
 
+**Vindbaar in zoekmachines (hoeft niet).** Meld `https://dalust.github.io/LexScope/sitemap.xml` aan bij een zoekmachine, bijvoorbeeld in Google Search Console. Dat kan alleen de eigenaar van de website. Een `robots.txt` vanuit deze repository werkt niet, want die telt alleen in de hoofdmap van `dalust.github.io`.
+
 ## Wat er vanzelf gebeurt
 
 | Workflow | Wanneer (UTC) | Wat |

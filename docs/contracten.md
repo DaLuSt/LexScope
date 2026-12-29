@@ -397,6 +397,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | `dossiers.html` | bestaand | `q`, `herkomst`, `type`, `sector` (een sleutel uit `sectoren.toml`, of `onbekend`: geen sector bekend), `fase`, `jaar`, `inwerking` (ook `nee`: gaat niet door of beëindigd), `lijst`, `ouder` (alleen `ja`) |
 | `tijdlijn.html` | bestaand | `herkomst`, `type`, `fase`, `periode`, `ouder` (alleen `ja`) |
 | `dossier/{id}.html` | bestaand | – |
+| `sitemap.xml` | bestaand, voor zoekmachines. Noemt elke pagina in beide talen, met het adres uit `build.address`; dat staat ook als `canonical` op de pagina. Alleen een dossier heeft een datum: `last_changed` | – |
 | `regeling/{nummer}.html` | bestaand; ankers `komt`, `onbekend`, `voorbij` en `rust-hierop`. Niet in het menu; dossierpagina's linken ernaar. Geen vast adres | – |
 | `zoekindex.json`, `zoektekst.json`, `tijdlijn.json`, en elk met `-ouder` | bestaand, intern; zie [5.8](#58-zoekindex-en-zoektekst) en [5.9](#59-oudere-afgeronde-dossiers) | – |
 | `bronnen.html` | nieuw (F2) | – |

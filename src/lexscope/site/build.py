@@ -52,6 +52,7 @@ FILLER = {
     *"over s t te ter tot van voor".split(),
     *texts.MONTHS.split(),
 }
+NO_INDEX = '<meta name="robots" content="noindex">'
 # Deze fasen horen bij één moment. Alle andere duren voort "sinds" een datum.
 MOMENTS = {
     *(Phase.SUBMITTED, Phase.TK_ADOPTED, Phase.EK_DECIDED, Phase.EK_ADOPTED),
@@ -67,6 +68,7 @@ INDENT = re.compile(r"^[ \n]+", re.MULTILINE)  # Ook lege regels. De regel zelf 
 # betekent wel iets, want "main :focus" is iets anders dan "main:focus".
 STYLE_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
 STYLE_SPACE = re.compile(r"\s*([{};,])\s*|(?<=:)\s+")
+STYLE_ZERO = re.compile(r"(?<![\w.])0(?=\.\d)")  # ".5rem" is hetzelfde als "0.5rem".
 
 
 @dataclass(frozen=True)
@@ -100,6 +102,8 @@ def build(dataset: Dataset, out: Path, languages: tuple[Language, ...] = LANGUAG
     exports.write(out, dataset, moment=moment, short_title=short_title, sectors=sectors)
     for language in languages:
         _write(dataset, out, language, languages, table, sectors)
+    changed = {f"dossier/{key}.html": item["last_changed"] for key, item in dataset.records.items()}
+    (out / "sitemap.xml").write_text(_sitemap(out, languages, changed), "utf-8")
 
 
 def _write(
@@ -149,6 +153,7 @@ def _write(
         language=language,
         languages=languages,
         site_url=SITE_URL,
+        address=address,
         updated=moment,
         last_run=last_run,
         blocked=last_run > moment,
@@ -302,6 +307,38 @@ def _write(
     for old, new in dataset.meta["replaced"].items():
         if new in dataset.records and old not in dataset.records:
             write(f"dossier/{old}.html", "verplaatst.html", target=dataset.records[new])
+
+
+def address(language: Language, page: str) -> str:
+    """Het voorkeursadres van een pagina. Het dashboard is ook zonder bestandsnaam te vinden."""
+    return SITE_URL + language.folder + page.removesuffix("index.html")
+
+
+def _sitemap(site: Path, languages: tuple[Language, ...], changed: dict[str, str]) -> str:
+    """Elke pagina voor zoekmachines, zonder doorverwijzingen en de pagina voor onbekende adressen.
+
+    Alleen van een dossier is bekend wanneer de inhoud veranderde.
+    """
+    lines = []
+    for language in languages:
+        folder = site / language.folder
+        for path in sorted([*folder.glob("*.html"), *folder.glob("*/*.html")]):
+            page = path.relative_to(folder).as_posix()
+            # Vanuit de hoofdmap horen de pagina's van een andere taal er niet nog een keer bij.
+            if any(page.startswith(other.folder) for other in languages if other.folder):
+                continue
+            if NO_INDEX in path.read_text("utf-8"):
+                continue
+            day = f"<lastmod>{changed[page]}</lastmod>" if page in changed else ""
+            lines.append(f"<url><loc>{escape(address(language, page))}</loc>{day}</url>")
+    return "\n".join(
+        [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            *lines,
+            "</urlset>\n",
+        ]
+    )
 
 
 def _local(moment: str) -> datetime:
@@ -481,7 +518,8 @@ def compact_script(text: str) -> str:
 
 def compact_style(text: str) -> str:
     compact = STYLE_SPACE.sub(lambda found: found[1] or "", STYLE_COMMENT.sub("", text))
-    return compact.strip().replace(";}", "}")  # De laatste puntkomma van een regel hoeft niet.
+    # De laatste puntkomma van een regel hoeft niet.
+    return STYLE_ZERO.sub("", compact.strip().replace(";}", "}"))
 
 
 def _static(folder: Path, translate: Translate) -> str:

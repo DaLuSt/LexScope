@@ -1,0 +1,10 @@
+/* De keuze op Mijn overzicht. Alleen die pagina laadt dit. */
+#keuze { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; margin-top: 1.5rem; }
+#keuze h2:focus { outline: none; }
+#keuze > :not(h2):not(:empty) { margin-top: 0.6rem; }
+#keuze summary { cursor: pointer; }
+#gekozen { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 0.1rem 2rem; padding-left: 1.25rem; }
+#keuze details label[for] { margin-top: 0.75rem; }
+input[type="file"] { font-size: 0.875rem; padding: 0.4rem; }
+input[type="file"]::file-selector-button { display: block; margin: 0 0 0.3rem; }
+#keuze details button { margin-top: 0.6rem; }

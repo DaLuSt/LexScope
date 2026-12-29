@@ -3,6 +3,7 @@ import re
 from collections import Counter
 from html import escape, unescape
 from urllib.parse import quote, unquote, urlsplit
+from xml.etree import ElementTree
 
 import pytest
 
@@ -134,7 +135,7 @@ def test_begrotingswet_op_de_website(tmp_path, dataset):
     after = contents(tmp_path / "na")
     changed = {name for name in after if after[name] != before.get(name)}
     pages = {"alle-dossiers.html", "dossiers.html", "tijdlijn.html", "mijn.html"}
-    assert changed == both("dossier/nl-36800-XV.html", *pages)
+    assert changed == {*both("dossier/nl-36800-XV.html", *pages), "sitemap.xml"}
     for name in ("tijdlijn.html", "mijn.html"):  # Alleen het adres van de zoekindex is anders.
         words = before[name].split()
         gone = Counter(words) - Counter(after[name].split())
@@ -375,15 +376,16 @@ def test_stijlblad_verliest_alleen_witruimte_zonder_betekenis():
 main :focus,
 a:hover > b { margin: 0 auto; color: var(--a, red); }
 @media (min-width: 40rem) and (hover: hover) {
-  [data-x="a"] { font: 1rem/1.5 "Segoe UI", serif; }
+  [data-x="a"] { font: 1rem/1.5 "Segoe UI", serif; margin: 0.5rem 10.5px -0.25em 0; }
 }
 """
     assert compact_style(text) == (
         "main :focus,a:hover > b{margin:0 auto;color:var(--a,red)}"
-        '@media (min-width:40rem) and (hover:hover){[data-x="a"]{font:1rem/1.5 "Segoe UI",serif}}'
+        '@media (min-width:40rem) and (hover:hover){[data-x="a"]{font:1rem/1.5 "Segoe UI",serif;'
+        "margin:.5rem 10.5px -.25em 0}}"
     )
     # Binnen aanhalingstekens betekent witruimte wel iets. Die teksten blijven dus gelijk.
-    style = (HERE / "static/stijl.css").read_text()
+    style = "\n".join(path.read_text() for path in sorted((HERE / "static").glob("*.css")))
     quoted = re.findall(r'"[^"]*"', style)
     assert quoted == re.findall(r'"[^"]*"', compact_style(style)) and quoted
 
@@ -1400,3 +1402,44 @@ def test_exports_staan_op_de_website_en_zijn_vindbaar(tmp_path, dataset):
         assert (tmp_path / "site" / name).stat().st_size
         assert f'href="{name}"' in (tmp_path / "site/over.html").read_text()
     assert 'href="rss.xml">RSS-feed' in (tmp_path / "site/nieuw.html").read_text()
+
+
+def test_elk_dossier_heeft_een_eigen_omschrijving(tmp_path, dataset):
+    build(dataset, tmp_path / "site")
+    for folder in ("", "en/"):
+        found = {}
+        for key in dataset.records:
+            html = (tmp_path / f"site/{folder}dossier/{key}.html").read_text()
+            (found[key],) = re.findall(r'<meta name="description" content="([^"]*)">', html)
+            assert f'<meta property="og:description" content="{found[key]}">' in html
+            assert "&lt;" not in found[key]
+        assert len(set(found.values())) == len(found)
+    html = (tmp_path / "site/dossier/nl-36777.html").read_text()
+    text = re.search(r'name="description" content="([^"]*)"', html)[1]
+    status = dataset.records["nl-36777"]["status"]
+    assert text.startswith("Wet, Kamerstuk 36777. ") and str(status["phase"]) in text.lower()
+    assert dutch_date(status["date"]) in text and "Bijgewerkt op " in text
+
+
+def test_sitemap_noemt_precies_de_paginas_die_bestaan(tmp_path, dataset):
+    dataset.meta["replaced"] = {"nl-oud": "nl-36777"}
+    build(dataset, tmp_path / "site")
+    site = tmp_path / "site"
+    root = ElementTree.fromstring((site / "sitemap.xml").read_text())
+    name = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    found = {url.findtext(f"{name}loc"): url.findtext(f"{name}lastmod") for url in root}
+    assert len(found) == len(root)
+    own = {}
+    for path in site.rglob("*.html"):
+        page, html = path.relative_to(site).as_posix(), path.read_text()
+        canonical = re.findall(r'<link rel="canonical" href="([^"]*)">', html)
+        if page == "404.html" or path.stem == "nl-oud":
+            assert canonical == [] and 'content="noindex"' in html
+        else:
+            (own[page],) = canonical
+    assert set(own.values()) == set(found) and len(set(own.values())) == len(own)
+    assert own["index.html"] == "https://dalust.github.io/LexScope/"
+    assert own["en/index.html"] == "https://dalust.github.io/LexScope/en/"
+    for page, address in own.items():
+        key = page.partition("dossier/")[2].removesuffix(".html")
+        assert found[address] == (dataset.records[key]["last_changed"] if key else None)
