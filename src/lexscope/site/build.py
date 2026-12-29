@@ -29,6 +29,7 @@ from lexscope.site.address import SITE_URL
 from lexscope.site.regulations import AMENDMENTS, GROUNDS, shared
 from lexscope.site.size import IMPORTED
 from lexscope.site.texts import Translate, translated
+from lexscope.site.titles import without_opening
 from lexscope.store import files
 from lexscope.store.files import Dataset
 
@@ -628,8 +629,11 @@ def short_title(record: dict) -> str:
 
 
 def list_title(record: dict) -> str:
-    """De korte titel, voor lijsten afgekapt op een heel woord."""
-    return textwrap.shorten(short_title(record), TITLE_LENGTH, placeholder=search.CUT)
+    """De korte titel, bij de EU zonder instelling en datum, en afgekapt op een heel woord."""
+    title = short_title(record)
+    if record["origin"] == "eu":
+        title, _ = without_opening(title, record["language"])
+    return textwrap.shorten(title, TITLE_LENGTH, placeholder=search.CUT)
 
 
 def _clean(title: str) -> str:

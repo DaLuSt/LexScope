@@ -4,6 +4,7 @@ from lexscope.model import DateStatus
 from lexscope.normalize import BUDGET
 from lexscope.site import figures
 from lexscope.site.sectors import Assignment
+from lexscope.site.titles import without_opening
 
 SEARCHABLE = ("kamerstuk", "staatsblad", "celex", "com", "procedure", "bwb", "zaak")
 CUT = " …"  # Zo eindigt een titel die voor de lijst is afgekapt.
@@ -58,16 +59,17 @@ def texts(records: list[dict], short_title, list_title) -> dict[str, list]:
         titles = [short_title(record), record["title"]]
         # Bij de EU is een andere titel die van het voorstel, en die is bijna gelijk.
         titles += record["alternative_titles"] if record["origin"] == "nl" else []
-        found[record["id"]] = [sorted(numbers), other_titles(list_title(record), titles)]
+        language = record["language"] if record["origin"] == "eu" else ""
+        found[record["id"]] = [sorted(numbers), other_titles(list_title(record), titles, language)]
     return found
 
 
-def other_titles(listed: str, titles: list[str]) -> list[str | list[str]]:
+def other_titles(listed: str, titles: list[str], language: str = "") -> list[str | list[str]]:
     """De titels waarin iets staat dat nog niet in de lijsttitel of een andere titel te vinden is.
 
-    Is de lijsttitel afgekapt, dan staat van een titel die zo begint alleen het vervolg er, in een
-    lijst van één. Dat begint precies waar de lijsttitel ophoudt: met een spatie, of midden in een
-    woord met een streepje.
+    Begint een titel zoals de lijsttitel, dan staat er een lijst `[vervolg, aanhef]`. Het vervolg op
+    een afgekapte lijsttitel begint precies waar die ophoudt: met een spatie, of midden in een woord
+    met een streepje. De aanhef zijn de woorden die in een lijst zijn weggelaten, als die er zijn.
     """
     start = listed.removesuffix(CUT)
     known = list(dict.fromkeys(" ".join(title.split()) for title in titles))
@@ -76,10 +78,14 @@ def other_titles(listed: str, titles: list[str]) -> list[str | list[str]]:
         for title in known
         if title not in start and not any(title in other for other in known if other != title)
     ]
-    return [
-        [title.removeprefix(start)] if start != listed and title.startswith(start) else title
-        for title in new
-    ]
+    return [_shortest(title, listed, start, language) for title in new]
+
+
+def _shortest(title: str, listed: str, start: str, language: str) -> str | list[str]:
+    kept, omitted = without_opening(title, language)
+    if kept == listed or (start != listed and kept.startswith(start)):
+        return [kept.removeprefix(start), *([omitted] if omitted else [])]
+    return title
 
 
 def timeline(records: list[dict], dutch: frozenset[str] = frozenset()) -> dict:
