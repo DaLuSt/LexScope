@@ -6,6 +6,16 @@
 {% block title_lang %}{% if foreign %} lang="{{ record.language }}"{% endif %}{% endblock %}
 {% block title %}{{ name|truncate(80) }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ root }}static/afdruk.css?v={{ version }}" media="print">{% endblock %}
+{% block description %}{{ kinds[record.kind] }}{% for kind, numbers in (record.identifiers.items()|list)[:1] %}, {{ identifier_names[kind] }} {{ numbers[0] }}{% endfor %}. {{ state()|striptags }}. {% trans bijgewerkt=moment(updated)|striptags %}Bijgewerkt op {{ bijgewerkt }}.{% endtrans %}{% endblock %}
+{% macro state() %}
+{%- set naam = phase_names[phase]|hoofdletter -%}
+{%- if not record.status.date -%}
+<strong>{{ naam }}</strong>
+{%- else -%}
+{%- set datum = day(record.status.date) -%}
+{%- if phase == "niet meer geldig" %}{% trans %}<strong>{{ naam }}</strong> na {{ datum }}{% endtrans %}{% elif phase in moments %}{% trans %}<strong>{{ naam }}</strong> op {{ datum }}{% endtrans %}{% else %}{% trans %}<strong>{{ naam }}</strong> sinds {{ datum }}{% endtrans %}{% endif -%}
+{%- endif -%}
+{% endmacro %}
 {% macro source(item) %}<a href="{{ item.url }}">{{ source_names[item.source] }}</a>{% endmacro %}
 {% macro day(value) %}<time datetime="{{ value }}">{{ value|datum }}</time>{% endmacro %}
 {% block content %}
@@ -17,13 +27,7 @@
 {% if foreign and record.origin == "nl" %}{{ in_dutch() }}{% endif %}
 
 <div class="status">
-  {% set naam = phase_names[phase]|hoofdletter %}
-  {% if not record.status.date %}
-  <p><strong>{{ naam }}</strong></p>
-  {% else %}
-  {% set datum = day(record.status.date) %}
-  <p>{% if phase == "niet meer geldig" %}{% trans %}<strong>{{ naam }}</strong> na {{ datum }}{% endtrans %}{% elif phase in moments %}{% trans %}<strong>{{ naam }}</strong> op {{ datum }}{% endtrans %}{% else %}{% trans %}<strong>{{ naam }}</strong> sinds {{ datum }}{% endtrans %}{% endif %}</p>
-  {% endif %}
+  <p>{{ state() }}</p>
   {% if record.status.uncertainty %}<p>{{ record.status.uncertainty|bron }}</p>{% endif %}
   {% if mentions and phase in active %}<p>{% trans %}Een publicatie in het Staatsblad noemt dit dossier. Zie <a href="#verwant">Genoemde stukken</a>.{% endtrans %}</p>{% endif %}
   <dl class="steps">

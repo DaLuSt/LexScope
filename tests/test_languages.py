@@ -117,7 +117,8 @@ def test_elke_pagina_bestaat_in_beide_talen_en_verwijst_ernaar(site):
     assert found["en"].keys() == found["nl"].keys() - {"404.html"}
     assert "dossier/nl-stb-2026-99.html" in found["en"]
     for name in found["en"]:
-        addresses = {"nl": f"{SITE_URL}{name}", "en": f"{SITE_URL}en/{name}"}
+        address = name.removesuffix("index.html")  # Het dashboard heeft het korte adres.
+        addresses = {"nl": f"{SITE_URL}{address}", "en": f"{SITE_URL}en/{address}"}
         addresses["x-default"] = addresses["nl"]
         for code, other in (("nl", "en"), ("en", "nl")):
             path = found[code][name]
@@ -137,6 +138,7 @@ def test_nederlandse_pagina_verandert_niet_door_de_engelse(tmp_path, dataset, si
     extra = re.compile(
         r'<link rel="alternate" hreflang=.*\n|<a id="taal".*\n|<div lang="en">(?s:.*?)</div>\n'
     )
+    english = re.compile(rf"<url><loc>{re.escape(SITE_URL)}en/.*\n")
     alone = {
         path.relative_to(tmp_path / "alleen"): path for path in (tmp_path / "alleen").rglob("*")
     }
@@ -145,6 +147,8 @@ def test_nederlandse_pagina_verandert_niet_door_de_engelse(tmp_path, dataset, si
             content = (site / name).read_bytes()
             if path.suffix == ".html":
                 content = extra.sub("", content.decode()).encode()
+            if path.name == "sitemap.xml":  # Noemt daarna ook de Engelse pagina's.
+                content = english.sub("", content.decode()).encode()
             assert content == path.read_bytes(), name
     added = {path.relative_to(site) for path in site.rglob("*")} - alone.keys()
     assert {path.parts[0] for path in added} == {"en"}

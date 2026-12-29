@@ -380,16 +380,18 @@ def test_focus_huidige_pagina_en_resultaat_zijn_waarneembaar(open_page):
         assert style[0] == "solid" and style[1] >= 2
 
 
-def test_compact_stijlblad_betekent_voor_de_browser_hetzelfde(open_page):
+@pytest.mark.parametrize("name", ["stijl", "nieuw", "mijn", "afdruk"])
+def test_compact_stijlblad_betekent_voor_de_browser_hetzelfde(open_page, name):
     script = """(text) => {
       const sheet = new CSSStyleSheet();
       sheet.replaceSync(text);
       return [...sheet.cssRules].map((rule) => rule.cssText);
     }"""
     page = open_page()
-    text = (HERE / "static/stijl.css").read_text()
+    text = (HERE / f"static/{name}.css").read_text()
     rules = page.evaluate(script, text)
-    assert len(rules) > 100 and page.evaluate(script, compact_style(text)) == rules
+    assert len(rules) > (100 if name == "stijl" else 3)
+    assert page.evaluate(script, compact_style(text)) == rules
 
 
 @pytest.mark.parametrize("name", BUDGET)
