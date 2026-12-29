@@ -104,7 +104,9 @@ BUDGET = {
 }
 SIZES = {"mobiel": (320, 700), "desktop": (1280, 900)}
 # Alleen Firefox meldt dat het pictogram van het tabblad is opgehaald. De meting telt het niet mee.
-ICON = "static/icoon.svg"
+ICON = {"static/icoon.svg", "en/static/icoon.svg"}
+# Firefox waarschuwt zo als een test verdergaat terwijl een pagina nog laadt.
+TOO_EARLY = "Layout was forced before the page was fully loaded"
 
 
 class Server(SimpleHTTPRequestHandler):
@@ -243,7 +245,10 @@ def open_page(browser, site):
         )
         contexts.append(context)
         page = context.new_page()
-        page.on("console", lambda message: errors.append(message.text))
+        page.on(
+            "console",
+            lambda message: TOO_EARLY in message.text or errors.append(message.text),
+        )
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"{site}/{name}")
         if name.removeprefix("en/").startswith(SCRIPTED) and options.get(
@@ -397,7 +402,7 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
     sizes = {
         f"/{plain(response.url, site)}": len(gzip.compress(response.body(), mtime=0))
         for response in responses
-        if plain(response.url, site) != ICON
+        if plain(response.url, site) not in ICON
     }
     page.close()
     assert {f"/{plain(name, site)}", "/static/stijl.css", "/static/thema.js"} <= set(sizes)
@@ -420,7 +425,7 @@ def test_meting_van_de_omvang_telt_wat_de_browser_ophaalt(browser, site, tmp_pat
     page.on("response", lambda response: loaded.add(plain(response.url, site)))
     page.goto(f"{site}/{name}", wait_until="networkidle")
     page.close()
-    loaded.discard(ICON)
+    loaded -= ICON
     name, _, query = name.partition("?")
     assert loaded == size.fetched(tmp_path / "www/LexScope", name, searching=bool(query))
 
@@ -2348,7 +2353,7 @@ def test_meting_telt_ook_wat_de_browser_voor_oudere_dossiers_ophaalt(
     page.on("response", lambda response: loaded.add(plain(response.url, site)))
     page.goto(f"{site}/{name}", wait_until="networkidle")
     page.close()
-    loaded.discard(ICON)
+    loaded -= ICON
     name, _, query = name.partition("?")
     asked = {"searching": "q=" in query, "older": "ouder=ja" in query}
     assert loaded == size.fetched(tmp_path / "www/LexScope", name, **asked)
