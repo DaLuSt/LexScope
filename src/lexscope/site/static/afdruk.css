@@ -1,0 +1,32 @@
+/* Een dossier afdrukken of opslaan als pdf. Alleen de dossierpagina laadt dit bestand. */
+
+/* Altijd licht, ook in het donkere thema. Dezelfde kleuren als in stijl.css, op wit papier. */
+:root:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --ink: #17211e;
+  --soft: #51605b;
+  --line: #d5dcd9;
+  --accent: #14594c;
+  --nl: #f47230;
+  --eu: #257de0;
+  --notice: #fdf1d6;
+}
+body { font-size: 10.5pt; }
+
+.skip, .top nav, #taal, #thema, .jump, .small { display: none; }
+.top .wrap { padding-block: 0; }
+.columns { display: block; }
+.columns > * + * { margin-top: 2rem; }
+
+/* Op papier is een link niet te volgen. Zet het adres van elke officiële bron erbij. */
+main a[href^="http"]::after { content: " (" attr(href) ")"; color: var(--soft); font-size: 0.85em; font-weight: 400; overflow-wrap: anywhere; }
+.entries > li, .documents li { padding: 0.35rem 0; }
+.address { display: block; }
+
+/* Ook wat op het scherm is ingeklapt, hoort op de afdruk. */
+details::details-content { content-visibility: visible; block-size: auto; opacity: 1; }
+
+h1, h2, h3, summary { break-after: avoid; }
+li, .status, .notice { break-inside: avoid; }

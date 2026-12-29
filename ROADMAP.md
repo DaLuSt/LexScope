@@ -41,7 +41,6 @@ Gevonden bij een meting van de website op 26 december 2026.
 | [#95 Tijdlijn van een dossier: herhaalde stappen samenvatten](https://github.com/DaLuSt/LexScope/issues/95) | medium | Middel | – |
 | [#97 Vindbaarheid in zoekmachines en bij delen](https://github.com/DaLuSt/LexScope/issues/97) | medium | Klein | – |
 | [#99 Een fout in de gegevens kunnen melden](https://github.com/DaLuSt/LexScope/issues/99) | medium | Klein | Keuze van het kanaal |
-| [#101 Printweergave voor dossiers](https://github.com/DaLuSt/LexScope/issues/101) | low | Klein | – |
 
 ## Phase 3 – Sector intelligence
 
