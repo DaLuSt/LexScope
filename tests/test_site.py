@@ -1443,3 +1443,57 @@ def test_sitemap_noemt_precies_de_paginas_die_bestaan(tmp_path, dataset):
     for page, address in own.items():
         key = page.partition("dossier/")[2].removesuffix(".html")
         assert found[address] == (dataset.records[key]["last_changed"] if key else None)
+
+
+def test_tijdlijn_vat_alleen_gelijke_gewone_stappen_samen():
+    def step(kind, day, status=FIXED, **changes):
+        event = {"kind": kind, "label": kind, "date": day, "date_status": status, "source": "a"}
+        return event | changes
+
+    days = ("2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04")
+    first, second, third, fourth = days
+
+    def sizes(*events):
+        found = figures.grouped(list(events), TODAY)
+        assert [event for group in found for event in group] == list(events)
+        return [len(group) for group in found]
+
+    assert sizes(*(step("x", day) for day in days)) == [4]
+    assert sizes(step("x", first), step("x", second)) == [1, 1]
+    # Iets anders ertussen, of een andere bron, begint een nieuwe groep.
+    assert sizes(*(step("x", first) for _ in range(3)), step("y", second), step("x", third)) == [
+        *(3, 1, 1)
+    ]
+    assert sizes(*(step("x", first) for _ in range(3)), step("x", third, source="b")) == [3, 1]
+    # Dezelfde naam met een andere code is voor de lezer dezelfde stap.
+    assert sizes(*(step(kind, first, label="Beraad") for kind in "xyz")) == [3]
+    # Een mijlpaal, een verwachte, komende of onbekende datum staat altijd los.
+    for kind in figures.MILESTONES:
+        assert sizes(*(step(kind, day) for day in days)) == [1] * 4
+    assert sizes(*(step("x", fourth, EXPECTED) for _ in range(3))) == [1] * 3
+    assert sizes(*(step("x", "2027-01-01") for _ in range(3))) == [1] * 3
+    assert sizes(*(step("x", None, "onbekend") for _ in range(3))) == [1] * 3
+
+
+def test_samengevatte_stappen_staan_met_datum_en_bron_op_de_pagina(tmp_path, dataset):
+    record = dataset.records["eu-2025-0001-cod"]
+    source = {"source": "eu-cellar", "note": "", "discovered": "2026-01-01"}
+    record["events"] = [
+        {
+            "kind": "DELIB_WP_byCONSIL",
+            "label": "Beraadslagingen in een werkgroep van de Raad",
+            "date": f"2026-02-0{number}",
+            "date_status": FIXED,
+            "url": f"https://eur-lex.europa.eu/{number}",
+            **source,
+        }
+        for number in range(1, 6)
+    ]
+    build(dataset, tmp_path / "site", languages=(DUTCH,))
+    html = (tmp_path / "site/dossier/eu-2025-0001-cod.html").read_text()
+    timeline = html.partition('<h2 id="tijdlijn">')[2].partition("</section>")[0]
+    assert timeline.count("<h3>") == 1 and "5× " in timeline
+    inside = timeline.partition("<details")[2].partition("</details>")[0]
+    for number in range(1, 6):
+        assert f'<time datetime="2026-02-0{number}">{number} februari 2026</time>' in inside
+        assert f'href="https://eur-lex.europa.eu/{number}"' in inside

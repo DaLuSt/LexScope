@@ -5,6 +5,7 @@ from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from itertools import groupby
 
 from lexscope.model import DateStatus, Phase
 from lexscope.normalize import BUDGET
@@ -15,6 +16,7 @@ RECENT_DAYS = 30
 SOON_DAYS = 90
 YEAR_DAYS = 365
 OLD_YEARS = 2
+REPEATED = 3  # Zo vaak achter elkaar dezelfde stap wordt één regel op de tijdlijn.
 
 NL_PHASES = (
     *(Phase.SUBMITTED, Phase.TK_PENDING, Phase.TK_ADOPTED),
@@ -302,6 +304,26 @@ def steps(record: dict, today: str, translate: Translate = str) -> list[tuple[st
         pass  # De toelichting bij de status zegt al dat de datum niet bekend is.
     elif record["status"]["phase"] in {*ACTIVE, Phase.PUBLISHED, Phase.PARTLY_IN_FORCE}:
         found.append((named["volgende"], None))
+    return found
+
+
+def grouped(events: list[dict], today: str) -> list[list[dict]]:
+    """De tijdlijn van een dossier, met gelijke stappen direct na elkaar in één groep.
+
+    Een mijlpaal, een verwachte of komende datum en een onbekende datum staan altijd los. Twee
+    gelijke stappen ook, want samenvatten scheelt dan geen regel.
+    """
+
+    def same(event: dict) -> tuple | None:
+        routine = event["date"] and event["date_status"] == DateStatus.ESTABLISHED
+        if not routine or event["kind"] in MILESTONES or is_ahead(event, today):
+            return None
+        return event["label"], event["source"]
+
+    found = []
+    for step, run in groupby(events, same):
+        run = list(run)
+        found += [run] if step and len(run) >= REPEATED else [[event] for event in run]
     return found
 
 

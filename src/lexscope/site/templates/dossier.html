@@ -55,12 +55,22 @@
 <section aria-labelledby="tijdlijn">
   <h2 id="tijdlijn">{{ _("Tijdlijn") }}</h2>
   <ol class="entries">
-    {% for event in record.events %}
-    <li{% if is_ahead(event, today) %} class="ahead"{% endif %}>
+    {% for group in grouped(record.events, today) %}
+    {% set event = group[0] %}
+    {% if group|length > 1 %}
+    <li class="minor">
+      <p class="when">{{ day(event.date) }} – {{ day(group[-1].date) }}</p>
+      <h3>{{ event.label|bron }}</h3>
+      <details class="what"><summary>{{ group|length }}× <span class="visually-hidden">{{ event.label|bron }}</span></summary>
+      <ul>{% for item in group %}<li>{{ day(item.date) }} · {% if item.note %}{{ item.note|bron }} · {% endif %}{{ source(item) }}</li>{% endfor %}</ul></details>
+    </li>
+    {% else %}
+    <li{% if is_ahead(event, today) %} class="ahead"{% elif event.kind not in milestones %} class="minor"{% endif %}>
       <p class="when">{% if event.date %}{{ day(event.date) }}{% else %}{{ _("Datum onbekend") }}{% endif %}{{ certainty(event.date, event.date_status) }}</p>
       <h3>{{ event.label|bron }}</h3>
       <p class="what">{% if event.note %}{{ event.note|bron }} · {% endif %}{{ source(event) }}</p>
     </li>
+    {% endif %}
     {% endfor %}
   </ol>
 </section>

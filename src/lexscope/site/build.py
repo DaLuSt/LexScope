@@ -163,6 +163,8 @@ def _write(
         total=_thousands(len(figures.counted(records)), language),
         today=today,
         is_ahead=figures.is_ahead,
+        grouped=figures.grouped,
+        milestones=figures.MILESTONES,
         notified=_notified(records),
         voorhang=bool(dataset.voorhang.get("data_from")),
         sector_totals=division["totals"],
