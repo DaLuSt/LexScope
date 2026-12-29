@@ -36,7 +36,6 @@ Gevonden bij een meting van de website op 26 december 2026.
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#92 Dossiers, Tijdlijn en Mijn overzicht sneller openen](https://github.com/DaLuSt/LexScope/issues/92) | medium | Klein | – |
 | [#93 Telefoon: resultaten zichtbaar zonder te scrollen](https://github.com/DaLuSt/LexScope/issues/93) | medium | Middel | – |
 | [#94 Lijst met dossiers sorteren](https://github.com/DaLuSt/LexScope/issues/94) | medium | Klein | Liefst na #93 |
 | [#95 Tijdlijn van een dossier: herhaalde stappen samenvatten](https://github.com/DaLuSt/LexScope/issues/95) | medium | Middel | – |

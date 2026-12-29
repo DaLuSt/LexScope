@@ -1,3 +1,12 @@
+{# Het script van een pagina, met alles wat dat altijd nodig heeft. Zo haalt de browser dat tegelijk
+   op, en niet pas na elkaar. Gegevens horen hier niet bij: WebKit haalt die dan twee keer op. #}
+{% macro script(name) %}
+<script type="module" src="static/{{ name }}.js?v={{ version }}"></script>
+{% for part in imports(name) %}
+<link rel="modulepreload" href="static/{{ part }}?v={{ version }}">
+{% endfor %}
+{% endmacro %}
+
 {% macro title(record, root) %}
 <a href="{{ root }}dossier/{{ record.id }}.html"{% if record.language != language.code %} lang="{{ record.language }}"{% endif %}>{{ record|lijsttitel }}</a>
 {%- endmacro %}

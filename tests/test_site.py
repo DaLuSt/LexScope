@@ -137,9 +137,8 @@ def test_begrotingswet_op_de_website(tmp_path, dataset):
     assert changed == both("dossier/nl-36800-XV.html", *pages)
     for name in ("tijdlijn.html", "mijn.html"):  # Alleen het adres van de zoekindex is anders.
         words = before[name].split()
-        assert Counter(words) - Counter(after[name].split()) == {
-            next(word for word in words if "zoekindex" in word): 1
-        }
+        gone = Counter(words) - Counter(after[name].split())
+        assert gone and gone == Counter(word for word in words if "zoekindex" in word)
         assert "begrotingswet" not in after[name]
     assert "<dd>Begrotingswet</dd>" in after["dossier/nl-36800-XV.html"]
     assert "Begrotingswetten: 1." in after["alle-dossiers.html"]
@@ -356,8 +355,8 @@ a:hover > b { margin: 0 auto; color: var(--a, red); }
 }
 """
     assert compact_style(text) == (
-        "main :focus,a:hover > b{margin:0 auto;color:var(--a,red);}"
-        '@media (min-width:40rem) and (hover:hover){[data-x="a"]{font:1rem/1.5 "Segoe UI",serif;}}'
+        "main :focus,a:hover > b{margin:0 auto;color:var(--a,red)}"
+        '@media (min-width:40rem) and (hover:hover){[data-x="a"]{font:1rem/1.5 "Segoe UI",serif}}'
     )
     # Binnen aanhalingstekens betekent witruimte wel iets. Die teksten blijven dus gelijk.
     style = (HERE / "static/stijl.css").read_text()

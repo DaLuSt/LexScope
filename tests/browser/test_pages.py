@@ -430,6 +430,27 @@ def test_meting_van_de_omvang_telt_wat_de_browser_ophaalt(browser, site, tmp_pat
     assert loaded == size.fetched(tmp_path / "www/LexScope", name, searching=bool(query))
 
 
+@pytest.mark.parametrize("folder", ["", "en/"])
+@pytest.mark.parametrize(
+    "name", ["dossiers.html", "dossiers.html?q=wet", "tijdlijn.html", "mijn.html"]
+)
+def test_alles_komt_tegelijk_en_maar_een_keer(browser, site, folder, name):
+    """Geen browser mag een bestand twee keer ophalen, ook niet als de kop het al noemt."""
+    page = browser.new_page()
+    loaded, warnings = [], []
+    page.on("request", lambda request: loaded.append(request.url))
+    page.on("console", lambda message: warnings.append(message.text))
+    page.goto(f"{site}/{folder}{name}", wait_until="networkidle")
+    early = page.eval_on_selector_all(
+        "link[rel=modulepreload]", "links => links.map((link) => link.href)"
+    )
+    page.wait_for_timeout(500)
+    page.close()
+    assert len(early) >= 3 and set(early) <= set(loaded)
+    assert [link for link in set(loaded) if loaded.count(link) > 1] == []
+    assert [text for text in warnings if "preload" in text.lower()] == []
+
+
 def test_themakeuze_blijft_bewaard(open_page):
     page = open_page(scheme="light")
     background = "getComputedStyle(document.body).backgroundColor"

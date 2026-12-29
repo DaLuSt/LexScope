@@ -60,7 +60,8 @@ async function reload(sources) {
 button.addEventListener("click", async () => {
   if (busy) return;
   busy = true;
-  button.setAttribute("aria-disabled", "true"); // Met `disabled` raakt de knop de focus kwijt.
+  // Met `disabled` raakt de knop de focus kwijt.
+  button.setAttribute("aria-disabled", "true");
   notice.textContent = texts.downloadBusy;
   const { ids, total, sources } = selection;
   try {

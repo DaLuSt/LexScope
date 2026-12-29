@@ -220,6 +220,7 @@ def _write(
         "over.html": {"sources": sources, "days": figures.RECENT_DAYS},
     }
     engine.globals["version"] = _static(out / "static", translate)
+    engine.globals["imports"] = lambda name: _imports(out / "static", f"{name}.js")
     (out / "dossier").mkdir()
     (out / "regeling").mkdir()
     if language.code == "en":
@@ -479,7 +480,8 @@ def compact_script(text: str) -> str:
 
 
 def compact_style(text: str) -> str:
-    return STYLE_SPACE.sub(lambda found: found[1] or "", STYLE_COMMENT.sub("", text)).strip()
+    compact = STYLE_SPACE.sub(lambda found: found[1] or "", STYLE_COMMENT.sub("", text))
+    return compact.strip().replace(";}", "}")  # De laatste puntkomma van een regel hoeft niet.
 
 
 def _static(folder: Path, translate: Translate) -> str:
@@ -497,6 +499,16 @@ def _static(folder: Path, translate: Translate) -> str:
         text = IMPORTED.sub(rf'from "\1?v={mark}"', script.read_text("utf-8"))
         script.write_text(text, "utf-8")
     return mark
+
+
+def _imports(folder: Path, name: str) -> list[str]:
+    """Alle onderdelen die een script nodig heeft, ook die van die onderdelen zelf."""
+    found = [name]
+    for script in found:
+        text = (folder / script).read_text("utf-8")
+        links = [link.partition("?")[0].removeprefix("./") for link in IMPORTED.findall(text)]
+        found += [link for link in dict.fromkeys(links) if link not in found]
+    return found[1:]
 
 
 def environment(

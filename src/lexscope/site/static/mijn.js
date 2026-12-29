@@ -6,7 +6,8 @@ import {
 import texts from "./teksten-mijn.js";
 
 const KEY = "lexscope-overzicht";
-const LARGEST = 10_000; // Bytes. Een volledige keuze is veel kleiner.
+// Bytes. Een volledige keuze is veel kleiner.
+const LARGEST = 10_000;
 const panel = document.getElementById("keuze");
 const notice = document.getElementById("melding");
 const warning = document.getElementById("niet-bewaard");
@@ -64,7 +65,8 @@ function stored() {
   }
 }
 
-let saved = stored(); // Wat er staat, voor zover dit tabblad weet.
+// Wat er staat, voor zover dit tabblad weet.
+let saved = stored();
 
 /** Bewaar de keuze. Lukt dat niet, dan werkt de pagina ook, maar staat er wat er dan gebeurt. */
 function keep() {
@@ -85,7 +87,8 @@ function keep() {
   return warning.hidden;
 }
 
-let show = () => {}; // Tot de gegevens er zijn.
+// Tot de gegevens er zijn.
+let show = () => {};
 
 function update() {
   const choice = chosen();
@@ -195,7 +198,8 @@ panel.addEventListener("change", async ({ target }) => {
   } else if (target.files.length) {
     const [file] = target.files;
     notice.textContent = await restore(file).catch(() => texts.fileUnreadable);
-    target.value = ""; // Anders kan hetzelfde bestand niet nog een keer.
+    // Anders kan hetzelfde bestand niet nog een keer.
+    target.value = "";
   }
 });
 download.addEventListener("click", () => {
@@ -206,7 +210,8 @@ download.addEventListener("click", () => {
 clear.addEventListener("click", () => {
   select(new Set());
   notice.textContent = keep() ? texts.cleared : texts.unchecked;
-  document.getElementById("keuze-kop").focus(); // De knop zelf verdwijnt.
+  // De knop zelf verdwijnt.
+  document.getElementById("keuze-kop").focus();
 });
 addEventListener("storage", follow);
 // Met de terugknop kan de browser de pagina tonen zoals ze was, zonder dit bestand opnieuw te draaien.

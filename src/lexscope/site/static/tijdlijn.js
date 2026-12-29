@@ -9,7 +9,8 @@ const chart = document.getElementById("grafiek");
 const bars = document.getElementById("staven");
 const heading = document.getElementById("periode");
 const today = chart.dataset.vandaag;
-const SLOT_LENGTH = { 0: 4, 4: 7, 7: 10 }; // Alle jaren toont jaren, een jaar maanden, een maand dagen.
+// Alle jaren toont jaren, een jaar maanden, een maand dagen.
+const SLOT_LENGTH = { 0: 4, 4: 7, 7: 10 };
 const SHORT_MONTHS = texts.shortMonths.split(" ");
 const dates = (value) => plural(value, texts.dates);
 
