@@ -547,7 +547,7 @@ Al het andere is standaard zichtbaar. Een ouder dossier zit dus nooit in een ker
 
 - **Dezelfde vorm.** Samen zijn twee bestanden precies wat één bestand zonder splitsing zou zijn. Dossiers voegt de rijen samen op `laatst` en `id`, van hoog naar laag, net als `search.index`.
 - **Het vakje** staat bij de resultaten, buiten het formulier maar met `form="filters"`. Het hoort dus bij de filters, het adres en “Wis filters”. De tekst met het aantal is de omschrijving van het vakje. Een andere waarde dan `ja` is een onbekende waarde.
-- **Het aantal** volgt de filters niet. Begrotingswetten tellen niet mee, behalve als Dossiers dat type toont; dan gaat het aantal alleen daarover. Is het aantal nul, dan staat er niets, want dan is de lijst volledig.
+- **Het aantal** volgt de filters niet. Begrotingswetten tellen niet mee, behalve als Dossiers dat type toont, of als er bij een zoekvraag alleen oudere begrotingswetten zijn; dan gaat het aantal alleen daarover. Is het aantal nul, dan staat er niets, want dan is de lijst volledig.
 - **Laden** volgt de regels van de zoektekst uit 5.8: na 300 ms verdwijnt de vorige lijst, en bij een storing staan er een melding, geen lijst en geen download. Wie het vakje uitzet, ziet de gewone lijst meteen weer. Het vakje verschuift niet als iemand het aan- of uitzet.
 - **Tijdlijn:** met de oudere dossiers erbij komen er jaren bij. Valt de gekozen periode weg als het vakje uitgaat, dan toont de pagina alle jaren.
 - **Mijn overzicht** toont alleen recente en komende datums en lopende dossiers. De pagina haalt oudere dossiers niet op en noemt ze niet. Het totaal bij de keuze moet wel kloppen. Daarom staan in `data-ouder` de aantallen per herkomst, type en sectoren (`search.summary`).

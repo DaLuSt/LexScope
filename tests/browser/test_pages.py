@@ -1086,6 +1086,17 @@ def test_zoeken_werkt_in_een_browser_zonder_tijdslimiet(browser, site, name):
     page.close()
 
 
+def test_tijdlijn_en_download_werken_in_safari_15(older, browser, site):
+    page = browser.new_page()
+    page.add_init_script("delete AbortSignal.timeout; delete Array.prototype.toReversed")
+    page.goto(f"{site}/tijdlijn.html?periode=alles&ouder=ja")
+    expect(page.locator("#aantal")).to_contain_text("datums")
+    assert page.locator("#jaar option").all_inner_texts()[-1] == "2023"
+    page.goto(f"{site}/dossiers.html")
+    assert table(exported(page)[1])
+    page.close()
+
+
 def test_na_een_fout_vraagt_niet_elke_toets_het_bestand_op(searching):
     page, _ = searching(hold=False, still=True)
     asked = []
@@ -2418,6 +2429,14 @@ def test_een_of_geen_ouder_dossier(older, open_page, dataset, site, tmp_path):
     expect(page.locator("#ouder")).to_be_hidden()
     page.get_by_label("Type").select_option("begrotingswet")
     expect(page.locator("#ouder")).to_be_visible()
+    # Een zoekvraag kan over zo'n begrotingswet gaan. Dan is de lijst niet volledig.
+    page.get_by_role("button", name="Wis filters").click()
+    expect(page.locator("#ouder")).to_be_hidden()
+    page.get_by_role("searchbox").fill("begroting vijf")
+    expect(page.locator("#ouder")).to_be_visible()
+    assert older_text(page) == ["Er zijn ook 2 oudere, afgeronde dossiers.", RECENT_ONLY]
+    older_box(page).click()
+    expect(page.locator("#begrotingen")).to_contain_text("Wel 1 begrotingswet gevonden.")
     assert open_page("tijdlijn.html?ouder=ja").locator("#ouder").count() == 0
 
 
@@ -2512,6 +2531,55 @@ def test_zonder_oudere_bestanden_geen_halve_lijst(older, browser, site, folder, 
     expect(count).not_to_contain_text(message)
     expect(count).not_to_have_text(without)
     page.close()
+
+
+@pytest.mark.parametrize(
+    ("name", "file", "other"),
+    [
+        ("dossiers.html?q=toen", "zoektekst-ouder", "{}"),
+        ("tijdlijn.html?periode=alles", "zoekindex-ouder", "[]"),
+    ],
+)
+def test_oudere_bestanden_uit_twee_publicaties(older, browser, site, tmp_path, name, file, other):
+    """Dat wordt gemeld. Daarna komt het bestand opnieuw van de server, en niet uit de cache."""
+    path = tmp_path / f"www/LexScope/{file}.json"
+    current = path.read_text()
+    path.write_text(other)
+    page = browser.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(f"{site}/{name}")
+    count, box = page.locator("#aantal"), older_box(page)
+    expect(count).to_have_text(re.compile("^(Geen dossiers gevonden|[0-9]+ datums)"))
+    without = count.inner_text()
+    box.click()
+    expect(count).to_contain_text("konden niet worden geladen")
+    box.click()
+    expect(count).to_have_text(without)
+    path.write_text(current)
+    box.click()
+    expect(count).to_have_text(re.compile("^[0-9]+ (dossier|datum)"))
+    expect(count).not_to_have_text(without)
+    assert errors == []
+    page.close()
+
+
+def test_lopend_en_ouder_dossier_staan_samen_op_datum(older, open_page, dataset, tmp_path):
+    """Een lopend voorstel kan langer stilliggen dan een afgerond dossier."""
+    bill = dataset.records["nl-36777"]
+    bill["events"] = [bill["events"][0] | {"date": "2023-08-01", "date_status": "vastgesteld"}]
+    build(dataset, tmp_path / "www/LexScope")
+    order = shown(open_page("dossiers.html?ouder=ja"))[-4:]
+    assert order == ["nl-stb-2024-8", "nl-36777", "eu-32023R0009", "nl-stb-2023-7"]
+
+
+def test_filter_jaar_heeft_ook_de_oudere_jaren(older, open_page):
+    """Zo is een ouder jaar te kiezen voordat iemand het vakje aanzet."""
+    page = open_page("dossiers.html")
+    page.get_by_label("Jaar van eerste datum").select_option("2023")
+    assert shown(page) == [] and older_text(page) == [ALSO_OLDER, RECENT_ONLY]
+    older_box(page).click()
+    assert shown(page) == ["eu-32023R0009", "nl-stb-2023-7"]
 
 
 def test_export_met_oudere_dossiers(older, open_page, site):

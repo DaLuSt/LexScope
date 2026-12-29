@@ -82,7 +82,7 @@ try {
     const last = Math.max(today.slice(0, 4), events.at(-1)?.day.slice(0, 4) ?? 0);
     years = Array.from({ length: last - first + 1 }, (_, i) => String(first + i));
     const { jaar } = form.elements;
-    jaar.replaceChildren(jaar.options[0], ...years.toReversed().map((year) => make("option", {}, year)));
+    jaar.replaceChildren(jaar.options[0], ...[...years].reverse().map((year) => make("option", {}, year)));
   };
 
   const draw = () => {

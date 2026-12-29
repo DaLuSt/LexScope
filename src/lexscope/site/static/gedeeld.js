@@ -49,6 +49,8 @@ export function dossierEntry(row, type) {
 /** De datums uit tijdlijn.json, van oud naar nieuw, met het dossier erbij. */
 export function datesOf(rows, timeline, today) {
   const byId = new Map(rows.map((row) => [row.id, row]));
+  // Kort na een publicatie kunnen de twee bestanden van verschillende dagen zijn.
+  if (!timeline.dossiers.every((id) => byId.has(id))) throw new Error("tijdlijn: onbekend dossier");
   return timeline.gebeurtenissen.map(([day, dossier, name, expected]) => ({
     day,
     row: byId.get(timeline.dossiers[dossier]),
@@ -156,11 +158,13 @@ export function waiter(region, line, clear) {
 }
 
 /** Zeg hoeveel oudere dossiers er zijn, en dat ze ontbreken zolang het vakje uit staat. */
-export function mentionOlder({ ouder, type }) {
+export function mentionOlder({ ouder, type, q }) {
   if (!ouder) return;
   const part = document.getElementById("ouder");
   const [line, note] = part.querySelectorAll("span, .note");
-  const amount = Number(type.value === BUDGET ? line.dataset.begrotingswetten : line.dataset.dossiers);
+  const { dossiers, begrotingswetten } = line.dataset;
+  // Een zoekvraag kan ook over een begrotingswet gaan. Zijn alleen die ouder, noem ze dan.
+  const amount = Number(type.value === BUDGET || (q?.value.trim() && dossiers === "0") ? begrotingswetten : dossiers);
   line.textContent = plural(amount, texts.older);
   part.hidden = !amount;
   note.hidden = ouder.checked;
