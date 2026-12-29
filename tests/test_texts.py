@@ -38,6 +38,8 @@ class Reader(HTMLParser):
     def handle_starttag(self, tag, attributes):
         self.skip = tag in {"script", "style"}
         attributes = dict(attributes)
+        if attributes.get("property", "").startswith("og:image"):
+            return  # Het adres en de maat van de voorbeeldafbeelding zijn geen tekst.
         if (
             not {"http-equiv", "name"} & attributes.keys()
             or attributes.get("name") == "description"
