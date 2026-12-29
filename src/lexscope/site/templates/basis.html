@@ -8,6 +8,13 @@
 <meta name="description" content="{{ _("LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding.") }}">
 <title{% block title_lang %}{% endblock %}>{% block title %}{% endblock %} – LexScope</title>
 <link rel="icon" href="{{ root }}static/icoon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="LexScope">
+<meta property="og:title" content="LexScope">
+<meta property="og:description" content="{{ _("LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding.") }}">
+<meta property="og:image" content="{{ site_url }}static/voorbeeld.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="{{ _("LexScope: ontwikkelingen in wetgeving") }}" href="{{ root }}rss.xml">
 {% if others %}
 {% for item in languages %}
