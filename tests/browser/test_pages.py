@@ -67,10 +67,12 @@ ENGLISH_PAGES = tuple(
 )
 # Alleen de grafiek mag schuiven. Verborgen tekst is voor schermlezers.
 SKIP = "svg, select, .columns-chart, .visually-hidden, .skip"
+# Firefox kort de tekst in een bestandsveld zelf in, maar telt de volle breedte mee in scrollWidth.
+FILE_FIELD = 'item.type === "file" && CSS.supports("-moz-appearance", "none")'
 OVERFLOWING = f"""() => [...document.body.querySelectorAll("*")]
   .filter((item) => item.clientWidth && !item.closest("{SKIP}"))
   .filter((item) => !/auto|scroll/.test(getComputedStyle(item).overflowX))
-  .filter((item) => item.scrollWidth > item.clientWidth + 1)
+  .filter((item) => item.scrollWidth > item.clientWidth + 1 && !({FILE_FIELD}))
   .map((item) => item.tagName + "." + item.className + " " + item.textContent.slice(0, 60))"""
 # De eisen van WCAG 1.4.12 en 1.4.4. Met 320 pixels breed is 1280 pixels op 400% ook gedekt.
 READING = {
@@ -101,6 +103,8 @@ BUDGET = {
     "dossier/nl-36777.html": 9,
 }
 SIZES = {"mobiel": (320, 700), "desktop": (1280, 900)}
+# Alleen Firefox meldt dat het pictogram van het tabblad is opgehaald. De meting telt het niet mee.
+ICON = "static/icoon.svg"
 
 
 class Server(SimpleHTTPRequestHandler):
@@ -393,6 +397,7 @@ def test_pagina_blijft_binnen_het_budget(browser, site, name):
     sizes = {
         f"/{plain(response.url, site)}": len(gzip.compress(response.body(), mtime=0))
         for response in responses
+        if plain(response.url, site) != ICON
     }
     page.close()
     assert {f"/{plain(name, site)}", "/static/stijl.css", "/static/thema.js"} <= set(sizes)
@@ -415,6 +420,7 @@ def test_meting_van_de_omvang_telt_wat_de_browser_ophaalt(browser, site, tmp_pat
     page.on("response", lambda response: loaded.add(plain(response.url, site)))
     page.goto(f"{site}/{name}", wait_until="networkidle")
     page.close()
+    loaded.discard(ICON)
     name, _, query = name.partition("?")
     assert loaded == size.fetched(tmp_path / "www/LexScope", name, searching=bool(query))
 
@@ -1798,20 +1804,19 @@ def test_keuze_blijft_alleen_in_de_browser(browser, site):
     """De aanvragen verraden niet wat, en ook niet dat er iets is gekozen."""
     context = browser.new_context(accept_downloads=True)
     sent = []
-    context.on(
-        "request",
-        lambda item: sent.append(
-            (item.method, item.url, item.post_data, item.headers.get("referer"))
-        ),
-    )
 
-    def visit():
+    def record(item):
+        sent.append((item.method, item.url, item.post_data, item.headers.get("referer")))
+
+    context.on("request", record)
+
+    def visit(page):
         sent.clear()
         page.goto(f"{site}/mijn.html", wait_until="networkidle")
         return sorted(sent, key=str)
 
     page = context.new_page()
-    empty = visit()
+    empty = visit(page)
     choose(page, AUTOMOTIVE, "Europese Unie", "Richtlijn")
     page.get_by_role("checkbox", name="Richtlijn").press("Enter")
     page.get_by_text("Bewaren of terugzetten").click()
@@ -1823,7 +1828,12 @@ def test_keuze_blijft_alleen_in_de_browser(browser, site):
     # Een gemaakt bestand heeft een adres in de browser zelf.
     assert sorted((item for item in sent if not item[1].startswith("blob:")), key=str) == empty
     assert page.url == f"{site}/mijn.html"
-    assert visit() == empty
+    # Een nieuw venster met dezelfde keuze, want bij een tweede bezoek komt een deel uit de browser.
+    chosen = browser.new_context(storage_state=context.storage_state())
+    chosen.on("request", record)
+    assert visit(chosen.new_page()) == empty
+    expect(chosen.pages[0].locator("#gekozen li").first).to_be_visible()
+    chosen.close()
     assert {method for method, *_ in empty} == {"GET"}
     choose(page, AUTOMOTIVE)
     page.locator("#komend a, #lopend a, #recent a").first.click()
@@ -2338,6 +2348,7 @@ def test_meting_telt_ook_wat_de_browser_voor_oudere_dossiers_ophaalt(
     page.on("response", lambda response: loaded.add(plain(response.url, site)))
     page.goto(f"{site}/{name}", wait_until="networkidle")
     page.close()
+    loaded.discard(ICON)
     name, _, query = name.partition("?")
     asked = {"searching": "q=" in query, "older": "ouder=ja" in query}
     assert loaded == size.fetched(tmp_path / "www/LexScope", name, **asked)
@@ -2490,7 +2501,8 @@ def test_andere_waarde_bij_ouder_wordt_gemeld(older, open_page, name):
 
 OLDER_FILES = "**/*-ouder.json*"
 CHANGING = {"dossiers.html": "#resultaten", "tijdlijn.html?periode=alles": "#grafiek"}
-TOP = "item => item.getBoundingClientRect().top + scrollY"
+# Afgerond, want de som wijkt in Firefox na het schuiven een miljoenste pixel af.
+TOP = "item => Math.round((item.getBoundingClientRect().top + scrollY) * 100) / 100"
 
 
 @pytest.mark.parametrize("size", SIZES)
