@@ -79,7 +79,7 @@ try {
     if (all.length === events.length) return;
     events = all.sort((a, b) => (a.day < b.day ? -1 : Number(a.day > b.day)));
     const first = Math.min(today.slice(0, 4), events[0]?.day.slice(0, 4) ?? Infinity);
-    const last = Math.max(today.slice(0, 4), events.at(-1)?.day.slice(0, 4) ?? 0);
+    const last = Math.max(today.slice(0, 4), events[events.length - 1]?.day.slice(0, 4) ?? 0);
     years = Array.from({ length: last - first + 1 }, (_, i) => String(first + i));
     const { jaar } = form.elements;
     jaar.replaceChildren(jaar.options[0], ...[...years].reverse().map((year) => make("option", {}, year)));

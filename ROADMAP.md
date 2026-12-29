@@ -37,7 +37,6 @@ Gevonden bij een meting van de website op 26 december 2026.
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#98 Browsertests ook in Firefox en Safari (WebKit)](https://github.com/DaLuSt/LexScope/issues/98) | high | Middel | – |
 | [#92 Dossiers, Tijdlijn en Mijn overzicht sneller openen](https://github.com/DaLuSt/LexScope/issues/92) | medium | Klein | – |
 | [#93 Telefoon: resultaten zichtbaar zonder te scrollen](https://github.com/DaLuSt/LexScope/issues/93) | medium | Middel | – |
 | [#94 Lijst met dossiers sorteren](https://github.com/DaLuSt/LexScope/issues/94) | medium | Klein | Liefst na #93 |

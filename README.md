@@ -37,7 +37,7 @@ playwright install chromium
 | Opdracht | Doel |
 |---|---|
 | `pytest` | Tests, zonder netwerk |
-| `pytest -m browser` | Browsertests, met toegankelijkheidscontrole |
+| `pytest -m browser` | Browsertests, met toegankelijkheidscontrole. Een andere browser: `BROWSER=firefox` of `BROWSER=webkit` ervoor, na `playwright install` van die browser |
 | `ruff check . && ruff format --check .` | Codestijl |
 | `pytest -m live` | Contracttests tegen de echte bronnen |
 | `python -m lexscope.monitor.reachability` | Snelle controle of de bronnen antwoorden |
