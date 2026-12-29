@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import threading
+from datetime import date, timedelta
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -428,10 +429,10 @@ def test_volgorde_klopt_met_de_datums_van_de_dossiers(open_page, dataset, folder
     dated = sorted((item for item in items if last(item)), key=lambda i: (last(i), i["id"]))
     assert newest[: len(dated)] == [item["id"] for item in reversed(dated)]
     expect(note).to_be_hidden()
-    for name, date in orders.items():
+    for name, date_of in orders.items():
         page.locator("#volgorde").select_option(name)
         expect(page).to_have_url(re.compile(rf"\?volgorde={name}$"))
-        with_date = sorted((i for i in items if date(i)), key=lambda i: (date(i), i["id"]))
+        with_date = sorted((i for i in items if date_of(i)), key=lambda i: (date_of(i), i["id"]))
         found_items = shown(page)
         assert found_items[: len(with_date)] == [item["id"] for item in with_date], name
         assert sorted(found_items) == sorted(newest)
@@ -566,7 +567,8 @@ def test_alles_komt_tegelijk_en_maar_een_keer(browser, site, folder, name):
     """Geen browser mag een bestand twee keer ophalen, ook niet als de kop het al noemt."""
     page = browser.new_page()
     loaded, warnings = [], []
-    page.on("request", lambda request: loaded.append(request.url))
+    # Zonder het kenmerk: met en zonder `?v=` is het voor de browser een ander bestand.
+    page.on("request", lambda request: loaded.append(request.url.partition("?")[0]))
     page.on("console", lambda message: warnings.append(message.text))
     page.goto(f"{site}/{folder}{name}", wait_until="networkidle")
     early = page.eval_on_selector_all(
@@ -574,7 +576,7 @@ def test_alles_komt_tegelijk_en_maar_een_keer(browser, site, folder, name):
     )
     page.wait_for_timeout(500)
     page.close()
-    assert len(early) >= 3 and set(early) <= set(loaded)
+    assert len(early) >= 3 and all("?v=" in link for link in early)
     assert [link for link in set(loaded) if loaded.count(link) > 1] == []
     assert [text for text in warnings if "preload" in text.lower()] == []
 
@@ -2996,6 +2998,9 @@ def test_nieuw_kiezen_voor_een_herkomst_werkt_zonder_script(open_page, dataset, 
             event.update(date=today, date_status="vastgesteld")
     # Dit dossier begon eerder. Bij de nieuwe dossiers staan er dus alleen Nederlandse.
     dataset.records["eu-2025-0001-cod"]["events"][0]["date"] = "2025-01-15"
+    # Dit dossier heeft twee recente datums en telt bij de ontwikkelingen dus twee keer.
+    yesterday = (date.fromisoformat(today) - timedelta(days=1)).isoformat()
+    dataset.records["nl-36777"]["events"][-1]["date"] = yesterday
     build(dataset, tmp_path / "www/LexScope")
     page = open_page(f"{folder}nieuw.html", java_script_enabled=False)
 
@@ -3006,8 +3011,25 @@ def test_nieuw_kiezen_voor_een_herkomst_werkt_zonder_script(open_page, dataset, 
             for section in page.locator("main section").all()
         ]
 
+    def amounts() -> list[int]:
+        """De aantallen in de links bovenaan: datums, en nieuwe dossiers."""
+        found = page.locator(".jump .amount").filter(visible=True).all_inner_texts()
+        return [int(amount) for amount in found]
+
+    def expected(*origins) -> list[int]:
+        """Elke datum van een dossier telt. Een nieuw dossier telt één keer."""
+        dates = {
+            (key, event["date"])
+            for key, record in dataset.records.items()
+            for event in record["events"]
+            if record["origin"] in origins and event["date"] and since <= event["date"] <= today
+        }
+        return [len(dates), sum(new.count(origin) for origin in origins)]
+
+    since = page.locator("main time").evaluate_all("all => all.map((t) => t.dateTime).sort()[0]")
     news, new = shown()
     assert set(news) == {"nl", "eu"} and set(new) == {"nl"}
+    assert amounts() == expected("nl", "eu")
     choices = page.get_by_role("radio")
     expect(choices).to_have_count(3)
     choices.first.focus()
@@ -3018,13 +3040,28 @@ def test_nieuw_kiezen_voor_een_herkomst_werkt_zonder_script(open_page, dataset, 
         lists = [[tag for tag in listed if tag == origin] for listed in (news, new)]
         assert shown() == lists
         expect(empty).to_have_count(lists.count([]))
-        amounts = page.locator(".jump .amount").filter(visible=True).all_inner_texts()
-        assert [amount == "0" for amount in amounts] == [not listed for listed in lists]
+        assert amounts() == expected(origin)
     # In WebKit springt pijl-rechts bij de laatste keuze niet naar de eerste.
     page.keyboard.press("ArrowLeft")
     page.keyboard.press("ArrowLeft")
     expect(choices.first).to_be_checked()
     assert shown() == [news, new]
+
+
+def test_wat_is_ingeklapt_staat_ook_op_de_afdruk(open_page, dataset, tmp_path):
+    """Oudere browsers kunnen dat niet; zie `LIMITATIONS.md`."""
+    record = dataset.records["eu-2025-0001-cod"]
+    step = {**record["events"][0], "kind": "DELIB_WP_byCONSIL", "label": "Beraadslagingen"}
+    record["events"] = [{**step, "date": f"2026-02-0{day}"} for day in range(1, 6)]
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossier/eu-2025-0001-cod.html")
+    if not page.evaluate("CSS.supports('selector(::details-content)')"):
+        pytest.skip("deze browser kent ::details-content niet")
+    folded = page.locator("details.what ul")
+    expect(folded).to_be_hidden()
+    page.emulate_media(media="print")
+    expect(folded).to_be_visible()
+    expect(folded.locator("time")).to_have_count(5)
 
 
 @pytest.mark.parametrize("folder", ["", "en/"])
