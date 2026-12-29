@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#174f45"/><path d="M9 7v17h9" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="21" cy="13" r="4.5" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LexScope">
+  <title>LexScope</title>
+  <rect width="512" height="512" rx="112" fill="#14594c"/>
+  <!-- the scope: a lens with a handle -->
+  <path d="M338 338 L412 412" stroke="#fff" stroke-width="52" stroke-linecap="round"/>
+  <circle cx="226" cy="226" r="140" fill="#1f7463" stroke="#fff" stroke-width="36"/>
+  <!-- the law: a sheet with text and a check mark, from proposal to in force -->
+  <path d="M182 144 H242 L284 186 V296 A12 12 0 0 1 272 308 H182 A12 12 0 0 1 170 296 V156 A12 12 0 0 1 182 144 Z" fill="#fff"/>
+  <path d="M242 144 V174 A12 12 0 0 0 254 186 H284 Z" fill="#a9d3c8"/>
+  <path d="M194 188 H220 M194 216 H260" stroke="#14594c" stroke-width="14" stroke-linecap="round"/>
+  <path d="M199 262 L219 281 L257 243" fill="none" stroke="#14594c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
