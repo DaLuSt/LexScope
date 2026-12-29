@@ -100,6 +100,8 @@ main.wrap { padding-block: 2rem 3rem; }
 .entries ul { padding-left: 1.25rem; }
 .entries h3 { font-size: 1rem; font-weight: 600; line-height: 1.5; }
 .entries li { overflow-wrap: anywhere; }
+.minor h3 { font-weight: 400; }
+.what summary { padding: 0.2rem 0; }
 .entries li.ahead { border-left: 4px solid var(--line); padding-left: 0.8rem; }
 .when, .what { color: var(--soft); font-size: 0.875rem; }
 .tag {
