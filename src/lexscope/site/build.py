@@ -63,6 +63,9 @@ MOMENTS = {
 # Een regel met alleen commentaar. Dat is voor wie de code leest, niet voor de bezoeker. Een tekst
 # tussen backticks over meer regels herkent dit niet; een test houdt die uit `static/`.
 COMMENT = re.compile(r"^ *(?://.*|/\*\*(?:(?!\*/).)*\*/)\n", re.MULTILINE)
+LATER = re.compile(
+    r'\bimport\("([^"]+)"\)'
+)  # Onderdelen die een script pas ophaalt als ze nodig zijn.
 INDENT = re.compile(r"^[ \n]+", re.MULTILINE)  # Ook lege regels. De regel zelf blijft een regel.
 # In een stijlblad: commentaar, en witruimte die niets betekent. Een spatie vóór een dubbele punt
 # betekent wel iets, want "main :focus" is iets anders dan "main:focus".
@@ -537,6 +540,7 @@ def _static(folder: Path, translate: Translate) -> str:
     mark = _mark(b"".join(path.read_bytes() for path in sorted(folder.iterdir())))
     for script in folder.glob("*.js"):
         text = IMPORTED.sub(rf'from "\1?v={mark}"', script.read_text("utf-8"))
+        text = LATER.sub(rf'import("\1?v={mark}")', text)
         script.write_text(text, "utf-8")
     return mark
 

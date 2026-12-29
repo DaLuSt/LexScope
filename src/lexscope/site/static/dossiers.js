@@ -1,6 +1,6 @@
 import { offer } from "./exporteer.js";
 import {
-  BUDGET, dossierEntry, explain, failed, filters, hasFailed, load, make, mentionOlder, once, plural, readUrl,
+  BUDGET, dossierEntry, explain, failed, filters, fold, hasFailed, load, make, mentionOlder, once, plural, readUrl,
   showList, showUnknown, waiter, writeUrl,
 } from "./gedeeld.js";
 import texts from "./teksten-dossiers.js";
@@ -107,6 +107,7 @@ try {
   prepare(filters(form))?.catch(() => {});
   await current.index();
 
+  const countChosen = fold(form);
   // Bij lang wachten verdwijnt alles wat bij de vorige lijst hoort.
   const ready = waiter(results, count.parentElement, () => {
     explain();
@@ -118,6 +119,7 @@ try {
   /** Met `state` ziet wie terugkomt van een dossier evenveel rijen op dezelfde plek. */
   const show = async (state) => {
     const wanted = filters(form);
+    countChosen();
     mentionOlder(form.elements);
     const now = ready(prepare(wanted));
     if (now !== true && !(await now)) return;

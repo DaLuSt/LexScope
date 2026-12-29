@@ -31,7 +31,7 @@
 <a class="skip" href="#inhoud">{{ _("Naar de inhoud") }}</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{{ root }}index.html"><svg viewBox="0 0 512 512" aria-hidden="true">
+    <a class="brand{% if page == "index.html" %} home{% endif %}" href="{{ root }}index.html"><svg viewBox="0 0 512 512" aria-hidden="true">
 <rect width="512" height="512" rx="112" fill="#14594c"/>
 <path d="M338 338 L412 412" stroke="#fff" stroke-width="52" stroke-linecap="round"/>
 <circle cx="226" cy="226" r="140" fill="#1f7463" stroke="#fff" stroke-width="36"/>

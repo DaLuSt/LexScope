@@ -170,6 +170,24 @@ export function mentionOlder({ ouder, type, q }) {
   note.hidden = ouder.checked;
 }
 
+// Klapt de keuzelijsten in op een smal scherm. De functie die je krijgt, zet op de knop hoeveel er
+// gekozen zijn. Zo is ook ingeklapt te zien dat de lijst gefilterd is.
+export function fold(form) {
+  const box = form.querySelector("details");
+  const [summary] = box.children;
+  const none = summary.textContent;
+  const narrow = matchMedia("(max-width: 40rem)");
+  const fit = () => {
+    box.open = !narrow.matches;
+  };
+  narrow.addEventListener("change", fit);
+  fit();
+  return () => {
+    const chosen = [...box.querySelectorAll("select")].filter((list) => list.value).length;
+    summary.textContent = chosen ? fill(texts.filtersChosen, { aantal: number(chosen) }) : none;
+  };
+}
+
 /** Zet de filters uit de URL in het formulier en geef terug wat niet bestaat. */
 export function readUrl(form) {
   const wanted = new URLSearchParams(location.search);
