@@ -1,8 +1,8 @@
 # De Engelse teksten van de website. Links staat de Nederlandse tekst, rechts de Engelse.
 #
 # Een wijziging vraagt de goedkeuring van een mens. Deze teksten zijn door AI voorgesteld en op
-# 25 december 2026 door de eigenaar van LexScope goedgekeurd. Alleen vaste teksten van LexScope
-# horen hier, en nooit titels of andere gegevens uit een bron.
+# 25 en 26 december 2026 door de eigenaar van LexScope goedgekeurd. Alleen vaste teksten van
+# LexScope horen hier, en nooit titels of andere gegevens uit een bron.
 
 # De website zelf
 [website]
@@ -14,6 +14,9 @@
 "%(aantal)s dossiers, met de meest recente bovenaan." = "%(aantal)s dossiers, most recent first."
 "Begrotingswetten: %(aantal)s. Die tellen in de cijfers en de tijdlijn niet mee." = "Budget Acts: %(aantal)s. These are not counted in the figures or shown on the timeline."
 "Zoeken en filteren" = "Search and filter"
+"Je ziet dossiers die nog lopen of waarin de laatste 24 maanden iets gebeurde." = "You are viewing dossiers that are still ongoing or had a development in the past 24 months."
+"Toon die ook" = "Show these too"
+"Oudere dossiers uit %(jaar)s" = "Older dossiers from %(jaar)s"
 'Achter elk dossier staan de herkomst, de fase en, als die bekend is, de sector. <a href="sectoren.html">Hoe LexScope een sector bepaalt</a>' = 'Each dossier is listed with its origin, its stage and, if known, its sector. <a href="sectoren.html">How LexScope assigns a sector</a>'
 "LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding." = "LexScope tracks Dutch and European legislation, from proposal to entry into force."
 "LexScope: ontwikkelingen in wetgeving" = "LexScope: developments in legislation"
@@ -106,7 +109,7 @@
 "Genoemd bij de publicatie van %(dossier)s (bron: %(bron)s)" = "Mentioned in the publication of %(dossier)s (source: %(bron)s)"
 "datum onbekend" = "date unknown"
 "LexScope volgt dit dossier sinds %(begin)s. Laatste wijziging gezien op %(wijziging)s. Laatst bijgewerkt: %(bijgewerkt)s. Bronnen: %(bronnen)s." = "LexScope has tracked this dossier since %(begin)s. Last change seen on %(wijziging)s. Last updated: %(bijgewerkt)s. Sources: %(bronnen)s."
-'Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers op één pagina</a> bekijken.' = 'Search and filters only work with JavaScript. Without JavaScript you can view <a href="alle-dossiers.html">all dossiers on one page</a>.'
+'Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers</a> bekijken.' = 'Search and filters only work with JavaScript. Without JavaScript you can view <a href="alle-dossiers.html">all dossiers</a>.'
 "Alle" = "All"
 "Alle typen, zonder begrotingswetten" = "All types, except budget Acts"
 "Alle sectoren" = "All sectors"
@@ -374,6 +377,8 @@
 "Nog geen datum bereikt" = "No date reached yet"
 "De gegevens konden niet worden geladen. Laad de pagina opnieuw of bekijk %(dossiers)s." = "The data could not be loaded. Reload the page or view %(dossiers)s."
 "alle dossiers" = "all dossiers"
+"Er is ook 1 ouder, afgerond dossier." = "There is also 1 older, closed dossier."
+"Er zijn ook %(aantal)s oudere, afgeronde dossiers." = "There are also %(aantal)s older, closed dossiers."
 "De link bevat een onbekende waarde bij %(filter)s: “%(waarde)s”. Dat filter is niet toegepast." = "The link contains an unknown value for %(filter)s: “%(waarde)s”. That filter has not been applied."
 "1 dossier" = "1 dossier"
 "%(aantal)s dossiers" = "%(aantal)s dossiers"

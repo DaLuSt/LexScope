@@ -113,5 +113,7 @@ def test_elke_grens_hoort_bij_een_pagina(tmp_path, raw):
     build(files.read(tmp_path / "data"), tmp_path / "site")
     limits = config.load(ROOT / "config.toml").page_size
     pages = {path.stem for path in (tmp_path / "site").glob("*.html")}
-    assert set(limits) - pages == {"other", "dossier", "dossiers-zoeken"}
+    assert set(limits) - pages == {
+        *("other", "dossier", "dossiers-zoeken", "dossiers-ouder", "tijdlijn-ouder")
+    }
     assert not [line for line in size.report(tmp_path / "site", limits) if "::" in line]

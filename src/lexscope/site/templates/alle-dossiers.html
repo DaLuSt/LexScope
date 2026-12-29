@@ -1,12 +1,20 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import in_dutch with context %}
-{% block title %}{{ _("Alle dossiers") }}{% endblock %}
+{% from "onderdelen.html" import in_dutch, only_recent with context %}
+{% macro older_from(jaar) %}{% trans %}Oudere dossiers uit {{ jaar }}{% endtrans %}{% endmacro %}
+{% block title %}{{ older_from(year) if year else _("Alle dossiers") }}{% endblock %}
 {% block content %}
-<h1>{{ _("Alle dossiers") }}</h1>
+<h1>{{ older_from(year) if year else _("Alle dossiers") }}</h1>
 {% set budgets = rows|selectattr("type", "equalto", "begrotingswet")|list|length %}
 <p class="lead">{% trans aantal=rows|length|duizendtallen %}{{ aantal }} dossiers, met de meest recente bovenaan.{% endtrans %} {% if budgets %}{% trans aantal=budgets|duizendtallen %}Begrotingswetten: {{ aantal }}. Die tellen in de cijfers en de tijdlijn niet mee.{% endtrans %} {% endif %}<a href="dossiers.html">{{ _("Zoeken en filteren") }}</a></p>
+{% if older_years and not year %}<p class="more">{{ only_recent() }}</p>{% endif %}
 {{ in_dutch() }}
-<p>{% trans %}Achter elk dossier staan de herkomst, de fase en, als die bekend is, de sector. <a href="sectoren.html">Hoe LexScope een sector bepaalt</a>{% endtrans %}</p>
+<p class="more">{% trans %}Achter elk dossier staan de herkomst, de fase en, als die bekend is, de sector. <a href="sectoren.html">Hoe LexScope een sector bepaalt</a>{% endtrans %}</p>
+{% if older_years %}
+<p class="jump">
+  {% if year %}<a href="alle-dossiers.html">{{ _("Alle dossiers") }}</a>{% endif %}
+  {% for other in older_years if other != year %}<a href="alle-dossiers-{{ other }}.html">{{ older_from(other) }}</a> {% endfor %}
+</p>
+{% endif %}
 <ul class="plain">
   {% for row in rows %}
   <li><a href="dossier/{{ row.id }}.html"{% if row.taal is defined %} lang="{{ row.taal }}"{% endif %}>{{ row.titel }}</a> <span class="note">{{ row.herkomst|upper }}, {{ phase_names[row.fase] }}{% for key in row.sector|default([]) %}, {{ sector_names[key] }}{% endfor %}</span></li>

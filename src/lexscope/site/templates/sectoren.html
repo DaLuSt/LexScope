@@ -2,7 +2,7 @@
 {% from "onderdelen.html" import without_sector, empty_sector with context %}
 {% block title %}{{ _("Sectoren") }}{% endblock %}
 {% macro amount(count, origin, key) %}
-<a href="dossiers.html?sector={{ key }}&amp;herkomst={{ origin }}">{% if origin == "nl" %}{% trans count=count, aantal=count|duizendtallen %}{{ aantal }} Nederlands dossier{% pluralize %}{{ aantal }} Nederlandse dossiers{% endtrans %}{% else %}{% trans count=count, aantal=count|duizendtallen %}{{ aantal }} Europees dossier{% pluralize %}{{ aantal }} Europese dossiers{% endtrans %}{% endif %}</a>
+<a href="dossiers.html?sector={{ key }}&amp;herkomst={{ origin }}{% if (key, origin) in with_older %}&amp;ouder=ja{% endif %}">{% if origin == "nl" %}{% trans count=count, aantal=count|duizendtallen %}{{ aantal }} Nederlands dossier{% pluralize %}{{ aantal }} Nederlandse dossiers{% endtrans %}{% else %}{% trans count=count, aantal=count|duizendtallen %}{{ aantal }} Europees dossier{% pluralize %}{{ aantal }} Europese dossiers{% endtrans %}{% endif %}</a>
 {%- endmacro %}
 {% block content %}
 <h1>{{ _("Sectoren") }}</h1>

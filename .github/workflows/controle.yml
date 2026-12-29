@@ -36,7 +36,15 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install -e ".[dev,browser]"
       - run: playwright install --with-deps --only-shell chromium
-      - run: pytest -m browser
+      # Drie delen naast elkaar. Samen zijn ze elke test, want elk deel sluit de vorige uit.
+      - run: |
+          pytest -m browser -k "toegankelijk" > een.txt 2>&1 & een=$!
+          pytest -m browser -k "not toegankelijk and (ouder or omvang or meting or zoek)" > twee.txt 2>&1 & twee=$!
+          pytest -m browser -k "not toegankelijk and not (ouder or omvang or meting or zoek)" > drie.txt 2>&1 & drie=$!
+          mislukt=0
+          for deel in $een $twee $drie; do wait $deel || mislukt=1; done
+          cat een.txt twee.txt drie.txt
+          exit $mislukt
 
   afhankelijkheden:
     if: github.event_name == 'pull_request'

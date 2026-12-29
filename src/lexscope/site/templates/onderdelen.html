@@ -66,6 +66,19 @@
 <p data-sectoren="onbekend" hidden>{% trans %}<strong>Dossiers zonder bekende sector kunnen wel een sector raken.</strong> De bron gaf geen onderwerp, of een onderwerp dat bij geen sector past.{% endtrans %}</p>
 {%- endmacro %}
 
+{% macro only_recent() %}{{ _("Je ziet dossiers die nog lopen of waarin de laatste 24 maanden iets gebeurde.") }}{% endmacro %}
+
+{# De keuze om ook oudere dossiers te tonen. Een script vult het aantal in. De zin die weg kan,
+   staat onder het vakje: dan verschuift dat niet als iemand het aanzet. #}
+{% macro choose_older(budgets=0) %}
+{% if older_count or budgets %}
+<div id="ouder" class="older" hidden>
+  <p><span id="ouder-aantal" data-dossiers="{{ older_count }}" data-begrotingswetten="{{ budgets }}"></span> <label><input type="checkbox" name="ouder" value="ja" form="filters" aria-describedby="ouder-aantal"> {{ _("Toon die ook") }}</label></p>
+  <p class="note">{{ only_recent() }}</p>
+</div>
+{% endif %}
+{% endmacro %}
+
 {# Voor een filterwaarde in de URL die niet bestaat. #}
 {% macro unknown_notice() %}<p id="onbekend" class="notice" role="alert" hidden></p>{% endmacro %}
 

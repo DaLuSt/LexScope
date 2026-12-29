@@ -12,6 +12,7 @@ from lexscope.site.build import (
     HERE,
     _regulations,
     build,
+    compact_style,
     document_title,
     dutch_date,
     short_title,
@@ -44,8 +45,9 @@ def record(kind="wet", phase="in werking", events=(), **changes):
         "id": "nl-1",
         "origin": "nl",
         "kind": kind,
-        "status": {"phase": phase},
+        "status": {"phase": phase, "date": "2024-01-01"},
         "events": [{**dict(zip(keys, e, strict=True)), "label": e[0]} for e in events],
+        "documents": [],
         "transposition_deadlines": [],
         **changes,
     }
@@ -344,10 +346,28 @@ def test_geen_script_heeft_een_tekst_over_meer_regels():
         assert open_lines(path.read_text()) == [], path.name
 
 
+def test_stijlblad_verliest_alleen_witruimte_zonder_betekenis():
+    text = """/* Uitleg: { niet } */
+main :focus,
+a:hover > b { margin: 0 auto; color: var(--a, red); }
+@media (min-width: 40rem) and (hover: hover) {
+  [data-x="a"] { font: 1rem/1.5 "Segoe UI", serif; }
+}
+"""
+    assert compact_style(text) == (
+        "main :focus,a:hover > b{margin:0 auto;color:var(--a,red);}"
+        '@media (min-width:40rem) and (hover:hover){[data-x="a"]{font:1rem/1.5 "Segoe UI",serif;}}'
+    )
+    # Binnen aanhalingstekens betekent witruimte wel iets. Die teksten blijven dus gelijk.
+    style = (HERE / "static/stijl.css").read_text()
+    quoted = re.findall(r'"[^"]*"', style)
+    assert quoted == re.findall(r'"[^"]*"', compact_style(style)) and quoted
+
+
 def test_scripts_gaan_zonder_commentaar_naar_de_bezoeker(tmp_path, dataset):
     build(dataset, tmp_path / "site")
     for path in (HERE / "static").glob("*.js"):
-        lines = [line for line in path.read_text().splitlines() if line.strip()]
+        lines = [line.lstrip() for line in path.read_text().splitlines() if line.strip()]
         code = [line for line in lines if not line.strip().startswith(("//", "/**"))]
         sent = re.sub(r"[?]v=\w+", "", (tmp_path / "site/static" / path.name).read_text())
         assert [line for line in sent.splitlines() if line.strip()] == code, path.name

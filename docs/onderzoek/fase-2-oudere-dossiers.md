@@ -2,7 +2,7 @@
 
 Vooronderzoek voor issue [#8](https://github.com/DaLuSt/LexScope/issues/8), uitgevoerd op 25 december 2026. Aantallen komen rechtstreeks uit de bronnen en zijn momentopnames. Er is niets ingeladen of gebouwd.
 
-**Bijgewerkt op 26 december 2026:** de zoekindex is op inhoud gesplitst. De zoektekst staat in een eigen bestand, dat Dossiers pas ophaalt als iemand zoekt. Splitsen per periode is nog niet gedaan. De groottes hieronder zijn opnieuw gemeten.
+**Bijgewerkt op 26 december 2026:** de zoekindex is op inhoud gesplitst. De zoektekst staat in een eigen bestand, dat Dossiers pas ophaalt als iemand zoekt. De groottes hieronder zijn opnieuw gemeten. Later die dag is ook stap 1 van het voorstel gebouwd: oudere, afgeronde dossiers laden apart ([contract](../contracten.md#59-oudere-afgeronde-dossiers)). De tabellen hieronder zijn van daarvoor.
 
 **Proef op 26 december 2026:** heel 2024 is ingeladen in een losse kopie van de gegevens, niet op de website. [De uitkomst](#proef-met-2024) staat onderaan.
 

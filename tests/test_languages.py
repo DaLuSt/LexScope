@@ -135,7 +135,7 @@ def test_nederlandse_pagina_verandert_niet_door_de_engelse(tmp_path, dataset, si
     """Alleen de taalkeuze en de adressen voor zoekmachines komen erbij, en Engels op de 404."""
     build(dataset, tmp_path / "alleen", (DUTCH,))
     extra = re.compile(
-        r'<link rel="alternate" hreflang=.*\n| +<a id="taal".*\n|<div lang="en">(?s:.*?)</div>\n'
+        r'<link rel="alternate" hreflang=.*\n|<a id="taal".*\n|<div lang="en">(?s:.*?)</div>\n'
     )
     alone = {
         path.relative_to(tmp_path / "alleen"): path for path in (tmp_path / "alleen").rglob("*")

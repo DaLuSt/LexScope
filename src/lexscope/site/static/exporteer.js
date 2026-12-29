@@ -27,7 +27,7 @@ async function mark(bytes) {
 
 /** Het bestand, of niets als de pagina, de gegevens en het bestand niet bij elkaar horen. */
 async function create(ids, sources) {
-  const options = { cache: "no-cache", signal: AbortSignal.timeout(30_000) };
+  const options = { cache: "no-cache", signal: AbortSignal.timeout?.(30_000) };
   const home = document.documentElement.lang === "nl" ? "" : "../";
   const response = await fetch(`${home}export/dossiers.csv`, options);
   if (!response.ok) throw new Error(`dossiers.csv: ${response.status}`);
