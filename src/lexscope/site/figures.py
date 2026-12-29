@@ -3,7 +3,7 @@
 import re
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 
 from lexscope.model import DateStatus, Phase
@@ -61,6 +61,12 @@ class Item:
     day: str
     labels: list[str]
     date_status: str = DateStatus.ESTABLISHED
+    earlier: list[tuple[str, list[str]]] = field(default_factory=list)  # Nieuwste eerst
+
+    @property
+    def size(self) -> int:
+        """Op hoeveel datums er iets gebeurde."""
+        return 1 + len(self.earlier)
 
 
 @dataclass(frozen=True)
@@ -173,14 +179,18 @@ def _without_date(record: dict) -> bool:
 
 
 def recent(records: list[dict], today: str, days: int = RECENT_DAYS) -> list[Item]:
-    """Gebeurtenissen tot en met vandaag, nieuwste eerst, per dossier en dag samengevoegd."""
+    """Dossiers met een gebeurtenis in de periode tot en met vandaag, laatste ontwikkeling eerst.
+
+    Elk dossier staat er één keer, met alle datums uit de periode.
+    """
     since = _shift(today, -days)
-    items = [
-        Item(record, day, labels)
-        for record in counted(records)
-        for day, labels in _by_day(record["events"]).items()
-        if since <= day <= today
-    ]
+    items = []
+    for record in counted(records):
+        found = _by_day(record["events"]).items()
+        dated = sorted((pair for pair in found if since <= pair[0] <= today), reverse=True)
+        if dated:
+            (day, labels), *earlier = dated
+            items.append(Item(record, day, labels, earlier=earlier))
     return sorted(items, key=lambda item: (_days(item.day), item.record["id"]), reverse=True)
 
 

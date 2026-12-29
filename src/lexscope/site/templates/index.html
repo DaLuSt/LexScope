@@ -28,7 +28,7 @@
   <dl class="figures">
     {% for figure in figures %}
     <div>
-      <dt><a href="dossiers.html?lijst={{ figure.key }}">{{ figure.label }}</a></dt>
+      <dt>{% if figure.value %}<a href="dossiers.html?lijst={{ figure.key }}">{{ figure.label }}</a>{% else %}{{ figure.label }}{% endif %}</dt>
       <dd><span class="value">{{ figure.value|duizendtallen }}</span> <span class="note">{{ figure.note }}</span></dd>
     </div>
     {% endfor %}
@@ -68,7 +68,7 @@
       <thead class="visually-hidden"><tr><th scope="col">{{ _("Fase") }}</th><th scope="col">{{ _("Dossiers") }}</th></tr></thead>
       <tbody>
         {% for phase, count in rows %}
-        <tr><th scope="row"><a href="dossiers.html?fase={{ phase|urlencode }}">{{ phase_names[phase]|hoofdletter }}</a></th><td>{{ count|duizendtallen }}</td></tr>
+        <tr><th scope="row">{% if count %}<a href="dossiers.html?fase={{ phase|urlencode }}">{{ phase_names[phase]|hoofdletter }}</a>{% else %}{{ phase_names[phase]|hoofdletter }}{% endif %}</th><td>{{ count|duizendtallen }}</td></tr>
         {% endfor %}
       </tbody>
     </table>

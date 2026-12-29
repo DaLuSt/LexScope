@@ -17,6 +17,7 @@ import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 
@@ -787,16 +788,28 @@ def test_export_ontbreekt_zonder_javascript(open_page):
 
 def test_elk_cijfer_op_het_dashboard_klopt_met_de_lijst(open_page):
     page = open_page()
-    figures = page.locator(".figures > div")
-    links = [
-        (item.locator("a").get_attribute("href"), int(item.locator(".value").inner_text()))
-        for item in figures.all()
+    choices = {
+        select: {
+            option.inner_text().lower(): option.get_attribute("value")
+            for option in open_page("dossiers.html").locator(f"#{select} option").all()
+        }
+        for select in ("lijst", "fase")
+    }
+    items = [
+        ("lijst", f"{item.locator('dt').inner_text()}: {item.locator('.note').inner_text()}", item)
+        for item in page.locator(".figures > div").all()
     ]
     rows = page.locator("section[aria-labelledby=behandeling] tbody tr")
-    links += [
-        (row.locator("a").get_attribute("href"), int(row.locator("td").inner_text()))
-        for row in rows.all()
-    ]
+    items += [("fase", row.locator("th").inner_text(), row) for row in rows.all()]
+    links = []
+    for select, name, item in items:
+        value = int(item.locator(".value, td").inner_text())
+        link = f"dossiers.html?{select}={quote(choices[select][name.lower()])}"
+        links.append((link, value))
+        # Een aantal linkt naar zijn lijst, behalve als die leeg is.
+        shown_links = [anchor.get_attribute("href") for anchor in item.locator("a").all()]
+        assert shown_links == ([link] if value else []), link
+    assert {bool(value) for _, value in links} == {True, False}
     assert len(links) == 15
     assert sum(value for _, value in links) > 0
     for link, value in links:
@@ -2842,3 +2855,42 @@ def test_taalkeuze_houdt_de_oudere_dossiers_erbij(older, open_page, site):
     expect(page).to_have_url(f"{site}/en/dossiers.html?q=toen&ouder=ja")
     expect(page.locator("#ouder input")).to_be_checked()
     assert shown(page) == names
+
+
+@pytest.mark.parametrize("folder", ["", "en/"])
+def test_nieuw_kiezen_voor_een_herkomst_werkt_zonder_script(open_page, dataset, tmp_path, folder):
+    today = dataset.meta["generated"][:10]
+    for key in ("nl-36777", "nl-stb-2026-1", "eu-2025-0001-cod"):
+        for event in dataset.records[key]["events"]:
+            event.update(date=today, date_status="vastgesteld")
+    # Dit dossier begon eerder. Bij de nieuwe dossiers staan er dus alleen Nederlandse.
+    dataset.records["eu-2025-0001-cod"]["events"][0]["date"] = "2025-01-15"
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page(f"{folder}nieuw.html", java_script_enabled=False)
+
+    def shown() -> list[list[str]]:
+        """Per lijst de herkomst van elk zichtbaar dossier."""
+        return [
+            [tag.inner_text().lower() for tag in section.locator(".tag").all() if tag.is_visible()]
+            for section in page.locator("main section").all()
+        ]
+
+    news, new = shown()
+    assert set(news) == {"nl", "eu"} and set(new) == {"nl"}
+    choices = page.get_by_role("radio")
+    expect(choices).to_have_count(3)
+    choices.first.focus()
+    empty = page.locator("main section .none").filter(visible=True)
+    expect(empty).to_have_count(0)
+    for origin in ("nl", "eu"):
+        page.keyboard.press("ArrowRight")
+        lists = [[tag for tag in listed if tag == origin] for listed in (news, new)]
+        assert shown() == lists
+        expect(empty).to_have_count(lists.count([]))
+        amounts = page.locator(".jump .amount").filter(visible=True).all_inner_texts()
+        assert [amount == "0" for amount in amounts] == [not listed for listed in lists]
+    # In WebKit springt pijl-rechts bij de laatste keuze niet naar de eerste.
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("ArrowLeft")
+    expect(choices.first).to_be_checked()
+    assert shown() == [news, new]
