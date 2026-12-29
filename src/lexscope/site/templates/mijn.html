@@ -1,7 +1,7 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import in_dutch, without_sector, empty_sector, unknown_sector, script with context %}
 {% block title %}{{ _("Mijn overzicht") }}{% endblock %}
-{% block head %}{{ script("mijn", [files.index, files.timeline]) }}{% endblock %}
+{% block head %}{{ script("mijn") }}{% endblock %}
 {% macro pick(group, legend, options) %}
 <fieldset data-groep="{{ group }}">
   <legend>{{ legend }}</legend>
