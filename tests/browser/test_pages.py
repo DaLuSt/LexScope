@@ -1330,6 +1330,21 @@ def test_zoeken_rond_de_plek_waar_een_titel_is_afgekapt(open_page, dataset, site
         assert shown(page) == ["nl-36777"], query
 
 
+@pytest.mark.parametrize("subject", ["tot wijziging van de regels", "inzake " + "de markt " * 30])
+def test_zoeken_vindt_ook_de_aanhef_die_niet_in_de_lijst_staat(
+    open_page, dataset, site, tmp_path, subject
+):
+    opening = "Verordening (EU) 2026/2817 van de Raad van 16 december 2026"
+    dataset.records["eu-2025-0001-cod"].update(title=f"{opening} {subject}slot", language="nl")
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossiers.html")
+    for query in (opening, "raad 16 december 2817", f"2026/2817 {subject[:12]}", "2817 slot"):
+        page.goto(f"{site}/dossiers.html?q={query}")
+        expect(page.locator("#aantal")).to_have_text("1 dossier")
+        assert shown(page) == ["eu-2025-0001-cod"], query
+    assert page.locator("#resultaten h3 a").inner_text().startswith(f"{opening[:26]} {subject[:9]}")
+
+
 def test_filters_staan_in_de_url(open_page, site):
     page = open_page("dossiers.html")
     everything = found(page)

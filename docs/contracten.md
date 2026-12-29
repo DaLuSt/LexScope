@@ -517,11 +517,12 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 `zoekindex.json` heeft één rij per dossier, behalve de [oudere](#59-oudere-afgeronde-dossiers), met wat een lijst en een filter nodig hebben. Dossiers, Tijdlijn en Mijn overzicht halen die op. Waarin iemand zoekt, staat apart in `zoektekst.json`, want de meeste bezoekers zoeken niet. Alleen `dossiers.html` noemt dat bestand, in `data-zoektekst`.
 
 ```json
-{"{id}": [["{nummer}", "{nummer}"], [["{vervolg op de lijsttitel}"], "{hele titel}"]]}
+{"{id}": [["{nummer}", "{nummer}"], [["{vervolg op de lijsttitel}", "{aanhef}"], "{hele titel}"]]}
 ```
 
 - **Per dossier-ID `[nummers, titels]`,** voor elk dossier uit de index. Op ID en niet op volgorde, want de twee bestanden kunnen kort uit een andere publicatie komen.
-- **`titels` zijn de titels die niet in de lijst staan.** Een tekst is een hele titel. Een lijst met één tekst is het vervolg op een lijsttitel die is afgekapt en dus eindigt op ` …`: haal die twee tekens weg en plak het vervolg er direct achter. Het begint met een spatie, of midden in een woord als de titel na een streepje is afgekapt.
+- **`titels` zijn de titels die niet in de lijst staan.** Een tekst is een hele titel. Een lijst begint met het vervolg op een lijsttitel die is afgekapt en dus eindigt op ` …`: haal die twee tekens weg en plak het vervolg er direct achter. Het begint met een spatie, of midden in een woord als de titel na een streepje is afgekapt.
+- **De aanhef** staat er alleen bij een EU-titel waarvan de lijst woorden weglaat. `site/titles.py` haalt in een lijst de instelling en de datum van vaststelling weg: “Verordening (EU) 2026/2817 ~~van het Europees Parlement en de Raad van 16 december 2026~~ tot wijziging van …”. Is alleen de aanhef weggelaten, dan is het vervolg leeg. Zoeken voegt de aanhef toe, dus die woorden blijven vindbaar. Herkent de regel de aanhef niet helemaal, dan verandert de titel niet. De dossierpagina, de feeds en de exports houden de officiële titel.
 - **Een titel ontbreekt als hij helemaal in de lijsttitel of in een andere titel van hetzelfde dossier staat.** Zoeken kijkt of een woord ergens voorkomt, dus alles blijft vindbaar.
 - **Wanneer:** zodra iemand iets in het zoekveld typt, of tegelijk met de index als het adres een `q` heeft. De focus op het veld telt niet.
 - **Tijdens het laden** staat er `aria-busy` op `#resultaten`. De eerste 300 ms blijven de vorige lijst, het aantal en de download staan, zodat er op een gewone verbinding niets flikkert. Daarna worden de lijst, het aantal, de download, de begrotingsmelding en de uitleg bij een sector leeggemaakt, want een oud aantal hoort niet onder een nieuwe zoekvraag. Doortypen begint die 300 ms niet opnieuw.

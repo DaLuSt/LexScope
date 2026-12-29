@@ -62,6 +62,9 @@ function mention(number, others, choose) {
   budgets.replaceChildren(...(text ? [make("p", { class: "notice" }, make("span", {}, text), " ", button)] : []));
 }
 
+/** Alle woorden van een titel. Is er een vervolg, dan eindigt de lijsttitel op " …". */
+const complete = (listed, rest, opening = "") => `${rest ? listed.slice(0, -2) + rest : listed} ${opening}`;
+
 /** Een index en de zoektekst die erbij hoort. `sources` zijn adres en inhoud, voor de download. */
 function part(index, zoektekst, readIndex) {
   const own = {};
@@ -76,8 +79,7 @@ function part(index, zoektekst, readIndex) {
     for (const row of own.rows) {
       // Ontbreekt een dossier, dan is dit een fout: liever geen lijst dan een onvolledige.
       const [numbers, titles] = byId[row.id];
-      // Een titel in een lijst is het vervolg op de lijsttitel, zonder " …".
-      const whole = titles.map((title) => (Array.isArray(title) ? row.titel.slice(0, -2) + title[0] : title));
+      const whole = titles.map((title) => (Array.isArray(title) ? complete(row.titel, ...title) : title));
       row.codes = numbers.map(compact);
       row.text = plain([row.titel, ...whole, ...numbers].join(" "));
     }
