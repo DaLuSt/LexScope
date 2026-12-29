@@ -1497,3 +1497,22 @@ def test_samengevatte_stappen_staan_met_datum_en_bron_op_de_pagina(tmp_path, dat
     for number in range(1, 6):
         assert f'<time datetime="2026-02-0{number}">{number} februari 2026</time>' in inside
         assert f'href="https://eur-lex.europa.eu/{number}"' in inside
+
+
+def test_index_heeft_de_datums_waarop_een_lijst_te_sorteren_is():
+    def dates(*events):
+        item = record(events=[("ingediend", "2024-03-01", FIXED), *events])
+        item |= {"language": "nl"}
+        (row,) = search.index([item], TODAY, lambda _: "", {item["id"]: []})
+        return row["eerst"], row["laatst"], row.get("volgend"), row.get("verwacht")
+
+    start = "2024-03-01"
+    assert dates() == (start, start, None, None)
+    assert dates(("in-werking", "2027-01-01", FIXED), ("toepassing", "2028-01-01", EXPECTED)) == (
+        *(start, start, "2027-01-01", None),
+    )
+    assert dates(("in-werking", "2027-01-01", EXPECTED)) == (start, start, "2027-01-01", 1)
+    # Is iets op die dag wel vastgesteld, dan staat de datum vast.
+    both = [("in-werking", "2027-01-01", EXPECTED), ("toepassing", "2027-01-01", FIXED)]
+    assert dates(*both) == (start, start, "2027-01-01", None)
+    assert dates(("in-werking", None, "onbekend")) == (start, start, None, None)

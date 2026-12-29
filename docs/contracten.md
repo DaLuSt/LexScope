@@ -517,6 +517,8 @@ Bepaal op de Nederlandse dossiers, niet op de Engelse:
 
 `zoekindex.json` heeft één rij per dossier, behalve de [oudere](#59-oudere-afgeronde-dossiers), met wat een lijst en een filter nodig hebben. Dossiers, Tijdlijn en Mijn overzicht halen die op. Waarin iemand zoekt, staat apart in `zoektekst.json`, want de meeste bezoekers zoeken niet. Alleen `dossiers.html` noemt dat bestand, in `data-zoektekst`.
 
+Voor de volgorde heeft een rij `laatst` (de meest recente datum), `eerst` (`figures.started`; het filter Jaar gebruikt het jaar daarvan) en, als er nog iets komt, `volgend`. Met `verwacht` is die volgende datum nog niet vastgesteld. Dossiers zonder de gekozen datum staan achteraan, en de pagina zegt dat. Bij gelijke datums beslist het ID.
+
 ```json
 {"{id}": [["{nummer}", "{nummer}"], [["{vervolg op de lijsttitel}", "{aanhef}"], "{hele titel}"]]}
 ```

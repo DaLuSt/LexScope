@@ -15,6 +15,7 @@
   {{ choose("jaar", _("Jaar van eerste datum"), years, _("Alle jaren")) }}
   {{ choose("inwerking", _("In werking"), effects.items(), _("Alle")) }}
   {{ choose("lijst", _("Kerncijfer"), lists, _("Geen selectie")) }}
+  {{ choose("volgorde", _("Volgorde"), (("laatst", _("Meest recente datum, oudste eerst")), ("eerst", _("Eerste datum, oudste eerst")), ("volgend", _("Volgende datum, eerstkomende eerst"))), _("Meest recente datum, nieuwste eerst")) }}
   {% endcall %}
 </form>
 {{ unknown_notice() }}
@@ -45,6 +46,7 @@
     {% endif %}
   </div>
   <p id="export-melding" class="note" role="status"></p>
+  <p id="zonder-datum" class="note" hidden>{{ _("Dossiers zonder deze datum staan achteraan.") }}</p>
   {{ choose_older(older_budgets) }}
   <div id="begrotingen" role="status"></div>
   <ol class="entries"></ol>

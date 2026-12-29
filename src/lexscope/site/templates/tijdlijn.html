@@ -1,7 +1,8 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import in_dutch, unknown_notice, choices, choose, choose_older, script with context %}
 {% block title %}{{ _("Tijdlijn") }}{% endblock %}
-{% block head %}{{ script("tijdlijn") }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="static/tijdlijn.css?v={{ version }}">
+{{ script("tijdlijn") }}{% endblock %}
 {% macro list(id, title) %}
 <section id="{{ id }}" class="narrow" aria-labelledby="{{ id }}-kop" hidden>
   <h2 id="{{ id }}-kop">{{ title }}</h2>
