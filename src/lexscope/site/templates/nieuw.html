@@ -1,22 +1,38 @@
 {% extends "basis.html" %}
 {% from "onderdelen.html" import in_dutch, entry, moment with context %}
 {% block title %}{{ _("Nieuw") }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="static/nieuw.css?v={{ version }}">{% endblock %}
+{# Het aantal bij elke keuze van herkomst. Het stijlblad toont er steeds één. #}
+{% macro amount(items) %}
+{%- for origin in ("", "nl", "eu") -%}
+<span class="amount {{ origin or "all" }}">{{ (items|selectattr("record.origin", "in", [origin] if origin else ["nl", "eu"])|sum("size"))|duizendtallen }}</span>
+{%- endfor -%}
+{% endmacro %}
+{% macro entries(items, empty) %}
+{% if items %}<ol class="entries">{% for item in items %}{{ entry(item) }}{% endfor %}</ol>{% endif %}
+{% for origin in ("nl", "eu") if items and not items|selectattr("record.origin", "eq", origin)|list %}<p class="none {{ origin }}">{{ empty }}</p>{% endfor %}
+{% if not items %}<p>{{ empty }}</p>{% endif %}
+{% endmacro %}
 {% block content %}
 <h1>{{ _("Nieuw") }}</h1>
 <p class="lead">{% trans bijgewerkt=moment(updated) %}Bijgewerkt op {{ bijgewerkt }}.{% endtrans %}</p>
 {{ in_dutch() }}
-<p class="jump"><a href="#ontwikkelingen">{% trans aantal=recent|length|duizendtallen %}Ontwikkelingen, {{ aantal }}{% endtrans %}</a> <a href="#dossiers">{% trans aantal=new|length|duizendtallen %}Nieuwe dossiers, {{ aantal }}{% endtrans %}</a></p>
+<p class="jump"><a href="#ontwikkelingen">{% trans aantal=amount(recent) %}Ontwikkelingen, {{ aantal }}{% endtrans %}</a> <a href="#dossiers">{% trans aantal=amount(new) %}Nieuwe dossiers, {{ aantal }}{% endtrans %}</a></p>
+{# Werkt zonder script. Een browser die `:has` niet kent, toont alles en deze keuze niet. #}
+<fieldset class="origin">
+  <legend>{{ _("Herkomst") }}</legend>
+  <label><input type="radio" name="herkomst" id="alles" checked> {{ _("Alle") }}</label>
+  {% for origin in ("nl", "eu") %}<label><input type="radio" name="herkomst" id="alleen-{{ origin }}"> {{ origins[origin] }}</label>{% endfor %}
+</fieldset>
 <div class="narrow">
   <section aria-labelledby="ontwikkelingen">
     <h2 id="ontwikkelingen">{% trans dagen=days %}Ontwikkelingen in de afgelopen {{ dagen }} dagen{% endtrans %}</h2>
     <p class="note">{% trans %}Volg ontwikkelingen in je feedlezer met de <a href="rss.xml">RSS-feed</a>.{% endtrans %}</p>
-    {% if recent %}<ol class="entries">{% for item in recent %}{{ entry(item) }}{% endfor %}</ol>
-    {% else %}<p>{{ _("In deze periode zijn geen gebeurtenissen gevonden.") }}</p>{% endif %}
+    {{ entries(recent, _("In deze periode zijn geen gebeurtenissen gevonden.")) }}
   </section>
   <section aria-labelledby="dossiers">
     <h2 id="dossiers">{{ _("Nieuwe dossiers in de afgelopen 30 dagen") }}</h2>
-    {% if new %}<ol class="entries">{% for item in new %}{{ entry(item) }}{% endfor %}</ol>
-    {% else %}<p>{{ _("In deze periode zijn geen nieuwe dossiers gevonden.") }}</p>{% endif %}
+    {{ entries(new, _("In deze periode zijn geen nieuwe dossiers gevonden.")) }}
   </section>
 </div>
 {% endblock %}

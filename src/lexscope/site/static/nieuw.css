@@ -1,0 +1,11 @@
+/* De keuze voor een herkomst op Nieuw. Alleen die pagina laadt dit. Zonder `:has` staat alles er, zonder deze keuze. */
+.origin, .amount.nl, .amount.eu, .none { display: none; }
+.origin + .narrow { margin-top: 1.5rem; }
+@supports selector(:has(*)) {
+  .origin { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; }
+  .origin legend { float: left; padding: 0.2rem 0; }
+  main:has(#alleen-nl:checked) :is(.amount.all, .entries > li:has(.tag.eu)), main:has(#alleen-eu:checked) :is(.amount.all, .entries > li:has(.tag.nl)) { display: none; }
+  main:has(#alleen-nl:checked) .amount.nl, main:has(#alleen-eu:checked) .amount.eu { display: inline; }
+  main:has(#alleen-nl:checked) .none.nl, main:has(#alleen-eu:checked) .none.eu { display: block; }
+}
+.origin input { width: 1.1rem; height: 1.1rem; min-height: 0; margin: 0; flex: none; accent-color: var(--accent); position: relative; top: 0.15rem; }

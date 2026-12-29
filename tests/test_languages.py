@@ -395,7 +395,7 @@ def test_grote_aantallen_krijgen_het_teken_van_de_taal(site, dataset, monkeypatc
         text = " ".join(text for text, _ in Reader((site / f"en/{name}.html").read_text()).found)
         assert "~" in text, name
     assert "Budget Acts: ~1" in (site / "en/alle-dossiers.html").read_text()
-    assert "Developments, ~" in (site / "en/nieuw.html").read_text()
+    assert 'Developments, <span class="amount all">~' in (site / "en/nieuw.html").read_text()
 
 
 def test_onderwerpen_staan_op_alfabet_van_de_getoonde_taal():

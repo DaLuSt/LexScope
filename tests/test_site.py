@@ -2,7 +2,7 @@ import json
 import re
 from collections import Counter
 from html import escape, unescape
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 import pytest
 
@@ -212,11 +212,35 @@ def test_recent_toont_geen_verwachte_of_toekomstige_datums():
         ("e", "2027-01-01", FIXED),
         ("f", None, "onbekend"),
     ]
-    items = figures.recent([record(events=events)], TODAY)
-    assert [(item.day, item.labels) for item in items] == [
-        ("2026-12-23", ["c"]),
-        ("2026-12-20", ["a", "b"]),
+    (item,) = figures.recent([record(events=events)], TODAY)
+    assert (item.day, item.labels) == ("2026-12-23", ["c"])
+    assert item.earlier == [("2026-12-20", ["a", "b"])]
+
+
+def test_recent_toont_elk_dossier_een_keer_en_geen_datum_minder():
+    days = {"nl-1": ["2026-12-01", "2026-12-20"], "nl-2": ["2026-12-19", "2026-11-23"], "nl-3": []}
+    records = [
+        record(events=[("x", day, FIXED) for day in found]) | {"id": key}
+        for key, found in days.items()
     ]
+    items = figures.recent(records, TODAY)
+    assert [(item.record["id"], item.day, item.size) for item in items] == [
+        ("nl-1", "2026-12-20", 2),
+        ("nl-2", "2026-12-19", 1),  # 23 november valt buiten de dertig dagen.
+    ]
+    assert items[0].earlier == [("2026-12-01", ["x"])]
+
+
+def test_geen_link_naar_een_lege_lijst(tmp_path, dataset):
+    build(dataset, tmp_path / "site", languages=(DUTCH,))
+    html = (tmp_path / "site/index.html").read_text()
+    today = dataset.meta["generated"][:10]
+    records = list(dataset.records.values())
+    for origin, rows in figures.phases(records):
+        for phase, count in rows:
+            assert (f'href="dossiers.html?fase={quote(phase)}"' in html) == bool(count), origin
+    for figure in figures.key_figures(records, today):
+        assert (f'href="dossiers.html?lijst={figure.key}"' in html) == bool(figure.value)
 
 
 def test_binnenkort_toont_eerstvolgende_datum():

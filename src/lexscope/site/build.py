@@ -489,8 +489,8 @@ def _static(folder: Path, translate: Translate) -> str:
     shutil.copytree(HERE / "static", folder)
     for script in folder.glob("*.js"):
         script.write_text(compact_script(script.read_text("utf-8")), "utf-8")
-    style = folder / "stijl.css"
-    style.write_text(compact_style(style.read_text("utf-8")), "utf-8")
+    for style in folder.glob("*.css"):
+        style.write_text(compact_style(style.read_text("utf-8")), "utf-8")
     for name, words in translated(texts.BROWSER, translate).items():
         content = json.dumps(words, ensure_ascii=False, separators=(",", ":"))
         (folder / f"teksten-{name}.js").write_text(f"export default {content};\n", "utf-8")

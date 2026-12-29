@@ -30,6 +30,9 @@
   <p class="when"><time datetime="{{ item.day }}">{{ item.day|datum }}</time> {{ tag(item.record.origin) }}{{ certainty(item.day, item.date_status) }}</p>
   <h3>{{ title(item.record, "") }}</h3>
   <p class="what">{{ item.labels|map("bron")|join(" · ") }}</p>
+  {% for day, labels in item.earlier %}
+  <p class="what"><time datetime="{{ day }}">{{ day|datum }}</time>: {{ labels|map("bron")|join(" · ") }}</p>
+  {% endfor %}
 </li>
 {% endmacro %}
 
