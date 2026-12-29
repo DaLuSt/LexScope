@@ -21,7 +21,7 @@ from pathlib import Path
 import pytest
 
 from lexscope.site import figures, size
-from lexscope.site.build import HERE, build, compact_style, dutch_date
+from lexscope.site.build import HERE, build, compact_style, dutch_date, list_title
 from lexscope.store import files
 from lexscope.validate import schema
 from tests.test_older import OLD, add_older
@@ -1344,6 +1344,19 @@ def test_zoeken_rond_de_plek_waar_een_titel_is_afgekapt(open_page, dataset, site
         )
         expect(page.locator("#aantal")).to_have_text("1 dossier")
         assert shown(page) == ["nl-36777"], query
+
+
+def test_zoeken_vindt_een_woord_dat_bij_het_streepje_is_afgekapt(
+    open_page, dataset, site, tmp_path
+):
+    title = "Wijziging van " + "de wet " * 22 + "Zuid-Indische Oceaan" + " en het milieu" * 3
+    record = dataset.records["nl-36777"]
+    record.update(title=title, alternative_titles=[])
+    assert list_title(record).endswith("Zuid- …")
+    build(dataset, tmp_path / "www/LexScope")
+    page = open_page("dossiers.html?q=Zuid-Indische Oceaan")
+    expect(page.locator("#aantal")).to_have_text("1 dossier")
+    assert shown(page) == ["nl-36777"]
 
 
 @pytest.mark.parametrize("subject", ["tot wijziging van de regels", "inzake " + "de markt " * 30])

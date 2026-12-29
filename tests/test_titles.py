@@ -62,6 +62,37 @@ SHORT = "Verordening (EU) 2026/2817 tot wijziging van Verordening (EU) 2019/1753
             "Proposal for a DIRECTIVE restructuring the Union framework",
             "COUNCIL",
         ),
+        # Verzonnen, want zulke dossiers zijn er nog niet: het soort handeling blijft altijd staan.
+        (
+            "nl",
+            "Gedelegeerde Verordening (EU) 2026/1 van de Commissie van 3 mei 2026 tot aanvulling",
+            "Gedelegeerde Verordening (EU) 2026/1 tot aanvulling",
+            "van de Commissie van 3 mei 2026",
+        ),
+        (
+            "en",
+            "Commission Delegated Regulation (EU) 2026/1 of 3 May 2026 supplementing a Directive",
+            "Delegated Regulation (EU) 2026/1 supplementing a Directive",
+            "Commission of 3 May 2026",
+        ),
+        (
+            "en",
+            "Council Implementing Regulation (EU) 2026/1 of 3 May 2026 implementing a Regulation",
+            "Implementing Regulation (EU) 2026/1 implementing a Regulation",
+            "Council of 3 May 2026",
+        ),
+        (
+            "nl",
+            "Verordening (EU) 2026/1 van de Europese Centrale Bank van 3 mei 2026 over statistiek",
+            "Verordening (EU) 2026/1 over statistiek",
+            "van de Europese Centrale Bank van 3 mei 2026",
+        ),
+        (
+            "en",
+            "Regulation (EU) 2026/1 of the European Central Bank of 3 May 2026 on statistics",
+            "Regulation (EU) 2026/1 on statistics",
+            "of the European Central Bank of 3 May 2026",
+        ),
     ],
 )
 def test_instelling_en_datum_vallen_weg(language, title, kept, omitted):
