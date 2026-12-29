@@ -63,6 +63,7 @@ h2 { font-size: 1.35rem; line-height: 1.3; }
 .top { background: var(--surface); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; padding-block: 0.75rem; }
 .brand { color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand svg { width: 2rem; height: 2rem; margin-right: 0.5rem; vertical-align: middle; }
 .brand strong { font-size: 1.4rem; }
 .brand span { color: var(--soft); font-size: 0.875rem; margin-left: 0.4rem; }
 nav { display: flex; flex-wrap: wrap; gap: 0 1rem; width: 100%; }
