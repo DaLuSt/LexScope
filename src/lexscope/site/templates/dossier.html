@@ -5,6 +5,7 @@
 {% set foreign = record.language != language.code %}
 {% block title_lang %}{% if foreign %} lang="{{ record.language }}"{% endif %}{% endblock %}
 {% block title %}{{ name|truncate(80) }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ root }}static/afdruk.css?v={{ version }}" media="print">{% endblock %}
 {% macro source(item) %}<a href="{{ item.url }}">{{ source_names[item.source] }}</a>{% endmacro %}
 {% macro day(value) %}<time datetime="{{ value }}">{{ value|datum }}</time>{% endmacro %}
 {% block content %}
@@ -215,5 +216,7 @@
 </div>
 {% macro all_sources() %}{% for name in record.sources %}{{ source_names[name] }}{% if not loop.last %}, {% endif %}{% endfor %}{% endmacro %}
 <p class="note updated">{% trans begin=record.first_fetched|datum, wijziging=record.last_changed|datum, bijgewerkt=moment(updated), bronnen=all_sources() %}LexScope volgt dit dossier sinds {{ begin }}. Laatste wijziging gezien op {{ wijziging }}. Laatst bijgewerkt: {{ bijgewerkt }}. Bronnen: {{ bronnen }}.{% endtrans %}</p>
+{# Het adres van deze pagina, alleen op een afdruk. #}
+<p class="note address" hidden>{{ site_url }}{{ language.folder }}{{ page }}</p>
 </article>
 {% endblock %}

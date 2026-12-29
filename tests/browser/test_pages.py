@@ -2894,3 +2894,32 @@ def test_nieuw_kiezen_voor_een_herkomst_werkt_zonder_script(open_page, dataset, 
     page.keyboard.press("ArrowLeft")
     expect(choices.first).to_be_checked()
     assert shown() == [news, new]
+
+
+@pytest.mark.parametrize("folder", ["", "en/"])
+def test_afdruk_van_een_dossier(open_page, folder):
+    name = f"{folder}dossier/nl-36777.html"
+    page = open_page(name, scheme="dark")
+    address = page.locator(".address")
+    expect(address).to_be_hidden()
+    colors = """() => ["ink", "soft", "line", "accent", "surface", "nl", "eu", "notice"]
+        .map((name) => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`))"""
+    page.get_by_role("button", name=re.compile("Licht thema|Light theme")).click()
+    light = page.evaluate(colors)
+    page.locator("#thema").click()
+    assert page.evaluate(colors) != light
+
+    page.emulate_media(media="print")
+    assert page.evaluate(colors) == light
+    background = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    assert background == "rgb(255, 255, 255)"
+    for hidden in ("nav", "button", "#taal", ".jump"):
+        assert page.locator(hidden).filter(visible=True).count() == 0, hidden
+    expect(address).to_have_text(f"https://dalust.github.io/LexScope/{name}")
+    for shown in (".updated", "footer p", ".status", "#documenten"):
+        expect(page.locator(shown)).to_be_visible()
+    links = page.locator('main a[href^="http"]').evaluate_all(
+        "links => links.map((link) => [link.href, getComputedStyle(link, '::after').content])"
+    )
+    assert links
+    assert [item for item in links if item[0] not in item[1]] == []

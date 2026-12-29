@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 import pytest
 
 from lexscope.site import sectors, texts
+from lexscope.site.address import SITE_URL
 from lexscope.site.build import DUTCH, HERE, build
 from lexscope.site.keys import collect
 from lexscope.store import files
@@ -66,6 +67,7 @@ def forgotten(html, dataset):
         piece
         for piece in (re.sub(r"\s+", " ", piece) for piece in pieces)
         if re.search(r"[^\W\d]", piece)
+        and not re.fullmatch(rf"{re.escape(SITE_URL)}\S+", piece)  # Het adres van de pagina zelf.
         and not re.search(rf"(?<!\w){re.escape(piece)}(?!\w)", source)
     }
 
