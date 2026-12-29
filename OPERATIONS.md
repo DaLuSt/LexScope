@@ -7,7 +7,7 @@ LexScope draait zonder server. Alles gebeurt in GitHub Actions; de website staat
 | Waar op GitHub | Instelling | Waarom |
 |---|---|---|
 | Settings → Pages | Source: **GitHub Actions** | Zonder deze instelling mislukt de publicatie |
-| Settings → Branches of Rules | `main`: pull request verplicht, met de controles `tests` en `browser` | Beschermt de code |
+| Settings → Branches of Rules | `main`: pull request verplicht, met de controles `tests`, `browser`, `andere-browsers (firefox)` en `andere-browsers (webkit)` | Beschermt de code |
 | Settings → Rules | Branch `data`: verbied force-push en verwijderen. Laat `github-actions[bot]` wel pushen | Daar staat de historie |
 | Settings → Security | Dependabot alerts en security updates, secret scanning en push protection: aan | Beveiliging |
 | Settings → Security | Private vulnerability reporting: aan | Zo kan iemand een lek besloten melden |

@@ -1,5 +1,7 @@
 """De website in een echte browser. Draai met: pytest -m browser
 
+Een andere browser: BROWSER=firefox pytest -m browser, of webkit.
+
 Een lokale webserver biedt de site aan onder /LexScope/, net als GitHub Pages.
 """
 
@@ -8,6 +10,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import threading
@@ -134,7 +137,7 @@ class Server(SimpleHTTPRequestHandler):
 @pytest.fixture(scope="module")
 def browser():
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = getattr(playwright, os.environ.get("BROWSER", "chromium")).launch()
         yield browser
         browser.close()
 
