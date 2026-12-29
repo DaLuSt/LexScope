@@ -414,7 +414,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 **Kenmerk in het adres.** Een pagina vraagt `zoekindex.json`, `zoektekst.json`, `tijdlijn.json`, die van de oudere dossiers, scripts en stylesheet op met `?v=` en de eerste twaalf tekens van een SHA-256. Zo gebruikt een nieuwe pagina nooit een oude kopie uit de browser.
 
 - `build()` maakt het kenmerk van een gegevensbestand uit zijn inhoud. De bestanden in `static/` delen er één, dat ook in elke `import` komt. Een nieuw script laadt dus geen oude module uit de browser.
-- In de scripts van de website staan geen regels met alleen commentaar; de build laat die weg. Ze staan wel in `static/` in de repository.
+- In de scripts van de website staan geen regels met alleen commentaar; de build laat die weg. Ook inspringing, lege regels en witruimte zonder betekenis in `stijl.css` gaan niet naar de bezoeker. Alles staat wel in `static/` in de repository.
 - De adressen zonder kenmerk blijven werken. `rss.xml`, `export/` en `dossier/{id}.html` krijgen er geen.
 - **Grens:** GitHub Pages bewaart bestanden zelf ook, en leek op 25 december 2026 niet naar het deel achter `?` te kijken. Een nieuw adres kan dus kort de oude inhoud geven. Bij de ene publicatie die op één plek is gemeten, werd die kopie meteen ververst. De controle bij [Selectie downloaden](#34-csv) blijft daarom nodig.
 
