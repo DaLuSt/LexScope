@@ -57,6 +57,23 @@ def test_ouder_is_langer_dan_24_maanden_zonder_datum(events, deadlines, expected
     assert figures.older(item, TODAY) == expected
 
 
+@pytest.mark.parametrize(
+    ("kind", "note", "expected"),
+    [
+        ("nederlandse-omzetting", f"Staatsblad, stb-2024-60, {LIMIT}", False),
+        ("nederlandse-omzetting", f"Publicatieblad niet vermeld, 123, {LIMIT}", False),
+        ("nederlandse-omzetting", f"Staatscourant, 2024, 12345, {DAY_BEFORE}", True),
+        ("nederlandse-omzetting", "Staatsblad, stb-2024-606", True),
+        # Een wijziging is een gebeurtenis van het andere dossier.
+        ("wijzigt", f"Besluit, {LIMIT}", True),
+    ],
+)
+def test_een_recente_omzetting_houdt_een_richtlijn_zichtbaar(kind, note, expected):
+    source = {"source": "eu-cellar", "url": "https://eur-lex.europa.eu/"}
+    item = closed(relations=[{"kind": kind, "target": "72024L0001", "note": note, **source}])
+    assert figures.older(item, TODAY) == expected
+
+
 def test_zonder_datum_bij_de_status_nooit_ouder():
     """Een intrekking blijkt soms alleen uit een brief, en dan is niet bekend wanneer."""
     item = closed("ingetrokken")

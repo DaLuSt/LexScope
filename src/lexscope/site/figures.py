@@ -30,6 +30,8 @@ IN_PARLIAMENT = {
 STOPPED = {Phase.REJECTED, Phase.WITHDRAWN, Phase.ENDED}
 CLOSED = {Phase.IN_FORCE, Phase.EXPIRED, *STOPPED}
 PUBLICATION = {"gepubliceerd", "PUB_OJ"}
+TRANSPOSITION = "nederlandse-omzetting"
+ENDS_WITH_DATE = re.compile(r"\d{4}-\d{2}-\d{2}$")
 DIRECTIVE = re.compile(r"3\d{4}L")  # CELEX-nummer van een vastgestelde richtlijn
 # Deze datums volgen uit de inhoud van de regeling en kunnen vóór het voorstel liggen.
 CONTENT_DATES = {"in-werking", "toepassing", "omzettingstermijn", "einde-geldigheid"}
@@ -76,6 +78,12 @@ def counted(records: Iterable[dict]) -> list[dict]:
     return [record for record in records if record["kind"] != BUDGET]
 
 
+def _transposed(record: dict) -> list[str]:
+    """De datums bij de Nederlandse omzetting. De bron zet die achteraan: "Staatsblad, 60, …"."""
+    notes = [item["note"] for item in record["relations"] if item["kind"] == TRANSPOSITION]
+    return [found[0] for note in notes if (found := ENDS_WITH_DATE.search(note))]
+
+
 def older(record: dict, today: str) -> bool:
     """Afgerond, en alle datums liggen meer dan 24 maanden terug. De website laadt die apart.
 
@@ -88,7 +96,8 @@ def older(record: dict, today: str) -> bool:
         (status["phase"] in CLOSED or _without_date(record))
         and any(event["date"] for event in record["events"])
         and bool(status["date"])
-        and max(dated + record["transposition_deadlines"]) < _years_ago(today, OLD_YEARS)
+        and max(dated + record["transposition_deadlines"] + _transposed(record))
+        < _years_ago(today, OLD_YEARS)
     )
 
 

@@ -27,7 +27,6 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | [#6 Internetconsultatie: toegestane koppeling onderzoeken](https://github.com/DaLuSt/LexScope/issues/6) | medium | Klein | MVP |
 | [#49 Geplande stemmingen in het Europees Parlement tonen](https://github.com/DaLuSt/LexScope/issues/49) | medium | Middel | #7 (onderzocht) |
 | [#8 Dossiers ouder dan 24 maanden inladen](https://github.com/DaLuSt/LexScope/issues/8) | medium | Middel | Enkele weken stabiele gegevens ([vooronderzoek](docs/onderzoek/fase-2-oudere-dossiers.md)) |
-| [#107 Oudere dossiers: een recente omzetting telt mee](https://github.com/DaLuSt/LexScope/issues/107) | medium | Klein | Vóór het inladen van 2024 (#8) |
 | [#9 Uitgebreid zoeken, ook in documenttekst](https://github.com/DaLuSt/LexScope/issues/9) | medium | Groot | #8 |
 | [#28 Regel voor dossiers die uit de bron verdwijnen](https://github.com/DaLuSt/LexScope/issues/28) | medium | Klein | MVP |
 

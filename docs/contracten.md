@@ -536,7 +536,7 @@ Zo blijven de pagina's klein als er oudere jaren bij komen. `figures.older` is d
 
 - de fase is in werking, niet meer geldig, verworpen, ingetrokken of beëindigd, of het is een begrotingswet met de fase gepubliceerd;
 - de status heeft een datum. Een intrekking blijkt soms alleen uit een brief, en dan is niet bekend wanneer het voorstel is afgerond;
-- er is een gebeurtenis met een datum, en alle datums liggen vóór vandaag min 24 maanden, ook die van documenten, omzettingstermijnen en datums in de toekomst.
+- er is een gebeurtenis met een datum, en alle datums liggen vóór vandaag min 24 maanden, ook die van documenten, omzettingstermijnen, gemelde Nederlandse omzettingen en datums in de toekomst. De datum van een omzetting staat achteraan in `note`.
 
 Al het andere is standaard zichtbaar. Een ouder dossier zit dus nooit in een kerncijfer, Nieuw of Binnenkort; `tests/test_older.py` legt dat vast voor elke fase.
 
