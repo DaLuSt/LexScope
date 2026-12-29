@@ -61,6 +61,11 @@ MOMENTS = {
 # Een regel met alleen commentaar. Dat is voor wie de code leest, niet voor de bezoeker. Een tekst
 # tussen backticks over meer regels herkent dit niet; een test houdt die uit `static/`.
 COMMENT = re.compile(r"^ *(?://.*|/\*\*(?:(?!\*/).)*\*/)\n", re.MULTILINE)
+INDENT = re.compile(r"^[ \n]+", re.MULTILINE)  # Ook lege regels. De regel zelf blijft een regel.
+# In een stijlblad: commentaar, en witruimte die niets betekent. Een spatie vóór een dubbele punt
+# betekent wel iets, want "main :focus" is iets anders dan "main:focus".
+STYLE_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+STYLE_SPACE = re.compile(r"\s*([{};,])\s*|(?<=:)\s+")
 
 
 @dataclass(frozen=True)
@@ -247,7 +252,7 @@ def _write(
         root = "../" * path.count("/")
         context = {"page": path, "root": root, "home": home, "others": others} | context
         html = engine.get_template(template).render(**context)
-        (out / path).write_text(html, "utf-8")
+        (out / path).write_text(INDENT.sub("", html), "utf-8")
 
     for name, context in pages.items():
         write(name, name, **context)
@@ -468,13 +473,23 @@ def _mark(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()[:12]
 
 
+def compact_script(text: str) -> str:
+    return INDENT.sub("", COMMENT.sub("", text))
+
+
+def compact_style(text: str) -> str:
+    return STYLE_SPACE.sub(lambda found: found[1] or "", STYLE_COMMENT.sub("", text)).strip()
+
+
 def _static(folder: Path, translate: Translate) -> str:
     """Kopieer de vaste bestanden en geef hun gezamenlijke kenmerk, dat ook in elke import komt."""
     shutil.copytree(HERE / "static", folder)
     for script in folder.glob("*.js"):
-        script.write_text(COMMENT.sub("", script.read_text("utf-8")), "utf-8")
+        script.write_text(compact_script(script.read_text("utf-8")), "utf-8")
+    style = folder / "stijl.css"
+    style.write_text(compact_style(style.read_text("utf-8")), "utf-8")
     for name, words in translated(texts.BROWSER, translate).items():
-        content = json.dumps(words, ensure_ascii=False, indent=1)
+        content = json.dumps(words, ensure_ascii=False, separators=(",", ":"))
         (folder / f"teksten-{name}.js").write_text(f"export default {content};\n", "utf-8")
     mark = _mark(b"".join(path.read_bytes() for path in sorted(folder.iterdir())))
     for script in folder.glob("*.js"):

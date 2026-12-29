@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 from lexscope.site import figures, size
-from lexscope.site.build import HERE, build, dutch_date
+from lexscope.site.build import HERE, build, compact_style, dutch_date
 from lexscope.store import files
 from lexscope.validate import schema
 from tests.test_older import OLD, add_older
@@ -365,6 +365,18 @@ def test_focus_huidige_pagina_en_resultaat_zijn_waarneembaar(open_page):
             "(getComputedStyle(document.activeElement))"
         )
         assert style[0] == "solid" and style[1] >= 2
+
+
+def test_compact_stijlblad_betekent_voor_de_browser_hetzelfde(open_page):
+    script = """(text) => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(text);
+      return [...sheet.cssRules].map((rule) => rule.cssText);
+    }"""
+    page = open_page()
+    text = (HERE / "static/stijl.css").read_text()
+    rules = page.evaluate(script, text)
+    assert len(rules) > 100 and page.evaluate(script, compact_style(text)) == rules
 
 
 @pytest.mark.parametrize("name", BUDGET)
