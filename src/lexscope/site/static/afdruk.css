@@ -15,7 +15,7 @@
 }
 body { font-size: 10.5pt; }
 
-.skip, .top nav, #taal, #thema, .jump, .small { display: none; }
+.skip, .top nav, #taal, #thema, .jump, .report, .small { display: none; }
 .top .wrap { padding-block: 0; }
 .columns { display: block; }
 .columns > * + * { margin-top: 2rem; }

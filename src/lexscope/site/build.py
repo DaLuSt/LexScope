@@ -25,7 +25,7 @@ from lexscope.normalize import BUDGET, LAPSES
 from lexscope.normalize.texts import UNOFFICIAL_TITLE
 from lexscope.site import agenda, english, exports, figures, search, texts
 from lexscope.site import sectors as sector_table
-from lexscope.site.address import SITE_URL
+from lexscope.site.address import REPORT_URL, SITE_URL
 from lexscope.site.regulations import AMENDMENTS, GROUNDS, shared
 from lexscope.site.size import IMPORTED
 from lexscope.site.texts import Translate, translated
@@ -156,6 +156,7 @@ def _write(
         language=language,
         languages=languages,
         site_url=SITE_URL,
+        report_url=REPORT_URL,
         address=address,
         updated=moment,
         last_run=last_run,

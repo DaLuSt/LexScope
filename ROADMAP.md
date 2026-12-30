@@ -36,7 +36,6 @@ Gevonden bij een meting van de website op 26 december 2026.
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#99 Een fout in de gegevens kunnen melden](https://github.com/DaLuSt/LexScope/issues/99) | medium | Klein | Keuze van het kanaal |
 
 ## Phase 3 – Sector intelligence
 
