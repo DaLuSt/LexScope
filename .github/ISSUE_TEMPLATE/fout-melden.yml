@@ -1,0 +1,28 @@
+name: Fout op de website melden / Report a mistake
+description: Klopt er iets niet op LexScope, of kun je een pagina niet goed gebruiken? / Is something wrong on LexScope, or is a page hard to use?
+labels: ["data-quality"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Deze melding is openbaar.** Zet er geen persoonsgegevens in. Staat de fout ook in de officiële bron? Meld die dan daar.
+
+        **This report is public.** Do not include personal data. Is the mistake also in the official source? Please report it there.
+  - type: input
+    id: dossier
+    attributes:
+      label: Dossier of pagina / Dossier or page
+      description: Het nummer van het dossier of het adres van de pagina. / The number of the dossier or the address of the page.
+    validations:
+      required: true
+  - type: textarea
+    id: fout
+    attributes:
+      label: Wat klopt er niet? / What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: bron
+    attributes:
+      label: Wat moet het zijn, en waar staat dat? / What should it be, and where can we check that?
+      description: Liefst met een link naar de officiële bron. / Preferably with a link to the official source.

@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 import pytest
 
 from lexscope.site import figures, search, sectors, texts
+from lexscope.site.address import REPORT_URL
 from lexscope.site.build import (
     DUTCH,
     HERE,
@@ -1541,3 +1542,17 @@ def test_elke_recente_datum_van_een_dossier_staat_op_de_pagina(tmp_path, dataset
             if 'href="dossier/nl-36777.html"' in part and dates[0] in part and "<h3>" in part
         ][:1]
         assert re.findall(r'datetime="([^"]*)"', item) == dates, name
+
+
+def test_een_fout_melden_kan_vanaf_elk_dossier_met_het_juiste_nummer(tmp_path, dataset):
+    form = (HERE.parents[2] / ".github/ISSUE_TEMPLATE/fout-melden.yml").read_text("utf-8")
+    address, _, query = REPORT_URL.partition("?")
+    assert address == "https://github.com/DaLuSt/LexScope/issues/new"
+    assert query == "template=fout-melden.yml" and "    id: dossier\n" in form
+    build(dataset, tmp_path / "site")
+    for folder in ("", "en/"):
+        site = tmp_path / "site" / folder
+        assert f'href="{escape(REPORT_URL)}"' in (site / "over.html").read_text()
+        for key in dataset.records:
+            html = (site / f"dossier/{key}.html").read_text()
+            assert f'href="{escape(f"{REPORT_URL}&dossier={key}")}"' in html

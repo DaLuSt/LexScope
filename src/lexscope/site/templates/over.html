@@ -46,6 +46,10 @@
 {% endif %}
 <p>{{ _("Vermeld bij hergebruik de licentie van de bron en dat LexScope de gegevens heeft bewerkt.") }}</p>
 
+<h2 id="melden">{{ _("Een fout melden") }}</h2>
+<p>{% trans adres=report_url %}Klopt er iets niet, of kun je een pagina niet goed gebruiken? <a href="{{ adres }}">Meld het op GitHub</a>. Daarvoor heb je een GitHub-account nodig. De beheerder van LexScope leest je melding. Ze is openbaar, dus zet er geen persoonsgegevens in.{% endtrans %}</p>
+<p>{{ _("LexScope herstelt fouten in de eigen verwerking en weergave. Staat de fout in de officiële bron, meld die dan daar. LexScope neemt de verbetering daarna over.") }}</p>
+
 <h2 id="privacy">{{ _("Privacy") }}</h2>
 <p>{% trans %}LexScope plaatst geen cookies en meet geen bezoek. Je keuze voor een licht of donker thema en je keuze bij <a href="mijn.html">Mijn overzicht</a> staan alleen in je eigen browser. LexScope ontvangt ze niet. Andere websites op hetzelfde adres (dalust.github.io) kunnen deze keuzes wel lezen.{% endtrans %}</p>
 </div>

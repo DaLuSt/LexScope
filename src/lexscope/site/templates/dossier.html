@@ -231,6 +231,7 @@
 </div>
 {% macro all_sources() %}{% for name in record.sources %}{{ source_names[name] }}{% if not loop.last %}, {% endif %}{% endfor %}{% endmacro %}
 <p class="note updated">{% trans begin=record.first_fetched|datum, wijziging=record.last_changed|datum, bijgewerkt=moment(updated), bronnen=all_sources() %}LexScope volgt dit dossier sinds {{ begin }}. Laatste wijziging gezien op {{ wijziging }}. Laatst bijgewerkt: {{ bijgewerkt }}. Bronnen: {{ bronnen }}.{% endtrans %}</p>
+<p class="note report">{% trans adres=report_url ~ "&dossier=" ~ (record.id|urlencode) %}Klopt er iets niet? <a href="{{ adres }}">Meld een fout in dit dossier</a> op GitHub.{% endtrans %}</p>
 {# Het adres van deze pagina, alleen op een afdruk. #}
 <p class="note address" hidden>{{ site_url }}{{ language.folder }}{{ page }}</p>
 </article>
