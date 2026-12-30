@@ -37,4 +37,5 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 - Geplande workflows van GitHub starten soms later of een keer niet.
 - Gaat een dossier op in een ander, dan verschijnen recente gebeurtenissen eenmalig opnieuw in de RSS-feed.
 - De wekelijkse linkcontrole volgt `robots.txt` en slaat pagina's over die dat vragen. EUR-Lex gaf scripts tijdens het onderzoek een leeg antwoord; die links zijn dan niet automatisch te controleren.
+- Op een afdruk uit een oudere browser kan tekst ontbreken die op het scherm is ingeklapt, zoals de datums van samengevatte stappen. Klap die eerst uit.
 - De website is gemaakt voor Safari 15, Firefox 89 en Chrome 89 (2021) of nieuwer. De browsertests draaien in de versies van Chromium, Firefox en WebKit (de basis van Safari) die bij Playwright horen. Een test zoekt in de scripts naar bekende functies die de oudste versies missen. Safari zelf, een iPhone en schermlezers zijn niet automatisch getest.

@@ -1,6 +1,7 @@
 import json
 import re
 from collections import Counter
+from datetime import datetime, timedelta
 from html import escape, unescape
 from urllib.parse import quote, unquote, urlsplit
 from xml.etree import ElementTree
@@ -1413,6 +1414,8 @@ def test_elk_dossier_heeft_een_eigen_omschrijving(tmp_path, dataset):
             (found[key],) = re.findall(r'<meta name="description" content="([^"]*)">', html)
             assert f'<meta property="og:description" content="{found[key]}">' in html
             assert "&lt;" not in found[key]
+            title = re.search(r'<meta property="og:title" content="([^"]*)">', html)[1]
+            assert title and f">{title} – LexScope</title>" in html
         assert len(set(found.values())) == len(found)
     html = (tmp_path / "site/dossier/nl-36777.html").read_text()
     text = re.search(r'name="description" content="([^"]*)"', html)[1]
@@ -1477,7 +1480,7 @@ def test_tijdlijn_vat_alleen_gelijke_gewone_stappen_samen():
 
 def test_samengevatte_stappen_staan_met_datum_en_bron_op_de_pagina(tmp_path, dataset):
     record = dataset.records["eu-2025-0001-cod"]
-    source = {"source": "eu-cellar", "note": "", "discovered": "2026-01-01"}
+    source = {"source": "eu-cellar", "discovered": "2026-01-01"}
     record["events"] = [
         {
             "kind": "DELIB_WP_byCONSIL",
@@ -1485,6 +1488,7 @@ def test_samengevatte_stappen_staan_met_datum_en_bron_op_de_pagina(tmp_path, dat
             "date": f"2026-02-0{number}",
             "date_status": FIXED,
             "url": f"https://eur-lex.europa.eu/{number}",
+            "note": f"Notitie {number}",
             **source,
         }
         for number in range(1, 6)
@@ -1497,6 +1501,10 @@ def test_samengevatte_stappen_staan_met_datum_en_bron_op_de_pagina(tmp_path, dat
     for number in range(1, 6):
         assert f'<time datetime="2026-02-0{number}">{number} februari 2026</time>' in inside
         assert f'href="https://eur-lex.europa.eu/{number}"' in inside
+        assert f"Notitie {number}" in inside
+    # Boven de groep staan de eerste en de laatste datum.
+    above = re.findall(r'datetime="([^"]*)"', timeline.partition("<details")[0])
+    assert above == ["2026-02-01", "2026-02-05"]
 
 
 def test_index_heeft_de_datums_waarop_een_lijst_te_sorteren_is():
@@ -1516,3 +1524,20 @@ def test_index_heeft_de_datums_waarop_een_lijst_te_sorteren_is():
     both = [("in-werking", "2027-01-01", EXPECTED), ("toepassing", "2027-01-01", FIXED)]
     assert dates(*both) == (start, start, "2027-01-01", None)
     assert dates(("in-werking", None, "onbekend")) == (start, start, None, None)
+
+
+def test_elke_recente_datum_van_een_dossier_staat_op_de_pagina(tmp_path, dataset):
+    today = datetime.fromisoformat(dataset.meta["generated"]).date()
+    record = dataset.records["nl-36777"]
+    first, *_ = record["events"]
+    dates = [(today - timedelta(days=days)).isoformat() for days in (1, 2, 3)]
+    record["events"] = [{**first, "date": date, "date_status": FIXED} for date in dates]
+    build(dataset, tmp_path / "site", languages=(DUTCH,))
+    for name in ("index", "nieuw"):
+        html = (tmp_path / f"site/{name}.html").read_text()
+        (item,) = [
+            part
+            for part in re.findall(r"<li>(.*?)</li>", html, re.S)
+            if 'href="dossier/nl-36777.html"' in part and dates[0] in part and "<h3>" in part
+        ][:1]
+        assert re.findall(r'datetime="([^"]*)"', item) == dates, name
