@@ -23,7 +23,7 @@ from markupsafe import Markup, escape
 from lexscope.model import Phase
 from lexscope.normalize import BUDGET, LAPSES
 from lexscope.normalize.texts import UNOFFICIAL_TITLE
-from lexscope.site import english, exports, figures, search, texts
+from lexscope.site import agenda, english, exports, figures, search, texts
 from lexscope.site import sectors as sector_table
 from lexscope.site.address import SITE_URL
 from lexscope.site.regulations import AMENDMENTS, GROUNDS, shared
@@ -166,6 +166,7 @@ def _write(
         total=_thousands(len(figures.counted(records)), language),
         today=today,
         is_ahead=figures.is_ahead,
+        upcoming=agenda.upcoming,
         grouped=figures.grouped,
         milestones=figures.MILESTONES,
         notified=_notified(records),
@@ -231,7 +232,7 @@ def _write(
     }
     engine.globals["version"] = _static(out / "static", translate)
     engine.globals["imports"] = lambda name: _imports(out / "static", f"{name}.js")
-    (out / "dossier").mkdir()
+    (out / "dossier").mkdir(exist_ok=True)  # De Nederlandse agenda staat er al.
     (out / "regeling").mkdir()
     if language.code == "en":
         exports.write_feeds(

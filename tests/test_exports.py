@@ -325,7 +325,10 @@ def test_nederlands_bericht_houdt_de_soort_uit_de_gegevens(export):
 
 def test_engelse_feed(english_feeds):
     out = english_feeds()
-    assert sorted(str(p.relative_to(out)) for p in out.rglob("*.*")) == [
+    names = sorted(str(p.relative_to(out)) for p in out.rglob("*.*"))
+    # De agenda per dossier staat in `test_agenda.py`.
+    assert [name for name in names if not re.fullmatch(r"dossier/[^/]+\.ics", name)] == [
+        "agenda.ics",
         "rss.xml",
         "rss/energie.xml",
         "rss/zorg.xml",

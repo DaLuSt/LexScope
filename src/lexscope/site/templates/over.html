@@ -37,6 +37,7 @@
 <p>{{ _("De bestanden worden bijgewerkt bij elke publicatie van de website.") }}</p>
 <ul>
   <li>{% trans dagen=days %}<a href="rss.xml">RSS</a>: ontwikkelingen van de afgelopen {{ dagen }} dagen, voor een feedlezer.{% endtrans %}</li>
+  <li>{% trans %}<a href="agenda.ics">Agenda</a>: komende ingangsdatums en termijnen, voor een agendaprogramma.{% endtrans %}</li>
   <li>{% trans %}<a href="export/dossiers.csv">CSV</a>: één regel per dossier, voor een spreadsheet. Het scheidingsteken is een puntkomma. Bij <a href="dossiers.html">Dossiers</a> kun je ook alleen je selectie downloaden. <code>sector_volgens_lexscope</code> is een indeling van LexScope; <code>sector_volgt_uit</code> geeft de officiële onderwerpen erachter. Een lege cel betekent dat er geen sector bekend is.{% endtrans %}</li>
   <li>{% trans %}<a href="export/dossiers.json">JSON</a>: alle dossiers met tijdlijn, documenten en bronnen. Ook hier zijn de sectoren (<code>sectors</code>) een indeling van LexScope.{% endtrans %}</li>
 </ul>

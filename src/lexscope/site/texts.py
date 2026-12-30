@@ -101,6 +101,11 @@ SECTOR_REASONS = {
 }
 LIST_END = "%(eerdere)s en %(laatste)s"  # Eerdere, met komma's ertussen, en de laatste.
 
+AGENDA = {
+    "title": "LexScope: ingangsdatums en termijnen",
+    "expected": "Verwacht: %(afspraak)s",
+}
+
 FEED = {
     "title": "LexScope: ontwikkelingen in wetgeving",
     "description": (

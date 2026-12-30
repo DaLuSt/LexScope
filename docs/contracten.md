@@ -197,6 +197,17 @@ Frontend linkt pas naar de exports als `exports.py` op dezelfde branch staat. To
 4. `over.html`, onder "Bronnen": een kop "Gegevens hergebruiken" met links naar RSS, CSV en JSON, en de vermelding dat de CSV `;` als scheidingsteken heeft. De licentietekst staat er direct bij.
 5. `tests/test_site.py`: de drie bestanden bestaan na `build()`.
 
+### 3.7 Agenda
+
+`agenda.ics` en `en/agenda.ics`: iCalendar (RFC 5545), gemaakt door `site/agenda.py`. De feeds en de agenda gebruiken dezelfde `Edition`.
+
+- **Welke datums:** de soorten `in-werking`, `toepassing` en `omzettingstermijn` vanaf vandaag, zonder begrotingswetten. Vandaag telt mee, anders verdwijnt een afspraak op de dag zelf.
+- **`dossier/{id}.ics`** heeft elke komende datum van één dossier, ook een vergadering. Het bestand bestaat alleen zolang er zo'n datum is, en de dossierpagina linkt er alleen dan naar. Het is dus geen vast adres.
+- **Eén afspraak** per dossier, soort en dag. Ze duurt de hele dag en toont niemand als bezet. Zijn alle stappen van die dag verwacht, dan begint de naam met "Verwacht:" en is `STATUS` `TENTATIVE`.
+- **`UID`:** de vaste tekst van de `guid` in RSS, dan `{id}/{kind}/{volgnummer}`. Het volgnummer telt alle datums van die soort bij het dossier, ook de voorbije. Zo houdt een afspraak haar `UID` als de datum verschuift. Komt er een eerdere datum bij, dan schuiven de nummers op. Een abonnement haalt altijd alles op en klopt dan weer.
+- **Veilig:** tekst uit een bron kan geen regel of eigenschap toevoegen (`_text`).
+- **De twee adressen en de vorm van `UID` veranderen nooit.** Mensen abonneren zich erop.
+
 ## 4. Toestand van de bronnen (`bronnen.json`)
 
 Een object met de sleutels `tweede-kamer`, `officiele-publicaties`, `bwb` en `eu-cellar`, in die volgorde. In Python is dit `dataset.sources`.
@@ -406,6 +417,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | `sectoren.html` | bestaand; per sector een anker met de sleutel, en `zonder-sector`. Niet in het menu; `over.html`, `dossiers.html` en elke dossierpagina linken ernaar | – |
 | `voorhang.html` | bestaand; ankers `loopt`, `onbekend` en `voorbij`. Niet in het menu; `index.html` en `over.html` linken ernaar zodra er een lijst is | – |
 | `404.html` | bestaand; niet in het menu, niet in zoekmachines | – |
+| `agenda.ics`, en `dossier/{id}.ics` bij een komende datum | bestaand; zie [3.7](#37-agenda) | – |
 | `rss.xml`, `export/dossiers.json`, `export/dossiers.csv` | nieuw (B2, zichtbaar na K) | – |
 
 - `dossier/{id}.html` is een vast adres: RSS, exports en links van anderen rekenen erop. Een ID in `meta["replaced"]` krijgt een verwijspagina, **behalve** als dat ID weer als dossier bestaat.

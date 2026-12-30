@@ -12,7 +12,7 @@ from email.utils import format_datetime
 from pathlib import Path
 
 from lexscope.model import DateStatus
-from lexscope.site import figures
+from lexscope.site import agenda, figures
 from lexscope.site.address import SITE_URL
 from lexscope.site.sectors import DIVIDER, Assignment
 from lexscope.site.texts import FEED, KINDS, ORIGINS, Translate, translated
@@ -74,7 +74,7 @@ def write(
     sectors: dict[str, list[Assignment]],
     base_url: str = SITE_URL,
 ) -> None:
-    """Schrijf de RSS-feeds en de map `export`. `moment` is het moment van de dataset."""
+    """Schrijf de RSS-feeds, de agenda en de map `export`. `moment` is het moment van de dataset."""
     records = sorted(dataset.records.values(), key=lambda record: record["id"])
     (out / "export").mkdir()
     _feeds(out, records, Edition(moment, short_title, sectors, base_url))
@@ -114,11 +114,12 @@ def _page(record: dict, base_url: str) -> str:
 
 
 def _feeds(out: Path, records: list[dict], edition: Edition) -> None:
-    """Eén feed met alles, en een per sector met minstens één dossier.
+    """De agenda, één feed met alles, en een per sector met minstens één dossier.
 
     Een sectorfeed blijft bestaan als er in de periode niets gebeurde: iemand kan erop geabonneerd
     zijn.
     """
+    agenda.write(out, records, edition)
     records, sectors, translate = figures.counted(records), edition.sectors, edition.translate
     title, days = translate(FEED["title"]), {"dagen": figures.RECENT_DAYS}
     _rss(out, "rss.xml", title, translate(FEED["description"]) % days, records, edition)
