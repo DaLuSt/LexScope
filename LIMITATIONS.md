@@ -29,7 +29,7 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 - **Tegenstrijdige EU-gegevens** komen voor. Zulke dossiers zijn gemarkeerd.
 - **Fouten in de bron** verbetert LexScope niet. Liggen twee datums in een onlogische volgorde, dan staat dat in het logboek van de run, niet op de website. Eén geval is bekend: bij 36740-IIA geeft het Staatsblad 24 november 2025 als dag van ondertekening, na de publicatie op 4 november. De titel van de wet noemt 24 september.
 - **De Engelse website** vertaalt niets uit een bron. Titels, onderwerpen, ministeries en commissies van Nederlandse dossiers staan er in het Nederlands. In het Engels vind je een EU-dossier op zijn Engelse titel. De vaste teksten zijn door AI voorgesteld en door de eigenaar goedgekeurd, maar niet nagelezen door een moedertaalspreker of jurist.
-- **Titels:** ontbreekt een Nederlandse EU-titel, dan staat de Engelse er met die vermelding.
+- **Titels:** ontbreekt een Nederlandse EU-titel, dan staat de Engelse er met die vermelding. Heeft een nieuw voorstel nog geen van beide, dan verschijnt het pas als er een is. In het logboek van de run staat om welk voorstel het gaat.
 
 ## Techniek
 
