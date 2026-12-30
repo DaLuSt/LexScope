@@ -57304,8 +57304,8 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gedeeltelijk in werking",
-   "date": "2025-09-20",
+   "phase": "in werking",
+   "date": "2026-12-02",
    "source": "bwb",
    "uncertainty": ""
   },
@@ -57352,13 +57352,13 @@
    },
    {
     "kind": "in-werking",
-    "label": "Inwerkingtreding, datum nog niet bekend",
-    "date": null,
-    "date_status": "onbekend",
+    "label": "Inwerkingtreding",
+    "date": "2026-12-02",
+    "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-242.html",
     "note": "Betreft BWBR0041313",
-    "discovered": "2026-12-25"
+    "discovered": "2026-12-30"
    }
   ],
   "documents": [
@@ -57504,7 +57504,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-30",
   "missing_checks": 0
  },
  {

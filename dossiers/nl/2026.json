@@ -11399,7 +11399,7 @@
    "phase": "gepubliceerd",
    "date": "2026-11-05",
    "source": "officiele-publicaties",
-   "uncertainty": "De ingangsdatum is nog niet bekend."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -11494,13 +11494,13 @@
    },
    {
     "kind": "in-werking",
-    "label": "Inwerkingtreding, datum nog niet bekend",
-    "date": null,
-    "date_status": "onbekend",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-01",
+    "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-368.html",
     "note": "Betreft BWBR0011453",
-    "discovered": "2026-12-25"
+    "discovered": "2026-12-30"
    }
   ],
   "documents": [
@@ -11641,7 +11641,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-30",
   "missing_checks": 0
  },
  {
@@ -33950,6 +33950,9 @@
    ],
    "staatsblad": [
     "stb-2026-487"
+   ],
+   "bwb": [
+    "BWBR0049111"
    ]
   },
   "subjects": [
@@ -33967,7 +33970,7 @@
    "phase": "gepubliceerd",
    "date": "2026-12-21",
    "source": "officiele-publicaties",
-   "uncertainty": "De ingangsdatum is nog niet bekend."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -34109,6 +34112,16 @@
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-487.html",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-01",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-487.html",
+    "note": "Betreft BWBR0049111",
+    "discovered": "2026-12-30"
    }
   ],
   "documents": [
@@ -34203,9 +34216,18 @@
     "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0049111",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0049111",
+    "note": "Wet minimumbelasting 2024"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
+   "bwb",
    "officiele-publicaties",
    "tweede-kamer"
   ],
@@ -34213,7 +34235,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-30",
   "missing_checks": 0
  },
  {
@@ -61366,8 +61388,13 @@
    ],
    "bwb": [
     "BWBR0036702",
+    "BWBR0041278",
     "BWBR0041297",
-    "BWBR0041330"
+    "BWBR0041313",
+    "BWBR0041330",
+    "BWBR0044679",
+    "BWBR0044923",
+    "BWBR0053592"
    ]
   },
   "subjects": [
@@ -61412,7 +61439,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-426.html",
-    "note": "Betreft BWBR0036702, BWBR0041297, BWBR0041330",
+    "note": "Betreft BWBR0036702, BWBR0041278, BWBR0041297, BWBR0041313, BWBR0041330, BWBR0044679, BWBR0044923, BWBR0053592",
     "discovered": "2026-12-25"
    }
   ],
@@ -61443,11 +61470,39 @@
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
    },
    {
+    "kind": "grondslag",
+    "target": "BWBR0005181",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005181",
+    "note": "Woningwet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0037885",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0037885",
+    "note": "Omgevingswet"
+   },
+   {
+    "kind": "grondslag",
+    "target": "BWBR0044679",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0044679",
+    "note": "Aanvullingsbesluit geluid Omgevingswet"
+   },
+   {
     "kind": "wijzigt",
     "target": "BWBR0036702",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0036702",
     "note": "Besluit toegelaten instellingen volkshuisvesting 2015"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0041278",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0041278",
+    "note": "Omgevingsbesluit"
    },
    {
     "kind": "wijzigt",
@@ -61458,10 +61513,31 @@
    },
    {
     "kind": "wijzigt",
+    "target": "BWBR0041313",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0041313",
+    "note": "Besluit kwaliteit leefomgeving"
+   },
+   {
+    "kind": "wijzigt",
     "target": "BWBR0041330",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0041330",
     "note": "Besluit activiteiten leefomgeving"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0044679",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0044679",
+    "note": "Aanvullingsbesluit geluid Omgevingswet"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0044923",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0044923",
+    "note": "Invoeringsbesluit Omgevingswet"
    }
   ],
   "transposition_deadlines": [],
@@ -61473,7 +61549,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-29",
+  "last_changed": "2026-12-30",
   "missing_checks": 0
  },
  {
@@ -63912,6 +63988,9 @@
   "identifiers": {
    "staatsblad": [
     "stb-2026-472"
+   ],
+   "bwb": [
+    "BWBR0011825"
    ]
   },
   "subjects": [
@@ -63948,6 +64027,16 @@
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-472.html",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding, datum nog niet bekend",
+    "date": null,
+    "date_status": "onbekend",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-472.html",
+    "note": "Betreft BWBR0011825",
+    "discovered": "2026-12-30"
    }
   ],
   "documents": [
@@ -63984,17 +64073,25 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-472.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0011825",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011825",
+    "note": "Vreemdelingenbesluit 2000"
    }
   ],
   "transposition_deadlines": [],
   "sources": [
+   "bwb",
    "officiele-publicaties"
   ],
   "source_modified": "2026-12-16",
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-30",
   "missing_checks": 0
  },
  {
@@ -65196,6 +65293,16 @@
   "identifiers": {
    "staatsblad": [
     "stb-2026-492"
+   ],
+   "bwb": [
+    "BWBR0002473",
+    "BWBR0002489",
+    "BWBR0002770",
+    "BWBR0004772",
+    "BWBR0005360",
+    "BWBR0007178",
+    "BWBR0011825",
+    "BWBR0012066"
    ]
   },
   "subjects": [
@@ -65210,7 +65317,7 @@
    "phase": "gepubliceerd",
    "date": "2026-12-21",
    "source": "officiele-publicaties",
-   "uncertainty": "De ingangsdatum is nog niet bekend."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -65232,6 +65339,16 @@
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-492.html",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-01",
+    "date_status": "vastgesteld",
+    "source": "bwb",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-492.html",
+    "note": "Betreft BWBR0002473, BWBR0002489, BWBR0002770, BWBR0004772, BWBR0005360, BWBR0007178, BWBR0011825, BWBR0012066",
+    "discovered": "2026-12-30"
    }
   ],
   "documents": [
@@ -65259,17 +65376,74 @@
     "source": "officiele-publicaties",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-492.html",
     "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0002473",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002473",
+    "note": "Uitvoeringsbesluit Algemene wet inzake rijksbelastingen 1964"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0002489",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002489",
+    "note": "Uitvoeringsbesluit loonbelasting 1965"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0002770",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0002770",
+    "note": "Uitvoeringsbesluit belastingen van rechtsverkeer"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0004772",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0004772",
+    "note": "Uitvoeringsbesluit Invorderingswet 1990"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0005360",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0005360",
+    "note": "Uitvoeringsbesluit accijns"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0007178",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0007178",
+    "note": "Uitvoeringsbesluit belastingen op milieugrondslag"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0011825",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0011825",
+    "note": "Vreemdelingenbesluit 2000"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0012066",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0012066",
+    "note": "Uitvoeringsbesluit inkomstenbelasting 2001"
    }
   ],
   "transposition_deadlines": [],
   "sources": [
+   "bwb",
    "officiele-publicaties"
   ],
   "source_modified": "2026-12-21",
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-30",
   "missing_checks": 0
  },
  {

@@ -61665,5 +61665,532 @@
   "date": "2026-12-29",
   "source": "eu-cellar",
   "source_modified": null
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-36922",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-368.html",
+   "note": "Betreft BWBR0011453"
+  },
+  "new": null,
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:59:12.65+01:00"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-36922",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-368.html",
+   "note": "Betreft BWBR0011453"
+  },
+  "cause": "bron",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:59:12.65+01:00"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-36922",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-05",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
+  },
+  "new": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-05",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "cause": "bron",
+  "date": "2026-11-05",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-10-29T09:59:12.65+01:00"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-37025",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-487.html",
+   "note": "Betreft BWBR0049111"
+  },
+  "cause": "bron",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:41:00.937+01:00"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-37025",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0049111",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0049111",
+   "note": "Wet minimumbelasting 2024"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:41:00.937+01:00"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-37025",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
+  },
+  "new": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-17T10:41:00.937+01:00"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2025-242",
+  "field": "events",
+  "old": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-242.html",
+   "note": "Betreft BWBR0041313"
+  },
+  "new": null,
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-09-19"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2025-242",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2026-12-02",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-242.html",
+   "note": "Betreft BWBR0041313"
+  },
+  "cause": "bron",
+  "date": "2026-12-02",
+  "source": "bwb",
+  "source_modified": "2025-09-19"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2025-242",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2025-09-20",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-12-02",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-02",
+  "source": "bwb",
+  "source_modified": "2025-09-19"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-426",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005181",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005181",
+   "note": "Woningwet"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-01"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-426",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-01"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-426",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0044679",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0044679",
+   "note": "Aanvullingsbesluit geluid Omgevingswet"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-01"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-426",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0041278",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041278",
+   "note": "Omgevingsbesluit"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-01"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-426",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0041313",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041313",
+   "note": "Besluit kwaliteit leefomgeving"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-01"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-426",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0044679",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0044679",
+   "note": "Aanvullingsbesluit geluid Omgevingswet"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-01"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-426",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0044923",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0044923",
+   "note": "Invoeringsbesluit Omgevingswet"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-01"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-472",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-472.html",
+   "note": "Betreft BWBR0011825"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-472",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0011825",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011825",
+   "note": "Vreemdelingenbesluit 2000"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-492.html",
+   "note": "Betreft BWBR0002473, BWBR0002489, BWBR0002770, BWBR0004772, BWBR0005360, BWBR0007178, BWBR0011825, BWBR0012066"
+  },
+  "cause": "bron",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0002473",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002473",
+   "note": "Uitvoeringsbesluit Algemene wet inzake rijksbelastingen 1964"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0002489",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002489",
+   "note": "Uitvoeringsbesluit loonbelasting 1965"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0002770",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002770",
+   "note": "Uitvoeringsbesluit belastingen van rechtsverkeer"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0004772",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004772",
+   "note": "Uitvoeringsbesluit Invorderingswet 1990"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0005360",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005360",
+   "note": "Uitvoeringsbesluit accijns"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0007178",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007178",
+   "note": "Uitvoeringsbesluit belastingen op milieugrondslag"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0011825",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011825",
+   "note": "Vreemdelingenbesluit 2000"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0012066",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0012066",
+   "note": "Uitvoeringsbesluit inkomstenbelasting 2001"
+  },
+  "cause": "bron",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "nl-stb-2026-492",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
+  },
+  "new": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "cause": "bron",
+  "date": "2026-12-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2026-12-30",
+  "dossier": "eu-32026R2704",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-10",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2026-12-30",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "kalender",
+  "date": "2026-12-30",
+  "source": "eu-cellar",
+  "source_modified": null
  }
 ]
