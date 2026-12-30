@@ -247,7 +247,7 @@ def test_alle_dossiers_met_een_pagina_per_ouder_jaar(tmp_path, dataset, language
     assert links == [(f"alle-dossiers-{year}.html", f"{title} {year}") for year in (2024, 2023)]
     assert {path.name for path in out.glob("alle-dossiers-*")} == {link for link, _ in links}
 
-    years = {row["id"]: row["jaar"] for row in read(out, "zoekindex-ouder.json")}
+    years = {row["id"]: row["eerst"][:4] for row in read(out, "zoekindex-ouder.json")}
     for year in ("2024", "2023"):
         html = (out / f"alle-dossiers-{year}.html").read_text()
         assert listed(html) == {name for name in OLD if years[name] == year} != set()

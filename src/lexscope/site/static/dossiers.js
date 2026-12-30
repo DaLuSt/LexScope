@@ -1,6 +1,6 @@
 import { offer } from "./exporteer.js";
 import {
-  BUDGET, dossierEntry, explain, failed, filters, fold, hasFailed, load, make, mentionOlder, once, plural, readUrl,
+  BUDGET, certainty, dossierEntry, dutchDate, explain, failed, filters, fold, hasFailed, load, make, mentionOlder, once, plural, readUrl,
   showList, showUnknown, waiter, writeUrl,
 } from "./gedeeld.js";
 import texts from "./teksten-dossiers.js";
@@ -9,6 +9,8 @@ const form = document.getElementById("filters");
 const budgets = document.getElementById("begrotingen");
 const count = document.getElementById("aantal");
 const results = document.getElementById("resultaten");
+
+const compare = (a, b) => (a < b ? -1 : Number(a > b));
 
 const plain = (text) =>
   text.replace(/[‘’ʼ´\x60]/g, "'").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-");
@@ -42,7 +44,7 @@ function search(row, query) {
   return words.some(Boolean) && words.every((word) => row.text.includes(word));
 }
 
-function matches(row, { q, lijst, sector, ouder, ...exact }) {
+function matches(row, { q, lijst, sector, ouder, volgorde, ...exact }) {
   return (
     (exact.type || row.type !== BUDGET) &&
     Object.entries(exact).every(([name, value]) => row[name] === value) &&
@@ -71,6 +73,7 @@ function part(index, zoektekst, readIndex) {
   own.index = readIndex(async (options) => {
     const content = await load(index, "text", options);
     own.rows = JSON.parse(content);
+    for (const row of own.rows) row.jaar = row.eerst.slice(0, 4);
     own.sources = [[index, content]];
   });
   own.text = once(async (options) => {
@@ -112,6 +115,7 @@ try {
   const ready = waiter(results, count.parentElement, () => {
     explain();
     count.replaceChildren();
+    document.getElementById("zonder-datum").hidden = true;
     offer([], "");
     mention(0);
     showList(results, [], 50, dossierEntry);
@@ -125,10 +129,13 @@ try {
     if (now !== true && !(await now)) return;
     const parts = partsFor(wanted);
     const rows = parts.flatMap((own) => own.rows);
-    // Dezelfde volgorde als in elk bestand apart.
-    const order = (row) => `${row.laatst} ${row.id}`;
-    if (wanted.ouder) rows.sort((a, b) => (order(a) < order(b) ? 1 : -1));
+    // Een keuze heet naar het veld waarop de lijst staat, van oud naar nieuw. Zonder keuze staat de
+    // nieuwste bovenaan. Wat geen datum heeft, staat altijd achteraan.
+    const key = wanted.volgorde ?? "laatst";
+    const way = wanted.volgorde ? 1 : -1;
+    rows.sort((a, b) => !a[key] - !b[key] || way * (compare(a[key], b[key]) || compare(a.id, b.id)));
     const found = rows.filter((row) => matches(row, wanted));
+    document.getElementById("zonder-datum").hidden = !wanted.volgorde || found.every((row) => row[key]);
     explain([wanted.sector], wanted.herkomst && [wanted.herkomst], wanted.type);
     if (wanted.q) {
       // Wie "stb-2026-3" zoekt, ziet die eerst en stb-2026-30 daarna.
@@ -145,7 +152,14 @@ try {
       update(true);
       results.querySelector("li a").focus();
     });
-    const render = (row) => dossierEntry(row, form.querySelector(`#type [value="${row.type}"]`).text);
+    // "Eerste datum, oudste eerst" begint met de naam van de datum.
+    const [name] = form.elements.volgorde.selectedOptions[0].text.split(",");
+    const render = (row) => {
+      const type = form.querySelector(`#type [value="${row.type}"]`).text;
+      if (key === "laatst" || !row[key]) return dossierEntry(row, type);
+      const badges = key === "volgend" ? [certainty(row.verwacht)] : [];
+      return dossierEntry(row, type, `${name}: ${dutchDate(row[key])}`, ...badges);
+    };
     showList(results, found, 50, render, state?.rows);
     if (state) scrollTo(0, state.top);
   };

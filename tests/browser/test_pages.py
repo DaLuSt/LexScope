@@ -408,6 +408,70 @@ def test_filters_zijn_op_een_telefoon_ingeklapt(browser, site, folder, chosen):
     page.close()
 
 
+@pytest.mark.parametrize("folder", ["", "en/"])
+def test_volgorde_klopt_met_de_datums_van_de_dossiers(open_page, dataset, folder):
+    page = open_page(f"{folder}dossiers.html")
+    today = page.locator("#exporteer").get_attribute("data-peildatum")
+    items = [item for item in dataset.records.values() if item["kind"] != "begrotingswet"]
+
+    def ahead(item):
+        dates = [event["date"] for event in item["events"] if figures.is_ahead(event, today)]
+        return min(dates, default="")
+
+    def last(item):
+        events = [event for event in item["events"] if event["date"]]
+        return max((e["date"] for e in events if not figures.is_ahead(e, today)), default="")
+
+    orders = {"laatst": last, "eerst": figures.started, "volgend": ahead}
+    note = page.locator("#zonder-datum")
+    newest = shown(page)
+    dated = sorted((item for item in items if last(item)), key=lambda i: (last(i), i["id"]))
+    assert newest[: len(dated)] == [item["id"] for item in reversed(dated)]
+    expect(note).to_be_hidden()
+    for name, date in orders.items():
+        page.locator("#volgorde").select_option(name)
+        expect(page).to_have_url(re.compile(rf"\?volgorde={name}$"))
+        with_date = sorted((i for i in items if date(i)), key=lambda i: (date(i), i["id"]))
+        found_items = shown(page)
+        assert found_items[: len(with_date)] == [item["id"] for item in with_date], name
+        assert sorted(found_items) == sorted(newest)
+        assert note.is_visible() == (len(with_date) < len(items)), name
+        # Een gedeelde link geeft dezelfde volgorde.
+        assert shown(open_page(f"{folder}dossiers.html?volgorde={name}")) == found_items
+    # Een andere volgorde is geen filter.
+    expect(page.locator(".filters summary")).to_have_text("Filters")
+
+
+def test_lijst_toont_de_datum_waarop_zij_staat(open_page):
+    page = open_page("dossiers.html?volgorde=volgend")
+    row = page.locator("#resultaten li", has=page.locator('a[href="dossier/nl-36777.html"]'))
+    expect(row.locator(".when")).to_contain_text("Volgende datum: 20 januari 2027")
+    expect(row.locator(".when .expected")).to_have_text("verwachte datum")
+    # Wat geen volgende datum heeft, toont wat er altijd staat.
+    expect(page.locator("#resultaten li").last.locator(".when")).not_to_contain_text("Volgende")
+    page = open_page("dossiers.html?volgorde=eerst")
+    expect(page.locator("#resultaten .when").first).to_contain_text("Eerste datum: ")
+    assert not page.locator("#resultaten .expected, #resultaten .fixed").count()
+
+
+def test_volgorde_geldt_ook_voor_zoeken_download_en_terug(open_page):
+    page = open_page("dossiers.html?volgorde=eerst&herkomst=eu")
+    rows = shown(page)
+    assert [row["id"] for row in table(exported(page)[1])] == rows and len(rows) > 1
+    page.locator("#volgorde").select_option("")
+    expect(page).to_have_url(re.compile(r"\?herkomst=eu$"))
+    page.go_back()
+    expect(page.locator("#volgorde")).to_have_value("eerst")
+    assert shown(page) == rows
+    # Het exacte nummer staat bij elke volgorde bovenaan.
+    for order in ("", "laatst", "eerst", "volgend"):
+        assert (
+            shown(open_page(f"dossiers.html?q=stb-2026-1&volgorde={order}"))[0] == "nl-stb-2026-1"
+        )
+    page = open_page("dossiers.html?volgorde=bestaat-niet")
+    expect(page.locator("#onbekend")).to_contain_text("bij Volgorde: “bestaat-niet”")
+
+
 def test_titels_worden_nooit_html(open_page):
     for name in ("dossiers.html?q=onerror", "tijdlijn.html?periode=alles", "alle-dossiers.html"):
         page = open_page(name)
@@ -441,7 +505,7 @@ def test_focus_huidige_pagina_en_resultaat_zijn_waarneembaar(open_page):
         assert style[0] == "solid" and style[1] >= 2
 
 
-@pytest.mark.parametrize("name", ["stijl", "nieuw", "mijn", "afdruk"])
+@pytest.mark.parametrize("name", ["stijl", "nieuw", "mijn", "tijdlijn", "afdruk"])
 def test_compact_stijlblad_betekent_voor_de_browser_hetzelfde(open_page, name):
     script = """(text) => {
       const sheet = new CSSStyleSheet();

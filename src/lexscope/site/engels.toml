@@ -122,6 +122,12 @@
 "Geen selectie" = "No selection"
 "Filters" = "Filters"
 "Filters, %(aantal)s gekozen" = "Filters, %(aantal)s selected"
+"Volgorde" = "Sort by"
+"Meest recente datum, nieuwste eerst" = "Most recent date, newest first"
+"Meest recente datum, oudste eerst" = "Most recent date, oldest first"
+"Eerste datum, oudste eerst" = "First date, oldest first"
+"Volgende datum, eerstkomende eerst" = "Next date, soonest first"
+"Dossiers zonder deze datum staan achteraan." = "Dossiers without this date are listed last."
 "Wis filters" = "Clear filters"
 'Wil je een keuze bewaren? Dat kan bij <a href="mijn.html">Mijn overzicht</a>.' = 'Want to save a selection? You can do that in <a href="mijn.html">My overview</a>.'
 "Deze lijst is niet volledig." = "This list is not complete."

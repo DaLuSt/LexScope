@@ -15,7 +15,10 @@ from lexscope.store import files
 from tests.test_update import run
 
 VOID = {"br", "hr", "img", "input", "link", "meta", "rect"}
-SAME = ("id", "herkomst", "type", "fase", "jaar", "inwerking", "lijst", "laatst", "sector")
+SAME = (
+    *("id", "herkomst", "type", "fase", "eerst", "volgend", "verwacht", "inwerking"),
+    *("lijst", "laatst", "sector"),
+)
 
 
 class Reader(HTMLParser):

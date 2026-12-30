@@ -25,7 +25,7 @@ def index(
             "herkomst": record["origin"],
             "type": record["kind"],
             "fase": record["status"]["phase"],
-            "jaar": figures.started(record)[:4],
+            "eerst": figures.started(record),
             "inwerking": figures.effect(record, today),
             "lijst": figures.selections(record, today),
             "laatst": _last(record, today),
@@ -33,6 +33,13 @@ def index(
         }
         if keys := [item.key for item in sectors[record["id"]]]:
             row["sector"] = keys
+        ahead = [event for event in record["events"] if figures.is_ahead(event, today)]
+        if ahead:
+            row["volgend"] = min(event["date"] for event in ahead)
+            # Is één stap op die dag vastgesteld, dan staat de datum vast.
+            on_day = [e["date_status"] for e in ahead if e["date"] == row["volgend"]]
+            if all(status == DateStatus.EXPECTED for status in on_day):
+                row["verwacht"] = 1
         if record["language"] != language:
             row["taal"] = record["language"]
         rows.append(row)

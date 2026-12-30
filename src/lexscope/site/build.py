@@ -146,7 +146,7 @@ def _write(
     )
     years = defaultdict(list)
     for row in old_rows:
-        years[row["jaar"]].append(row)
+        years[row["eerst"][:4]].append(row)
     counted_older = figures.counted(older)
     engine = environment(replace(language, translate=translate), dutch, subjects)
     kinds = translated(texts.KINDS, translate)
@@ -195,7 +195,7 @@ def _write(
         "tijdlijn.html": {"types": countable},
         "dossiers.html": {
             "types": kinds,
-            "years": sorted({row["jaar"] for row in rows + old_rows} - {""}, reverse=True),
+            "years": sorted({row["eerst"][:4] for row in rows + old_rows} - {""}, reverse=True),
             "effects": translated(texts.EFFECTS, translate),
             "sectors": division["sectors"],
             "sector_choices": sector_choices,

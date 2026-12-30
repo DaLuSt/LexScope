@@ -40,11 +40,15 @@ export function entry(row, when, what, ...badges) {
   );
 }
 
-/** Een dossier met de meest recente datum. */
-export function dossierEntry(row, type) {
+/** Een dossier met de meest recente datum, of met `when` als de lijst op een andere datum staat. */
+export function dossierEntry(row, type, when, ...badges) {
   const last = row.laatst ? fill(texts.latest, { datum: dutchDate(row.laatst) }) : texts.noDateYet;
-  return entry(row, last, `${type}, ${texts.phases[row.fase]}`);
+  return entry(row, when ?? last, `${type}, ${texts.phases[row.fase]}`, ...badges);
 }
+
+/** Of een datum vaststaat. Een verwachting mag nooit een feit lijken. */
+export const certainty = (expected) =>
+  make("span", { class: expected ? "expected" : "fixed" }, expected ? texts.expected : texts.established);
 
 /** De datums uit tijdlijn.json, van oud naar nieuw, met het dossier erbij. */
 export function datesOf(rows, timeline, today) {
@@ -61,9 +65,7 @@ export function datesOf(rows, timeline, today) {
 }
 
 export function dateEntry({ day, row, name, expected, ahead }) {
-  const badge = ahead || expected
-    ? [make("span", { class: expected ? "expected" : "fixed" }, expected ? texts.expected : texts.established)]
-    : [];
+  const badge = ahead || expected ? [certainty(expected)] : [];
   return entry(row, make("time", { datetime: day }, dutchDate(day)), name, ...badge);
 }
 
@@ -183,7 +185,7 @@ export function fold(form) {
   narrow.addEventListener("change", fit);
   fit();
   return () => {
-    const chosen = [...box.querySelectorAll("select")].filter((list) => list.value).length;
+    const chosen = [...box.querySelectorAll("select")].filter((list) => list.value && list.name !== "volgorde").length;
     summary.textContent = chosen ? fill(texts.filtersChosen, { aantal: number(chosen) }) : none;
   };
 }
