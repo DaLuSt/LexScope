@@ -1,5 +1,5 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import in_dutch, unknown_notice, choose, choose_older, script with context %}
+{% from "onderdelen.html" import in_dutch, unknown_notice, choices, choose, choose_older, script with context %}
 {% block title %}{{ _("Tijdlijn") }}{% endblock %}
 {% block head %}{{ script("tijdlijn") }}{% endblock %}
 {% macro list(id, title) %}
@@ -15,11 +15,12 @@
 {{ in_dutch() }}
 <noscript><p class="notice">{% trans %}De tijdlijn werkt alleen met JavaScript. Zonder JavaScript kun je <a href="nieuw.html">recente ontwikkelingen</a> en <a href="alle-dossiers.html">alle dossiers</a> bekijken.{% endtrans %}</p></noscript>
 <form id="filters" class="filters" autocomplete="off" data-index="{{ files.index }}" data-tijdlijn="{{ files.timeline }}"{% if older_count %} data-ouder-index="{{ files.older.index }}" data-ouder-tijdlijn="{{ files.older.timeline }}"{% endif %} hidden>
+  {% call choices() %}
   {{ choose("herkomst", _("Herkomst"), origins.items(), _("Alle")) }}
   {{ choose("type", _("Type"), types.items(), _("Alle typen")) }}
   {{ choose("fase", _("Huidige fase"), phase_names.items(), _("Alle fasen")) }}
   {{ choose("jaar", _("Jaar"), (), _("Alle jaren")) }}
-  <button type="reset">{{ _("Wis filters") }}</button>
+  {% endcall %}
 </form>
 {{ unknown_notice() }}
 <section id="grafiek" aria-labelledby="periode" data-vandaag="{{ today }}" hidden>

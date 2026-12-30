@@ -134,6 +134,7 @@ BROWSER = {
             "Er is ook 1 ouder, afgerond dossier.",
             "Er zijn ook %(aantal)s oudere, afgeronde dossiers.",
         ),
+        "filtersChosen": "Filters, %(aantal)s gekozen",
         "expected": "verwachte datum",
         "established": "vastgestelde datum",
         "loadFailed": (

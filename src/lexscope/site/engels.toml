@@ -120,6 +120,8 @@
 "In werking" = "In force"
 "Kerncijfer" = "Key figure"
 "Geen selectie" = "No selection"
+"Filters" = "Filters"
+"Filters, %(aantal)s gekozen" = "Filters, %(aantal)s selected"
 "Wis filters" = "Clear filters"
 'Wil je een keuze bewaren? Dat kan bij <a href="mijn.html">Mijn overzicht</a>.' = 'Want to save a selection? You can do that in <a href="mijn.html">My overview</a>.'
 "Deze lijst is niet volledig." = "This list is not complete."

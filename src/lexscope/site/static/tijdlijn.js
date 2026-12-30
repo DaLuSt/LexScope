@@ -1,5 +1,5 @@
 import {
-  dateEntry, datesOf, dutchDate, failed, fill, filters, load, make, mentionOlder, number, once, plural, readUrl,
+  dateEntry, datesOf, dutchDate, failed, fill, filters, fold, load, make, mentionOlder, number, once, plural, readUrl,
   showList, showUnknown, waiter, writeUrl,
 } from "./gedeeld.js";
 import texts from "./teksten-tijdlijn.js";
@@ -86,6 +86,7 @@ try {
     jaar.replaceChildren(jaar.options[0], ...[...years].reverse().map((year) => make("option", {}, year)));
   };
 
+  const countChosen = fold(form);
   const draw = () => {
     const { herkomst, type, fase } = filters(form);
     const chosen = events.filter(
@@ -100,6 +101,7 @@ try {
     const highest = Math.max(1, ...[...counts.values()].map(({ nl, eu }) => nl + eu));
 
     form.elements.jaar.value = period.slice(0, 4);
+    countChosen();
     chart.hidden = false;
     heading.textContent = period ? dutchDate(period) : texts.allYears;
     document.getElementById("uit").hidden = !period;

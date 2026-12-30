@@ -1,12 +1,13 @@
 {% extends "basis.html" %}
-{% from "onderdelen.html" import in_dutch, unknown_notice, choose, search_field, search_hint, without_sector, empty_sector, unknown_sector, choose_older, script with context %}
+{% from "onderdelen.html" import in_dutch, unknown_notice, choices, choose, search_field, search_hint, without_sector, empty_sector, unknown_sector, choose_older, script with context %}
 {% block title %}{{ _("Dossiers") }}{% endblock %}
 {% block head %}{{ script("dossiers") }}{% endblock %}
 {% block content %}
 <h1>{{ _("Dossiers") }}</h1>
 <noscript><p class="notice">{% trans %}Zoeken en filteren werkt alleen met JavaScript. Zonder JavaScript kun je <a href="alle-dossiers.html">alle dossiers</a> bekijken.{% endtrans %}</p></noscript>
 <form id="filters" class="filters many" role="search" autocomplete="off" data-index="{{ files.index }}" data-zoektekst="{{ files.text }}"{% if files.older %} data-ouder-index="{{ files.older.index }}" data-ouder-zoektekst="{{ files.older.text }}"{% endif %} hidden>
-  <div class="wide">{{ search_field() }}{{ search_hint() }}</div>
+  <div>{{ search_field() }}{{ search_hint() }}</div>
+  {% call choices() %}
   {{ choose("herkomst", _("Herkomst"), origins.items(), _("Alle")) }}
   {{ choose("type", _("Type"), types.items(), _("Alle typen, zonder begrotingswetten")) }}
   {{ choose("sector", _("Sector"), sector_choices.items(), _("Alle sectoren")) }}
@@ -14,7 +15,7 @@
   {{ choose("jaar", _("Jaar van eerste datum"), years, _("Alle jaren")) }}
   {{ choose("inwerking", _("In werking"), effects.items(), _("Alle")) }}
   {{ choose("lijst", _("Kerncijfer"), lists, _("Geen selectie")) }}
-  <button type="reset">{{ _("Wis filters") }}</button>
+  {% endcall %}
 </form>
 {{ unknown_notice() }}
 <p class="note">{% trans %}Wil je een keuze bewaren? Dat kan bij <a href="mijn.html">Mijn overzicht</a>.{% endtrans %}</p>

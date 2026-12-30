@@ -264,8 +264,26 @@ def open_page(browser, site):
     assert errors == []
 
 
+def open_filters(page):
+    page.locator(".filters summary").click()
+
+
+def folded_and_open(page):
+    """Geeft de beurt een keer zoals de pagina is, en nog eens met ingeklapte filters open."""
+    yield
+    if page.locator(".filters > details:not([open])").count():
+        open_filters(page)
+        yield
+        open_filters(page)  # Klapt ze weer in.
+
+
 def check_page(page):
     """Geen toegankelijkheidsfouten en geen horizontaal schuiven."""
+    for _ in folded_and_open(page):
+        check_state(page)
+
+
+def check_state(page):
     tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
     # Zonder preload haalt axe zelf geen stylesheets op; dat blokkeert ons beveiligingsbeleid.
     results = Axe().run(page, options={"runOnly": tags, "preload": False})
@@ -319,8 +337,9 @@ def test_past_ook_met_aangepaste_tekst(browser, site, reading):
         if name.removeprefix("en/").startswith(SCRIPTED):
             expect(page.locator("#aantal")).not_to_be_empty()
         page.add_style_tag(content=style)
-        assert page.evaluate(OVERFLOWING) == [], name
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+        for _ in folded_and_open(page):
+            assert page.evaluate(OVERFLOWING) == [], name
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
     page.close()
 
 
@@ -344,6 +363,48 @@ def test_onbekend_adres_toont_de_foutpagina(browser, site, address):
         expect(page.get_by_role("heading", level=1)).to_have_text(heading)
     # Alleen het adres zelf ontbreekt, niet de opmaak of een script.
     assert set(failed) == {f"{site}/{address}"}
+    page.close()
+
+
+@pytest.mark.parametrize(
+    ("folder", "chosen"), [("", "Filters, 2 gekozen"), ("en/", "Filters, 2 selected")]
+)
+def test_filters_zijn_op_een_telefoon_ingeklapt(browser, site, folder, chosen):
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.goto(f"{site}/{folder}dossiers.html")
+    results = page.locator("#resultaten li")
+    # Ook zonder schuiven staat er een heel resultaat in beeld.
+    expect(results.first).to_be_in_viewport(ratio=1)
+    summary, origin = page.locator(".filters summary"), page.locator("#herkomst")
+    expect(summary).to_have_text("Filters")
+    expect(origin).to_be_hidden()
+    expect(page.locator("#q")).to_be_visible()
+
+    # Ingeklapt is te zien dat de lijst gefilterd is. Een zoekvraag staat al in beeld.
+    page.goto(f"{site}/{folder}dossiers.html?herkomst=eu&type=richtlijn&q=e")
+    expect(summary).to_have_text(chosen)
+    expect(origin).to_be_hidden()
+
+    summary.focus()
+    page.keyboard.press("Enter")
+    expect(origin).to_be_visible()
+    origin.select_option("")
+    page.locator("#type").select_option("")
+    expect(summary).to_have_text("Filters")
+    expect(origin).to_be_visible()
+
+    # Op een breed scherm staat alles er altijd, zonder knop.
+    page.keyboard.press("Escape")
+    summary.click()
+    page.set_viewport_size({"width": 1280, "height": 844})
+    expect(origin).to_be_visible()
+    expect(summary).to_be_hidden()
+    page.set_viewport_size({"width": 390, "height": 844})
+    expect(origin).to_be_hidden()
+
+    page.goto(f"{site}/{folder}tijdlijn.html?herkomst=eu&periode=2026")
+    expect(summary).to_have_text(chosen)
+    expect(origin).to_be_hidden()
     page.close()
 
 
@@ -650,6 +711,7 @@ def test_export_houdt_regels_met_lastige_tekens_heel(open_page, tmp_path):
 
 def test_export_volgt_de_filters(open_page):
     page = open_page("dossiers.html", "mobiel", "dark")
+    open_filters(page)
     notice = page.locator("#export-melding")
     page.get_by_label("Herkomst").select_option("eu")
     expect(exporter(page)).to_have_text(f"Download {found(page)} dossiers (CSV)")
@@ -666,6 +728,7 @@ def test_export_volgt_de_filters(open_page):
 
 def test_export_begint_niet_twee_keer_en_houdt_de_focus(open_page):
     page = open_page("dossiers.html", "mobiel")
+    open_filters(page)
     waiting, downloads = [], []
     page.route("**/dossiers.csv", lambda route: waiting.append(route))
     page.on("download", lambda download: downloads.append(download))
@@ -835,6 +898,7 @@ def test_elk_aantal_op_de_sectorpagina_klopt_met_de_lijst(open_page):
 
 def test_sectorfilter_zegt_dat_de_lijst_niet_volledig_is(open_page):
     page = open_page("dossiers.html", "mobiel")
+    open_filters(page)
     note = page.locator("#sector-uitleg")
     assert note.inner_text().strip() == ""
     page.get_by_label("Sector").select_option("Automotive en voertuigindustrie")
@@ -2382,8 +2446,9 @@ def test_oudere_dossiers_passen_met_aangepaste_tekst(older, browser, site, readi
         if "alle" not in name:
             expect(page.locator("#ouder")).to_be_visible()
         page.add_style_tag(content=style)
-        assert page.evaluate(OVERFLOWING) == [], name
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+        for _ in folded_and_open(page):
+            assert page.evaluate(OVERFLOWING) == [], name
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
     page.close()
 
 
