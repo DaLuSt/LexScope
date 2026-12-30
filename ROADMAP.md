@@ -55,7 +55,6 @@ Wat hier eerder gepland was, is gebouwd of onderzocht. Het advies is om e-mailme
 
 | Issue | Prioriteit | Omvang | Afhankelijk van |
 |---|---|---|---|
-| [#100 Agenda met ingangsdatums en omzettingstermijnen](https://github.com/DaLuSt/LexScope/issues/100) | low | Klein | – |
 
 ## Phase 6 – Advanced intelligence & AI
 

@@ -38,6 +38,7 @@
     </div>
     {% endfor %}
   </dl>
+  {% if upcoming(record, today) %}<p class="more"><a href="{{ record.id }}.ics">{{ _("Zet de komende datums in je agenda") }}</a></p>{% endif %}
   <p class="more"><a href="{{ record.url }}">{{ _("Bekijk bij de officiële bron") }}</a></p>
   <p class="note">{% trans bron=source_names[record.status.source] %}Status afgeleid uit gegevens van {{ bron }}{% endtrans %}</p>
 </div>

@@ -16,6 +16,7 @@ LexScope is een openbare website die Nederlandse en Europese wetgeving volgt, va
 - Een website met dashboard, dossierpagina's, zoeken en filters, een tijdlijn en een statuspagina voor de bronnen, als statische HTML.
 - Dezelfde website in het Engels, onder [`/en/`](https://dalust.github.io/LexScope/en/). Titels van Nederlandse dossiers blijven Nederlands.
 - Sectoren bij dossiers, afgeleid van officiële onderwerpen met een vaste tabel.
+- Een agenda met komende ingangsdatums en omzettingstermijnen, om je op te abonneren: [`agenda.ics`](https://dalust.github.io/LexScope/agenda.ics).
 - RSS-feeds, voor alles en per sector, en een CSV- en JSON-export van alle dossiers, bij elke publicatie bijgewerkt.
 - Een dagelijkse workflow die de gegevens bijwerkt, op branch `data` opslaat en de website publiceert.
 - Een wekelijkse workflow die de bronnen, de opgeslagen dataset en links naar de bronnen nakijkt.

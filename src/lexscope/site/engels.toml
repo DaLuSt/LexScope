@@ -19,6 +19,8 @@
 "Oudere dossiers uit %(jaar)s" = "Older dossiers from %(jaar)s"
 'Achter elk dossier staan de herkomst, de fase en, als die bekend is, de sector. <a href="sectoren.html">Hoe LexScope een sector bepaalt</a>' = 'Each dossier is listed with its origin, its stage and, if known, its sector. <a href="sectoren.html">How LexScope assigns a sector</a>'
 "LexScope volgt Nederlandse en Europese wetgeving, van voorstel tot inwerkingtreding." = "LexScope tracks Dutch and European legislation, from proposal to entry into force."
+"LexScope: ingangsdatums en termijnen" = "LexScope: start dates and deadlines"
+"Verwacht: %(afspraak)s" = "Expected: %(afspraak)s"
 "LexScope: ontwikkelingen in wetgeving" = "LexScope: developments in legislation"
 "Naar de inhoud" = "Skip to content"
 "Wetgevingsmonitor Nederland &amp; Europa" = "Dutch &amp; European legislation monitor"
@@ -50,6 +52,7 @@
 "<strong>%(naam)s</strong> sinds %(datum)s" = "<strong>%(naam)s</strong> since %(datum)s"
 'Een publicatie in het Staatsblad noemt dit dossier. Zie <a href="#verwant">Genoemde stukken</a>.' = 'A publication in the Bulletin of Acts and Decrees mentions this dossier. See <a href="#verwant">Documents mentioned</a>.'
 "Geen datum bekend" = "No date known"
+"Zet de komende datums in je agenda" = "Add the upcoming dates to your calendar"
 "Bekijk bij de officiële bron" = "View at the official source"
 "Status afgeleid uit gegevens van %(bron)s" = "Status derived from data from %(bron)s"
 "De bron spreekt zichzelf tegen." = "The source contradicts itself."
@@ -223,6 +226,7 @@
 "Op de Nederlandse gegevens is CC0 1.0 van toepassing. Voor inhoud van de Europese Unie geldt CC BY 4.0: © Europese Unie. LexScope heeft de gegevens samengevoegd en bewerkt." = "CC0 1.0 applies to the Dutch data. CC BY 4.0 applies to European Union content: © European Union. LexScope has combined and edited the data."
 "Gegevens hergebruiken" = "Reusing the data"
 "De bestanden worden bijgewerkt bij elke publicatie van de website." = "The files are updated each time the website is published."
+'<a href="agenda.ics">Agenda</a>: komende ingangsdatums en termijnen, voor een agendaprogramma.' = '<a href="agenda.ics">Calendar</a>: upcoming start dates and deadlines, for a calendar app.'
 '<a href="rss.xml">RSS</a>: ontwikkelingen van de afgelopen %(dagen)s dagen, voor een feedlezer.' = '<a href="rss.xml">RSS</a>: developments of the past %(dagen)s days, for a feed reader.'
 '<a href="export/dossiers.csv">CSV</a>: één regel per dossier, voor een spreadsheet. Het scheidingsteken is een puntkomma. Bij <a href="dossiers.html">Dossiers</a> kun je ook alleen je selectie downloaden. <code>sector_volgens_lexscope</code> is een indeling van LexScope; <code>sector_volgt_uit</code> geeft de officiële onderwerpen erachter. Een lege cel betekent dat er geen sector bekend is.' = '<a href="export/dossiers.csv">CSV</a>: one row per dossier, for a spreadsheet. The separator is a semicolon. Under <a href="dossiers.html">Dossiers</a> you can also download just your selection. <code>sector_volgens_lexscope</code> is a LexScope classification; <code>sector_volgt_uit</code> gives the official subjects behind it. An empty cell means that no sector is known.'
 '<a href="export/dossiers.json">JSON</a>: alle dossiers met tijdlijn, documenten en bronnen. Ook hier zijn de sectoren (<code>sectors</code>) een indeling van LexScope.' = '<a href="export/dossiers.json">JSON</a>: all dossiers with timeline, documents and sources. Here too, the sectors (<code>sectors</code>) are a LexScope classification.'
