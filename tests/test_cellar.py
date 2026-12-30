@@ -552,3 +552,60 @@ def test_blijvend_onbruikbaar_antwoord_geeft_een_fout():
     client = cellar._Client(1, lambda url, params: b"", lambda _: None)
     with pytest.raises(SourceError, match="geen CSV-antwoord"):
         client.members("", SINCE)
+
+
+WAITING, READY = "52026PC0704", "52026PC0001"
+
+
+def proposals_with_titles(languages):
+    """Een bron met twee voorstellen. `languages` geeft per nummer de talen met een titel."""
+
+    def get(url, params):
+        query = params["query"]
+        if "VALUES ?celex" not in query:
+            return csv_of(["celex"], *[[c] for c in languages])
+        ids = re.findall(r'"(5\d{4}PC\d{4})"', query)
+        columns = re.search(r"SELECT DISTINCT (.*?) WHERE", query)[1].replace("?", "").split()
+        if "language" in columns:
+            codes = [(c, code) for c in ids for code in languages[c]]
+            if "VALUES ?language" in query:
+                codes = [(c, code) for c, code in codes if code in ("NLD", "ENG")]
+            rows = [[c, f"{cellar.AUTHORITY}/language/{code}", f"{code} {c}"] for c, code in codes]
+            return csv_of(columns, *[row[: len(columns)] for row in rows])
+        if columns[-1] == "value":
+            return csv_of(columns, *[[c, f"{CDM}work_date_document", "2026-12-21"] for c in ids])
+        return csv_of(columns, *[[c, *["x"] * (len(columns) - 1)] for c in ids])
+
+    return get
+
+
+def test_voorstel_zonder_vertaalde_titel_houdt_de_rest_niet_tegen(capsys):
+    """Zoals 52026PC0704 op 29 en 30 december 2026: alleen een Franse titel."""
+    found = cellar.fetch_proposals(
+        SINCE, runs=1, get=proposals_with_titles({WAITING: ["FRA"], READY: ["NLD"]})
+    )
+    assert set(found) == {READY}
+    assert f"{WAITING} heeft nog geen Nederlandse of Engelse titel" in capsys.readouterr().out
+    # Komt er een vertaling, dan staat het er gewoon bij.
+    later = cellar.fetch_proposals(
+        SINCE,
+        known=found,
+        runs=1,
+        get=proposals_with_titles({WAITING: ["FRA", "ENG"], READY: ["NLD"]}),
+    )
+    assert later[WAITING]["titles"] == {"ENG": f"ENG {WAITING}"}
+
+
+def test_zonder_enige_titel_blijft_het_een_fout():
+    """Dan kan het antwoord van de bron onvolledig zijn."""
+    with pytest.raises(SourceError, match=f"titel ontbreekt bij {WAITING}"):
+        cellar.fetch_proposals(
+            SINCE, runs=1, get=proposals_with_titles({WAITING: [], READY: ["NLD"]})
+        )
+
+
+def test_bekend_voorstel_verliest_zijn_titel_niet_stil():
+    known = {WAITING: {"celex": WAITING, "document_date": ["2026-12-21"], "events": []}}
+    get = proposals_with_titles({WAITING: ["FRA"], READY: ["NLD"]})
+    with pytest.raises(SourceError, match=f"titel ontbreekt bij {WAITING}"):
+        cellar.fetch_proposals(SINCE, known=known, runs=1, get=get)

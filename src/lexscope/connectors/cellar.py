@@ -116,8 +116,13 @@ OPTIONAL {{ ?m cdm:measure_national_implementing_number_official_journal ?number
 OPTIONAL {{ ?m cdm:measure_national_implementing_date_official_journal ?date }}
 """
 ADOPTING = f"?a cdm:{ADOPTS} ?w ; cdm:resource_legal_id_celex ?act ."
+TITLE_LANGUAGES = {"NLD", "ENG"}
 TITLES = f"""
 VALUES ?language {{ <{AUTHORITY}/language/NLD> <{AUTHORITY}/language/ENG> }}
+?x cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language ?language ;
+   cdm:expression_title ?title .
+"""
+ANY_LANGUAGE = """
 ?x cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language ?language ;
    cdm:expression_title ?title .
 """
@@ -159,14 +164,14 @@ def fetch_proposals(
 
     `known` zijn de voorstellen van de vorige keer. Die blijven gevolgd als ze niet meer lopen, en
     naar een gebeurtenis die nu ontbreekt, wordt opnieuw gevraagd.
+
+    Een nieuw voorstel staat soms eerst alleen in een andere taal in de bron. Dat ene voorstel
+    wacht dan op een volgende run; de rest gaat door.
     """
     known = known or {}
     client = _Client(runs, get)
-    items = client.items(
-        client.members(NEW_PROPOSALS, since)
-        | client.members(PENDING_PROPOSALS, since)
-        | client.existing(known)
-    )
+    members = client.members(NEW_PROPOSALS, since) | client.members(PENDING_PROPOSALS, since)
+    items = client.items(members | client.existing(known), may_wait=members - known.keys())
     client.complete(
         items, client.add_dossier_facts, lambda item: all(item.get(f) for f in PROPOSAL_FIELDS)
     )
@@ -316,14 +321,33 @@ class _Client:
         """Welke van deze nummers de bron (nog) kent."""
         return {celex for celex, _ in self.details(numbers, ("w",), "")}
 
-    def items(self, members: set[str]) -> dict[str, dict]:
-        """Maak per CELEX-nummer een record met kenmerken en titels."""
+    def items(self, members: set[str], may_wait: Iterable[str] = ()) -> dict[str, dict]:
+        """Maak per CELEX-nummer een record met kenmerken en titels.
+
+        Nummers in `may_wait` mogen ontbreken zolang hun titel nog niet is vertaald.
+        """
         items: dict[str, dict] = {celex: {"celex": celex} for celex in sorted(members)}
         self.complete(items, self.add_work_facts, lambda i: "document_date" in i, "documentdatum")
         for item in items.values():
             item["titles"] = {}
-        self.complete(items, self.add_titles, lambda item: item["titles"], "titel")
+        self.complete(items, self.add_titles, lambda item: item["titles"])
+        for celex in self.untranslated(c for c in may_wait if not items[c]["titles"]):
+            print(f"let op: {celex} heeft nog geen Nederlandse of Engelse titel en wacht")
+            del items[celex]
+        # Ook voor de rest is al herhaald. Zonder titel klopt het antwoord van de bron niet.
+        if missing := [celex for celex, item in items.items() if not item["titles"]]:
+            raise SourceError(f"titel ontbreekt bij {', '.join(missing[:5])}")
         return items
+
+    def untranslated(self, numbers: Iterable[str]) -> list[str]:
+        """Welke van deze nummers wel een titel hebben, maar niet in het Nederlands of Engels.
+
+        Noemt de bron helemaal geen titel, dan kan het antwoord onvolledig zijn. Dat telt niet mee.
+        """
+        found = defaultdict(set)
+        for celex, language in self.details(numbers, ("language",), ANY_LANGUAGE):
+            found[celex].add(_code(language))
+        return sorted(celex for celex, codes in found.items() if not codes & TITLE_LANGUAGES)
 
     def complete(self, items: dict[str, dict], load, done, required: str = "") -> None:
         """Laad details en herhaal dat voor records waar ze nog ontbreken."""
