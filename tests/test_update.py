@@ -35,7 +35,7 @@ CASE = {
 def run(root, raw, *, days=0, failing=(), accept=()):
     raw = {VOORHANG: [CASE], **raw}
 
-    def fetch_all(since, previous):
+    def fetch_all(since, previous, today):
         return {
             name: Outcome(name, None, "HTTP 503", 0)
             if name in failing
@@ -793,7 +793,7 @@ def test_oudere_dataset_zonder_moment_van_de_gegevens(tmp_path, raw):
 def test_overgeslagen_bron_heeft_een_eigen_status(tmp_path, raw):
     run(tmp_path, raw)
 
-    def fetch_all(since, previous):
+    def fetch_all(since, previous, today):
         result = {name: Outcome(name, raw[name], None, 0) for name in SOURCES}
         result[VOORHANG] = Outcome(VOORHANG, [CASE], None, 0)
         result["bwb"] = Outcome("bwb", None, "Staatsblad is niet opgehaald", 0, skipped=True)
@@ -886,3 +886,21 @@ def test_dossier_zonder_datum_wordt_bewaard(tmp_path, raw):
     files.write(tmp_path, dataset, [], "2026-12-24")
     assert files.read(tmp_path).records == dataset.records
     assert (tmp_path / "dossiers/nl/onbekend.json").exists()
+
+
+def test_na_nieuwe_regels_wordt_het_bwb_helemaal_opnieuw_gevraagd(tmp_path, raw):
+    """Anders missen oude publicaties wat de nieuwe regels nodig hebben."""
+    asked = []
+
+    def fetch_all(since, previous, today):
+        asked.append((today.isoformat(), sorted(previous)))
+        return {name: Outcome(name, None, "HTTP 503", 0) for name in (*SOURCES, VOORHANG)}
+
+    run(tmp_path, raw)
+    later = START + timedelta(days=1)
+    update(tmp_path, SETTINGS, later, fetch_all=fetch_all)
+    previous_rules(tmp_path)
+    update(tmp_path, SETTINGS, later, fetch_all=fetch_all)
+    others = sorted(set(SOURCES) - {"bwb"})
+    assert asked == [("2026-12-25", sorted(SOURCES)), ("2026-12-25", others)]
+    assert "bwb" in files.read(tmp_path).raw
