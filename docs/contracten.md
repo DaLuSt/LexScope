@@ -69,8 +69,8 @@ def write(
 |---|---|---|
 | `rss.xml` | Alle ontwikkelingen van de afgelopen 30 dagen | circa 0,5 MB, 719 items |
 | `rss/{sleutel}.xml` | Dezelfde ontwikkelingen, per sector | 18 bestanden, samen 0,6 MB; de grootste 118 kB |
-| `export/dossiers.json` | Alle dossiers, volledig | circa 6 MB |
-| `export/dossiers.csv` | Alle dossiers, één regel per dossier | klein |
+| `export/dossiers.json` | Alle dossiers, volledig ([behalve dossiers die 15 jaar stilstaan](#510-dossiers-die-al-15-jaar-stilstaan)) | circa 6 MB |
+| `export/dossiers.csv` | Alle dossiers, één regel per dossier ([behalve dossiers die 15 jaar stilstaan](#510-dossiers-die-al-15-jaar-stilstaan)) | klein |
 
 Alles is UTF-8. Deze paden veranderen niet meer na publicatie.
 
@@ -574,6 +574,14 @@ Al het andere is standaard zichtbaar. Een ouder dossier zit dus nooit in een ker
 - **Zonder oudere dossiers** zijn er geen extra bestanden of pagina's, en staat er nergens iets over.
 - **Volledig blijven** `dossier/{id}.html`, `export/`, de feeds, `sectoren.html` en het totaal op het dashboard.
 - **Grens:** vlak na een publicatie kan een browser bestanden uit twee publicaties krijgen. Een dossier kan dan kort in allebei staan of in geen van beide. De download controleert de kenmerken en geeft dan geen bestand.
+
+### 5.10 Dossiers die al 15 jaar stilstaan
+
+`figures.quiet` is de enige plek met de regel. Liggen alle datums van een dossier vóór vandaag min 15 jaar, dan staat het in geen lijst, telling, feed, zoekindex of download. Het gaat om dezelfde datums als bij 5.9, dus ook die van documenten. De status telt niet mee: een voorstel kan officieel nog openstaan. Zonder datum is niet bekend hoelang een dossier stilstaat, en blijft het zichtbaar.
+
+- **De pagina blijft** in elke taal, met hetzelfde adres. Ze staat ook nog in `sitemap.xml`, en andere dossiers en regelingen kunnen ernaar linken.
+- **De dataset verandert niet.** Komt er een nieuw document of een nieuwe stap bij, dan staat het dossier na de volgende run weer in de lijsten.
+- Op 31 december 2026 waren het er vier: `nl-29757`, `nl-30309`, `nl-30417` en `nl-31108`.
 
 ## 6. Opdrachten en afsluitcodes
 

@@ -102,7 +102,8 @@ def build(dataset: Dataset, out: Path, languages: tuple[Language, ...] = LANGUAG
         shutil.rmtree(out)
     out.mkdir(parents=True)
     moment = _local(dataset.meta["generated"])
-    exports.write(out, dataset, moment=moment, short_title=short_title, sectors=sectors)
+    listed = _listed(dataset, moment.date().isoformat())
+    exports.write(out, listed, moment=moment, short_title=short_title, sectors=sectors)
     for language in languages:
         _write(dataset, out, language, languages, table, sectors)
     changed = {f"dossier/{key}.html": item["last_changed"] for key, item in dataset.records.items()}
@@ -131,11 +132,15 @@ def _write(
     out = site / language.folder
     moment = _local(dataset.meta["generated"])
     today = moment.date().isoformat()
-    records = list(dataset.records.values())
+    # Een dossier dat al heel lang stilstaat, heeft alleen nog zijn eigen pagina.
+    everything = list(dataset.records.values())
+    records = list(_listed(dataset, today).records.values())
     sources = _sources(dataset)
     last_run = max((source["last_attempt"] for source in sources), default=moment)
     division = sector_table.overview(
-        figures.counted(original.records.values()), table, lambda name: subjects.get(name, name)
+        figures.counted(_listed(original, today).records.values()),
+        table,
+        lambda name: subjects.get(name, name),
     )
     # Oudere, afgeronde dossiers staan in eigen bestanden, en op een eigen pagina per jaar.
     current, older = [], []
@@ -170,7 +175,7 @@ def _write(
         upcoming=agenda.upcoming,
         grouped=figures.grouped,
         milestones=figures.MILESTONES,
-        notified=_notified(records),
+        notified=_notified(everything),
         voorhang=bool(dataset.voorhang.get("data_from")),
         sector_totals=division["totals"],
         sector_unknown=division["without"],
@@ -277,12 +282,12 @@ def _write(
         # kloppen daar niet, en de tekst staat er in elke taal.
         root = urlsplit(SITE_URL).path
         write("404.html", "404.html", root=root, others=[], translations=others)
-    owners = _owners(records)
-    mentions = _mentions(records, owners)
-    regulations = _regulations(records)
-    amended_by = _incoming(records, regulations, AMENDMENTS)
-    grounded = _incoming(records, regulations, GROUNDS)
-    pooled = shared(records, today)
+    owners = _owners(everything)
+    mentions = _mentions(everything, owners)
+    regulations = _regulations(everything)
+    amended_by = _incoming(everything, regulations, AMENDMENTS)
+    grounded = _incoming(everything, regulations, GROUNDS)
+    pooled = shared(everything, today)
     for number, regulation in pooled.items():
         write(
             f"regeling/{number}.html",
@@ -290,7 +295,7 @@ def _write(
             regulation=regulation,
             owner=regulations.get(number),
         )
-    for record in records:
+    for record in everything:
         write(
             f"dossier/{record['id']}.html",
             "dossier.html",
@@ -314,6 +319,12 @@ def _write(
     for old, new in dataset.meta["replaced"].items():
         if new in dataset.records and old not in dataset.records:
             write(f"dossier/{old}.html", "verplaatst.html", target=dataset.records[new])
+
+
+def _listed(dataset: Dataset, today: str) -> Dataset:
+    """Wat in de lijsten, tellingen, feeds en downloads hoort."""
+    records = {k: r for k, r in dataset.records.items() if not figures.quiet(r, today)}
+    return replace(dataset, records=records)
 
 
 def address(language: Language, page: str) -> str:
