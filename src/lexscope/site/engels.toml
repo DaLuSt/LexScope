@@ -215,6 +215,7 @@
 "<strong>Nederland:</strong> wetsvoorstellen, wetten en algemene maatregelen van bestuur (AMvB's). Begrotingswetten vind je bij <a href=\"dossiers.html?type=begrotingswet\">Dossiers</a>; ze tellen niet mee in de cijfers en staan niet in de tijdlijn." = '<strong>The Netherlands:</strong> bills, Acts and orders in council (AMvBs). You will find budget Acts under <a href="dossiers.html?type=begrotingswet">Dossiers</a>; they are not counted in the figures and do not appear on the timeline.'
 "<strong>Europese Unie:</strong> voorstellen van de Commissie en vastgestelde verordeningen en richtlijnen." = "<strong>European Union:</strong> Commission proposals and adopted regulations and directives."
 "LexScope volgt dossiers vanaf %(datum)s, en oudere dossiers die toen nog liepen." = "LexScope tracks dossiers from %(datum)s onwards, and older dossiers that were still in progress at that time."
+"Is er in een dossier al 15 jaar niets gebeurd, dan staat het niet in de lijsten en tellingen. De eigen pagina blijft bestaan." = "If nothing has happened in a dossier for 15 years, it is left out of the lists and counts. Its own page remains available."
 "Wat ontbreekt" = "What is missing"
 "Gedelegeerde en uitvoeringsverordeningen van de EU." = "EU delegated and implementing regulations."
 "Voorbereiding van AMvB's: die zijn pas zichtbaar vanaf hun publicatie in het Staatsblad." = "Preparation of orders in council: these only become visible once they are published in the Bulletin of Acts and Decrees (Staatsblad)."
