@@ -40,7 +40,8 @@ DIRECTIVE = re.compile(r"3\d{4}L")  # CELEX-nummer van een vastgestelde richtlij
 CONTENT_DATES = {"in-werking", "toepassing", "omzettingstermijn", "einde-geldigheid"}
 # Mijlpalen voor de tijdlijn. Alle andere stappen staan op de dossierpagina.
 MILESTONES = {
-    *("ingediend", "tk-aangenomen", "tk-verworpen", "ek-besluit", "gepubliceerd", "in-werking"),
+    *("ingediend", "tk-aangenomen", "tk-verworpen", "ek-besluit", "ingetrokken"),
+    *("gepubliceerd", "in-werking"),
     *("toepassing", "omzettingstermijn", "einde-geldigheid", "voorstel"),
     *("ADP_PROPLEG_byCOM", "ADP_byCOM", "ADP_R1_POS_byEP", "ADP_APPRGEN_byCONSIL"),
     *("ENDORSE_AGRPROV_COREPER_byCONSIL", "APR_R2_POS_CONSIL_byEP", "APR_R1_byCONSIL"),

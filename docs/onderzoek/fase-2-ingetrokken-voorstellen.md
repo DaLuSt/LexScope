@@ -4,6 +4,8 @@ Onderzoek voor [#123](https://github.com/DaLuSt/LexScope/issues/123), uitgevoerd
 
 De vraag: is officieel vast te stellen dat een Nederlands wetsvoorstel is ingetrokken?
 
+**Stand op 31 december 2026:** het voorstel hieronder is goedgekeurd en gebouwd. Noemt het onderwerp het nummer van een ander voorstel, dan telt de brief niet mee.
+
 ## Conclusie
 
 1. **Ja, met de intrekkingsbrief.** De intrekking gebeurt bij die brief zelf. Een apart veld of besluit voor een intrekking is er niet.

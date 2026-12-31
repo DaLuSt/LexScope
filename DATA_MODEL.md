@@ -126,7 +126,7 @@ Een voorhangzaak is geen dossier. Ze telt niet mee in cijfers, exports en zoeken
 | in behandeling bij de Tweede Kamer | in behandeling bij Parlement en Raad | gedeeltelijk in werking |
 | aangenomen door de Tweede Kamer | voorlopig akkoord | in werking |
 | besluit Eerste Kamer genomen | vastgesteld | niet meer geldig |
-| aangenomen door de Eerste Kamer | ingetrokken | |
+| aangenomen door de Eerste Kamer | | ingetrokken |
 | verworpen | | |
 | beëindigd, reden onbekend | | |
 
@@ -134,6 +134,7 @@ De fase wordt bij elke run opnieuw afgeleid uit de gebeurtenissen. De belangrijk
 
 - **Van voorstel naar wet (Nederland).** Een dossiernummer in het Staatsblad is geen bewijs dat dat voorstel wet is geworden. Noemt het Basiswettenbestand precies één dossier, dan geldt dat. Anders telt het nummer alleen als het Staatsblad er één noemt en het voorstel volgens de Tweede Kamer niet meer loopt.
 - **Besluit Eerste Kamer.** De uitkomst komt uit de brief van de Eerste Kamer. Die geeft de fase "aangenomen door de Eerste Kamer" of "verworpen". Is de brief niet automatisch te lezen, dan gelden de Handelingen, met de datum van de vergadering. Geven die ook geen uitkomst, dan is de fase "besluit Eerste Kamer genomen" en staat dat erbij. De datum van een brief is die bij de Tweede Kamer en kan een dag na de stemming liggen, soms meer. Is een latere brief ook niet aan de titel als besluit te herkennen, dan blijft de fase "aangenomen door de Tweede Kamer", met die onzekerheid erbij.
+- **Ingetrokken (Nederland).** Dat volgt uit de brief waarmee de regering of een Kamerlid het voorstel intrekt. De Tweede Kamer moet de brief aan het voorstel zelf hebben gekoppeld, en het onderwerp moet de vaste formulering hebben, zoals "Brief houdende intrekking van het wetsvoorstel". Staat het voorstel in het Staatsblad, is het verworpen of heeft de Eerste Kamer besloten, dan gaat dat voor. De datum is die van de Tweede Kamer en kan later zijn dan die in de brief. Het onderzoek staat in [docs/onderzoek/fase-2-ingetrokken-voorstellen.md](docs/onderzoek/fase-2-ingetrokken-voorstellen.md).
 - **Voorlopig akkoord** is geen vaststelling. Goedkeuring door de Raad telt alleen als vaststelling als het Parlement al een standpunt had.
 - **Gedeeltelijk in werking** geldt zolang een deel van de ingangsdatums nog komt of onbekend is.
 - **Niet meer geldig** volgt pas na de laatste einddatum, want onderdelen kunnen eerder vervallen.
