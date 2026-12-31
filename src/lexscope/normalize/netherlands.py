@@ -46,6 +46,14 @@ ADVICE = "Advies Afdeling advisering Raad van State"
 # Werkt voor elke soort vergadering, ook plenair.
 MEETING = "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id="
 SENATE_LETTER = "Brief Eerste Kamer"
+# Een voorstel wordt ingetrokken bij brief van de indiener (Aanwijzingen voor de regelgeving, 7.22).
+WITHDRAWAL_LETTERS = {"Brief regering", "Brief lid / fractie"}
+WITHDRAWAL = re.compile(
+    r"brief (van het lid .{2,60}? )?(houdende|ter) (overname (van de verdediging )?en )?"
+    r"intrekking van het (wets)?voorstel\b",
+    re.IGNORECASE,
+)
+BILL_NUMBER = re.compile(r"\b(\d{2}) ?(\d{3})\b")  # Zoals 36364 of 36 364.
 # De uitkomst volgens een brief, en volgens de Handelingen.
 LETTER_OUTCOMES = {
     "aangenomen": texts.SENATE_REPORTED_ADOPTED,
@@ -180,10 +188,23 @@ def _bill(bill: dict, today: str) -> Dossier:
         dossier.url = proposal.url
     outcomes = {item["Nummer"]: item.get("Uitkomst") for item in bill["Document"]}
     dossier.events += _document_events(dossier.documents, outcomes, bill["Datum"][:10], dossier.url)
+    dossier.events += _withdrawal(dossier.documents, _base(number))
     if not any(outcomes.values()) and (vote := _senate_vote(bill.get("Handelingen", []))):
         dossier.events = [e for e in dossier.events if e.kind != vote.kind] + [vote]
     dossier.events += _meeting_events(bill["Besluit"], today)
     return dossier
+
+
+def _withdrawal(documents: list[Document], number: str) -> list[Event]:
+    """De brief waarmee de indiener dit voorstel intrekt. Een herdruk telt niet nog een keer."""
+    for document in sorted(documents, key=lambda d: (d.date, d.id)):
+        subject = " ".join(document.title.split())
+        others = {"".join(found) for found in BILL_NUMBER.findall(subject)} - {number}
+        if document.kind in WITHDRAWAL_LETTERS and WITHDRAWAL.match(subject) and not others:
+            label = texts.WITHDRAWAL_LETTER
+            status = DateStatus.ESTABLISHED
+            return [Event("ingetrokken", label, document.date, status, TWEEDE_KAMER, document.url)]
+    return []
 
 
 def _senate_vote(items: list[dict]) -> Event | None:
@@ -505,6 +526,11 @@ def _status(dossier: Dossier, closed: dict[str, bool], today: str) -> Status:
     letters = [d.date for d in dossier.documents if d.kind == SENATE_LETTER]
     letter = "" if not adopted or max(letters, default="") <= adopted else texts.UNCLEAR_LETTER
     decision = latest["ek-besluit"].label if "ek-besluit" in latest else ""
+    done = closed.get(dossier.id.removeprefix("nl-"))
+    # Is over het hele voorstel besloten, dan kan het niet meer worden ingetrokken.
+    if "ingetrokken" in latest and "tk-verworpen" not in latest and decision not in SENATE_PHASES:
+        uncertainty = "" if done else texts.STILL_MARKED_OPEN
+        return Status(Phase.WITHDRAWN, latest["ingetrokken"].date, TWEEDE_KAMER, uncertainty)
     for kind, phase, uncertainty in (
         ("tk-verworpen", Phase.REJECTED, ""),
         (
@@ -516,7 +542,7 @@ def _status(dossier: Dossier, closed: dict[str, bool], today: str) -> Status:
     ):
         if kind in latest:
             return Status(phase, latest[kind].date, latest[kind].source, uncertainty)
-    if closed.get(dossier.id.removeprefix("nl-")):
+    if done:
         return Status(
             Phase.ENDED,
             None,

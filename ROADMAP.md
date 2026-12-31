@@ -26,7 +26,6 @@ De website staat op https://dalust.github.io/LexScope/ en wordt vanaf pull reque
 | [#4 Gedelegeerde en uitvoeringsverordeningen van de EU](https://github.com/DaLuSt/LexScope/issues/4) | medium | Middel | MVP |
 | [#6 Internetconsultatie: toegestane koppeling onderzoeken](https://github.com/DaLuSt/LexScope/issues/6) | medium | Klein | MVP |
 | [#49 Geplande stemmingen in het Europees Parlement tonen](https://github.com/DaLuSt/LexScope/issues/49) | medium | Middel | #7 (onderzocht) |
-| [#123 Ingetrokken wetsvoorstellen herkennen aan de brief](https://github.com/DaLuSt/LexScope/issues/123) | medium | Klein | Akkoord op het [voorstel](docs/onderzoek/fase-2-ingetrokken-voorstellen.md) |
 | [#8 Dossiers ouder dan 24 maanden inladen](https://github.com/DaLuSt/LexScope/issues/8) | medium | Middel | Enkele weken stabiele gegevens ([vooronderzoek](docs/onderzoek/fase-2-oudere-dossiers.md)) |
 | [#9 Uitgebreid zoeken, ook in documenttekst](https://github.com/DaLuSt/LexScope/issues/9) | medium | Groot | #8 |
 | [#28 Regel voor dossiers die uit de bron verdwijnen](https://github.com/DaLuSt/LexScope/issues/28) | medium | Klein | MVP |

@@ -24,6 +24,7 @@ SENATE_REPORTED_ADOPTED = "Besluit van de Eerste Kamer gemeld: aangenomen"
 SENATE_REPORTED_REJECTED = "Besluit van de Eerste Kamer gemeld: verworpen"
 SENATE_ADOPTED = "Besluit van de Eerste Kamer: aangenomen"
 SENATE_REJECTED = "Besluit van de Eerste Kamer: verworpen"
+WITHDRAWAL_LETTER = "Brief over intrekking gepubliceerd"
 SIGNED = "Ondertekend"
 PUBLISHED_NL = "Gepubliceerd in het Staatsblad ({number})"
 IN_FORCE_UNKNOWN = "Inwerkingtreding, datum nog niet bekend"
@@ -63,6 +64,7 @@ NO_BUDGET_DATE = (
     "LexScope kent de ingangsdatum niet: bij een begrotingswet staat die alleen in de wettekst."
 )
 ENDED = "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+STILL_MARKED_OPEN = "De Tweede Kamer markeert dit voorstel nog niet als afgedaan."
 UNLINKED = (
     "De bron meldt dat de wet is gepubliceerd, maar LexScope heeft de "
     "vastgestelde tekst niet aan dit voorstel kunnen koppelen."

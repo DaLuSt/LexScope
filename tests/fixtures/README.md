@@ -7,6 +7,8 @@ Persoonsgegevens zijn niet opgevraagd: `ZaakActor` staat er zonder naam in; `Ste
 |---|---|---|
 | `tweedekamer/zaak-36932-aangenomen.json` | Tweede Kamer OData v5 | Volledig traject tot en met besluit Eerste Kamer |
 | `tweedekamer/zaak-36777-verworpen.json` | Tweede Kamer OData v5 | Verworpen wetsvoorstel |
+| `tweedekamer/zaak-36364-ingetrokken.json` | Tweede Kamer OData v5 | Ingetrokken na aanneming door de Tweede Kamer. Opgehaald op 31 december 2026 |
+| `tweedekamer/zaak-35825-ingetrokken.json` | Tweede Kamer OData v5 | Ingetrokken, maar nog niet als afgedaan gemarkeerd. Opgehaald op 31 december 2026 |
 | `tweedekamer/zaak-36945-IIA-begroting.json` | Tweede Kamer OData v5 | Begrotingswet met een nummer dat pas met de toevoeging uniek is. Eén van de 272 zaken; het totaal is daarop aangepast. Opgehaald op 25 december 2026 |
 | `tweedekamer/fout-top-limiet.json` | Tweede Kamer OData v5 | Foutantwoord bij `$top` boven 250 |
 | `tweedekamer/voorhang.json` | Tweede Kamer OData v5 | Drie voorhangzaken: met alleen de brief, met latere stukken, en één zonder brief. Opgehaald op 25 december 2026 |
