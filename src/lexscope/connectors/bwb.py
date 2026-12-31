@@ -7,8 +7,10 @@ zijn dus de gegevens van alle geraakte regelingen nodig, niet alleen van de eers
 import io
 import re
 import time
+import zlib
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from xml.etree import ElementTree
 
 from lexscope.connectors.sru import search
@@ -20,6 +22,7 @@ FILE_URL = "https://repository.officiele-overheidspublicaties.nl/bwb/{0}/{0}.WTI
 WORKERS = 4
 PAUSES = (30, 120)  # Seconden wachten voor een nieuwe ronde met mislukte aanvragen
 MAX_FAILURES = 25
+REFRESH_DAYS = 7  # Zo vaak wordt een afgesloten publicatie nog nagekeken.
 NUMBER = re.compile(r"BWB[A-Z]\d{7}")
 LAPSED = "van rechtswege vervallen"
 
@@ -174,12 +177,50 @@ def _load_each[T](load: Callable[[str], T], items: Iterable[str], sleep) -> dict
     return {item: found[item] for item in items}
 
 
-def fetch_all(publications: Iterable[str], *, get=fetch, sleep=time.sleep) -> dict:
-    """Zoek de regelingen bij alle publicaties en lees elke regeling één keer."""
+def fetch_all(
+    publications: Iterable[str],
+    *,
+    old: Iterable[str] = (),
+    known: dict | None = None,
+    today: date | None = None,
+    get=fetch,
+    sleep=time.sleep,
+) -> dict:
+    """Zoek de regelingen bij alle publicaties en lees elke regeling één keer.
+
+    `old` zijn publicaties die al lang geleden verschenen. Daarvan geldt de vorige uitkomst nog
+    (`known`), behalve op één dag per week of zolang er op `today` een ingangsdatum openstaat.
+    """
     wanted = sorted(set(publications))
-    regulations = _load_each(lambda item: fetch_regulations(item, get=get), wanted, sleep)
-    unique = sorted({item for items in regulations.values() for item in items})
-    details = _load_each(lambda item: fetch_regulation(item, get=get), unique, sleep)
+    known = known or {"regulations": {}, "changes": {}, "titles": {}, "grounds": {}}
+    today = today or date.today()
+    pending = {
+        regulation: {c["publication"] for c in changes if _open(c, today)}
+        for regulation, changes in known["changes"].items()
+    }
+    unfinished = set().union(*pending.values())
+    settled = {
+        item
+        for item in set(old) & set(wanted) & known["regulations"].keys() - unfinished
+        if not _turn(item, today)
+    }
+    asked = [item for item in wanted if item not in settled]
+    regulations = {item: known["regulations"][item] for item in settled}
+    # Een regeling met een open datum hoort er ook bij als alleen een oude publicatie haar noemt.
+    unique = {item for items in regulations.values() for item in items if pending.get(item)}
+    regulations |= _load_each(lambda item: fetch_regulations(item, get=get), asked, sleep)
+    regulations = {item: regulations[item] for item in wanted}
+    unique |= {regulation for item in asked for regulation in regulations[item]}
+    details = {
+        item: {
+            "title": known["titles"].get(item),
+            "grounds": known["grounds"].get(item),
+            "changes": known["changes"].get(item, []),
+        }
+        for item in {r for p in settled for r in regulations[p]} - unique
+    }
+    details |= _load_each(lambda item: fetch_regulation(item, get=get), sorted(unique), sleep)
+    details = dict(sorted(details.items()))
     relevant = set(wanted)
     changes = {
         regulation: kept
@@ -193,3 +234,13 @@ def fetch_all(publications: Iterable[str], *, get=fetch, sleep=time.sleep) -> di
         if details[key]["grounds"] and any(c["change"] == "nieuwe-regeling" for c in items)
     }
     return {"regulations": regulations, "changes": changes, "titles": titles, "grounds": grounds}
+
+
+def _open(change: dict, today: date) -> bool:
+    """Is de ingangsdatum nog onbekend, of komt die nog?"""
+    return not change["date"] or change["date"] > today.isoformat()
+
+
+def _turn(publication: str, today: date) -> bool:
+    """Elke publicatie heeft een vaste dag, zodat de aanvragen over de week zijn verdeeld."""
+    return (zlib.crc32(publication.encode()) - today.toordinal()) % REFRESH_DAYS == 0

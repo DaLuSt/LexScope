@@ -5,13 +5,16 @@ import traceback
 from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 from lexscope.connectors import bwb, cellar, eerste_kamer, handelingen, staatsblad, tweede_kamer
 from lexscope.http import SourceError
 from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
 from lexscope.normalize.netherlands import dossier_number
 from lexscope.site import sectors
+
+# Zo lang na het verschijnen is een publicatie oud genoeg om niet meer elke dag na te vragen.
+OLD_DAYS = 2 * 365
 
 
 @dataclass(frozen=True)
@@ -70,15 +73,21 @@ def _load_eu(since: date, previous: dict) -> dict:
     }
 
 
-def _run_bwb(publications: Outcome) -> Outcome:
+def _run_bwb(publications: Outcome, previous: dict | None, today: date) -> Outcome:
     if publications.error:
         reason = "overgeslagen: Staatsblad is niet opgehaald"
         return Outcome(BWB, None, reason, 0, skipped=True)
-    return _run(BWB, lambda: bwb.fetch_all(item["id"] for item in publications.data))
+    limit = (today - timedelta(days=OLD_DAYS)).isoformat()
+    old = {item["id"] for item in publications.data if item["published"] < limit}
+    wanted = [item["id"] for item in publications.data]
+    return _run(BWB, lambda: bwb.fetch_all(wanted, old=old, known=previous, today=today))
 
 
-def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
-    """Haal alles op. `previous` zijn de vorige ruwe gegevens; die dossiers blijven gevolgd."""
+def ingest(since: date, previous: Mapping[str, object], today: date) -> dict[str, Outcome]:
+    """Haal alles op. `previous` zijn de vorige ruwe gegevens; die dossiers blijven gevolgd.
+
+    Ontbreekt daarin het Basiswettenbestand, dan wordt alles daarvan opnieuw gevraagd.
+    """
     bills = previous.get(TWEEDE_KAMER, [])
     decrees = previous.get(STAATSBLAD, [])
     legislation = previous.get(CELLAR, {})
@@ -91,6 +100,6 @@ def ingest(since: date, previous: Mapping[str, object]) -> dict[str, Outcome]:
         # horen ook wetten bij.
         current = bills + (chamber.data or [])
         publications = _run(STAATSBLAD, lambda: _load_publications(since, decrees, current))
-        regulations = _run_bwb(publications)
+        regulations = _run_bwb(publications, previous.get(BWB), today)
         outcomes = [chamber, listed.result(), union.result(), publications, regulations]
     return {outcome.source: outcome for outcome in outcomes}

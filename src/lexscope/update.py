@@ -10,7 +10,7 @@ import traceback
 from collections import Counter
 from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -75,7 +75,11 @@ def update(
     old = files.read(root)
     for state in old.sources.values():  # Oudere datasets hebben alleen een versie voor alles.
         state.setdefault("rules_version", old.meta.get("rules_version"))
-    outcomes = fetch_all(settings.since, old.raw)
+    previous = dict(old.raw)
+    if old.sources.get(BWB, {}).get("rules_version") != RULES_VERSION:
+        # Hergebruik zou gegevens missen die de nieuwe regels nodig hebben.
+        previous.pop(BWB, None)
+    outcomes = fetch_all(settings.since, previous, date.fromisoformat(today))
     raw, sources, lines = _accept_sources(old, outcomes, settings.limits, now, accept)
     # Los van de dossiers: een probleem hier houdt die niet tegen, en andersom.
     listed, notes = _voorhang(old.voorhang, outcomes[VOORHANG], settings.limits, now, accept)

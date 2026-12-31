@@ -113,6 +113,8 @@ De bronnen worden tegelijk opgehaald, dus de langzaamste bepaalt de duur. Het Ba
 
 Oude dossiers mogen niet als "nieuw" op het dashboard, in de feeds of in de wijzigingen verschijnen. Dat vraagt bij stap 2 een eigen test. De grote stijging in het aantal dossiers wordt terecht tegengehouden door de controle op afwijkingen; een mens moet die per jaar goedkeuren.
 
+**Stand op 31 december 2026:** stap 1 is klaar. Van stap 3 is het Basiswettenbestand klaar; dat bepaalt de duur van de run. Nagespeeld met de proef hieronder kost heel 2024 daar per dag ongeveer 170 extra aanvragen, in plaats van ruim 660. De EU-bron vraagt nog alles elke dag op, naast het Basiswettenbestand. Meet bij het inladen van 2024 of die dan de langzaamste wordt.
+
 ## Proef met 2024
 
 Uitgevoerd op 26 december 2026 met `since = 2024-01-01`, alle vier de bronnen en alle controles.

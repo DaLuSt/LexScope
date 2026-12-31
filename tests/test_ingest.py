@@ -16,7 +16,9 @@ def sources(monkeypatch):
         lambda since, known: [{"Id": "a", "Datum": NEW, "known": known}],
     )
     monkeypatch.setattr(
-        ingest.staatsblad, "fetch_publications", lambda since: [{"id": "stb-2026-1"}]
+        ingest.staatsblad,
+        "fetch_publications",
+        lambda since: [{"id": "stb-2026-1", "published": NEW[:10]}],
     )
     monkeypatch.setattr(ingest.staatsblad, "fetch_earlier", lambda numbers, since: [])
     monkeypatch.setattr(ingest.tweede_kamer, "fetch_voorhang", lambda since: [])
@@ -24,7 +26,7 @@ def sources(monkeypatch):
     monkeypatch.setattr(ingest.cellar, "fetch_proposals", lambda since, known: {})
     monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since, known, proposals: {})
     monkeypatch.setattr(ingest.cellar, "fetch_english", lambda acts, codes, previous: {})
-    monkeypatch.setattr(ingest.bwb, "fetch_all", lambda ids: {"ids": list(ids)})
+    monkeypatch.setattr(ingest.bwb, "fetch_all", lambda ids, **options: {"ids": list(ids)})
     return monkeypatch
 
 
@@ -33,7 +35,7 @@ def fail(*args, **kwargs):
 
 
 def outcomes(previous=None):
-    return ingest.ingest(date(2024, 12, 24), previous or {})
+    return ingest.ingest(date(2024, 12, 24), previous or {}, date(2026, 12, 31))
 
 
 def test_alle_bronnen(sources):
@@ -69,7 +71,7 @@ def test_voorhang_en_wetsvoorstellen_raken_elkaar_niet(sources, function, source
 
 
 def test_onverwachte_fout_raakt_andere_niet(sources):
-    sources.setattr(ingest.bwb, "fetch_all", lambda ids: 1 / 0)
+    sources.setattr(ingest.bwb, "fetch_all", lambda ids, **options: 1 / 0)
     result = outcomes()
     assert result["bwb"].error == "onverwachte fout: ZeroDivisionError: division by zero"
     assert all(o.error is None for name, o in result.items() if name != "bwb")
@@ -111,7 +113,7 @@ def test_wetten_van_voor_de_begindatum_worden_gezocht_bij_oudere_voorstellen(sou
     sources.setattr(
         ingest.tweede_kamer, "fetch_bills", fail if failing else lambda since, known: bills
     )
-    found = [{"id": "stb-2024-369", "earlier": True}]
+    found = [{"id": "stb-2024-369", "published": "2024-12-01", "earlier": True}]
     asked = []
     sources.setattr(
         ingest.staatsblad, "fetch_earlier", lambda numbers, since: asked.append(numbers) or found
@@ -199,3 +201,16 @@ def test_bekende_dossiers_blijven_gevolgd(sources):
     result = outcomes(previous)
     assert result["tweede-kamer"].data == [{"Id": "a", "Datum": NEW, "known": ["oud"]}]
     assert seen == {"eu": {"52019PC0001": {}}}
+
+
+def test_alleen_publicaties_van_twee_jaar_terug_zijn_oud(sources):
+    published = {"stb-2024-1": "2024-01-02", "stb-2024-2": "2024-12-30", "stb-2025-1": "2024-12-31"}
+    items = [{"id": key, "published": day} for key, day in published.items()]
+    sources.setattr(ingest.staatsblad, "fetch_publications", lambda since: items)
+    sources.setattr(ingest.bwb, "fetch_all", lambda ids, **options: options)
+    known = {"regulations": {}}
+    assert outcomes({"bwb": known})["bwb"].data == {
+        "old": {"stb-2024-1", "stb-2024-2"},
+        "known": known,
+        "today": date(2026, 12, 31),
+    }
