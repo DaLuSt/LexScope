@@ -16921,7 +16921,8 @@
     "BWBR0005290",
     "BWBR0009616",
     "BWBR0017745",
-    "BWBR0051018"
+    "BWBR0051018",
+    "BWBR0052926"
    ]
   },
   "subjects": [
@@ -16937,9 +16938,9 @@
    "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-07-15",
-   "source": "officiele-publicaties",
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-12-31",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -17040,7 +17041,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-205.html",
-    "note": "Betreft BWBR0009616",
+    "note": "Betreft BWBR0009616, BWBR0052926",
     "discovered": "2026-12-25"
    },
    {
@@ -17050,7 +17051,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-205.html",
-    "note": "Betreft BWBR0009616, BWBR0051018",
+    "note": "Betreft BWBR0009616, BWBR0051018, BWBR0052926",
     "discovered": "2026-12-25"
    },
    {
@@ -17060,7 +17061,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-205.html",
-    "note": "Betreft BWBR0002565, BWBR0005290, BWBR0017745",
+    "note": "Betreft BWBR0002565, BWBR0005290, BWBR0017745, BWBR0052926",
     "discovered": "2026-12-25"
    }
   ],
@@ -17236,7 +17237,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -21735,7 +21736,8 @@
     "stb-2026-158"
    ],
    "bwb": [
-    "BWBR0005290"
+    "BWBR0005290",
+    "BWBR0052749"
    ]
   },
   "subjects": [
@@ -21751,9 +21753,9 @@
    "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-06-29",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2026-12-31",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -21854,7 +21856,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-158.html",
-    "note": "Betreft BWBR0005290",
+    "note": "Betreft BWBR0005290, BWBR0052749",
     "discovered": "2026-12-25"
    }
   ],
@@ -21987,7 +21989,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {

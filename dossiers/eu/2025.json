@@ -8700,16 +8700,19 @@
   "id": "eu-2025-0102-cod",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot vaststelling van een kader voor de vergroting van de beschikbaarheid en voorzieningszekerheid van kritieke geneesmiddelen, en van de beschikbaarheid en toegankelijkheid van geneesmiddelen van gemeenschappelijk belang, en tot wijziging van Verordening (EU) 2024/795",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0102",
+  "title": "Verordening (EU) 2026/2830 van het Europees Parlement en de Raad van 16 december 2026 tot vaststelling van een kader ter versterking van de leveringszekerheid en beschikbaarheid van kritieke geneesmiddelen, en van de beschikbaarheid en toegankelijkheid van geneesmiddelen van gemeenschappelijk belang, en tot wijziging van Verordening (EU) 2024/795 (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2830",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot vaststelling van een kader voor de vergroting van de beschikbaarheid en voorzieningszekerheid van kritieke geneesmiddelen, en van de beschikbaarheid en toegankelijkheid van geneesmiddelen van gemeenschappelijk belang, en tot wijziging van Verordening (EU) 2024/795"
+  ],
   "identifiers": {
    "procedure": [
     "2025/0102/COD"
    ],
    "celex": [
-    "52025PC0102"
+    "52025PC0102",
+    "32026R2830"
    ],
    "com": [
     "COM(2025) 102"
@@ -8737,10 +8740,10 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "vastgesteld",
-   "date": "2026-12-16",
+   "phase": "gepubliceerd",
+   "date": "2026-12-29",
    "source": "eu-cellar",
-   "uncertainty": "Publicatie nog niet gevonden."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -9342,6 +9345,36 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0102",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2830",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2830",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2830",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -9353,9 +9386,26 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0102",
     "language": "nl"
+   },
+   {
+    "id": "32026R2830",
+    "title": "Verordening (EU) 2026/2830 van het Europees Parlement en de Raad van 16 december 2026 tot vaststelling van een kader ter versterking van de leveringszekerheid en beschikbaarheid van kritieke geneesmiddelen, en van de beschikbaarheid en toegankelijkheid van geneesmiddelen van gemeenschappelijk belang, en tot wijziging van Verordening (EU) 2024/795 (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-29",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2830",
+    "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32024R0795",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R0795",
+    "note": "Verordening (EU) 2024/795 van het Europees Parlement en de Raad van 29 februari 2024 tot oprichting van het platform voor strategische technologieën voor Europa (STEP) en tot wijziging van Richtlijn 2003/87/EG en Verordeningen (EU) 2021/1058, (EU) 2021/1056, (EU) 2021/1057, (EU) nr. 1303/2013, (EU) nr. 223/2014, (EU) 2021/1060, (EU) 2021/523, (EU) 2021/695, (EU) 2021/697 en (EU) 2021/241"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -9364,7 +9414,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -11720,16 +11770,19 @@
   "id": "eu-2025-0130-cod",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 en (EU) 2024/573 wat betreft de uitbreiding van bepaalde voor kleine en middelgrote ondernemingen beschikbare verzachtende maatregelen tot kleine midcap-ondernemingen en verdere vereenvoudigingsmaatregelen",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0501",
+  "title": "Verordening (EU) 2026/2835 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van de Verordeningen (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 en (EU) 2024/573 wat betreft de uitbreiding van bepaalde voor kleine en middelgrote ondernemingen beschikbare verzachtende maatregelen tot kleine midcap-ondernemingen en verdere vereenvoudigingsmaatregelen (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2835",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 en (EU) 2024/573 wat betreft de uitbreiding van bepaalde voor kleine en middelgrote ondernemingen beschikbare verzachtende maatregelen tot kleine midcap-ondernemingen en verdere vereenvoudigingsmaatregelen"
+  ],
   "identifiers": {
    "procedure": [
     "2025/0130/COD"
    ],
    "celex": [
-    "52025PC0501"
+    "52025PC0501",
+    "32026R2835"
    ],
    "com": [
     "COM(2025) 501"
@@ -11759,10 +11812,10 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "vastgesteld",
-   "date": "2026-12-16",
+   "phase": "gepubliceerd",
+   "date": "2026-12-29",
    "source": "eu-cellar",
-   "uncertainty": "Publicatie nog niet gevonden."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -12274,6 +12327,36 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0501",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2835",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2835",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2835",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -12285,9 +12368,61 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0501",
     "language": "nl"
+   },
+   {
+    "id": "32026R2835",
+    "title": "Verordening (EU) 2026/2835 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van de Verordeningen (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 en (EU) 2024/573 wat betreft de uitbreiding van bepaalde voor kleine en middelgrote ondernemingen beschikbare verzachtende maatregelen tot kleine midcap-ondernemingen en verdere vereenvoudigingsmaatregelen (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-29",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2835",
+    "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32016R0679",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679",
+    "note": "Verordening (EU) 2016/679 van het Europees Parlement en de Raad van 27 april 2016 betreffende de bescherming van natuurlijke personen in verband met de verwerking van persoonsgegevens en betreffende het vrije verkeer van die gegevens en tot intrekking van Richtlijn 95/46/EG (algemene verordening gegevensbescherming) (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32016R1036",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R1036",
+    "note": "Verordening (EU) 2016/1036 van het Europees Parlement en de Raad van 8 juni 2016 betreffende beschermende maatregelen tegen invoer met dumping uit landen die geen lid zijn van de Europese Unie (codificatie)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32016R1037",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R1037",
+    "note": "Verordening (EU) 2016/1037 van het Europees Parlement en de Raad van 8 juni 2016 betreffende bescherming tegen invoer met subsidiëring uit landen die geen lid zijn van de Europese Unie (codificatie)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32017R1129",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32017R1129",
+    "note": "Verordening (EU) 2017/1129 van het Europees Parlement en de Raad van 14 juni 2017 betreffende het prospectus dat moet worden gepubliceerd wanneer effecten aan het publiek worden aangeboden of tot de handel op een gereglementeerde markt worden toegelaten en tot intrekking van Richtlijn 2003/71/EG (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32023R1542",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1542",
+    "note": "Verordening (EU) 2023/1542 van het Europees Parlement en de Raad van 12 juli 2023 inzake batterijen en afgedankte batterijen, tot wijziging van Richtlijn 2008/98/EG en Verordening (EU) 2019/1020 en tot intrekking van Richtlijn 2006/66/EG (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32024R0573",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R0573",
+    "note": "Verordening (EU) 2024/573 van het Europees Parlement en de Raad van 7 februari 2024 betreffende gefluoreerde broeikasgassen, tot wijziging van Richtlijn (EU) 2019/1937 en tot intrekking van Verordening (EU) nr. 517/2014 (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -12296,7 +12431,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -13398,16 +13533,19 @@
   "id": "eu-2025-0133-cod",
   "origin": "eu",
   "kind": "richtlijn",
-  "title": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Richtlijnen 2000/14/EG, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU en 2014/90/EU van het Europees Parlement en de Raad wat betreft digitalisering en gemeenschappelijke specificaties",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0503",
+  "title": "Richtlijn (EU) 2026/2867 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van de Richtlijnen 2000/14/EG, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU en 2014/90/EU van het Europees Parlement en de Raad wat betreft digitalisering en gemeenschappelijke specificaties (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2867",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Richtlijnen 2000/14/EG, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU en 2014/90/EU van het Europees Parlement en de Raad wat betreft digitalisering en gemeenschappelijke specificaties"
+  ],
   "identifiers": {
    "procedure": [
     "2025/0133/COD"
    ],
    "celex": [
-    "52025PC0503"
+    "52025PC0503",
+    "32026L2867"
    ],
    "com": [
     "COM(2025) 503"
@@ -13437,10 +13575,10 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "vastgesteld",
-   "date": "2026-12-16",
+   "phase": "gepubliceerd",
+   "date": "2026-12-29",
    "source": "eu-cellar",
-   "uncertainty": "Publicatie nog niet gevonden."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -13972,6 +14110,56 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0503",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2867",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2867",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2867",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2029-01-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2867",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "omzettingstermijn",
+    "label": "Uiterste datum voor omzetting in nationaal recht",
+    "date": "2029-07-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2867",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -13983,10 +14171,114 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0503",
     "language": "nl"
+   },
+   {
+    "id": "32026L2867",
+    "title": "Richtlijn (EU) 2026/2867 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van de Richtlijnen 2000/14/EG, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU en 2014/90/EU van het Europees Parlement en de Raad wat betreft digitalisering en gemeenschappelijke specificaties (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde richtlijn",
+    "date": "2026-12-29",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026L2867",
+    "language": "nl"
    }
   ],
-  "relations": [],
-  "transposition_deadlines": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32000L0014",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32000L0014",
+    "note": "Richtlijn 2000/14/EG van het Europees Parlement en de Raad van 8 mei 2000 inzake de harmonisatie van de wetgevingen der lidstaten betreffende de geluidsemissie in het milieu door materieel voor gebruik buitenshuis"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32011L0065",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32011L0065",
+    "note": "Richtlijn 2011/65/EU van het Europees Parlement en de Raad van 8 juni 2011 betreffende beperking van het gebruik van bepaalde gevaarlijke stoffen in elektrische en elektronische apparatuur (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32013L0053",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32013L0053",
+    "note": "Richtlijn 2013/53/EU van het Europees Parlement en de Raad van 20 november 2013 betreffende pleziervaartuigen en waterscooters en tot intrekking van Richtlijn 94/25/EG  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0029",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0029",
+    "note": "Richtlijn 2014/29/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van drukvaten van eenvoudige vorm (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0030",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0030",
+    "note": "Richtlijn 2014/30/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake elektromagnetische compatibiliteit (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0031",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0031",
+    "note": "Richtlijn 2014/31/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van niet-automatische weegwerktuigen (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0032",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0032",
+    "note": "Richtlijn 2014/32/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van meetinstrumenten (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0033",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0033",
+    "note": "Richtlijn 2014/33/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake liften en veiligheidscomponenten voor liften (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0034",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0034",
+    "note": "Richtlijn 2014/34/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake apparaten en beveiligingssystemen bedoeld voor gebruik op plaatsen waar ontploffingsgevaar kan heersen (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0035",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0035",
+    "note": "Richtlijn 2014/35/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van elektrisch materiaal bestemd voor gebruik binnen bepaalde spanningsgrenzen (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0053",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0053",
+    "note": "Richtlijn 2014/53/EU van het Europees Parlement en de Raad van 16 april 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van radioapparatuur en tot intrekking van Richtlijn 1999/5/EG  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0068",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0068",
+    "note": "Richtlijn 2014/68/EU van het Europees Parlement en de Raad van 15 mei 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van drukapparatuur (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32014L0090",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014L0090",
+    "note": "Richtlijn 2014/90/EU van het Europees Parlement en de Raad van 23 juli 2014 inzake uitrusting van zeeschepen en tot intrekking van Richtlijn 96/98/EG van de Raad  Voor de EER relevante tekst"
+   }
+  ],
+  "transposition_deadlines": [
+   "2029-01-19",
+   "2029-07-19"
+  ],
   "sources": [
    "eu-cellar"
   ],
@@ -13994,23 +14286,26 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
   "id": "eu-2025-0134-cod",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 765/2008, (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 en (EU) 2024/1781 wat betreft digitalisering en gemeenschappelijke specificaties",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0504",
+  "title": "Verordening (EU) 2026/2810 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van de Verordeningen (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 en (EU) 2024/1781 wat betreft digitalisering en gemeenschappelijke specificaties (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2810",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 765/2008, (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 en (EU) 2024/1781 wat betreft digitalisering en gemeenschappelijke specificaties"
+  ],
   "identifiers": {
    "procedure": [
     "2025/0134/COD"
    ],
    "celex": [
-    "52025PC0504"
+    "52025PC0504",
+    "32026R2810"
    ],
    "com": [
     "COM(2025) 504"
@@ -14040,10 +14335,10 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "vastgesteld",
-   "date": "2026-12-16",
+   "phase": "gepubliceerd",
+   "date": "2026-12-29",
    "source": "eu-cellar",
-   "uncertainty": "Publicatie nog niet gevonden."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -14545,6 +14840,46 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0504",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2810",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2810",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2810",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2029-07-13",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2810",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -14556,9 +14891,61 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0504",
     "language": "nl"
+   },
+   {
+    "id": "32026R2810",
+    "title": "Verordening (EU) 2026/2810 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van de Verordeningen (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 en (EU) 2024/1781 wat betreft digitalisering en gemeenschappelijke specificaties (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-29",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2810",
+    "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32016R0424",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0424",
+    "note": "Verordening (EU) 2016/424 van het Europees Parlement en de Raad van 9 maart 2016 betreffende kabelbaaninstallaties en tot intrekking van Richtlijn 2000/9/EG (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32016R0425",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0425",
+    "note": "Verordening (EU) 2016/425 van het Europees Parlement en de Raad van 9 maart 2016 betreffende persoonlijke beschermingsmiddelen en tot intrekking van Richtlijn 89/686/EEG van de Raad (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32016R0426",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0426",
+    "note": "Verordening (EU) 2016/426 van het Europees Parlement en de Raad van 9 maart 2016 betreffende gasverbrandingstoestellen en tot intrekking van Richtlijn 2009/142/EG (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32023R1230",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1230",
+    "note": "Verordening (EU) 2023/1230 van het Europees Parlement en de Raad van 14 juni 2023 betreffende machines en tot intrekking van Richtlijn 2006/42/EG van het Europees Parlement en de Raad en Richtlijn 73/361/EEG van de Raad (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32023R1542",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32023R1542",
+    "note": "Verordening (EU) 2023/1542 van het Europees Parlement en de Raad van 12 juli 2023 inzake batterijen en afgedankte batterijen, tot wijziging van Richtlijn 2008/98/EG en Verordening (EU) 2019/1020 en tot intrekking van Richtlijn 2006/66/EG (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32024R1781",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1781",
+    "note": "Verordening (EU) 2024/1781 van het Europees Parlement en de Raad van 13 juni 2024 betreffende de totstandbrenging van een kader voor het vaststellen van vereisten inzake ecologisch ontwerp voor duurzame producten, tot wijziging van Richtlijn (EU) 2020/1828 en Verordening (EU) 2023/1542, en tot intrekking van Richtlijn 2009/125/EG (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -14567,7 +14954,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -17965,16 +18352,19 @@
   "id": "eu-2025-0207-cod",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0386",
+  "title": "Verordening (EU) 2026/2773 van het Europees Parlement en de Raad van 16 december 2026 betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021 (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2773",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021"
+  ],
   "identifiers": {
    "procedure": [
     "2025/0207/COD"
    ],
    "celex": [
-    "52025PC0386"
+    "52025PC0386",
+    "32026R2773"
    ],
    "com": [
     "COM(2025) 386"
@@ -18000,10 +18390,10 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "vastgesteld",
-   "date": "2026-12-16",
+   "phase": "gepubliceerd",
+   "date": "2026-12-29",
    "source": "eu-cellar",
-   "uncertainty": "Publicatie nog niet gevonden."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -18275,6 +18665,56 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0386",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2773",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2773",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2773",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2028-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2773",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2028-01-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2773",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -18286,9 +18726,47 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0386",
     "language": "nl"
+   },
+   {
+    "id": "32026R2773",
+    "title": "Verordening (EU) 2026/2773 van het Europees Parlement en de Raad van 16 december 2026 betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021 (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-29",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2773",
+    "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32006R1907",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1907",
+    "note": "Verordening (EG) nr. 1907/2006 van het Europees Parlement en de Raad van 18 december 2006 inzake de registratie en beoordeling van en de autorisatie en beperkingen ten aanzien van chemische stoffen (REACH), tot oprichting van een Europees Agentschap voor chemische stoffen, houdende wijziging van Richtlijn 1999/45/EG en houdende intrekking van Verordening (EEG) nr. 793/93 van de Raad en Verordening (EG) nr. 1488/94 van de Commissie alsmede Richtlijn 76/769/EEG van de Raad en de Richtlijnen 91/155/EEG, 93/67/EEG, 93/105/EG en 2000/21/EG van de Commissie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32012R0528",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R0528",
+    "note": "Verordening (EU) nr. 528/2012 van het Europees Parlement en de Raad van 22 mei 2012 betreffende het op de markt aanbieden en het gebruik van biociden  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32012R0649",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32012R0649",
+    "note": "Verordening (EU) nr. 649/2012 van het Europees Parlement en de Raad van 4 juli 2012 betreffende de in- en uitvoer van gevaarlijke chemische stoffen (herschikking)  Voor de EER relevante tekst"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32019R1021",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32019R1021",
+    "note": "Verordening (EU) 2019/1021 van het Europees Parlement en de Raad van 20 juni 2019 betreffende persistente organische verontreinigende stoffen (herschikking) (Voor de EER relevante tekst.)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -18297,7 +18775,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -40623,16 +41101,19 @@
   "id": "eu-2025-0417-cod",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2018/848 wat betreft bepaalde productie-, etiketterings- en certificeringsvoorschriften en bepaalde voorschriften voor de handel met derde landen",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0780",
+  "title": "Verordening (EU) 2026/2818 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van Verordening (EU) 2018/848 wat betreft bepaalde productie-, etiketterings- en certificeringsvoorschriften en bepaalde voorschriften voor de handel met derde landen (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2818",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2018/848 wat betreft bepaalde productie-, etiketterings- en certificeringsvoorschriften en bepaalde voorschriften voor de handel met derde landen"
+  ],
   "identifiers": {
    "procedure": [
     "2025/0417/COD"
    ],
    "celex": [
-    "52025PC0780"
+    "52025PC0780",
+    "32026R2818"
    ],
    "com": [
     "COM(2025) 780"
@@ -40664,10 +41145,10 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "vastgesteld",
-   "date": "2026-12-16",
+   "phase": "in werking",
+   "date": "2026-12-30",
    "source": "eu-cellar",
-   "uncertainty": "Publicatie nog niet gevonden."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -40859,6 +41340,36 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0780",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2818",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2818",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-12-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2818",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -40870,9 +41381,26 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0780",
     "language": "nl"
+   },
+   {
+    "id": "32026R2818",
+    "title": "Verordening (EU) 2026/2818 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van Verordening (EU) 2018/848 wat betreft bepaalde productie-, etiketterings- en certificeringsvoorschriften en bepaalde voorschriften voor de handel met derde landen (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-29",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2818",
+    "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32018R0848",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32018R0848",
+    "note": "Verordening (EU) 2018/848 van het Europees Parlement en de Raad van 30 mei 2018 inzake de biologische productie en de etikettering van biologische producten en tot intrekking van Verordening (EG) nr. 834/2007 van de Raad"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -40881,7 +41409,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -44822,16 +45350,19 @@
   "id": "eu-2025-0531-cod",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 1272/2008, (EG) nr. 1223/2009 en (EU) 2019/1009 met betrekking tot vereenvoudiging van bepaalde vereisten en procedures voor chemische producten",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0531",
+  "title": "Verordening (EU) 2026/2655 van het Europees Parlement en de Raad van 25 november 2026 tot wijziging van de Verordeningen (EG) nr. 1272/2008, (EG) nr. 1223/2009, (EU) 2019/1009 en (EU) 2024/2865 met betrekking tot vereenvoudiging van bepaalde vereisten en procedures voor chemische producten (Voor de EER relevante tekst)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 1272/2008, (EG) nr. 1223/2009 en (EU) 2019/1009 met betrekking tot vereenvoudiging van bepaalde vereisten en procedures voor chemische producten"
+  ],
   "identifiers": {
    "procedure": [
     "2025/0531/COD"
    ],
    "celex": [
-    "52025PC0531"
+    "52025PC0531",
+    "32026R2655"
    ],
    "com": [
     "COM(2025) 531"
@@ -44865,10 +45396,10 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "vastgesteld",
-   "date": "2026-11-25",
+   "phase": "gepubliceerd",
+   "date": "2026-12-29",
    "source": "eu-cellar",
-   "uncertainty": "Publicatie nog niet gevonden."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -45320,6 +45851,96 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0531",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-11-25",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "PUB_OJ",
+    "label": "Publicatie in het Publicatieblad",
+    "date": "2026-12-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0531",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2027-01-18",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2028-01-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2028-07-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2029-07-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2030-01-19",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -45331,9 +45952,47 @@
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52025PC0531",
     "language": "nl"
+   },
+   {
+    "id": "32026R2655",
+    "title": "Verordening (EU) 2026/2655 van het Europees Parlement en de Raad van 25 november 2026 tot wijziging van de Verordeningen (EG) nr. 1272/2008, (EG) nr. 1223/2009, (EU) 2019/1009 en (EU) 2024/2865 met betrekking tot vereenvoudiging van bepaalde vereisten en procedures voor chemische producten (Voor de EER relevante tekst)",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-29",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2655",
+    "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32008R1272",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32008R1272",
+    "note": "Verordening (EG) nr. 1272/2008 van het Europees Parlement en de Raad van 16 december 2008 betreffende de indeling, etikettering en verpakking van stoffen en mengsels tot wijziging en intrekking van de Richtlijnen 67/548/EEG en 1999/45/EG en tot wijziging van Verordening (EG) nr. 1907/2006 (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32009R1223",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32009R1223",
+    "note": "Verordening (EG) nr. 1223/2009 van het Europees Parlement en de Raad van 30 november 2009 betreffende cosmetische producten (herschikking) (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32019R1009",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32019R1009",
+    "note": "Verordening (EU) 2019/1009 van het Europees Parlement en de Raad van 5 juni 2019 tot vaststelling van voorschriften inzake het op de markt aanbieden van EU-bemestingsproducten en tot wijziging van de Verordeningen (EG) nr. 1069/2009 en (EG) nr. 1107/2009 en tot intrekking van Verordening (EG) nr. 2003/2003 (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32024R2865",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2865",
+    "note": "Verordening (EU) 2024/2865 van het Europees Parlement en de Raad van 23 oktober 2024 tot wijziging van Verordening (EG) nr. 1272/2008 betreffende de indeling, etikettering en verpakking van stoffen en mengsels (Voor de EER relevante tekst)"
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
    "eu-cellar"
@@ -45342,7 +46001,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {

@@ -24924,7 +24924,7 @@
   "origin": "nl",
   "kind": "wet",
   "title": "Uitvoering van Verordening (EU) 2024/1252 van het Europees Parlement en de Raad van 11 april 2024 tot vaststelling van een kader om een veilige en duurzamevoorziening van kritieke grondstoffen te waarborgen, en tot wijziging van de Verordeningen (EU) nr. 168/2013, (EU) 2018/858, (EU) 2018/1724 en (EU) 2019/1020(Uitvoeringswet verordening kritieke grondstoffen)",
-  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D35643&did=2026D35643",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2026-495.html",
   "language": "nl",
   "alternative_titles": [
    "Uitvoeringswet verordening kritieke grondstoffen"
@@ -24935,12 +24935,19 @@
    ],
    "zaak": [
     "2026Z15860"
+   ],
+   "staatsblad": [
+    "stb-2026-495"
    ]
   },
-  "subjects": [],
+  "subjects": [
+   "Economie | Overige economische sectoren",
+   "Natuur en milieu | Bodem"
+  ],
   "eurovoc": [],
   "responsible": [
-   "minister van Economische Zaken en Klimaat"
+   "minister van Economische Zaken en Klimaat",
+   "Ministerie van Economische Zaken en Klimaat"
   ],
   "institutions": [
    "Vaste commissie voor Economische Zaken",
@@ -24949,10 +24956,10 @@
    "Vaste commissie voor Klimaat en Groene Groei"
   ],
   "status": {
-   "phase": "aangenomen door de Eerste Kamer",
-   "date": "2026-12-15",
-   "source": "tweede-kamer",
-   "uncertainty": ""
+   "phase": "gepubliceerd",
+   "date": "2026-12-31",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
   },
   "events": [
    {
@@ -25014,6 +25021,26 @@
     "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D67332&did=2026D67332",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-495.html",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2026-495)",
+    "date": "2026-12-31",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-495.html",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -25097,18 +25124,28 @@
     "source": "tweede-kamer",
     "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D67332&did=2026D67332",
     "language": "nl"
+   },
+   {
+    "id": "stb-2026-495",
+    "title": "Wet van 16 december 2026, houdende uitvoering van Verordening (EU) 2024/1252 van het Europees Parlement en de Raad van 11 april 2024 tot vaststelling van een kader om een veilige en duurzame voorziening van kritieke grondstoffen te waarborgen, en tot wijziging van de Verordeningen (EU) nr. 168/2013, (EU) 2018/858, (EU) 2018/1724 en (EU) 2019/1020 (Uitvoeringswet verordening kritieke grondstoffen)",
+    "kind": "Staatsblad",
+    "date": "2026-12-31",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-495.html",
+    "language": "nl"
    }
   ],
   "relations": [],
   "transposition_deadlines": [],
   "sources": [
+   "officiele-publicaties",
    "tweede-kamer"
   ],
   "source_modified": "2026-12-17T10:25:40.623+01:00",
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -33045,7 +33082,7 @@
   "origin": "nl",
   "kind": "wet",
   "title": "Wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
-  "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D43300&did=2026D43300",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
   "language": "nl",
   "alternative_titles": [
    "Belastingplan 2027"
@@ -33056,21 +33093,27 @@
    ],
    "zaak": [
     "2026Z18819"
+   ],
+   "staatsblad": [
+    "stb-2026-484"
    ]
   },
-  "subjects": [],
+  "subjects": [
+   "Financiën | Belasting"
+  ],
   "eurovoc": [],
   "responsible": [
-   "minister van Financiën"
+   "minister van Financiën",
+   "Ministerie van Financiën"
   ],
   "institutions": [
    "Vaste commissie voor Financiën"
   ],
   "status": {
-   "phase": "aangenomen door de Eerste Kamer",
-   "date": "2026-12-15",
-   "source": "tweede-kamer",
-   "uncertainty": ""
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
   },
   "events": [
    {
@@ -33192,6 +33235,26 @@
     "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D67341&did=2026D67341",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ondertekend",
+    "label": "Ondertekend",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Staatsblad (stb-2026-484)",
+    "date": "2026-12-21",
+    "date_status": "vastgesteld",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -33329,18 +33392,43 @@
     "source": "tweede-kamer",
     "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D67341&did=2026D67341",
     "language": "nl"
+   },
+   {
+    "id": "stb-2026-484",
+    "title": "Wet van 16 december 2026 tot wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
+    "kind": "Staatsblad",
+    "date": "2026-12-21",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
+    "language": "nl"
    }
   ],
-  "relations": [],
+  "relations": [
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36748",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   },
+   {
+    "kind": "genoemd-kamerstuk",
+    "target": "36947",
+    "source": "officiele-publicaties",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
+    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+   }
+  ],
   "transposition_deadlines": [],
   "sources": [
+   "officiele-publicaties",
    "tweede-kamer"
   ],
   "source_modified": "2026-12-17T10:35:59.41+01:00",
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -46498,21 +46586,21 @@
     "language": "nl"
    },
    {
+    "id": "2026D66480",
+    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
+    "date": "2026-12-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D66480&did=2026D66480",
+    "language": "nl"
+   },
+   {
     "id": "2026D66490",
     "title": "Koninklijke boodschap",
     "kind": "Koninklijke boodschap",
     "date": "2026-12-14",
     "source": "tweede-kamer",
     "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D66490&did=2026D66490",
-    "language": "nl"
-   },
-   {
-    "id": "2026D66480",
-    "title": "Advies Afdeling advisering Raad van State en Nader rapport",
-    "kind": "Advies Afdeling advisering Raad van State en Nader rapport",
-    "date": "2026-12-15",
-    "source": "tweede-kamer",
-    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D66480&did=2026D66480",
     "language": "nl"
    }
   ],
@@ -46619,6 +46707,15 @@
     "source": "tweede-kamer",
     "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D66538&did=2026D66538",
     "language": "nl"
+   },
+   {
+    "id": "2026D66560",
+    "title": "Koninklijke boodschap",
+    "kind": "Koninklijke boodschap",
+    "date": "2026-12-14",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D66560&did=2026D66560",
+    "language": "nl"
    }
   ],
   "relations": [],
@@ -46630,7 +46727,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -62014,9 +62111,9 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-12-07",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2026-12-31",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -62089,7 +62186,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -64996,104 +65093,6 @@
   "source_modified": "2026-12-21",
   "quality": "in orde",
   "quality_notes": [],
-  "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
-  "missing_checks": 0
- },
- {
-  "id": "nl-stb-2026-484",
-  "origin": "nl",
-  "kind": "wet",
-  "title": "Wet van 16 december 2026 tot wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
-  "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
-  "language": "nl",
-  "alternative_titles": [
-   "Belastingplan 2027"
-  ],
-  "identifiers": {
-   "staatsblad": [
-    "stb-2026-484"
-   ]
-  },
-  "subjects": [
-   "Financiën | Belasting"
-  ],
-  "eurovoc": [],
-  "responsible": [
-   "Ministerie van Financiën"
-  ],
-  "institutions": [],
-  "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-12-21",
-   "source": "officiele-publicaties",
-   "uncertainty": "De ingangsdatum is nog niet bekend."
-  },
-  "events": [
-   {
-    "kind": "ondertekend",
-    "label": "Ondertekend",
-    "date": "2026-12-16",
-    "date_status": "vastgesteld",
-    "source": "officiele-publicaties",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
-    "note": "",
-    "discovered": "2026-12-25"
-   },
-   {
-    "kind": "gepubliceerd",
-    "label": "Gepubliceerd in het Staatsblad (stb-2026-484)",
-    "date": "2026-12-21",
-    "date_status": "vastgesteld",
-    "source": "officiele-publicaties",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
-    "note": "",
-    "discovered": "2026-12-25"
-   }
-  ],
-  "documents": [
-   {
-    "id": "stb-2026-484",
-    "title": "Wet van 16 december 2026 tot wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
-    "kind": "Staatsblad",
-    "date": "2026-12-21",
-    "source": "officiele-publicaties",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
-    "language": "nl"
-   }
-  ],
-  "relations": [
-   {
-    "kind": "genoemd-kamerstuk",
-    "target": "36748",
-    "source": "officiele-publicaties",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
-    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
-   },
-   {
-    "kind": "genoemd-kamerstuk",
-    "target": "36947",
-    "source": "officiele-publicaties",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
-    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
-   },
-   {
-    "kind": "genoemd-kamerstuk",
-    "target": "37022",
-    "source": "officiele-publicaties",
-    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
-    "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
-   }
-  ],
-  "transposition_deadlines": [],
-  "sources": [
-   "officiele-publicaties"
-  ],
-  "source_modified": "2026-12-21",
-  "quality": "in orde",
-  "quality_notes": [
-   "Eigen dossier nog niet bevestigd; genoemd zijn 36748, 36947, 37022."
-  ],
   "first_fetched": "2026-12-25",
   "last_changed": "2026-12-25",
   "missing_checks": 0

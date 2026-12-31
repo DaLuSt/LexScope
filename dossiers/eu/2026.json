@@ -12240,16 +12240,19 @@
   "id": "eu-2026-0311-nle",
   "origin": "eu",
   "kind": "verordening",
-  "title": "Voorstel voor een VERORDENING VAN DE RAAD betreffende de verdeling van vangstmogelijkheden waarin is voorzien bij het protocol tot uitvoering van de partnerschapsovereenkomst inzake duurzame visserij tussen de Europese Unie en de Republiek Mauritius (2026-2030)",
-  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0547",
+  "title": "Verordening (EU) 2026/2799 van de Raad van 7 december 2026 betreffende de verdeling van vangstmogelijkheden waarin is voorzien bij het protocol tot uitvoering van de partnerschapsovereenkomst inzake duurzame visserij tussen de Europese Unie en de Republiek Mauritius (2026-2030)",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2799",
   "language": "nl",
-  "alternative_titles": [],
+  "alternative_titles": [
+   "Voorstel voor een VERORDENING VAN DE RAAD betreffende de verdeling van vangstmogelijkheden waarin is voorzien bij het protocol tot uitvoering van de partnerschapsovereenkomst inzake duurzame visserij tussen de Europese Unie en de Republiek Mauritius (2026-2030)"
+  ],
   "identifiers": {
    "procedure": [
     "2026/0311/NLE"
    ],
    "celex": [
-    "52026PC0547"
+    "52026PC0547",
+    "32026R2799"
    ],
    "com": [
     "COM(2026) 547"
@@ -12278,8 +12281,8 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "in behandeling bij Parlement en Raad",
-   "date": "2026-10-15",
+   "phase": "in werking",
+   "date": "2026-12-30",
    "source": "eu-cellar",
    "uncertainty": ""
   },
@@ -12333,6 +12336,46 @@
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0547",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-07",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2799",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "toepassing",
+    "label": "Van toepassing",
+    "date": "2026-12-21",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2799",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-29",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2799",
+    "note": "",
+    "discovered": "2026-12-31"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2026-12-30",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2799",
+    "note": "",
+    "discovered": "2026-12-31"
    }
   ],
   "documents": [
@@ -12343,6 +12386,15 @@
     "date": "2026-10-13",
     "source": "eu-cellar",
     "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0547",
+    "language": "nl"
+   },
+   {
+    "id": "32026R2799",
+    "title": "Verordening (EU) 2026/2799 van de Raad van 7 december 2026 betreffende de verdeling van vangstmogelijkheden waarin is voorzien bij het protocol tot uitvoering van de partnerschapsovereenkomst inzake duurzame visserij tussen de Europese Unie en de Republiek Mauritius (2026-2030)",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-29",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2799",
     "language": "nl"
    }
   ],
@@ -12355,7 +12407,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -15678,6 +15730,173 @@
   "missing_checks": 0
  },
  {
+  "id": "eu-2026-0404-cod",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL implementing the bilateral safeguard clause of the EU-Australia Free Trade Agreement for agricultural goods",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0692",
+  "language": "en",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2026/0404/COD"
+   ],
+   "celex": [
+    "52026PC0692"
+   ],
+   "com": [
+    "COM(2026) 692"
+   ]
+  },
+  "subjects": [
+   "Handelspolitiek",
+   "Internationale overeenkomsten",
+   "Landbouw en visserij"
+  ],
+  "eurovoc": [
+   "2275",
+   "2734",
+   "2771",
+   "3191",
+   "4160",
+   "4385",
+   "5403",
+   "6007",
+   "613"
+  ],
+  "responsible": [
+   "Directoraat-generaal Handel en Economische Veiligheid"
+  ],
+  "institutions": [
+   "Directoraat-generaal Handel en Economische Veiligheid",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "voorstel",
+   "date": "2026-12-16",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2026-12-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0692",
+    "note": "",
+    "discovered": "2026-12-31"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52026PC0692",
+    "title": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL implementing the bilateral safeguard clause of the EU-Australia Free Trade Agreement for agricultural goods",
+    "kind": "Voorstel van de Commissie",
+    "date": "2026-12-16",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0692",
+    "language": "en"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-31",
+  "last_changed": "2026-12-31",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2026-0410-cod",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL amending Regulation (EU) 2021/2115 as regards measures responding to the severe increase in fertiliser and energy prices due to the impact of the Middle East crisis, as regards enhancing water resilience and climate preparedness, and as regards simplification and the adaptation of certain interventions to the end of the CAP programming period, and amending Regulation (EU) 2021/2116 as regards the payment of advances and the scrutiny of transactions and repealing Council Regulation (EC) No 870/2004",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0697",
+  "language": "en",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2026/0410/COD"
+   ],
+   "celex": [
+    "52026PC0697"
+   ],
+   "com": [
+    "COM(2026) 697"
+   ]
+  },
+  "subjects": [
+   "Landbouw en visserij",
+   "Structuurfondsen voor de landbouw"
+  ],
+  "eurovoc": [
+   "1534",
+   "2654",
+   "2705",
+   "2965",
+   "4146",
+   "434786",
+   "450652",
+   "450658",
+   "5844",
+   "764",
+   "99"
+  ],
+  "responsible": [
+   "Directoraat-generaal Landbouw en Plattelandsontwikkeling"
+  ],
+  "institutions": [
+   "Directoraat-generaal Landbouw en Plattelandsontwikkeling",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "voorstel",
+   "date": "2026-12-17",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_PROPLEG_byCOM",
+    "label": "Goedkeuring van een wetgevingsvoorstel door de Commissie",
+    "date": "2026-12-17",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0697",
+    "note": "",
+    "discovered": "2026-12-31"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52026PC0697",
+    "title": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL amending Regulation (EU) 2021/2115 as regards measures responding to the severe increase in fertiliser and energy prices due to the impact of the Middle East crisis, as regards enhancing water resilience and climate preparedness, and as regards simplification and the adaptation of certain interventions to the end of the CAP programming period, and amending Regulation (EU) 2021/2116 as regards the payment of advances and the scrutiny of transactions and repealing Council Regulation (EC) No 870/2004",
+    "kind": "Voorstel van de Commissie",
+    "date": "2026-12-17",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0697",
+    "language": "en"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-31",
+  "last_changed": "2026-12-31",
+  "missing_checks": 0
+ },
+ {
   "id": "eu-2026-0411-cns",
   "origin": "eu",
   "kind": "richtlijn",
@@ -15769,6 +15988,89 @@
   "quality_notes": [],
   "first_fetched": "2026-12-25",
   "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-2026-0415-nle",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Proposal for a COUNCIL REGULATION amending Regulation (EU) 2017/1151 as regards the utility factors for off-vehicle charging hybrid electric vehicles",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0713",
+  "language": "en",
+  "alternative_titles": [],
+  "identifiers": {
+   "procedure": [
+    "2026/0415/NLE"
+   ],
+   "celex": [
+    "52026PC0713"
+   ],
+   "com": [
+    "COM(2026) 713"
+   ]
+  },
+  "subjects": [
+   "Technische belemmeringen",
+   "Vervoer"
+  ],
+  "eurovoc": [
+   "1252",
+   "139",
+   "1846",
+   "3159",
+   "4261",
+   "453",
+   "4658",
+   "5650",
+   "6043",
+   "6400"
+  ],
+  "responsible": [
+   "Directoraat-generaal Klimaat"
+  ],
+  "institutions": [
+   "Directoraat-generaal Klimaat",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "voorstel",
+   "date": "2026-12-23",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "ADP_byCOM",
+    "label": "Aanneming door de Commissie",
+    "date": "2026-12-23",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0713",
+    "note": "",
+    "discovered": "2026-12-31"
+   }
+  ],
+  "documents": [
+   {
+    "id": "52026PC0713",
+    "title": "Proposal for a COUNCIL REGULATION amending Regulation (EU) 2017/1151 as regards the utility factors for off-vehicle charging hybrid electric vehicles",
+    "kind": "Voorstel van de Commissie",
+    "date": "2026-12-23",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:52026PC0713",
+    "language": "en"
+   }
+  ],
+  "relations": [],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2026-12-31",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {
@@ -28126,8 +28428,8 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-12-11",
+   "phase": "in werking",
+   "date": "2026-12-31",
    "source": "eu-cellar",
    "uncertainty": ""
   },
@@ -28201,7 +28503,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2026-12-31",
   "missing_checks": 0
  },
  {

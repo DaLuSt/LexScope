@@ -3247,10 +3247,10 @@
     "NLD": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de bevoegdheid, het toepasselijke recht, de erkenning en de tenuitvoerlegging van maatregelen en de samenwerking op het gebied van de bescherming van volwassenen"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -7726,10 +7726,10 @@
     "NLD": "Voorstel voor een RICHTLIJN VAN DE RAAD tot wijziging van Richtlijn (EU) 2015/637 van de Raad betreffende de coördinatie- en samenwerkingsmaatregelen ter vergemakkelijking van de consulaire bescherming van niet-vertegenwoordigde burgers van de Unie in derde landen en van Richtlijn (EU) 2019/997 tot vaststelling van een EU-noodreisdocument"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -11440,7 +11440,7 @@
     "2025-03-11"
    ],
    "end_of_validity": [
-    "9999-12-31"
+    "2026-12-16"
    ],
    "eurovoc": [
     "http://eurovoc.europa.eu/1488",
@@ -16433,7 +16433,7 @@
     "2025-07-08"
    ],
    "end_of_validity": [
-    "9999-12-31"
+    "2026-12-16"
    ],
    "eurovoc": [
     "http://eurovoc.europa.eu/2739",
@@ -16463,13 +16463,13 @@
     "NLD": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_not_adopted": [
     "0"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -18189,7 +18189,7 @@
     "2025-05-21"
    ],
    "end_of_validity": [
-    "9999-12-31"
+    "2026-12-16"
    ],
    "eurovoc": [
     "http://eurovoc.europa.eu/1804",
@@ -18831,7 +18831,7 @@
     "2025-05-21"
    ],
    "end_of_validity": [
-    "9999-12-31"
+    "2026-12-16"
    ],
    "eurovoc": [
     "http://eurovoc.europa.eu/3645",
@@ -19157,7 +19157,7 @@
     "2025-05-21"
    ],
    "end_of_validity": [
-    "9999-12-31"
+    "2026-12-16"
    ],
    "eurovoc": [
     "http://eurovoc.europa.eu/3645",
@@ -20106,7 +20106,7 @@
     "2025-07-08"
    ],
    "end_of_validity": [
-    "9999-12-31"
+    "2026-11-25"
    ],
    "eurovoc": [
     "http://eurovoc.europa.eu/1425",
@@ -20144,13 +20144,13 @@
     "NLD": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 1272/2008, (EG) nr. 1223/2009 en (EU) 2019/1009 met betrekking tot vereenvoudiging van bepaalde vereisten en procedures voor chemische producten"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_not_adopted": [
     "0"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -20383,6 +20383,11 @@
      "id": "df99b90f-5ca8-11f0-a9d0-01aa75ed71a1.0046",
      "date": "2026-11-25",
      "type": "SIGN_byEP_CONSIL"
+    },
+    {
+     "id": "df99b90f-5ca8-11f0-a9d0-01aa75ed71a1.0047",
+     "date": "2026-12-29",
+     "type": "PUB_OJ"
     }
    ]
   },
@@ -26639,7 +26644,7 @@
     "2025-12-16"
    ],
    "end_of_validity": [
-    "9999-12-31"
+    "2026-12-16"
    ],
    "eurovoc": [
     "http://eurovoc.europa.eu/1309",
@@ -26675,13 +26680,13 @@
     "NLD": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2018/848 wat betreft bepaalde productie-, etiketterings- en certificeringsvoorschriften en bepaalde voorschriften voor de handel met derde landen"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_not_adopted": [
     "0"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -31606,13 +31611,13 @@
     "NLD": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot opschorting van de toepassing van de regels inzake de aanstelling van een gemachtigde voor de uitgebreide producentenverantwoordelijkheid voor batterijen en afgedankte batterijen en verpakkingen en verpakkingsafval"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_not_adopted": [
     "0"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -37385,13 +37390,13 @@
     "NLD": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2019/1753 wat betreft de door de Algemene Vergadering van de Unie van Lissabon op 14 juli 2025 aangenomen wijzigingen in de gemeenschappelijke regels van de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_not_adopted": [
     "0"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -41548,7 +41553,7 @@
     "2026-10-13"
    ],
    "end_of_validity": [
-    "9999-12-31"
+    "2026-12-07"
    ],
    "eurovoc": [
     "http://eurovoc.europa.eu/1474",
@@ -41581,13 +41586,13 @@
     "NLD": "Voorstel voor een VERORDENING VAN DE RAAD betreffende de verdeling van vangstmogelijkheden waarin is voorzien bij het protocol tot uitvoering van de partnerschapsovereenkomst inzake duurzame visserij tussen de Europese Unie en de Republiek Mauritius (2026-2030)"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_not_adopted": [
     "0"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -42096,13 +42101,13 @@
     "NLD": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2024/1787 inzake de vermindering van methaanemissies in de energiesector wat betreft het uitstel van bepaalde verplichtingen"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_not_adopted": [
     "0"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -43071,13 +43076,13 @@
     "NLD": "Voorstel voor een VERORDENING VAN DE RAAD tot wijziging van Verordening (EU) 2021/2283 betreffende de opening en het beheer van autonome tariefcontingenten van de Unie voor bepaalde landbouw- en industrieproducten"
    },
    "flag_adopted": [
-    "0"
+    "1"
    ],
    "flag_not_adopted": [
     "0"
    ],
    "flag_pending": [
-    "1"
+    "0"
    ],
    "flag_withdrawn": [
     "0"
@@ -44458,6 +44463,190 @@
      "id": "a068fe51-b271-11f1-b9e5-01aa75ed71a1.0007",
      "date": "2026-11-20",
      "type": "DELIB_byCONSIL"
+    }
+   ]
+  },
+  "52026PC0692": {
+   "celex": "52026PC0692",
+   "authors": [
+    "COM",
+    "TRADE"
+   ],
+   "document_date": [
+    "2026-12-16"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/2275",
+    "http://eurovoc.europa.eu/2734",
+    "http://eurovoc.europa.eu/2771",
+    "http://eurovoc.europa.eu/3191",
+    "http://eurovoc.europa.eu/4160",
+    "http://eurovoc.europa.eu/4385",
+    "http://eurovoc.europa.eu/5403",
+    "http://eurovoc.europa.eu/6007",
+    "http://eurovoc.europa.eu/613"
+   ],
+   "identifiers": [
+    "celex:52026PC0692",
+    "comnat:COM_2026_0692_FIN",
+    "immc:COM(2026)692 final"
+   ],
+   "service": [
+    "TRADE"
+   ],
+   "subjects": [
+    "ACIN",
+    "AGRI",
+    "PCOM"
+   ],
+   "type": [
+    "PROP_REG"
+   ],
+   "titles": {
+    "ENG": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL implementing the bilateral safeguard clause of the EU-Australia Free Trade Agreement for agricultural goods"
+   },
+   "flag_adopted": [
+    "0"
+   ],
+   "flag_not_adopted": [
+    "0"
+   ],
+   "flag_pending": [
+    "1"
+   ],
+   "flag_withdrawn": [
+    "0"
+   ],
+   "procedure": [
+    "2026/0404/COD"
+   ],
+   "events": [
+    {
+     "id": "0885f727-f9ff-11f1-b38b-01aa75ed71a1.0001",
+     "date": "2026-12-17",
+     "type": "ADP_PROPLEG_byCOM"
+    }
+   ]
+  },
+  "52026PC0697": {
+   "celex": "52026PC0697",
+   "authors": [
+    "AGRI",
+    "COM"
+   ],
+   "document_date": [
+    "2026-12-17"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/1534",
+    "http://eurovoc.europa.eu/2654",
+    "http://eurovoc.europa.eu/2705",
+    "http://eurovoc.europa.eu/2965",
+    "http://eurovoc.europa.eu/4146",
+    "http://eurovoc.europa.eu/434786",
+    "http://eurovoc.europa.eu/450652",
+    "http://eurovoc.europa.eu/450658",
+    "http://eurovoc.europa.eu/5844",
+    "http://eurovoc.europa.eu/764",
+    "http://eurovoc.europa.eu/99"
+   ],
+   "identifiers": [
+    "celex:52026PC0697",
+    "comnat:COM_2026_0697_FIN",
+    "immc:COM(2026)697 final"
+   ],
+   "service": [
+    "AGRI"
+   ],
+   "subjects": [
+    "AGRI",
+    "FEADER"
+   ],
+   "type": [
+    "PROP_REG"
+   ],
+   "titles": {
+    "ENG": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL amending Regulation (EU) 2021/2115 as regards measures responding to the severe increase in fertiliser and energy prices due to the impact of the Middle East crisis, as regards enhancing water resilience and climate preparedness, and as regards simplification and the adaptation of certain interventions to the end of the CAP programming period, and amending Regulation (EU) 2021/2116 as regards the payment of advances and the scrutiny of transactions and repealing Council Regulation (EC) No 870/2004"
+   },
+   "flag_adopted": [
+    "0"
+   ],
+   "flag_not_adopted": [
+    "0"
+   ],
+   "flag_pending": [
+    "1"
+   ],
+   "flag_withdrawn": [
+    "0"
+   ],
+   "procedure": [
+    "2026/0410/COD"
+   ],
+   "events": [
+    {
+     "id": "040a729c-fa05-11f1-b38b-01aa75ed71a1.0001",
+     "date": "2026-12-17",
+     "type": "ADP_PROPLEG_byCOM"
+    }
+   ]
+  },
+  "52026PC0713": {
+   "celex": "52026PC0713",
+   "authors": [
+    "CLIMA",
+    "COM"
+   ],
+   "document_date": [
+    "2026-12-23"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/1252",
+    "http://eurovoc.europa.eu/139",
+    "http://eurovoc.europa.eu/1846",
+    "http://eurovoc.europa.eu/3159",
+    "http://eurovoc.europa.eu/4261",
+    "http://eurovoc.europa.eu/453",
+    "http://eurovoc.europa.eu/4658",
+    "http://eurovoc.europa.eu/5650",
+    "http://eurovoc.europa.eu/6043",
+    "http://eurovoc.europa.eu/6400"
+   ],
+   "identifiers": [
+    "celex:52026PC0713",
+    "comnat:COM_2026_0713_FIN",
+    "immc:COM(2026)713 final"
+   ],
+   "service": [
+    "CLIMA"
+   ],
+   "subjects": [
+    "ETEC",
+    "TRAN"
+   ],
+   "type": [
+    "PROP_REG"
+   ],
+   "titles": {
+    "ENG": "Proposal for a COUNCIL REGULATION amending Regulation (EU) 2017/1151 as regards the utility factors for off-vehicle charging hybrid electric vehicles"
+   },
+   "procedure": [
+    "2026/0415/NLE"
+   ],
+   "events": [
+    {
+     "id": "371ae5e3-fec8-11f1-ac06-01aa75ed71a1.0001",
+     "date": "2026-12-23",
+     "type": "ADP_byCOM"
     }
    ]
   },
@@ -59023,6 +59212,77 @@
    ],
    "application": []
   },
+  "32026L2867": {
+   "celex": "32026L2867",
+   "authors": [
+    "CONSIL",
+    "EP"
+   ],
+   "document_date": [
+    "2026-12-16"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/3645",
+    "http://eurovoc.europa.eu/3648",
+    "http://eurovoc.europa.eu/5070",
+    "http://eurovoc.europa.eu/5311",
+    "http://eurovoc.europa.eu/5334",
+    "http://eurovoc.europa.eu/5451",
+    "http://eurovoc.europa.eu/5726",
+    "http://eurovoc.europa.eu/616",
+    "http://eurovoc.europa.eu/6191",
+    "http://eurovoc.europa.eu/6767"
+   ],
+   "identifiers": [
+    "celex:32026L2867",
+    "eli:dir/2026/2867/oj",
+    "immc:PE 51 2026 REV 1",
+    "oj:L_202602867"
+   ],
+   "published": [
+    "2026-12-29"
+   ],
+   "subjects": [
+    "ETEC",
+    "MARI"
+   ],
+   "transposition_deadlines": [
+    "2029-01-19",
+    "2029-07-19"
+   ],
+   "type": [
+    "DIR"
+   ],
+   "titles": {
+    "ENG": "Directive (EU) 2026/2867 of the European Parliament and of the Council of 16 December 2026 amending Directives 2000/14/EC, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU and 2014/90/EU as regards digitalisation and common specifications (Text with EEA relevance)",
+    "NLD": "Richtlijn (EU) 2026/2867 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van de Richtlijnen 2000/14/EG, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU en 2014/90/EU van het Europees Parlement en de Raad wat betreft digitalisering en gemeenschappelijke specificaties (Voor de EER relevante tekst)"
+   },
+   "adopts": [
+    "52025PC0503"
+   ],
+   "amends": [
+    "32000L0014",
+    "32011L0065",
+    "32013L0053",
+    "32014L0029",
+    "32014L0030",
+    "32014L0031",
+    "32014L0032",
+    "32014L0033",
+    "32014L0034",
+    "32014L0035",
+    "32014L0053",
+    "32014L0068",
+    "32014L0090"
+   ],
+   "in_force": [
+    "2027-01-18"
+   ],
+   "application": []
+  },
   "32026R0078": {
    "celex": "32026R0078",
    "authors": [
@@ -66020,6 +66280,74 @@
     "2029-06-24"
    ]
   },
+  "32026R2655": {
+   "celex": "32026R2655",
+   "authors": [
+    "CONSIL",
+    "EP"
+   ],
+   "document_date": [
+    "2026-11-25"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/1425",
+    "http://eurovoc.europa.eu/2739",
+    "http://eurovoc.europa.eu/2744",
+    "http://eurovoc.europa.eu/4036",
+    "http://eurovoc.europa.eu/4308",
+    "http://eurovoc.europa.eu/5070",
+    "http://eurovoc.europa.eu/5451",
+    "http://eurovoc.europa.eu/6004",
+    "http://eurovoc.europa.eu/720",
+    "http://eurovoc.europa.eu/764",
+    "http://eurovoc.europa.eu/893"
+   ],
+   "identifiers": [
+    "celex:32026R2655",
+    "eli:reg/2026/2655/oj",
+    "immc:PE 48 2026 REV 1",
+    "oj:L_202602655"
+   ],
+   "published": [
+    "2026-12-29"
+   ],
+   "subjects": [
+    "ENV",
+    "ICHR",
+    "ICOT",
+    "MARI",
+    "PROT"
+   ],
+   "type": [
+    "REG"
+   ],
+   "titles": {
+    "ENG": "Regulation (EU) 2026/2655 of the European Parliament and of the Council of 25 November 2026 amending Regulations (EC) No 1272/2008, (EC) No 1223/2009, (EU) 2019/1009 and (EU) 2024/2865 as regards simplification of certain requirements and procedures for chemical products (Text with EEA relevance)",
+    "NLD": "Verordening (EU) 2026/2655 van het Europees Parlement en de Raad van 25 november 2026 tot wijziging van de Verordeningen (EG) nr. 1272/2008, (EG) nr. 1223/2009, (EU) 2019/1009 en (EU) 2024/2865 met betrekking tot vereenvoudiging van bepaalde vereisten en procedures voor chemische producten (Voor de EER relevante tekst)"
+   },
+   "adopts": [
+    "52025PC0531"
+   ],
+   "amends": [
+    "32008R1272",
+    "32009R1223",
+    "32019R1009",
+    "32024R2865"
+   ],
+   "in_force": [
+    "2027-01-18"
+   ],
+   "application": [
+    "2027-01-18",
+    "2028-01-19",
+    "2028-07-19",
+    "2029-07-19",
+    "2030-01-19"
+   ]
+  },
   "32026R2668": {
    "celex": "32026R2668",
    "authors": [
@@ -66687,6 +67015,63 @@
    ],
    "application": []
   },
+  "32026R2773": {
+   "celex": "32026R2773",
+   "authors": [
+    "CONSIL",
+    "EP"
+   ],
+   "document_date": [
+    "2026-12-16"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/2739",
+    "http://eurovoc.europa.eu/2825",
+    "http://eurovoc.europa.eu/3885",
+    "http://eurovoc.europa.eu/5640",
+    "http://eurovoc.europa.eu/7984",
+    "http://eurovoc.europa.eu/c_e5d85c14"
+   ],
+   "identifiers": [
+    "celex:32026R2773",
+    "eli:reg/2026/2773/oj",
+    "immc:PE 57 2026 REV 1",
+    "oj:L_202602773"
+   ],
+   "published": [
+    "2026-12-29"
+   ],
+   "subjects": [
+    "ENV",
+    "INST"
+   ],
+   "type": [
+    "REG"
+   ],
+   "titles": {
+    "ENG": "Regulation (EU) 2026/2773 of the European Parliament and of the Council of 16 December 2026 on the European Chemicals Agency and amending Regulations (EC) No 1907/2006, (EU) No 528/2012, (EU) No 649/2012 and (EU) 2019/1021 (Text with EEA relevance)",
+    "NLD": "Verordening (EU) 2026/2773 van het Europees Parlement en de Raad van 16 december 2026 betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021 (Voor de EER relevante tekst)"
+   },
+   "adopts": [
+    "52025PC0386"
+   ],
+   "amends": [
+    "32006R1907",
+    "32012R0528",
+    "32012R0649",
+    "32019R1021"
+   ],
+   "in_force": [
+    "2027-01-18"
+   ],
+   "application": [
+    "2028-01-01",
+    "2028-01-19"
+   ]
+  },
   "32026R2776": {
    "celex": "32026R2776",
    "authors": [
@@ -66788,6 +67173,121 @@
    ],
    "application": []
   },
+  "32026R2799": {
+   "celex": "32026R2799",
+   "authors": [
+    "CONSIL"
+   ],
+   "document_date": [
+    "2026-12-07"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/1474",
+    "http://eurovoc.europa.eu/1841",
+    "http://eurovoc.europa.eu/2282",
+    "http://eurovoc.europa.eu/2308",
+    "http://eurovoc.europa.eu/2556",
+    "http://eurovoc.europa.eu/2850",
+    "http://eurovoc.europa.eu/4788",
+    "http://eurovoc.europa.eu/544",
+    "http://eurovoc.europa.eu/c_8702d5f7"
+   ],
+   "identifiers": [
+    "celex:32026R2799",
+    "eli:reg/2026/2799/oj",
+    "immc:ST 14506 2026 INIT",
+    "oj:L_202602799"
+   ],
+   "published": [
+    "2026-12-29"
+   ],
+   "subjects": [
+    "EXT",
+    "PECH"
+   ],
+   "type": [
+    "REG"
+   ],
+   "titles": {
+    "ENG": "Council Regulation (EU) 2026/2799 of 7 December 2026 on the allocation of the fishing opportunities provided for in the Protocol on the implementation of the Sustainable Fisheries Partnership Agreement between the European Union and the Republic of Mauritius (2026-2030)",
+    "NLD": "Verordening (EU) 2026/2799 van de Raad van 7 december 2026 betreffende de verdeling van vangstmogelijkheden waarin is voorzien bij het protocol tot uitvoering van de partnerschapsovereenkomst inzake duurzame visserij tussen de Europese Unie en de Republiek Mauritius (2026-2030)"
+   },
+   "adopts": [
+    "52026PC0547"
+   ],
+   "amends": [],
+   "in_force": [
+    "2026-12-30"
+   ],
+   "application": [
+    "2026-12-21"
+   ]
+  },
+  "32026R2810": {
+   "celex": "32026R2810",
+   "authors": [
+    "CONSIL",
+    "EP"
+   ],
+   "document_date": [
+    "2026-12-16"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/3645",
+    "http://eurovoc.europa.eu/3648",
+    "http://eurovoc.europa.eu/5070",
+    "http://eurovoc.europa.eu/5311",
+    "http://eurovoc.europa.eu/5334",
+    "http://eurovoc.europa.eu/5451",
+    "http://eurovoc.europa.eu/5726",
+    "http://eurovoc.europa.eu/616",
+    "http://eurovoc.europa.eu/6191",
+    "http://eurovoc.europa.eu/6767"
+   ],
+   "identifiers": [
+    "celex:32026R2810",
+    "eli:reg/2026/2810/oj",
+    "immc:PE 52 2026 REV 1",
+    "oj:L_202602810"
+   ],
+   "published": [
+    "2026-12-29"
+   ],
+   "subjects": [
+    "ETEC",
+    "MARI"
+   ],
+   "type": [
+    "REG"
+   ],
+   "titles": {
+    "ENG": "Regulation (EU) 2026/2810 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 and (EU) 2024/1781 as regards digitalisation and common specifications (Text with EEA relevance)",
+    "NLD": "Verordening (EU) 2026/2810 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van de Verordeningen (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 en (EU) 2024/1781 wat betreft digitalisering en gemeenschappelijke specificaties (Voor de EER relevante tekst)"
+   },
+   "adopts": [
+    "52025PC0504"
+   ],
+   "amends": [
+    "32016R0424",
+    "32016R0425",
+    "32016R0426",
+    "32023R1230",
+    "32023R1542",
+    "32024R1781"
+   ],
+   "in_force": [
+    "2027-01-18"
+   ],
+   "application": [
+    "2029-07-13"
+   ]
+  },
   "32026R2817": {
    "celex": "32026R2817",
    "authors": [
@@ -66837,6 +67337,63 @@
    ],
    "in_force": [
     "2026-12-24"
+   ],
+   "application": []
+  },
+  "32026R2818": {
+   "celex": "32026R2818",
+   "authors": [
+    "CONSIL",
+    "EP"
+   ],
+   "document_date": [
+    "2026-12-16"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/1309",
+    "http://eurovoc.europa.eu/2300",
+    "http://eurovoc.europa.eu/2836",
+    "http://eurovoc.europa.eu/3648",
+    "http://eurovoc.europa.eu/5462",
+    "http://eurovoc.europa.eu/568",
+    "http://eurovoc.europa.eu/5696",
+    "http://eurovoc.europa.eu/6569",
+    "http://eurovoc.europa.eu/6790",
+    "http://eurovoc.europa.eu/893"
+   ],
+   "identifiers": [
+    "celex:32026R2818",
+    "eli:reg/2026/2818/oj",
+    "immc:PE 68 2026 REV 1",
+    "oj:L_202602818"
+   ],
+   "published": [
+    "2026-12-29"
+   ],
+   "subjects": [
+    "AGRI",
+    "D-AL",
+    "MARI",
+    "PROT"
+   ],
+   "type": [
+    "REG"
+   ],
+   "titles": {
+    "ENG": "Regulation (EU) 2026/2818 of the European Parliament and of the Council of 16 December 2026 amending Regulation (EU) 2018/848 as regards certain production, labelling and certification rules and certain rules on trade with third countries (Text with EEA relevance)",
+    "NLD": "Verordening (EU) 2026/2818 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van Verordening (EU) 2018/848 wat betreft bepaalde productie-, etiketterings- en certificeringsvoorschriften en bepaalde voorschriften voor de handel met derde landen (Voor de EER relevante tekst)"
+   },
+   "adopts": [
+    "52025PC0780"
+   ],
+   "amends": [
+    "32018R0848"
+   ],
+   "in_force": [
+    "2026-12-30"
    ],
    "application": []
   },
@@ -66995,6 +67552,121 @@
    ],
    "in_force": [
     "2026-12-17"
+   ],
+   "application": []
+  },
+  "32026R2830": {
+   "celex": "32026R2830",
+   "authors": [
+    "CONSIL",
+    "EP"
+   ],
+   "document_date": [
+    "2026-12-16"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/1488",
+    "http://eurovoc.europa.eu/2317",
+    "http://eurovoc.europa.eu/2713",
+    "http://eurovoc.europa.eu/3813",
+    "http://eurovoc.europa.eu/3885",
+    "http://eurovoc.europa.eu/4025",
+    "http://eurovoc.europa.eu/c_4c7717f3",
+    "http://eurovoc.europa.eu/c_b18ab65c"
+   ],
+   "identifiers": [
+    "celex:32026R2830",
+    "eli:reg/2026/2830/oj",
+    "immc:PE 53 2026 REV 1",
+    "oj:L_202602830"
+   ],
+   "published": [
+    "2026-12-29"
+   ],
+   "subjects": [
+    "IMEP",
+    "SANT"
+   ],
+   "type": [
+    "REG"
+   ],
+   "titles": {
+    "ENG": "Regulation (EU) 2026/2830 of the European Parliament and of the Council of 16 December 2026 establishing a framework to strengthen the security of supply and the availability of critical medicinal products, as well as the availability and accessibility of medicinal products of common interest, and amending Regulation (EU) 2024/795 (Text with EEA relevance)",
+    "NLD": "Verordening (EU) 2026/2830 van het Europees Parlement en de Raad van 16 december 2026 tot vaststelling van een kader ter versterking van de leveringszekerheid en beschikbaarheid van kritieke geneesmiddelen, en van de beschikbaarheid en toegankelijkheid van geneesmiddelen van gemeenschappelijk belang, en tot wijziging van Verordening (EU) 2024/795 (Voor de EER relevante tekst)"
+   },
+   "adopts": [
+    "52025PC0102"
+   ],
+   "amends": [
+    "32024R0795"
+   ],
+   "in_force": [
+    "2027-01-18"
+   ],
+   "application": [
+    "1001-01-01"
+   ]
+  },
+  "32026R2835": {
+   "celex": "32026R2835",
+   "authors": [
+    "CONSIL",
+    "EP"
+   ],
+   "document_date": [
+    "2026-12-16"
+   ],
+   "end_of_validity": [
+    "9999-12-31"
+   ],
+   "eurovoc": [
+    "http://eurovoc.europa.eu/1804",
+    "http://eurovoc.europa.eu/3028",
+    "http://eurovoc.europa.eu/3299",
+    "http://eurovoc.europa.eu/445",
+    "http://eurovoc.europa.eu/5070",
+    "http://eurovoc.europa.eu/535",
+    "http://eurovoc.europa.eu/539",
+    "http://eurovoc.europa.eu/5410",
+    "http://eurovoc.europa.eu/560",
+    "http://eurovoc.europa.eu/635"
+   ],
+   "identifiers": [
+    "celex:32026R2835",
+    "eli:reg/2026/2835/oj",
+    "immc:PE 49 2026 REV 1",
+    "oj:L_202602835"
+   ],
+   "published": [
+    "2026-12-29"
+   ],
+   "subjects": [
+    "LES",
+    "PME"
+   ],
+   "type": [
+    "REG"
+   ],
+   "titles": {
+    "ENG": "Regulation (EU) 2026/2835 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 and (EU) 2024/573 as regards the extension of certain mitigating measures available for small and medium-sized enterprises to small mid-cap enterprises and further simplification measures (Text with EEA relevance)",
+    "NLD": "Verordening (EU) 2026/2835 van het Europees Parlement en de Raad van 16 december 2026 tot wijziging van de Verordeningen (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 en (EU) 2024/573 wat betreft de uitbreiding van bepaalde voor kleine en middelgrote ondernemingen beschikbare verzachtende maatregelen tot kleine midcap-ondernemingen en verdere vereenvoudigingsmaatregelen (Voor de EER relevante tekst)"
+   },
+   "adopts": [
+    "52025PC0501"
+   ],
+   "amends": [
+    "32016R0679",
+    "32016R1036",
+    "32016R1037",
+    "32017R1129",
+    "32023R1542",
+    "32024R0573"
+   ],
+   "in_force": [
+    "2027-01-18"
    ],
    "application": []
   },
@@ -67304,6 +67976,7 @@
   "event/VOTE_byEP": "Stemming in de plenaire vergadering van het EP",
   "subject-matter/ACCI": "Accijnzen",
   "subject-matter/ACIE": "Staal",
+  "subject-matter/ACIN": "Internationale overeenkomsten",
   "subject-matter/ACP": "Staten in Afrika, het Caribische gebied en de Stille Oceaan (ACS)",
   "subject-matter/AGRI": "Landbouw en visserij",
   "subject-matter/AIDE": "Steunmaatregelen van de lidstaten",
@@ -67670,7 +68343,29 @@
   "32025R2454": "Verordening (EU) 2025/2454 van de Raad van 1 december 2025 tot vaststelling van de vangstmogelijkheden voor bepaalde visbestanden en groepen visbestanden in de Oostzee voor 2026 en tot wijziging van Verordening (EU) 2025/202 wat betreft bepaalde vangstmogelijkheden in andere wateren",
   "32026R0249": "Verordening (EU) 2026/249 van de Raad van 26 januari 2026 tot vaststelling, voor 2026, 2027 en 2028, van de vangstmogelijkheden voor bepaalde visbestanden die in de wateren van de Unie en, voor vissersvaartuigen van de Unie, in bepaalde wateren buiten de Unie van toepassing zijn, en tot wijziging van Verordening (EU) 2025/202",
   "32026R0467": "Verordening (EU) 2026/467 van het Europees Parlement en de Raad van 24 februari 2026 betreffende het tot stand brengen van nauwere samenwerking bij het opzetten van de steunlening aan Oekraïne voor 2026 en 2027",
-  "32019R1753": "Verordening (EU) 2019/1753 van het Europees Parlement en de Raad van 23 oktober 2019 inzake de maatregelen van de Unie ingevolge haar toetreding tot de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen"
+  "32019R1753": "Verordening (EU) 2019/1753 van het Europees Parlement en de Raad van 23 oktober 2019 inzake de maatregelen van de Unie ingevolge haar toetreding tot de Akte van Genève bij de Overeenkomst van Lissabon betreffende oorsprongsbenamingen en geografische aanduidingen",
+  "32000L0014": "Richtlijn 2000/14/EG van het Europees Parlement en de Raad van 8 mei 2000 inzake de harmonisatie van de wetgevingen der lidstaten betreffende de geluidsemissie in het milieu door materieel voor gebruik buitenshuis",
+  "32012R0649": "Verordening (EU) nr. 649/2012 van het Europees Parlement en de Raad van 4 juli 2012 betreffende de in- en uitvoer van gevaarlijke chemische stoffen (herschikking)  Voor de EER relevante tekst",
+  "32013L0053": "Richtlijn 2013/53/EU van het Europees Parlement en de Raad van 20 november 2013 betreffende pleziervaartuigen en waterscooters en tot intrekking van Richtlijn 94/25/EG  Voor de EER relevante tekst",
+  "32014L0029": "Richtlijn 2014/29/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van drukvaten van eenvoudige vorm (herschikking)  Voor de EER relevante tekst",
+  "32014L0030": "Richtlijn 2014/30/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake elektromagnetische compatibiliteit (herschikking)  Voor de EER relevante tekst",
+  "32014L0031": "Richtlijn 2014/31/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van niet-automatische weegwerktuigen (herschikking)  Voor de EER relevante tekst",
+  "32014L0033": "Richtlijn 2014/33/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake liften en veiligheidscomponenten voor liften (herschikking)  Voor de EER relevante tekst",
+  "32014L0034": "Richtlijn 2014/34/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake apparaten en beveiligingssystemen bedoeld voor gebruik op plaatsen waar ontploffingsgevaar kan heersen (herschikking)  Voor de EER relevante tekst",
+  "32014L0035": "Richtlijn 2014/35/EU van het Europees Parlement en de Raad van 26 februari 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van elektrisch materiaal bestemd voor gebruik binnen bepaalde spanningsgrenzen (herschikking)  Voor de EER relevante tekst",
+  "32014L0053": "Richtlijn 2014/53/EU van het Europees Parlement en de Raad van 16 april 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van radioapparatuur en tot intrekking van Richtlijn 1999/5/EG  Voor de EER relevante tekst",
+  "32014L0068": "Richtlijn 2014/68/EU van het Europees Parlement en de Raad van 15 mei 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van drukapparatuur (herschikking)  Voor de EER relevante tekst",
+  "32014L0090": "Richtlijn 2014/90/EU van het Europees Parlement en de Raad van 23 juli 2014 inzake uitrusting van zeeschepen en tot intrekking van Richtlijn 96/98/EG van de Raad  Voor de EER relevante tekst",
+  "32016R0424": "Verordening (EU) 2016/424 van het Europees Parlement en de Raad van 9 maart 2016 betreffende kabelbaaninstallaties en tot intrekking van Richtlijn 2000/9/EG (Voor de EER relevante tekst)",
+  "32016R0425": "Verordening (EU) 2016/425 van het Europees Parlement en de Raad van 9 maart 2016 betreffende persoonlijke beschermingsmiddelen en tot intrekking van Richtlijn 89/686/EEG van de Raad (Voor de EER relevante tekst)",
+  "32016R0426": "Verordening (EU) 2016/426 van het Europees Parlement en de Raad van 9 maart 2016 betreffende gasverbrandingstoestellen en tot intrekking van Richtlijn 2009/142/EG (Voor de EER relevante tekst)",
+  "32016R0679": "Verordening (EU) 2016/679 van het Europees Parlement en de Raad van 27 april 2016 betreffende de bescherming van natuurlijke personen in verband met de verwerking van persoonsgegevens en betreffende het vrije verkeer van die gegevens en tot intrekking van Richtlijn 95/46/EG (algemene verordening gegevensbescherming) (Voor de EER relevante tekst)",
+  "32016R1036": "Verordening (EU) 2016/1036 van het Europees Parlement en de Raad van 8 juni 2016 betreffende beschermende maatregelen tegen invoer met dumping uit landen die geen lid zijn van de Europese Unie (codificatie)",
+  "32016R1037": "Verordening (EU) 2016/1037 van het Europees Parlement en de Raad van 8 juni 2016 betreffende bescherming tegen invoer met subsidiëring uit landen die geen lid zijn van de Europese Unie (codificatie)",
+  "32018R0848": "Verordening (EU) 2018/848 van het Europees Parlement en de Raad van 30 mei 2018 inzake de biologische productie en de etikettering van biologische producten en tot intrekking van Verordening (EG) nr. 834/2007 van de Raad",
+  "32019R1009": "Verordening (EU) 2019/1009 van het Europees Parlement en de Raad van 5 juni 2019 tot vaststelling van voorschriften inzake het op de markt aanbieden van EU-bemestingsproducten en tot wijziging van de Verordeningen (EG) nr. 1069/2009 en (EG) nr. 1107/2009 en tot intrekking van Verordening (EG) nr. 2003/2003 (Voor de EER relevante tekst)",
+  "32024R0573": "Verordening (EU) 2024/573 van het Europees Parlement en de Raad van 7 februari 2024 betreffende gefluoreerde broeikasgassen, tot wijziging van Richtlijn (EU) 2019/1937 en tot intrekking van Verordening (EU) nr. 517/2014 (Voor de EER relevante tekst)",
+  "32024R1781": "Verordening (EU) 2024/1781 van het Europees Parlement en de Raad van 13 juni 2024 betreffende de totstandbrenging van een kader voor het vaststellen van vereisten inzake ecologisch ontwerp voor duurzame producten, tot wijziging van Richtlijn (EU) 2020/1828 en Verordening (EU) 2023/1542, en tot intrekking van Richtlijn 2009/125/EG (Voor de EER relevante tekst)"
  },
  "amended_en": {
   "31991L0676": "Council Directive 91/676/EEC of 12 December 1991 concerning the protection of waters against pollution caused by nitrates from agricultural sources",
@@ -67896,7 +68591,29 @@
   "32025R0202": "Council Regulation (EU) 2025/202 of 30 January 2025 fixing for 2025 and 2026 the fishing opportunities for certain fish stocks, applicable in Union waters and, for Union fishing vessels, in certain non-Union waters, and amending Regulation (EU) 2024/257 as regards fishing opportunities for 2025",
   "32025R2454": "Council Regulation (EU) 2025/2454 of 1 December 2025 fixing the fishing opportunities for certain fish stocks and groups of fish stocks applicable in the Baltic Sea for 2026 and amending Regulation (EU) 2025/202 as regards certain fishing opportunities in other waters",
   "32026R0249": "Council Regulation (EU) 2026/249 of 26 January 2026 fixing for 2026, 2027 and 2028 the fishing opportunities for certain fish stocks, applicable in Union waters and, for Union fishing vessels, in certain non-Union waters, and amending Regulation (EU) 2025/202",
-  "32026R0467": "Regulation (EU) 2026/467 of the European Parliament and of the Council of 24 February 2026 implementing enhanced cooperation on the establishment of the Ukraine Support Loan for 2026 and 2027"
+  "32026R0467": "Regulation (EU) 2026/467 of the European Parliament and of the Council of 24 February 2026 implementing enhanced cooperation on the establishment of the Ukraine Support Loan for 2026 and 2027",
+  "32000L0014": "Directive 2000/14/EC of the European Parliament and of the Council of 8 May 2000 on the approximation of the laws of the Member States relating to the noise emission in the environment by equipment for use outdoors",
+  "32012R0649": "Regulation (EU) No 649/2012 of the European Parliament and of the Council of 4 July 2012 concerning the export and import of hazardous chemicals (recast)  Text with EEA relevance",
+  "32013L0053": "Directive 2013/53/EU of the European Parliament and of the Council of 20 November 2013 on recreational craft and personal watercraft and repealing Directive 94/25/EC  Text with EEA relevance",
+  "32014L0029": "Directive 2014/29/EU of the European Parliament and of the Council of 26 February 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of simple pressure vessels (recast)  Text with EEA relevance",
+  "32014L0030": "Directive 2014/30/EU of the European Parliament and of the Council of 26 February 2014 on the harmonisation of the laws of the Member States relating to electromagnetic compatibility (recast)  Text with EEA relevance",
+  "32014L0031": "Directive 2014/31/EU of the European Parliament and of the Council of 26 February 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of non-automatic weighing instruments (recast)  Text with EEA relevance",
+  "32014L0033": "Directive 2014/33/EU of the European Parliament and of the Council of 26 February 2014 on the harmonisation of the laws of the Member States relating to lifts and safety components for lifts (recast)  Text with EEA relevance",
+  "32014L0034": "Directive 2014/34/EU of the European Parliament and of the Council of 26 February 2014 on the harmonisation of the laws of the Member States relating to equipment and protective systems intended for use in potentially explosive atmospheres (recast)  Text with EEA relevance",
+  "32014L0035": "Directive 2014/35/EU of the European Parliament and of the Council of 26 February 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of electrical equipment designed for use within certain voltage limits (recast) Text with EEA relevance",
+  "32014L0053": "Directive 2014/53/EU of the European Parliament and of the Council of 16 April 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of radio equipment and repealing Directive 1999/5/EC  Text with EEA relevance",
+  "32014L0068": "Directive 2014/68/EU of the European Parliament and of the Council of 15 May 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of pressure equipment (recast)  Text with EEA relevance",
+  "32014L0090": "Directive 2014/90/EU of the European Parliament and of the Council of 23 July 2014 on marine equipment and repealing Council Directive 96/98/EC  Text with EEA relevance",
+  "32016R0424": "Regulation (EU) 2016/424 of the European Parliament and of the Council of 9 March 2016 on cableway installations and repealing Directive 2000/9/EC (Text with EEA relevance)",
+  "32016R0425": "Regulation (EU) 2016/425 of the European Parliament and of the Council of 9 March 2016 on personal protective equipment and repealing Council Directive 89/686/EEC (Text with EEA relevance)",
+  "32016R0426": "Regulation (EU) 2016/426 of the European Parliament and of the Council of 9 March 2016 on appliances burning gaseous fuels and repealing Directive 2009/142/EC (Text with EEA relevance)",
+  "32016R0679": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (Text with EEA relevance)",
+  "32016R1036": "Regulation (EU) 2016/1036 of the European Parliament and of the Council of 8 June 2016 on protection against dumped imports from countries not members of the European Union (codification)",
+  "32016R1037": "Regulation (EU) 2016/1037 of the European Parliament and of the Council of 8 June 2016 on protection against subsidised imports from countries not members of the European Union (codification)",
+  "32018R0848": "Regulation (EU) 2018/848 of the European Parliament and of the Council of 30 May 2018 on organic production and labelling of organic products and repealing Council Regulation (EC) No 834/2007",
+  "32019R1009": "Regulation (EU) 2019/1009 of the European Parliament and of the Council of 5 June 2019 laying down rules on the making available on the market of EU fertilising products and amending Regulations (EC) No 1069/2009 and (EC) No 1107/2009 and repealing Regulation (EC) No 2003/2003 (Text with EEA relevance)",
+  "32024R0573": "Regulation (EU) 2024/573 of the European Parliament and of the Council of 7 February 2024 on fluorinated greenhouse gases, amending Directive (EU) 2019/1937 and repealing Regulation (EU) No 517/2014 (Text with EEA relevance) ",
+  "32024R1781": "Regulation (EU) 2024/1781 of the European Parliament and of the Council of 13 June 2024 establishing a framework for the setting of ecodesign requirements for sustainable products, amending Directive (EU) 2020/1828 and Regulation (EU) 2023/1542 and repealing Directive 2009/125/EC (Text with EEA relevance)"
  },
  "labels_en": {
   "corporate-body/AGRI": "Directorate-General for Agriculture and Rural Development",
@@ -68140,6 +68857,7 @@
   "subject-matter/c_4e12d83d": "Exchange of information and public access to documents",
   "subject-matter/c_76b44336": "Banking supervision",
   "subject-matter/c_8e12de2a": "Statistics",
-  "subject-matter/c_d7a89aa3": "Microprudential tasks"
+  "subject-matter/c_d7a89aa3": "Microprudential tasks",
+  "subject-matter/ACIN": "International agreements"
  }
 }

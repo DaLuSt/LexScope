@@ -2966,7 +2966,10 @@
    "BWBR0037885",
    "BWBR0052753"
   ],
-  "stb-2026-158": [],
+  "stb-2026-158": [
+   "BWBR0005290",
+   "BWBR0052749"
+  ],
   "stb-2026-159": [
    "BWBR0002638",
    "BWBR0005537",
@@ -3316,16 +3319,21 @@
    "BWBR0009616",
    "BWBR0017745",
    "BWBR0042352",
-   "BWBR0051018"
+   "BWBR0051018",
+   "BWBR0052926"
   ],
   "stb-2026-206": [
    "BWBR0002565",
    "BWBR0005290",
    "BWBR0009616",
    "BWBR0017745",
-   "BWBR0042352"
+   "BWBR0042352",
+   "BWBR0052926"
   ],
-  "stb-2026-207": [],
+  "stb-2026-207": [
+   "BWBR0005290",
+   "BWBR0052749"
+  ],
   "stb-2026-208": [
    "BWBR0002080",
    "BWBR0004627",
@@ -4422,7 +4430,9 @@
   "stb-2026-463": [
    "BWBR0036578"
   ],
-  "stb-2026-464": [],
+  "stb-2026-464": [
+   "BWBR0036578"
+  ],
   "stb-2026-465": [
    "BWBR0015711",
    "BWBR0022445",
@@ -4514,7 +4524,11 @@
    "BWBR0022735"
   ],
   "stb-2026-483": [],
-  "stb-2026-484": [],
+  "stb-2026-484": [
+   "BWBR0002471",
+   "BWBR0005251",
+   "BWBR0007168"
+  ],
   "stb-2026-485": [],
   "stb-2026-486": [],
   "stb-2026-487": [
@@ -4544,6 +4558,7 @@
    "BWBR0022735"
   ],
   "stb-2026-494": [],
+  "stb-2026-495": [],
   "stb-2026-5": [],
   "stb-2026-50": [],
   "stb-2026-51": [],
@@ -6915,6 +6930,18 @@
     "dossiers": [
      "36938"
     ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2025-444"
+    ],
+    "dossiers": [
+     "37022"
+    ],
+    "juncto": true
    }
   ],
   "BWBR0002473": [
@@ -10889,6 +10916,19 @@
     ]
    },
    {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2024-434",
+     "stb-2025-444"
+    ],
+    "dossiers": [
+     "37022"
+    ],
+    "juncto": true
+   },
+   {
     "publication": "stb-2026-83",
     "date": "2026-06-20",
     "change": "wijziging",
@@ -13550,6 +13590,18 @@
     "dossiers": [
      "36938"
     ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2023-505"
+    ],
+    "dossiers": [
+     "37022"
+    ],
+    "juncto": true
    },
    {
     "publication": "stb-2026-94",
@@ -38140,6 +38192,19 @@
     "dossiers": []
    }
   ],
+  "BWBR0052749": [
+   {
+    "publication": "stb-2026-158",
+    "date": "2026-12-31",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-207"
+    ],
+    "dossiers": [
+     "36783"
+    ]
+   }
+  ],
   "BWBR0052752": [
    {
     "publication": "stb-2026-167",
@@ -38528,6 +38593,41 @@
      "stb-2026-227"
     ],
     "dossiers": []
+   }
+  ],
+  "BWBR0052926": [
+   {
+    "publication": "stb-2026-205",
+    "date": "2026-12-31",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-206"
+    ],
+    "dossiers": [
+     "36746"
+    ]
+   },
+   {
+    "publication": "stb-2026-205",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-206"
+    ],
+    "dossiers": [
+     "36746"
+    ]
+   },
+   {
+    "publication": "stb-2026-205",
+    "date": "2028-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-206"
+    ],
+    "dossiers": [
+     "36746"
+    ]
    }
   ],
   "BWBR0052931": [
@@ -43024,6 +43124,10 @@
    "text": "Verzamelbesluit Omgevingswet LVVN en KGG 2026",
    "status": "officieel"
   },
+  "BWBR0052749": {
+   "text": "Wijzigingswet Burgerlijk Wetboek Boek 7 (invoeren rechtsvermoeden arbeidsovereenkomst op basis van een uurtarief)",
+   "status": "redactioneel"
+  },
   "BWBR0052752": {
    "text": "Besluit actualisatie Beleidslijn grote rivieren",
    "status": "officieel"
@@ -43099,6 +43203,10 @@
   "BWBR0052925": {
    "text": "Besluit achtste verlenging Samenwerkingsregeling waarborging plannen van aanpak landstaken Curaçao en Sint Maarten",
    "status": "redactioneel"
+  },
+  "BWBR0052926": {
+   "text": "Wet meer zekerheid flexwerkers",
+   "status": "officieel"
   },
   "BWBR0052931": {
    "text": "Wet herindeling gemeenten Hilversum en Wijdemeren",
