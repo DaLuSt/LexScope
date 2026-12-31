@@ -1,7 +1,7 @@
 """De cijfers en lijsten op de website. Alles is uit de dossiers te herleiden."""
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -9,6 +9,7 @@ from itertools import groupby
 
 from lexscope.model import DateStatus, Phase
 from lexscope.normalize import BUDGET
+from lexscope.normalize import texts as record_texts
 from lexscope.site import texts
 from lexscope.site.texts import Translate, translated
 
@@ -46,6 +47,14 @@ MILESTONES = {
     *("ADP_PROPLEG_byCOM", "ADP_byCOM", "ADP_R1_POS_byEP", "ADP_APPRGEN_byCONSIL"),
     *("ENDORSE_AGRPROV_COREPER_byCONSIL", "APR_R2_POS_CONSIL_byEP", "APR_R1_byCONSIL"),
     *("ADP_FRM_byCONSIL", "SIGN_byEP_CONSIL"),
+}
+
+# Soort datum van een uitvoeringsregel, en of die voor een deel van de regel geldt.
+RULE_DATES = {
+    ("in_force", False): record_texts.IN_FORCE,
+    ("in_force", True): record_texts.IN_FORCE_PARTLY,
+    ("application", False): record_texts.APPLICABLE,
+    ("application", True): record_texts.APPLICABLE_PARTLY,
 }
 
 
@@ -265,6 +274,24 @@ def consultations(items: list[dict], today: str) -> dict[str, list[dict]]:
         ],
     }
     return {name: rows for name, rows in found.items() if rows or name != "onbekend"}
+
+
+def starting(items: list[dict], today: str) -> dict[str, list[tuple[dict, list]]]:
+    """Uitvoeringsregels van de EU per jaar van hun eerstvolgende datum, met alle komende datums.
+
+    `today` is de dag waarop de lijst is opgehaald.
+    """
+    years = defaultdict(list)
+    for item in items:
+        days = defaultdict(list)
+        for found in sorted(item["dates"], key=lambda found: found["date"]):
+            if found["date"] >= today:
+                days[found["date"]].append(RULE_DATES[found["kind"], found["partly"]])
+        if days:
+            years[min(days)[:4]].append((item, list(days.items())))
+    for rows in years.values():
+        rows.sort(key=lambda row: (row[1][0][0], row[0]["id"]))
+    return dict(sorted(years.items()))
 
 
 def phases(records: list[dict]) -> list[tuple[str, list[tuple[str, int]]]]:

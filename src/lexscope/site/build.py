@@ -177,6 +177,7 @@ def _write(
         milestones=figures.MILESTONES,
         notified=_notified(everything),
         voorhang=bool(dataset.voorhang.get("data_from")),
+        eu_rules=bool(dataset.eu_rules.get("data_from")),
         sector_totals=division["totals"],
         sector_unknown=division["without"],
         older_count=len(counted_older),
@@ -219,6 +220,9 @@ def _write(
         "alle-dossiers.html": {"rows": rows, "year": ""},
         "omzetting.html": {"groups": figures.transposition(records, today)},
         "voorhang.html": _voorhang(dataset.voorhang),
+        "uitvoeringsregels.html": _eu_rules(
+            dataset.eu_rules, _owners(everything), language.code, translate
+        ),
         "sectoren.html": {
             "sectors": division["sectors"],
             "unmatched": division["unmatched"],
@@ -387,12 +391,52 @@ def _voorhang(state: dict) -> dict:
     """De voorhangzaken, met de datum van de lijst zelf. Leeg als er nog nooit een lijst was."""
     if not state.get("data_from"):
         return {"consultations": {}}
-    fetched = _local(state["data_from"])
+    times = _times(state)
+    today = times["fetched"].date().isoformat()
+    return {"consultations": figures.consultations(state["items"], today), **times}
+
+
+def _times(state: dict) -> dict:
     return {
-        "consultations": figures.consultations(state["items"], fetched.date().isoformat()),
         "state": state,
-        "fetched": fetched,
+        "fetched": _local(state["data_from"]),
         "attempt": _local(state["last_attempt"]),
+    }
+
+
+def _eu_rules(state: dict, owners: dict[str, dict], code: str, translate: Translate) -> dict:
+    """De uitvoeringsregels van de EU per jaar, met de datum van de lijst zelf.
+
+    Heeft LexScope een dossier over de basishandeling, dan gaat de link daarheen.
+    """
+    if not state.get("data_from"):
+        return {"years": {}}
+
+    def shown(item: dict) -> dict:
+        titles = item["titles"]
+        language = code if code in titles else next(iter(titles), code)
+        title = titles.get(language, item["id"])
+        url = item["url"].replace("/NL/", f"/{language.upper()}/", 1)
+        return {"title": (without_opening(title, language)[0], language), "url": url}
+
+    def base(item: dict) -> dict:
+        owner = owners.get(item["id"])
+        return shown(item) | ({"url": f"dossier/{owner['id']}.html"} if owner else {})
+
+    times = _times(state)
+    years = figures.starting(state["items"], times["fetched"].date().isoformat())
+    return times | {
+        "years": {
+            year: [
+                {
+                    **shown(item),
+                    "days": [(day, [translate(label) for label in labels]) for day, labels in days],
+                    "bases": [base(found) for found in item["based_on"]],
+                }
+                for item, days in rows
+            ]
+            for year, rows in years.items()
+        }
     }
 
 

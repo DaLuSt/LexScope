@@ -41,6 +41,10 @@ TRANSPOSITION = "Uiterste datum voor omzetting in nationaal recht"
 # Beide
 IN_FORCE = "Inwerkingtreding"
 
+# Bij de uitvoeringsregels van de EU kan een datum voor een deel van de regel gelden.
+IN_FORCE_PARTLY = "Inwerkingtreding van een deel"
+APPLICABLE_PARTLY = "Van toepassing voor een deel"
+
 # Soorten documenten
 GAZETTE = "Staatsblad"
 GAZETTE_APPENDIX = "Verbeterblad of bijlage"

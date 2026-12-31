@@ -1,0 +1,38 @@
+{% extends "basis.html" %}
+{% block title %}{{ _("Uitvoeringsregels van de EU") }}{% endblock %}
+{% macro day(value) %}<time datetime="{{ value }}">{{ value|datum }}</time>{% endmacro %}
+{% macro official(item) %}{% set text, code = item.title %}<span{% if code != language.code %} lang="{{ code }}"{% endif %}>{{ text }}</span>{% endmacro %}
+{% block content %}
+<h1>{{ _("Uitvoeringsregels van de EU die nog ingaan") }}</h1>
+<p class="lead narrow">{{ _("Veel EU-wetgeving wordt verder uitgewerkt in gedelegeerde en uitvoeringsverordeningen, meestal van de Europese Commissie. Hier staan de regels met een datum die nog komt.") }}</p>
+{% if not years %}
+<p class="notice narrow">{% trans %}<strong>Deze lijst is nog niet beschikbaar.</strong> LexScope heeft de gegevens nog niet kunnen ophalen.{% endtrans %}</p>
+{% else %}
+{% if state.status != "in orde" %}
+<p class="notice narrow">{% trans poging=attempt|tijdstip, bijgewerkt=fetched|tijdstip %}<strong>Op {{ poging }} lukte het bijwerken niet.</strong> Je ziet de lijst van {{ bijgewerkt }}.{% endtrans %}</p>
+{% else %}
+<p class="note">{% trans bijgewerkt=fetched|tijdstip %}Lijst van {{ bijgewerkt }}, uit gegevens van EUR-Lex.{% endtrans %}</p>
+{% endif %}
+<p class="notice narrow">{{ _("Deze regels zijn geen dossiers. Ze tellen niet mee in de cijfers en je vindt ze niet via Zoeken. Noemt de bron geen komende datum, dan staat een regel hier niet.") }}</p>
+<p class="jump">{% for year, items in years.items() %}<a href="#jaar-{{ year }}">{{ year }}, {{ items|length|duizendtallen }}</a> {% endfor %}</p>
+{% for year, items in years.items() %}
+<section class="narrow" aria-labelledby="jaar-{{ year }}">
+  <h2 id="jaar-{{ year }}">{{ year }}</h2>
+  <ol class="entries">
+    {% for item in items %}
+    <li>
+      <p class="when">{{ day(item.days[0][0]) }}: {{ item.days[0][1]|join(" · ") }}</p>
+      <h3><a href="{{ item.url }}">{{ official(item) }}</a></h3>
+      {% for later, labels in item.days[1:] %}
+      <p class="what">{{ day(later) }}: {{ labels|join(" · ") }}</p>
+      {% endfor %}
+      {% for base in item.bases %}
+      <p class="what">{{ _("Op grond van:") }} <a href="{{ base.url }}">{{ official(base) }}</a></p>
+      {% endfor %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

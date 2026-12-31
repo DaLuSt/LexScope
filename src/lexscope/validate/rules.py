@@ -61,6 +61,23 @@ def _voorhang_logic(item: dict, today: str) -> list[str]:
     return found
 
 
+def check_eu_rules(items: list[dict]) -> list[str]:
+    """Controleer de uitvoeringsregels van de EU. Elke melding houdt de nieuwe lijst tegen."""
+    count = Counter(item["id"] for item in items)
+    found = [f"{key} komt vaker voor" for key, number in count.items() if number > 1]
+    for item in items:
+        problems = schema.errors(item, schema.EU_RULE_VALIDATOR)
+        if not problems:
+            days = [item["published"], *(entry["date"] for entry in item["dates"])]
+            try:
+                for day in filter(None, days):
+                    date.fromisoformat(day)
+            except ValueError as exc:
+                problems = [f"ongeldige datum: {exc}"]
+        found += [f"{item['id']}: {problem}" for problem in problems]
+    return found
+
+
 def _logic(record: dict, today: str) -> list[str]:
     try:
         for day in _all_dates(record):

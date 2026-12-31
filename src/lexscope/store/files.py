@@ -4,6 +4,7 @@ dossiers/nl/2026.json    dossiers per herkomst en jaar van de eerste gebeurtenis
 wijzigingen/2026-12.json waargenomen wijzigingen per maand
 ruw/bwb.json             laatst goede antwoord per bron
 voorhang.json            zaken in voorhang, los van de dossiers en met een eigen toestand
+uitvoeringsregels.json   uitvoeringsregels van de EU die nog ingaan, op dezelfde manier
 bronnen.json             toestand van de bronnen
 meta.json                versie van de regels, aantallen en vervangen dossiers
 """
@@ -21,7 +22,9 @@ class Dataset:
     raw: dict[str, object] = field(default_factory=dict)
     sources: dict[str, dict] = field(default_factory=dict)
     meta: dict = field(default_factory=dict)
-    voorhang: dict = field(default_factory=dict)  # Alleen om te lezen; `write` slaat dit over.
+    # Alleen om te lezen; `write` slaat deze lijsten over.
+    voorhang: dict = field(default_factory=dict)
+    eu_rules: dict = field(default_factory=dict)
 
 
 def read(root: Path) -> Dataset:
@@ -34,6 +37,7 @@ def read(root: Path) -> Dataset:
         sources=_load(root / "bronnen.json", {}),
         meta=_load(root / "meta.json", {}),
         voorhang=read_voorhang(root),
+        eu_rules=_load(root / "uitvoeringsregels.json", {}),
     )
 
 
@@ -75,6 +79,10 @@ def read_voorhang(root: Path) -> dict:
 
 def write_voorhang(root: Path, voorhang: dict) -> None:
     _save(root / "voorhang.json", voorhang)
+
+
+def write_eu_rules(root: Path, eu_rules: dict) -> None:
+    _save(root / "uitvoeringsregels.json", eu_rules)
 
 
 def _year(record: dict) -> str:

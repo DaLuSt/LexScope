@@ -27,6 +27,7 @@ SOURCES = {
     "bwb": "Basiswettenbestand",
     "eu-cellar": "Publicatiebureau van de EU",
     "voorhang": "voorhangzaken van de Tweede Kamer",
+    "uitvoeringsregels": "uitvoeringsregels van de EU",
 }
 KINDS = {
     "storing": "Storing bij bron",

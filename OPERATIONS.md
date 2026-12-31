@@ -44,7 +44,7 @@ Een issue "Afwijkende gegevens van bron" of "Nieuwe gegevens zijn niet opgeslage
 2. Klopt de afwijking, start dan **Dagelijks** met de hand en kies bij `accepteer` de bron. Vink ook `accepteer_dossiers` aan als de melding over aantallen dossiers gaat; na het accepteren van een bron is dat vaak nodig.
 3. Klopt ze niet, doe dan niets. De vorige gegevens blijven staan tot de bron is hersteld.
 
-Voor de lijst met voorhangzaken werkt het hetzelfde, met de keuze `voorhang`.
+Voor de lijst met voorhangzaken werkt het hetzelfde, met de keuze `voorhang`, en voor de uitvoeringsregels van de EU met `uitvoeringsregels`.
 
 **Accepteer nooit zonder eerst een geweigerde run te bekijken.** In de run waarin je accepteert, kunnen andere wijzigingen bij die bron zonder melding meekomen. Reken dus eerst na dat je het hele verschil kunt verklaren.
 

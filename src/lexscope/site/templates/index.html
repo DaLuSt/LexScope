@@ -58,6 +58,7 @@
     {% else %}
     <p>{{ _("Er is geen wetgeving met een bekende toekomstige ingangsdatum.") }}</p>
     {% endif %}
+    {% if eu_rules %}<p class="note">{% trans %}Gedelegeerde en uitvoeringsverordeningen staan apart bij <a href="uitvoeringsregels.html">Uitvoeringsregels van de EU</a>.{% endtrans %}</p>{% endif %}
   </section>
 
   <section aria-labelledby="behandeling">

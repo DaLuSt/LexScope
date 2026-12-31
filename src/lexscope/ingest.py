@@ -9,7 +9,7 @@ from datetime import date, timedelta
 
 from lexscope.connectors import bwb, cellar, eerste_kamer, handelingen, staatsblad, tweede_kamer
 from lexscope.http import SourceError
-from lexscope.normalize import BWB, CELLAR, STAATSBLAD, TWEEDE_KAMER, VOORHANG
+from lexscope.normalize import BWB, CELLAR, EU_RULES, STAATSBLAD, TWEEDE_KAMER, VOORHANG
 from lexscope.normalize.netherlands import dossier_number
 from lexscope.site import sectors
 
@@ -83,6 +83,13 @@ def _run_bwb(publications: Outcome, previous: dict | None, today: date) -> Outco
     return _run(BWB, lambda: bwb.fetch_all(wanted, old=old, known=previous, today=today))
 
 
+def _run_eu_rules(legislation: Outcome, known: list[dict], today: date) -> Outcome:
+    if legislation.error:
+        reason = "overgeslagen: de EU-wetgeving is niet opgehaald"
+        return Outcome(EU_RULES, None, reason, 0, skipped=True)
+    return _run(EU_RULES, lambda: cellar.fetch_upcoming_rules(today, known))
+
+
 def ingest(since: date, previous: Mapping[str, object], today: date) -> dict[str, Outcome]:
     """Haal alles op. `previous` zijn de vorige ruwe gegevens; die dossiers blijven gevolgd.
 
@@ -93,6 +100,10 @@ def ingest(since: date, previous: Mapping[str, object], today: date) -> dict[str
     legislation = previous.get(CELLAR, {})
     with ThreadPoolExecutor() as pool:
         union = pool.submit(_run, CELLAR, lambda: _load_eu(since, legislation))
+        # Pas na de EU-wetgeving: beide vragen dezelfde dienst.
+        rules = pool.submit(
+            lambda: _run_eu_rules(union.result(), previous.get(EU_RULES, []), today)
+        )
         chamber = _run(TWEEDE_KAMER, lambda: _load_bills(since, bills))
         # Pas na de wetsvoorstellen: beide vragen dezelfde dienst.
         listed = pool.submit(_run, VOORHANG, lambda: tweede_kamer.fetch_voorhang(since))
@@ -101,5 +112,6 @@ def ingest(since: date, previous: Mapping[str, object], today: date) -> dict[str
         current = bills + (chamber.data or [])
         publications = _run(STAATSBLAD, lambda: _load_publications(since, decrees, current))
         regulations = _run_bwb(publications, previous.get(BWB), today)
-        outcomes = [chamber, listed.result(), union.result(), publications, regulations]
+        separate = [listed.result(), rules.result()]
+        outcomes = [chamber, union.result(), publications, regulations, *separate]
     return {outcome.source: outcome for outcome in outcomes}

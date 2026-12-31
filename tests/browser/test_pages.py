@@ -48,6 +48,7 @@ PAGES = (
     "alle-dossiers.html",
     "omzetting.html",
     "voorhang.html",
+    "uitvoeringsregels.html",
     "sectoren.html",
     "bronnen.html",
     "over.html",
@@ -189,6 +190,13 @@ def dataset(tmp_path, raw):
         {**letter, "id": "2026Z00001", "subject": HOSTILE, "end_date": "2027-02-01"},
         {**letter, "id": "2026Z00002", "subject": "Kwaliteitsregeling" * 6, "end_date": None},
         {**letter, "id": "2026Z00003", "subject": "Ontwerpbesluit", "end_date": "2026-02-01"},
+    ]
+    (rule,) = dataset.eu_rules["items"]
+    dates = [{"date": f"20{n}-01-01", "kind": "application", "partly": True} for n in range(27, 33)]
+    dataset.eu_rules["items"] = [
+        {**rule, "titles": {"nl": HOSTILE}, "dates": dates},
+        {**rule, "id": "32026R0901", "titles": {"en": "Kwaliteitsregeling" * 6}},
+        {**rule, "id": "32026R0902", "dates": dates[1:]},
     ]
     dataset.records["nl-stb-2026-2"]["title"] = HOSTILE
     dataset.records["nl-stb-2026-2"]["alternative_titles"] = []

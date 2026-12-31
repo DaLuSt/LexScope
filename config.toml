@@ -36,5 +36,6 @@ tijdlijn-ouder = 250   # 105, met de oudere, afgeronde dossiers erbij
 mijn = 140             # 105, met dezelfde gegevens als de tijdlijn
 alle-dossiers = 90     # 70, en voor elke pagina met oudere dossiers uit één jaar
 voorhang = 40          # 24
+uitvoeringsregels = 40 # 24, op 31 december 2026: 144 regels
 dossier = 15           # 9, het grootste dossier
 other = 20             # 11, de grootste van de overige pagina's

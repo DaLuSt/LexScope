@@ -2,6 +2,8 @@
 
 Onderzoek voor issue [#4](https://github.com/DaLuSt/LexScope/issues/4), uitgevoerd op 25 december 2026. De aantallen komen uit Cellar en zijn momentopnames. De gevolgen zijn gemeten met een proefversie buiten deze repository, op de dataset van die dag (1.312 dossiers). Er is niets gebouwd.
 
+**Stand op 31 december 2026:** de eigenaar koos voor een aparte lijst met alleen de regels die nog ingaan. Die is gebouwd; zie [Besluit van 31 december 2026](#besluit-van-31-december-2026).
+
 ## Conclusie
 
 **Neem ze niet op als dossiers.** Dan gaan drie pagina's over hun grens en verdubbelen "Nieuw" en "Recent vastgesteld" op het dashboard. Wil je ze tonen, maak dan een aparte lijst, los van de dossiers, zoals bij de voorhangzaken. De gegevens zijn daar goed genoeg voor. Niet bouwen is ook verdedigbaar: het gaat vooral om technische besluiten, zoals vergunningen voor diervoeder en antidumpingheffingen, en LexScope voegt er weinig aan toe. Geef dit dus een lage prioriteit.
@@ -77,6 +79,19 @@ Een schakelaar die standaard uit staat, lost dit niet op. De browser haalt de zo
 Herhalen blijft nodig. Van drie keer dezelfde vraag gaf er één het volledige antwoord; de andere twee misten er 41 en 44 van de 6.045 rijen. In één ronde ontbraken ook bij 18 recente handelingen de kenmerken.
 
 **Afwijking van het issue:** dat vraagt om een eigen type in de filters. Bij B is het een aparte pagina, zodat bezoekers die dit niet zoeken er niets van merken.
+
+## Besluit van 31 december 2026
+
+De lijst toont alleen handelingen waarvan een datum nog komt, omdat LexScope over komende wetgeving gaat. Gemeten op die dag:
+
+- **Aantal:** Cellar noemt 147 handelingen met een komende ingangs- of toepassingsdatum. Drie daarvan vervallen al eerder (32024R1363, 32025R0214 en 32025R1951), dus de lijst telt er 144. Het zijn allemaal verordeningen; de laatste datum valt in 2032.
+- **Verloop:** veel datums vallen op 1 januari. Op 2 januari 2027 blijven er zonder nieuwe handelingen 103 over.
+- **Volledig:** alle 144 hebben een Nederlandse en een Engelse titel en een basishandeling. Bij zes ontbreekt de publicatiedatum.
+- **Deels:** 78 van de 179 datums gelden voor een deel van de handeling. De website zegt dat erbij.
+- **Datums:** bij veertien handelingen vergeleken met de tekst in het Publicatieblad. Bij dertien klopten ze. Bij 32023R2117 staan drie datums niet in de oorspronkelijke tekst; die is later gewijzigd door 32025R0663 en 32026R2703. Of de datums daaruit komen, is niet nagegaan.
+- **Vragen:** 60 tot 80 per run, in 16 tot 20 seconden.
+
+Van de ruim 2.000 handelingen in twee jaar staan er dus maar weinig in de lijst: de meeste gaan binnen enkele weken in.
 
 ## Niet gemeten
 

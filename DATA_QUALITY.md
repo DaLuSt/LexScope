@@ -70,6 +70,15 @@ De lijst met voorhangzaken heeft eigen controles en een eigen toestand. De nieuw
 
 Een zaak zonder precies één brief van de regering heeft geen betrouwbare datum en link. Die wordt weggelaten en in de uitvoer van de run gemeld.
 
+## Uitvoeringsregels van de EU
+
+Ook deze lijst heeft eigen controles en een eigen toestand. Ze wordt geweigerd als er niets is ontvangen of als een regel ongeldig is, en bij dezelfde grenzen als hierboven: 2% minder of 15% meer. De lijst wisselt vanzelf, dus daarbij telt niet mee:
+
+- een regel waarvan de laatste datum voorbij is, of die volgens de bron eerder vervalt;
+- een nieuwe regel die is gepubliceerd na de vorige lijst, of in de twee weken daarvoor.
+
+Een regel zonder titel wacht op een volgende run; dat staat in de uitvoer.
+
 ## Tegenstrijdige bronnen
 
 Spreekt een bron zichzelf tegen, dan krijgt het dossier de kwaliteit `tegenstrijdig` met uitleg, en kiest LexScope de voorzichtigste status. Weet LexScope iets niet, dan staat dat er in woorden bij.

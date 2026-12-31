@@ -11,7 +11,7 @@ on:
         description: Accepteer eenmalig een grote afwijking bij deze bron, die je hebt nagekeken
         type: choice
         default: geen
-        options: [geen, tweede-kamer, officiele-publicaties, bwb, eu-cellar, voorhang]
+        options: [geen, tweede-kamer, officiele-publicaties, bwb, eu-cellar, voorhang, uitvoeringsregels]
       accepteer_dossiers:
         description: Accepteer ook dat veel dossiers tegelijk wijzigen of verdwijnen
         type: boolean

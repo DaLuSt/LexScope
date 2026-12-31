@@ -12,7 +12,7 @@ from lexscope import config
 from lexscope import update as pipeline
 from lexscope.ingest import Outcome
 from lexscope.monitor.signals import Signal
-from lexscope.normalize import RULES_VERSION, VOORHANG
+from lexscope.normalize import EU_RULES, RULES_VERSION, VOORHANG
 from lexscope.store import files
 from lexscope.update import SOURCES, update
 from tests.test_normalize_netherlands import law
@@ -31,27 +31,45 @@ CASE = {
     ],
 }
 
+RULE = {
+    "rules": {
+        "32026R0900": {
+            "celex": "32026R0900",
+            "type": ["REG_IMPL"],
+            "document_date": ["2026-12-01"],
+            "published": ["2026-12-02"],
+            "end_of_validity": ["9999-12-31"],
+            "dates": [{"date": "2027-06-01", "kind": "application", "partly": False}],
+            "based_on": ["32013R0900"],
+        }
+    },
+    "titles": {
+        "32026R0900": {"nl": "Uitvoeringsverordening", "en": "Implementing Regulation"},
+        "32013R0900": {"nl": "Basisverordening", "en": "Basic Regulation"},
+    },
+}
+
 
 def run(root, raw, *, days=0, failing=(), accept=()):
-    raw = {VOORHANG: [CASE], **raw}
+    raw = {VOORHANG: [CASE], EU_RULES: RULE, **raw}
 
     def fetch_all(since, previous, today):
         return {
             name: Outcome(name, None, "HTTP 503", 0)
             if name in failing
             else Outcome(name, copy.deepcopy(raw[name]), None, 0)
-            for name in (*SOURCES, VOORHANG)
+            for name in (*SOURCES, VOORHANG, EU_RULES)
         }
 
     return update(root, SETTINGS, START + timedelta(days=days), accept=accept, fetch_all=fetch_all)
 
 
 def snapshot(root):
-    """Alles behalve de toestand van de bronnen en de lijst met voorhangzaken."""
+    """Alles behalve de toestand van de bronnen en de lijsten naast de dossiers."""
     return {
         path.relative_to(root).as_posix(): path.read_text()
         for path in root.rglob("*.json")
-        if path.name not in ("bronnen.json", "voorhang.json")
+        if path.name not in ("bronnen.json", "voorhang.json", "uitvoeringsregels.json")
     }
 
 
@@ -796,6 +814,7 @@ def test_overgeslagen_bron_heeft_een_eigen_status(tmp_path, raw):
     def fetch_all(since, previous, today):
         result = {name: Outcome(name, raw[name], None, 0) for name in SOURCES}
         result[VOORHANG] = Outcome(VOORHANG, [CASE], None, 0)
+        result[EU_RULES] = Outcome(EU_RULES, None, "overgeslagen", 0, skipped=True)
         result["bwb"] = Outcome("bwb", None, "Staatsblad is niet opgehaald", 0, skipped=True)
         return result
 
@@ -824,7 +843,7 @@ def active(report):
 
 
 def test_signalen_van_bronnen(tmp_path, raw):
-    names = (*SOURCES, VOORHANG)
+    names = (*SOURCES, VOORHANG, EU_RULES)
     healthy = {(name, kind): False for name in names for kind in ("storing", "afwijking")}
     saved = {("dossiers", "publicatie"): False, ("dossiers", "verdwenen"): False}
     assert active(run(tmp_path, raw)) == healthy | saved
@@ -894,13 +913,13 @@ def test_na_nieuwe_regels_wordt_het_bwb_helemaal_opnieuw_gevraagd(tmp_path, raw)
 
     def fetch_all(since, previous, today):
         asked.append((today.isoformat(), sorted(previous)))
-        return {name: Outcome(name, None, "HTTP 503", 0) for name in (*SOURCES, VOORHANG)}
+        return {name: Outcome(name, None, "HTTP 503", 0) for name in (*SOURCES, VOORHANG, EU_RULES)}
 
     run(tmp_path, raw)
     later = START + timedelta(days=1)
     update(tmp_path, SETTINGS, later, fetch_all=fetch_all)
     previous_rules(tmp_path)
     update(tmp_path, SETTINGS, later, fetch_all=fetch_all)
-    others = sorted(set(SOURCES) - {"bwb"})
-    assert asked == [("2026-12-25", sorted(SOURCES)), ("2026-12-25", others)]
+    others = sorted({*SOURCES, EU_RULES} - {"bwb"})
+    assert asked == [("2026-12-25", sorted([*SOURCES, EU_RULES])), ("2026-12-25", others)]
     assert "bwb" in files.read(tmp_path).raw
