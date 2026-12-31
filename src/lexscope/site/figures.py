@@ -16,6 +16,7 @@ RECENT_DAYS = 30
 SOON_DAYS = 90
 YEAR_DAYS = 365
 OLD_YEARS = 2
+QUIET_YEARS = 15
 REPEATED = 3  # Zo vaak achter elkaar dezelfde stap wordt één regel op de tijdlijn.
 
 NL_PHASES = (
@@ -92,6 +93,12 @@ def _transposed(record: dict) -> list[str]:
     return [found[0] for note in notes if (found := ENDS_WITH_DATE.search(note))]
 
 
+def _dates(record: dict) -> list[str]:
+    """Van alles wat er gebeurde of komt: stappen, documenten, termijnen en omzettingen."""
+    dated = [item["date"] for item in record["events"] + record["documents"] if item["date"]]
+    return dated + record["transposition_deadlines"] + _transposed(record)
+
+
 def older(record: dict, today: str) -> bool:
     """Afgerond, en alle datums liggen meer dan 24 maanden terug. De website laadt die apart.
 
@@ -99,14 +106,21 @@ def older(record: dict, today: str) -> bool:
     datum bij de status is niet bekend wanneer het is afgerond, en blijft het gewoon zichtbaar.
     """
     status = record["status"]
-    dated = [item["date"] for item in record["events"] + record["documents"] if item["date"]]
     return (
         (status["phase"] in CLOSED or _without_date(record))
         and any(event["date"] for event in record["events"])
         and bool(status["date"])
-        and max(dated + record["transposition_deadlines"] + _transposed(record))
-        < _years_ago(today, OLD_YEARS)
+        and max(_dates(record)) < _years_ago(today, OLD_YEARS)
     )
+
+
+def quiet(record: dict, today: str) -> bool:
+    """Alle datums liggen meer dan 15 jaar terug, ook als het voorstel officieel nog openstaat.
+
+    Zo'n dossier staat in geen lijst of telling. Zonder datum is niet bekend hoelang het stilstaat.
+    """
+    dates = _dates(record)
+    return bool(dates) and max(dates) < _years_ago(today, QUIET_YEARS)
 
 
 def started(record: dict) -> str:
