@@ -374,6 +374,8 @@ def test_elke_eigen_tekst_hoort_bij_een_veld():
     """Anders blijft een nieuwe tekst Nederlands op de Engelse website."""
     own = {value for name, value in vars(record_texts).items() if name.isupper()}
     apart = {record_texts.UNOFFICIAL_TITLE, record_texts.NO_JOURNAL}
+    # Deze staan alleen bij de uitvoeringsregels, die geen dossiers zijn.
+    apart |= {record_texts.IN_FORCE_PARTLY, record_texts.APPLICABLE_PARTLY}
     assert frozenset().union(*english.OWN.values()) == own - apart
 
 

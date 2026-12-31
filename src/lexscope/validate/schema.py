@@ -101,8 +101,28 @@ VOORHANG = _object(
     end_date=MAYBE_DAY,
     url=URL,
 )
+TITLES = {
+    "type": "object",
+    "properties": {"nl": TEXT, "en": TEXT},
+    "additionalProperties": False,
+}
+EU_RULE = _object(
+    id={"type": "string", "pattern": r"^3\d{4}[RL]\d{4}$"},
+    titles=TITLES | {"minProperties": 1},
+    published=MAYBE_DAY,
+    dates={
+        "type": "array",
+        "minItems": 1,
+        "items": _object(
+            date=DAY, kind={"enum": ["in_force", "application"]}, partly={"type": "boolean"}
+        ),
+    },
+    based_on={"type": "array", "items": _object(id=TEXT, titles=TITLES, url=URL)},
+    url=URL,
+)
 VALIDATOR = Draft202012Validator(DOSSIER)
 VOORHANG_VALIDATOR = Draft202012Validator(VOORHANG)
+EU_RULE_VALIDATOR = Draft202012Validator(EU_RULE)
 
 
 def errors(record: dict, validator: Draft202012Validator = VALIDATOR) -> list[str]:

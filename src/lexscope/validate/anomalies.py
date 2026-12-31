@@ -5,7 +5,7 @@ from collections.abc import Callable, Collection
 
 from lexscope.config import Limits
 from lexscope.connectors.cellar import PROPOSAL_FIELDS
-from lexscope.normalize import BWB, CELLAR, LAPSES, STAATSBLAD, TWEEDE_KAMER, VOORHANG
+from lexscope.normalize import BWB, CELLAR, EU_RULES, LAPSES, STAATSBLAD, TWEEDE_KAMER, VOORHANG
 from lexscope.store.history import date_reached, fixed_dates
 
 # Zo herkennen we losse records in de ruwe gegevens van elke bron.
@@ -18,6 +18,7 @@ RECORD_IDS: dict[str, Callable[[object], set[str]]] = {
         | {celex for celex, act in data["acts"].items() if not act.get("missing")}
     ),
     VOORHANG: lambda data: {item["id"] for item in data},
+    EU_RULES: set,  # Hier geeft `update` de nummers zelf.
     BWB: lambda data: {key for key, regulations in data["regulations"].items() if regulations},
 }
 

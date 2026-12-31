@@ -4,7 +4,7 @@ LexScope is geen officiële publicatie. Raadpleeg voor een besluit altijd de off
 
 ## Wat ontbreekt
 
-- **Gedelegeerde en uitvoeringsverordeningen van de EU** ([#4](https://github.com/DaLuSt/LexScope/issues/4), [onderzoek](docs/onderzoek/fase-2-gedelegeerd.md)). Eén staat er toch in, als gewone verordening: `32025R1434` heeft in de EU-bron de verkeerde soort. LexScope leidt een soort niet uit de titel af.
+- **Gedelegeerde en uitvoeringsverordeningen van de EU** als dossier ([onderzoek](docs/onderzoek/fase-2-gedelegeerd.md)). Alleen wat nog ingaat, staat in een aparte lijst, en alleen als de EU-bron een komende datum noemt. Bij een richtlijn telt de uiterste datum voor omzetting daarbij niet mee. Eén staat er toch in, als gewone verordening: `32025R1434` heeft in de EU-bron de verkeerde soort. LexScope leidt een soort niet uit de titel af.
 - **De voorfase van AMvB's.** Een AMvB verschijnt pas als ze in het Staatsblad staat ([onderzoek](docs/onderzoek/fase-2-amvb-voorfase.md)).
 - **Dossiers van vóór 24 december 2024,** behalve als ze toen nog liepen of daarna een document kregen ([#8](https://github.com/DaLuSt/LexScope/issues/8)).
 - **Gemeenten, provincies, waterschappen, ministeriële regelingen en rechtspraak.**

@@ -10,6 +10,8 @@ BWB = "bwb"
 CELLAR = "eu-cellar"
 # Een lijst van de Tweede Kamer die los van de dossiers staat, met een eigen toestand.
 VOORHANG = "voorhang"
+# Gedelegeerde en uitvoeringshandelingen van de EU die nog ingaan. Ook dat zijn geen dossiers.
+EU_RULES = "uitvoeringsregels"
 
 # Begrotings- en slotwetten hebben een eigen type. Op de website tellen ze nergens mee.
 BUDGET = "begrotingswet"

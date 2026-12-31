@@ -398,7 +398,7 @@ def test_grote_aantallen_krijgen_het_teken_van_de_taal(site, dataset, monkeypatc
     budget = dataset.records["nl-stb-2026-2"]
     budget["kind"] = "begrotingswet"
     build(dataset, site)
-    for name in ("alle-dossiers", "nieuw", "voorhang", "index"):
+    for name in ("alle-dossiers", "nieuw", "voorhang", "uitvoeringsregels", "index"):
         text = " ".join(text for text, _ in Reader((site / f"en/{name}.html").read_text()).found)
         assert "~" in text, name
     assert "Budget Acts: ~1" in (site / "en/alle-dossiers.html").read_text()

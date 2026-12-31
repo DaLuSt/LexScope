@@ -118,6 +118,19 @@ Een voorhangzaak is geen dossier. Ze telt niet mee in cijfers, exports en zoeken
 | `end_date` | Einddatum volgens de bron (`Termijn`), of `null`. LexScope rekent die nooit uit |
 | `url` | De brief bij de Tweede Kamer |
 
+## Uitvoeringsregel van de EU
+
+Een gedelegeerde of uitvoeringshandeling waarvan een datum nog komt. Ook dit is geen dossier: ze telt niet mee in cijfers, exports, feeds en zoeken. De lijst staat in `uitvoeringsregels.json`; de vorm staat in [docs/contracten.md](docs/contracten.md#48-uitvoeringsregels-van-de-eu-uitvoeringsregelsjson).
+
+| Veld | Betekenis |
+|---|---|
+| `id` | CELEX-nummer |
+| `titles` | Officiële titel per taal (`nl`, `en`); minstens één |
+| `published` | Datum in het Publicatieblad, of `null`. Bij handelingen van vóór oktober 2023 noemt Cellar die niet op deze plek |
+| `dates` | De datums die nog komen: `in_force` (inwerkingtreding) of `application` (toepassing). `partly` betekent dat de datum voor een deel van de handeling geldt |
+| `based_on` | De basishandelingen volgens Cellar, met nummer, titel en link |
+| `url` | De handeling in EUR-Lex |
+
 ## Fasen
 
 | Nederland | Europese Unie | Beide |

@@ -92,6 +92,30 @@ PROPOSAL_FIELDS = ("procedure", "flag_pending", "flag_adopted", "flag_withdrawn"
 FACT_NAMES = WORK_FACTS | DOSSIER_FACTS
 DATE_KINDS = {"EV": "in_force", "MA": "application"}
 
+# Gedelegeerde en uitvoeringshandelingen met een ingangs- of toepassingsdatum vanaf `SINCE`.
+RULE_TYPES = {"REG_IMPL", "REG_DEL", "DIR_IMPL", "DIR_DEL"}
+UPCOMING_RULES = f"""
+?w cdm:resource_legal_date_entry-into-force ?day ; cdm:work_has_resource-type ?type ;
+   cdm:resource_legal_id_celex ?celex .
+FILTER(?type IN ({", ".join(f"<{TYPE}/{name}>" for name in sorted(RULE_TYPES))}))
+FILTER(?day >= "SINCE"^^xsd:date)
+FILTER(regex(?celex, '^3[0-9]{{4}}[RL][0-9]{{4}}$'))
+"""
+RULE_FACTS = {
+    name: field
+    for name, field in WORK_FACTS.items()
+    if field in {"type", "document_date", "published", "end_of_validity"}
+}
+# Alleen de toelichting zegt of een datum voor de hele handeling geldt, zoals `{MA/PART|…}`.
+RULE_DATES = """
+?note owl:annotatedSource ?w ; owl:annotatedTarget ?date ; ann:type_of_date ?kind ;
+      owl:annotatedProperty cdm:resource_legal_date_entry-into-force .
+OPTIONAL { ?note ann:comment_on_date ?comment }
+"""
+RULE_BASES = """
+?w cdm:resource_legal_based_on_resource_legal ?b . ?b cdm:resource_legal_id_celex ?base .
+"""
+
 EVENTS = """
 ?w cdm:work_part_of_dossier ?dossier .
 ?event cdm:event_legal_part_of_dossier ?dossier ; cdm:event_legal_date ?date ;
@@ -263,6 +287,40 @@ def fetch_amended_titles(
     return titles
 
 
+def fetch_upcoming_rules(
+    today: date, known: Iterable[dict] = (), *, runs: int = RUNS, get=fetch_any_server
+) -> dict[str, dict]:
+    """Gedelegeerde en uitvoeringshandelingen waarvan een datum nog komt, en hun titels.
+
+    `known` is de vorige lijst. Een server die achterloopt, kan een handeling missen; daarom vragen
+    we ook naar de handelingen daaruit die nog niet voorbij zijn. Titels veranderen niet, dus die
+    vragen we alleen als er een ontbreekt.
+    """
+    client = _Client(runs, get)
+    known, start = list(known), today.isoformat()
+    members = client.members(UPCOMING_RULES, today)
+    members |= {item["id"] for item in known if item["dates"][-1]["date"] >= start}
+    rules: dict[str, dict] = {
+        celex: {"celex": celex, "dates": [], "based_on": []} for celex in sorted(members)
+    }
+    client.complete(
+        rules,
+        lambda missing: client.add_facts(missing, "?w", RULE_FACTS),
+        lambda rule: rule.get("type") and rule.get("document_date"),
+    )
+    client.complete(rules, client.add_rule_dates, lambda rule: rule["dates"])
+    client.complete(rules, client.add_rule_bases, lambda rule: rule["based_on"])
+    wanted = rules.keys() | {base for rule in rules.values() for base in rule["based_on"]}
+    texts = [entry for item in known for entry in (item, *item["based_on"])]
+    titles = {entry["id"]: dict(entry["titles"]) for entry in texts if entry["id"] in wanted}
+    incomplete = [celex for celex in wanted if len(titles.get(celex, {})) < len(TITLE_LANGUAGES)]
+    codes = {"NLD": "nl", "ENG": "en"}
+    for celex, language, title in sorted(client.details(incomplete, ("language", "title"), TITLES)):
+        if title.strip():
+            titles.setdefault(celex, {}).setdefault(codes[_code(language)], title)
+    return {"rules": rules, "titles": dict(sorted(titles.items()))}
+
+
 def fetch_labels(codes: Iterable[str], *, runs: int = RUNS, get=fetch_any_server) -> dict[str, str]:
     """Officiële Nederlandse namen voor codes als `event/PUB_OJ` of `corporate-body/EP`."""
     return _Client(runs, get).labels(codes, "nl")
@@ -401,6 +459,19 @@ class _Client:
         for item in items.values():
             item["in_force"].sort()
             item["application"].sort()
+
+    def add_rule_dates(self, rules: dict[str, dict]) -> None:
+        columns = ("date", "kind", "comment")
+        for celex, day, code, comment in sorted(self.details(rules, columns, RULE_DATES)):
+            kind = DATE_KINDS.get(code.strip("{}").partition("|")[0])
+            found = {"date": day, "kind": kind, "partly": "/PART|" in comment}
+            if kind and found not in rules[celex]["dates"]:
+                rules[celex]["dates"].append(found)
+
+    def add_rule_bases(self, rules: dict[str, dict]) -> None:
+        for celex, base in sorted(self.details(rules, ("base",), RULE_BASES)):
+            if base not in rules[celex]["based_on"]:
+                rules[celex]["based_on"].append(base)
 
     def add_titles(self, items: dict[str, dict]) -> None:
         for celex, language, title in sorted(self.details(items, ("language", "title"), TITLES)):

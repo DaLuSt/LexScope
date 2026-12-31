@@ -296,6 +296,14 @@
 "<strong>Op %(poging)s lukte het bijwerken niet.</strong> Je ziet de lijst van %(bijgewerkt)s." = "<strong>The update on %(poging)s failed.</strong> You are seeing the list from %(bijgewerkt)s."
 "Lijst van %(bijgewerkt)s, uit gegevens van de Tweede Kamer." = "List from %(bijgewerkt)s, based on data from the House of Representatives."
 "De bron zegt niet of het om een algemene maatregel van bestuur (AMvB) gaat, en ook niet welke publicatie erop volgde. Daarom staan deze zaken los van de dossiers. Is een termijn verlengd, dan staat dat misschien niet in de bron." = "The source does not say whether an item is an order in council (AMvB), or which publication followed it. These items are therefore kept separate from the dossiers. If a period has been extended, the source may not show this."
+"Uitvoeringsregels van de EU" = "EU implementing rules"
+"Uitvoeringsregels van de EU die nog ingaan" = "EU implementing rules still to take effect"
+"Veel EU-wetgeving wordt verder uitgewerkt in gedelegeerde en uitvoeringsverordeningen, meestal van de Europese Commissie. Hier staan de regels met een datum die nog komt." = "Much EU legislation is worked out further in delegated and implementing regulations, usually from the European Commission. This page lists the rules with a date still to come."
+"Lijst van %(bijgewerkt)s, uit gegevens van EUR-Lex." = "List from %(bijgewerkt)s, based on data from EUR-Lex."
+"Deze regels zijn geen dossiers. Ze tellen niet mee in de cijfers en je vindt ze niet via Zoeken. Noemt de bron geen komende datum, dan staat een regel hier niet." = "These rules are not dossiers. They are not included in the figures and cannot be found through Search. If the source gives no upcoming date, a rule is not listed here."
+"Op grond van:" = "Based on:"
+'Gedelegeerde en uitvoeringsverordeningen staan apart bij <a href="uitvoeringsregels.html">Uitvoeringsregels van de EU</a>.' = 'Delegated and implementing regulations are listed separately under <a href="uitvoeringsregels.html">EU implementing rules</a>.'
+'Regels die nog ingaan, staan apart bij <a href="uitvoeringsregels.html">Uitvoeringsregels van de EU</a>.' = 'Rules still to take effect are listed separately under <a href="uitvoeringsregels.html">EU implementing rules</a>.'
 "Einddatum komt nog" = "End date still to come"
 "Einddatum onbekend" = "End date unknown"
 "Einddatum voorbij" = "End date passed"
@@ -501,6 +509,8 @@
 "Gepubliceerd in het Publicatieblad" = "Published in the Official Journal"
 "Van toepassing" = "Date of application"
 "Einde van de geldigheid" = "End of validity"
+"Van toepassing voor een deel" = "Date of application of a part"
+"Inwerkingtreding van een deel" = "Entry into force of a part"
 "Einde van de geldigheid van een deel" = "End of validity of a part"
 "Uiterste datum voor omzetting in nationaal recht" = "Deadline for transposition into national law"
 "Inwerkingtreding" = "Entry into force"

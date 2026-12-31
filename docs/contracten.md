@@ -25,7 +25,7 @@ Dit document legt vast wat Backend en Frontend van elkaar mogen verwachten, zoda
 
 **Bevroren voor de ander.** Deze namen en betekenissen blijven gelijk, omdat de andere kant ze gebruikt:
 
-- `files.read(root) -> Dataset` met `records`, `raw`, `sources`, `meta` en `voorhang`; `files.Dataset`.
+- `files.read(root) -> Dataset` met `records`, `raw`, `sources`, `meta`, `voorhang` en `eu_rules`; `files.Dataset`.
 - `build(dataset, out, languages=LANGUAGES) -> None`, `short_title(record) -> str` en `figures.started`, `figures.published`, `figures.next_start`.
 - De constanten in `lexscope.normalize`, en `run(root, raw, *, days, failing, accept)` in `tests/test_update.py`.
 
@@ -397,6 +397,27 @@ Het type `begrotingswet` heeft de weergave "Begrotingswet" en een ID als `nl-368
 - **`alle-dossiers.html` toont ze ook** en noemt hun aantal apart. Zonder JavaScript is dit de enige lijst.
 - **De ingangsdatum is meestal onbekend, maar de wet geldt vaak al.** Schrijf niet "nog niet in werking". `figures.effect` is dan leeg, en `figures.steps` heeft geen stap "Hierna".
 
+### 4.8 Uitvoeringsregels van de EU (`uitvoeringsregels.json`)
+
+Gedelegeerde en uitvoeringshandelingen waarvan een datum nog komt. `files.read(root)` vult `dataset.eu_rules`. De toestand heeft dezelfde velden als bij [voorhangzaken](#42-voorhangzaken-voorhangjson); `status` kan ook `overgeslagen` zijn, als de EU-wetgeving niet is opgehaald. De velden van een regel staan in [DATA_MODEL.md](../DATA_MODEL.md#uitvoeringsregel-van-de-eu).
+
+```json
+{
+  "id": "32025R2143",
+  "titles": {"en": "Commission Implementing Regulation (EU) 2025/2143 …", "nl": "Uitvoeringsverordening (EU) 2025/2143 …"},
+  "published": "2025-10-24",
+  "dates": [{"date": "2029-01-01", "kind": "application", "partly": false}],
+  "based_on": [{"id": "3…", "titles": {"en": "…", "nl": "…"}, "url": "https://eur-lex.europa.eu/…"}],
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32025R2143"
+}
+```
+
+- **Nog nooit opgehaald:** `dataset.eu_rules` is `{}`, of `data_from` is `null`. Toon dan geen lege lijst.
+- **Volgorde:** `items` staat op eerste datum. Bij een oudere lijst kan die datum voorbij zijn; de website vergelijkt met de dag van `data_from`.
+- **Titel:** ontbreekt de taal van de pagina, toon dan de andere, met `lang`. Een basishandeling kan ook helemaal zonder titel zijn; toon dan het nummer.
+- **Link:** heeft LexScope een dossier over de basishandeling, dan gaat de link daarheen.
+- De lijst telt niet mee in cijfers, exports, feeds en de zoekindex, en staat niet in `bronnen.json`.
+
 ## 5. Adressen en links
 
 De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScope/` komt nergens in templates of JavaScript voor: interne links zijn relatief via `root`, dat `../` is op dossierpagina's en anders leeg. Elk adres hieronder bestaat ook onder `en/`, behalve `export/` en `404.html`; zie [5.7](#57-engelse-paginas). Eén uitzondering: GitHub Pages toont `404.html` op elk onbekend adres, dus daar is `root` het basispad. Dat volgt uit `SITE_URL` in `site/address.py`, de enige plek met het adres.
@@ -416,6 +437,7 @@ De site staat onder `https://dalust.github.io/LexScope/`. Het basispad `/LexScop
 | `mijn.html` | bestaand; geen parameters, want de keuze komt nooit in een adres. Niet in het menu; `index.html`, `dossiers.html` en `over.html` linken ernaar | – |
 | `sectoren.html` | bestaand; per sector een anker met de sleutel, en `zonder-sector`. Niet in het menu; `over.html`, `dossiers.html` en elke dossierpagina linken ernaar | – |
 | `voorhang.html` | bestaand; ankers `loopt`, `onbekend` en `voorbij`. Niet in het menu; `index.html` en `over.html` linken ernaar zodra er een lijst is | – |
+| `uitvoeringsregels.html` | bestaand; een anker per jaar, zoals `jaar-2027`. Niet in het menu; `index.html` en `over.html` linken ernaar zodra er een lijst is | – |
 | `404.html` | bestaand; niet in het menu, niet in zoekmachines | – |
 | `agenda.ics`, en `dossier/{id}.ics` bij een komende datum | bestaand; zie [3.7](#37-agenda) | – |
 | `rss.xml`, `export/dossiers.json`, `export/dossiers.csv` | nieuw (B2, zichtbaar na K) | – |
@@ -589,7 +611,7 @@ Voor elke opdracht geldt: `0` is goed, `3` is een inhoudelijke uitkomst waar de 
 
 | Opdracht | 0 | 3 |
 |---|---|---|
-| `python -m lexscope.update --data MAP [--config F] [--accept X]… [--signals F]` | Opgeslagen | Geblokkeerd; de dossiers zijn niet bijgewerkt, wel `bronnen.json` en `voorhang.json` |
+| `python -m lexscope.update --data MAP [--config F] [--accept X]… [--signals F]` | Opgeslagen | Geblokkeerd; de dossiers zijn niet bijgewerkt, wel `bronnen.json`, `voorhang.json` en `uitvoeringsregels.json` |
 | `python -m lexscope.site.build --data MAP --out MAP` | Website gemaakt | – |
 | `python -m lexscope.site.keys` | Lijst van vaste teksten geschreven | – |
 | `python -m lexscope.monitor.dataset --data MAP --signals F` | Dataset in orde | Er is iets gevonden |
@@ -632,7 +654,7 @@ De workflow roept `build` alleen aan als `MAP/meta.json` bestaat. Dat bestand on
 | elke bron | `links` | dode links bij die bron | een hele ronde zonder dode links, met minstens één goede |
 | `dagelijks`, `wekelijks` | `workflow` | `--result failure` | `--result success` |
 
-Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron. Voor `storing` en `afwijking` telt `voorhang` als bron.
+Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron. Voor `storing` en `afwijking` tellen `voorhang` en `uitvoeringsregels` als bron.
 
 ### 6.4 Storingsissues (`monitor.incidents`)
 
@@ -665,13 +687,13 @@ Status `overgeslagen` geeft geen signaal: het probleem ligt bij de andere bron. 
 | `update` | `opslaan` | `publiceren` | Uitkomst van de workflow |
 |---|---|---|---|
 | 0 | Hele dataset | Nieuwe site | Groen |
-| 3, met `meta.json` | Alleen `bronnen.json` en `voorhang.json` verschillen | Site uit de laatst goede dossiers, met de nieuwe bronstatus | Groen, met issue |
-| 3, zonder `meta.json` | `bronnen.json` en `voorhang.json` | Overgeslagen | Groen, met issue |
+| 3, met `meta.json` | Alleen `bronnen.json`, `voorhang.json` en `uitvoeringsregels.json` verschillen | Site uit de laatst goede dossiers, met de nieuwe bronstatus | Groen, met issue |
+| 3, zonder `meta.json` | `bronnen.json`, `voorhang.json` en `uitvoeringsregels.json` | Overgeslagen | Groen, met issue |
 | Anders, of `build` mislukt | Overgeslagen | Overgeslagen; de site blijft staan | Rood, met issue |
 
 - **Branch `data` ophalen:** controleer eerst met `git ls-remote --exit-code`. Alleen code `2` betekent dat de branch niet bestaat; dan begint een lege. Elke andere fout stopt de run. Anders zou een netwerkfout de historie kunnen vervangen.
 - **Pushen** gebeurt nooit met `--force`. Verwijderde bestanden worden ook op `data` verwijderd. De committekst bevat alleen vaste tekst en de datum.
-- **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen`, de vier bronnen en `voorhang`, en een vinkje `accepteer_dossiers`. Ze zijn te combineren en gaan via omgevingsvariabelen naar `--accept`. Zonder deze keuzes is een terechte grote afwijking op `data` niet door te laten.
+- **Accepteren:** `workflow_dispatch` heeft een keuzelijst `accepteer` met `geen`, de vier bronnen, `voorhang` en `uitvoeringsregels`, en een vinkje `accepteer_dossiers`. Ze zijn te combineren en gaan via omgevingsvariabelen naar `--accept`. Zonder deze keuzes is een terechte grote afwijking op `data` niet door te laten.
 - **Alleen publiceren:** met het vinkje `alleen_publiceren` maakt `verwerken` de site uit de laatste versie op `data`, zonder `update`. `opslaan` en `storingen` worden overgeslagen, dus `data` en de issues veranderen niet.
 - **Opnieuw starten:** de naam van elk artifact eindigt op het nummer van de poging. Latere taken gebruiken de poging waarin `verwerken` slaagde.
 - **Omvang:** `lexscope.site.size` meet na `build` per pagina wat een bezoeker ophaalt, gecomprimeerd en met alles erbij. Van de dossiers telt alleen de grootste. Dossiers staat er ook met alles wat er bij een zoekvraag bij komt (grens `dossiers-zoeken`), en dan nog eens met de oudere dossiers erbij (`dossiers-ouder`). Tijdlijn staat er ook met de oudere dossiers (`tijdlijn-ouder`). Een pagina per jaar heeft de grens van `alle-dossiers`. Boven een grens uit `[page_size]` in `config.toml` volgt een `::warning`. De code blijft 0 en de stap heeft `continue-on-error`, dus de publicatie gaat altijd door. De stap staat niet in `afgeschermd.sh`, want dan leest GitHub de waarschuwing niet; de uitvoer bevat daarom geen tekst van bronnen.

@@ -56,6 +56,8 @@ De keten draait op Python 3.13 met drie afhankelijkheden: Jinja2, jsonschema en 
 
 De **voorhangzaken** van de Tweede Kamer staan hier los van. Het zijn geen dossiers, dus ze gaan niet door deze stappen: ze worden omgezet, gecontroleerd en meteen opgeslagen in `voorhang.json`. Een probleem met die lijst houdt de dossiers niet tegen, en een blokkade van de dossiers houdt de lijst niet tegen. Bij een probleem blijft de vorige lijst staan, met haar eigen datum.
 
+De **uitvoeringsregels van de EU** werken op dezelfde manier, met `uitvoeringsregels.json`. Ze worden opgehaald na de EU-dossiers, omdat beide dezelfde dienst vragen. Is die niet bereikbaar, dan wordt de lijst overgeslagen en volgt er maar één melding.
+
 De grenzen voor afwijkingen staan in [`config.toml`](config.toml). Een mens kan een nagekeken afwijking eenmalig accepteren met `--accept`.
 
 ## Opslag
@@ -68,6 +70,7 @@ De grenzen voor afwijkingen staan in [`config.toml`](config.toml). Een mens kan 
 | `wijzigingen/JJJJ-MM.json` | Waargenomen wijzigingen per maand, met oude en nieuwe waarde en oorzaak |
 | `ruw/{bron}.json` | Laatst goede ruwe gegevens per bron |
 | `voorhang.json` | Voorhangzaken van de Tweede Kamer, met hun eigen toestand |
+| `uitvoeringsregels.json` | Uitvoeringsregels van de EU die nog ingaan, met hun eigen toestand |
 | `bronnen.json` | Toestand van elke bron, ook na een geblokkeerde run |
 | `meta.json` | Moment van publicatie, begindatum, regelversie, aantal dossiers en vervangen dossier-ID's |
 
@@ -120,6 +123,7 @@ Een ongeldig dossier dat al in de bron ontbreekt, blokkeert niet; anders zou é�
 | `mijn.html` | Recente ontwikkelingen, komende datums en actieve dossiers bij een eigen keuze, die in de browser blijft | Uitleg |
 | `sectoren.html` | Hoe LexScope een sector bepaalt, en per sector de aantallen, onderwerpen en feed | Volledig |
 | `voorhang.html` | Voorhangzaken van de Tweede Kamer, los van de dossiers | Volledig |
+| `uitvoeringsregels.html` | Uitvoeringsregels van de EU die nog ingaan, los van de dossiers | Volledig |
 | `over.html` | Afbakening, werkwijze, bronnen, licenties en privacy | Volledig |
 | `bronnen.html` | Toestand per bron | Volledig, behalve de melding dat de controle zelf stilligt |
 | `404.html` | Foutpagina voor elk onbekend adres, met links naar zoeken en het dashboard | Volledig |
@@ -151,7 +155,7 @@ bijwerken+bouwen  commit op `data`   GitHub Pages        draait ook na een fout
 - De taak die gegevens van buiten verwerkt, heeft geen schrijfrechten. De taak die schrijft, voert geen Python of pakketten uit.
 - De website wordt pas gepubliceerd als de dataset op `data` staat. Elke versie van de site is zo te herleiden tot een commit.
 - Een nieuwe commit volgt altijd op de versie die is verwerkt. Is `data` intussen veranderd, dan mislukt de push en blijft alles zoals het was.
-- Een geblokkeerde run doorloopt dezelfde keten: `bronnen.json` en `voorhang.json` komen op `data` en de site wordt opnieuw gemaakt uit de laatst goede dossiers.
+- Een geblokkeerde run doorloopt dezelfde keten: `bronnen.json` en de twee lijsten naast de dossiers komen op `data` en de site wordt opnieuw gemaakt uit de laatst goede dossiers.
 - Per probleem is er hoogstens één open issue met label `storing`. Het wordt bijgewerkt zolang het duurt en gesloten bij herstel. Ook een mislukte workflow krijgt zo'n issue.
 - Er draait één publicatie tegelijk; een lopende run wordt niet afgebroken.
 

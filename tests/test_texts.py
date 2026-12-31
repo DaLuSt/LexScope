@@ -83,7 +83,7 @@ def _strings(value):
 def data_of(dataset):
     """Alles wat uit een bron komt, met de officiële trefwoorden uit de sectortabel."""
     keywords = [rule["naam"] for rule in sectors.load().keywords.values()]
-    return [dataset.records, dataset.sources, dataset.voorhang, keywords]
+    return [dataset.records, dataset.sources, dataset.voorhang, dataset.eu_rules, keywords]
 
 
 @pytest.fixture

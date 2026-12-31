@@ -56,7 +56,7 @@ def normalize(data: dict, today: str) -> list[Dossier]:
     return dossiers
 
 
-def _link(celex: str) -> str:
+def eur_lex_url(celex: str) -> str:
     return f"https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:{quote(celex)}"
 
 
@@ -78,7 +78,7 @@ def _start(identifier: str, item: dict, labels: dict[str, str]) -> Dossier:
         kind=KINDS[item["type"][0]],
         title=title,
         language=language,
-        url=_link(item["celex"]),
+        url=eur_lex_url(item["celex"]),
         identifiers={},
         subjects=_names(item.get("subjects", []), labels, "subject-matter"),
         responsible=_names(service or item.get("authors", []), labels, "corporate-body"),
@@ -95,7 +95,7 @@ def _add_document(dossier: Dossier, item: dict, kind: str, day: str) -> None:
         if match := re.fullmatch(r"comnat:COM_(\d{4})_0*(\d+)_FIN", identifier):
             dossier.identifiers.setdefault("com", []).append(f"COM({match[1]}) {match[2]}")
     dossier.documents.append(
-        Document(item["celex"], title, kind, day, CELLAR, _link(item["celex"]), language)
+        Document(item["celex"], title, kind, day, CELLAR, eur_lex_url(item["celex"]), language)
     )
 
 
@@ -150,7 +150,7 @@ def _add_act(dossier: Dossier, act: dict, titles: dict[str, str]) -> None:
     if title != dossier.title:
         dossier.alternative_titles.append(dossier.title)
         dossier.title, dossier.language = title, language
-    dossier.url = url = _link(act["celex"])
+    dossier.url = url = eur_lex_url(act["celex"])
 
     def event(kind: str, label: str, day: str) -> None:
         dossier.events.append(Event(kind, label, day, DateStatus.ESTABLISHED, CELLAR, url))
@@ -173,11 +173,11 @@ def _add_act(dossier: Dossier, act: dict, titles: dict[str, str]) -> None:
     for proposal in act["adopts"]:
         if proposal not in dossier.identifiers["celex"]:
             dossier.relations.append(
-                Relation("vastgesteld-voorstel", proposal, CELLAR, _link(proposal))
+                Relation("vastgesteld-voorstel", proposal, CELLAR, eur_lex_url(proposal))
             )
     for celex in act.get("amends", []):
         note = titles.get(celex, celex)
-        dossier.relations.append(Relation("wijzigt", celex, CELLAR, _link(celex), note))
+        dossier.relations.append(Relation("wijzigt", celex, CELLAR, eur_lex_url(celex), note))
 
 
 def _dates(values: list[str]) -> list[str]:
@@ -243,7 +243,7 @@ def _add_measures(dossiers: list[Dossier], measures: list[dict]) -> None:
                     "nederlandse-omzetting",
                     measure["measure"],
                     CELLAR,
-                    _link(measure["directive"]),
+                    eur_lex_url(measure["directive"]),
                     ", ".join(filter(None, details)),
                 )
             )

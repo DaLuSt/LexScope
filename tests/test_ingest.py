@@ -25,6 +25,7 @@ def sources(monkeypatch):
     monkeypatch.setattr(ingest.staatsblad, "add_advice", lambda items, previous, since: None)
     monkeypatch.setattr(ingest.cellar, "fetch_proposals", lambda since, known: {})
     monkeypatch.setattr(ingest.cellar, "fetch_acts", lambda since, known, proposals: {})
+    monkeypatch.setattr(ingest.cellar, "fetch_upcoming_rules", lambda today, known: known)
     monkeypatch.setattr(ingest.cellar, "fetch_english", lambda acts, codes, previous: {})
     monkeypatch.setattr(ingest.bwb, "fetch_all", lambda ids, **options: {"ids": list(ids)})
     return monkeypatch
@@ -41,7 +42,14 @@ def outcomes(previous=None):
 def test_alle_bronnen(sources):
     result = outcomes()
     assert {name: o.error for name, o in result.items()} == dict.fromkeys(
-        ["tweede-kamer", "voorhang", "officiele-publicaties", "eu-cellar", "bwb"]
+        [
+            "tweede-kamer",
+            "voorhang",
+            "officiele-publicaties",
+            "eu-cellar",
+            "bwb",
+            "uitvoeringsregels",
+        ]
     )
     assert result["bwb"].data == {"ids": ["stb-2026-1"]}
 
@@ -59,7 +67,17 @@ def test_storing_bij_een_bron_raakt_andere_niet(sources):
     result = outcomes()
     assert result["eu-cellar"].error == "HTTP 503"
     assert result["eu-cellar"].data is None
-    assert all(o.error is None for name, o in result.items() if name != "eu-cellar")
+    # De uitvoeringsregels staan bij dezelfde dienst. Eén storing geeft zo één melding.
+    assert result["uitvoeringsregels"].skipped
+    separate = {"eu-cellar", "uitvoeringsregels"}
+    assert all(o.error is None for name, o in result.items() if name not in separate)
+
+
+def test_uitvoeringsregels_raken_andere_bronnen_niet(sources):
+    known = [{"id": "32026R0900"}]
+    assert outcomes({"uitvoeringsregels": known})["uitvoeringsregels"].data == known
+    sources.setattr(ingest.cellar, "fetch_upcoming_rules", fail)
+    assert [name for name, o in outcomes().items() if o.error] == ["uitvoeringsregels"]
 
 
 @pytest.mark.parametrize(

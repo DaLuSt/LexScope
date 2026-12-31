@@ -29,3 +29,4 @@ Persoonsgegevens zijn niet opgevraagd: `ZaakActor` staat er zonder naam in; `Ste
 | `eu/nl-omzetting-32019L1937.csv` | Cellar SPARQL | Door Nederland gemelde omzettingsmaatregelen |
 | `eu/engelse-namen.csv` | Cellar SPARQL | Engelse namen van een instelling, een gebeurtenis en een EuroVoc-trefwoord. Opgehaald op 25 december 2026 |
 | `eu/koppeling.json` | Cellar SPARQL | Antwoorden op de vragen van de koppeling, voor één richtlijn, de richtlijn die ze wijzigt en één voorstel (per vraag een lijst CSV-regels). Relaties, trefwoorden en titel van de gewijzigde richtlijn opgehaald op 25 december 2026 |
+| `eu/uitvoeringsregels.json` | Cellar SPARQL | Antwoorden over drie gedelegeerde en uitvoeringsverordeningen en hun basishandelingen, per vraag een lijst CSV-regels en uit acht herhalingen samengevoegd. Opgehaald op 31 december 2026 |

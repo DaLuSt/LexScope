@@ -5,7 +5,7 @@ from datetime import date, timedelta
 import pytest
 
 from lexscope.connectors import bwb, cellar, eerste_kamer, handelingen, staatsblad, tweede_kamer
-from lexscope.normalize import voorhang
+from lexscope.normalize import uitvoeringsregels, voorhang
 from lexscope.validate import rules
 
 pytestmark = pytest.mark.live
@@ -60,6 +60,17 @@ def test_eu_voorstellen_en_handelingen():
     acts = cellar.fetch_acts(SINCE, runs=3)
     assert len(acts) > 5
     assert all(act["in_force"] for act in acts.values())
+
+
+def test_eu_uitvoeringsregels_die_nog_ingaan():
+    today = date.today()
+    items, waiting = uitvoeringsregels.normalize(
+        cellar.fetch_upcoming_rules(today, runs=3), today.isoformat()
+    )
+    assert len(items) > 10
+    assert len(waiting) < 10
+    assert all(item["based_on"] for item in items)
+    assert rules.check_eu_rules(items) == []
 
 
 def test_eu_nederlandse_omzetting():
