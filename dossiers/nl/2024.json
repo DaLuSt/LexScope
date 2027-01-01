@@ -316,9 +316,9 @@
    "Vaste commissie voor Justitie en Veiligheid"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-06-30",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -576,7 +576,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -2507,8 +2507,8 @@
    "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
   ],
   "status": {
-   "phase": "gedeeltelijk in werking",
-   "date": "2026-01-01",
+   "phase": "in werking",
+   "date": "2027-01-01",
    "source": "bwb",
    "uncertainty": ""
   },
@@ -2772,7 +2772,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -4771,7 +4771,8 @@
     "BWBR0005108",
     "BWBR0005416",
     "BWBR0005645",
-    "BWBR0028142"
+    "BWBR0028142",
+    "BWBR0053456"
    ]
   },
   "subjects": [
@@ -4787,9 +4788,9 @@
    "Vaste commissie voor Infrastructuur en Waterstaat"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-11-25",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -4890,7 +4891,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-409.html",
-    "note": "Betreft BWBR0003740, BWBR0005108, BWBR0005416, BWBR0005645, BWBR0028142",
+    "note": "Betreft BWBR0003740, BWBR0005108, BWBR0005416, BWBR0005645, BWBR0028142, BWBR0053456",
     "discovered": "2026-12-25"
    }
   ],
@@ -5060,7 +5061,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -5585,7 +5586,7 @@
     "target": "BWBR0043252",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0043252",
-    "note": "Tijdelijke wet Groningen"
+    "note": "Wet Groningen"
    }
   ],
   "transposition_deadlines": [],
@@ -6142,7 +6143,9 @@
     "BWBR0005537",
     "BWBR0005645",
     "BWBR0029672",
+    "BWBR0030605",
     "BWBR0033729",
+    "BWBR0036646",
     "BWBR0037885",
     "BWBR0050714",
     "BWBR0052212"
@@ -6333,7 +6336,7 @@
     "date_status": "onbekend",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-10.html",
-    "note": "Betreft BWBR0052212",
+    "note": "Betreft BWBR0030605, BWBR0036646, BWBR0052212",
     "discovered": "2026-12-25"
    }
   ],
@@ -6549,6 +6552,20 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0029672",
     "note": "Wet uitvoering EU-handelingen energie-efficiëntie"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0030605",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0030605",
+    "note": "Besluit op afstand uitleesbare meetinrichtingen"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0036646",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0036646",
+    "note": "Besluit factuur, verbruiks- en indicatief kostenoverzicht energie"
    },
    {
     "kind": "wijzigt",
@@ -11061,9 +11078,9 @@
    "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-07-07",
-   "source": "officiele-publicaties",
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -11344,7 +11361,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -14622,7 +14639,8 @@
     "BWBR0005290",
     "BWBR0009810",
     "BWBR0014315",
-    "BWBR0048028"
+    "BWBR0048028",
+    "BWBR0051108"
    ]
   },
   "subjects": [
@@ -14637,9 +14655,9 @@
    "Vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2025-06-13",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -14720,7 +14738,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-156.html",
-    "note": "Betreft BWBR0002565, BWBR0005290, BWBR0009810, BWBR0014315, BWBR0048028",
+    "note": "Betreft BWBR0002565, BWBR0005290, BWBR0009810, BWBR0014315, BWBR0048028, BWBR0051108",
     "discovered": "2026-12-25"
    }
   ],
@@ -14854,7 +14872,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -15382,9 +15400,9 @@
    "Vaste commissie voor Justitie en Veiligheid"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-08-21",
-   "source": "officiele-publicaties",
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -15615,7 +15633,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {

@@ -131,10 +131,10 @@
    "Vaste commissie voor Koninkrijksrelaties"
   ],
   "status": {
-   "phase": "beëindigd, reden onbekend",
-   "date": null,
+   "phase": "ingetrokken",
+   "date": "2025-04-23",
    "source": "tweede-kamer",
-   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -186,6 +186,16 @@
     "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2022A03897",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ingetrokken",
+    "label": "Brief over intrekking gepubliceerd",
+    "date": "2025-04-23",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D18454&did=2025D18454",
+    "note": "",
+    "discovered": "2027-01-01"
    }
   ],
   "documents": [
@@ -289,7 +299,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -2105,7 +2115,8 @@
    "bwb": [
     "BWBR0001854",
     "BWBR0001903",
-    "BWBR0028570"
+    "BWBR0028570",
+    "BWBR0053147"
    ]
   },
   "subjects": [
@@ -2120,9 +2131,9 @@
    "Vaste commissie voor Justitie en Veiligheid"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-09-30",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -2233,7 +2244,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-294.html",
-    "note": "Betreft BWBR0001854, BWBR0001903, BWBR0028570",
+    "note": "Betreft BWBR0001854, BWBR0001903, BWBR0028570, BWBR0053147",
     "discovered": "2026-12-25"
    }
   ],
@@ -2425,7 +2436,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -3184,8 +3195,8 @@
    "Vaste commissie voor Volksgezondheid, Welzijn en Sport"
   ],
   "status": {
-   "phase": "gedeeltelijk in werking",
-   "date": "2026-01-01",
+   "phase": "in werking",
+   "date": "2027-01-01",
    "source": "bwb",
    "uncertainty": ""
   },
@@ -3420,7 +3431,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  }
 ]

@@ -1613,8 +1613,8 @@
    "Vaste commissie voor Justitie en Veiligheid"
   ],
   "status": {
-   "phase": "aangenomen door de Tweede Kamer",
-   "date": "2024-06-25",
+   "phase": "ingetrokken",
+   "date": "2026-05-13",
    "source": "tweede-kamer",
    "uncertainty": ""
   },
@@ -1688,6 +1688,16 @@
     "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A05066",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ingetrokken",
+    "label": "Brief over intrekking gepubliceerd",
+    "date": "2026-05-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D22277&did=2026D22277",
+    "note": "",
+    "discovered": "2027-01-01"
    }
   ],
   "documents": [
@@ -1773,7 +1783,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -6176,7 +6186,8 @@
    "bwb": [
     "BWBR0019468",
     "BWBR0024238",
-    "BWBR0032573"
+    "BWBR0032573",
+    "BWBR0051730"
    ]
   },
   "subjects": [
@@ -6191,9 +6202,9 @@
    "Vaste commissie voor Financiën"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2025-11-11",
-   "source": "officiele-publicaties",
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -6284,7 +6295,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-341.html",
-    "note": "Betreft BWBR0019468, BWBR0024238, BWBR0032573",
+    "note": "Betreft BWBR0019468, BWBR0024238, BWBR0032573, BWBR0051730",
     "discovered": "2026-12-25"
    },
    {
@@ -6441,7 +6452,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  }
 ]

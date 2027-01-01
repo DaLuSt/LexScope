@@ -24,10 +24,10 @@
    "Vaste commissie voor Defensie"
   ],
   "status": {
-   "phase": "beëindigd, reden onbekend",
-   "date": null,
+   "phase": "ingetrokken",
+   "date": "2026-05-22",
    "source": "tweede-kamer",
-   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -39,6 +39,16 @@
     "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2007D01051&did=2007D01051",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ingetrokken",
+    "label": "Brief over intrekking gepubliceerd",
+    "date": "2026-05-22",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D24342&did=2026D24342",
+    "note": "",
+    "discovered": "2027-01-01"
    }
   ],
   "documents": [
@@ -106,7 +116,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  }
 ]

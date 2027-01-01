@@ -1,0 +1,3515 @@
+[
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36558",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-25",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-08-06T13:18:30.063+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36939",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-27",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-08T12:59:55.953+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
+   "note": "Betreft BWBR0002226, BWBR0002471, BWBR0002740, BWBR0003245, BWBR0005251, BWBR0007168, BWBR0011353, BWBR0053702"
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-04-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
+   "note": "Betreft BWBR0053702"
+  },
+  "cause": "normalisatie",
+  "date": "2027-04-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2028-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
+   "note": "Betreft BWBR0053702"
+  },
+  "cause": "normalisatie",
+  "date": "2028-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2029-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-484.html",
+   "note": "Betreft BWBR0053702"
+  },
+  "cause": "normalisatie",
+  "date": "2029-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0002226",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002226",
+   "note": "Successiewet 1956"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0002471",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002471",
+   "note": "Wet op de loonbelasting 1964"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0002740",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002740",
+   "note": "Wet op belastingen van rechtsverkeer"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0003245",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003245",
+   "note": "Wet milieubeheer"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0005251",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005251",
+   "note": "Wet op de accijns"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0007168",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007168",
+   "note": "Wet belastingen op milieugrondslag"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0011353",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011353",
+   "note": "Wet inkomstenbelasting 2001"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37022",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:35:59.41+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36862",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-08-21",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-08-06T12:40:23.14+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36911",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-07-08",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-07-06T11:23:38.327+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37023",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "gepubliceerd",
+   "label": "Gepubliceerd in het Staatsblad (stb-2026-485)",
+   "date": "2026-12-21",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-485.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-17T10:37:59.93+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37023",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-485.html",
+   "note": "Betreft BWBR0053675"
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:37:59.93+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37023",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2028-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-485.html",
+   "note": "Betreft BWBR0053675"
+  },
+  "cause": "normalisatie",
+  "date": "2028-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:37:59.93+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37023",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2030-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-485.html",
+   "note": "Betreft BWBR0053675"
+  },
+  "cause": "normalisatie",
+  "date": "2030-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:37:59.93+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37023",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ondertekend",
+   "label": "Ondertekend",
+   "date": "2026-12-16",
+   "date_status": "vastgesteld",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-485.html",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-16",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-17T10:37:59.93+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37023",
+  "field": "documents",
+  "old": null,
+  "new": {
+   "id": "stb-2026-485",
+   "title": "Wet van 16 december 2026, houdende wijziging van enkele belastingwetten en enige andere wetten (Overige fiscale maatregelen 2027)",
+   "kind": "Staatsblad",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-485.html"
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-21",
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-17T10:37:59.93+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37023",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "genoemd-kamerstuk",
+   "target": "36938",
+   "source": "officiele-publicaties",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-485.html",
+   "note": "Genoemd bij de publicatie. Dit is geen bewijs van een inhoudelijke relatie."
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-17T10:37:59.93+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37023",
+  "field": "status",
+  "old": {
+   "phase": "aangenomen door de Eerste Kamer",
+   "date": "2026-12-15",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:37:59.93+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35968",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-06-19",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-05-13T10:07:49.73+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36815",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2025-12-23",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-17T10:43:17.267+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36692",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-06",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-08-06T12:19:30.953+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36947",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-17",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-10T09:07:17.687+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36886",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-08-14",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-08-06T12:28:14.473+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36680",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2025-06-02",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D25397&did=2025D25397",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-02",
+  "source": "tweede-kamer",
+  "source_modified": "2025-06-03T12:59:34.96+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36680",
+  "field": "status",
+  "old": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2025-06-02",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-06-02",
+  "source": "tweede-kamer",
+  "source_modified": "2025-06-03T12:59:34.96+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36278",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-11-20T11:10:26.333+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36364",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2026-05-13",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D22277&did=2026D22277",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-13",
+  "source": "tweede-kamer",
+  "source_modified": "2026-05-18T10:32:16.547+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36364",
+  "field": "status",
+  "old": {
+   "phase": "aangenomen door de Tweede Kamer",
+   "date": "2024-06-25",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2026-05-13",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-13",
+  "source": "tweede-kamer",
+  "source_modified": "2026-05-18T10:32:16.547+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36711",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-07-08",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-05-21T10:20:24.12+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36657",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-08-21",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-08-06T12:14:58.643+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-34698",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2026-12-09",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D64970&did=2026D64970",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-09",
+  "source": "tweede-kamer",
+  "source_modified": "2026-12-09T16:16:30.643+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-34698",
+  "field": "status",
+  "old": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2026-12-09",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-09",
+  "source": "tweede-kamer",
+  "source_modified": "2026-12-09T16:16:30.643+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36576",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0030605",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0030605",
+   "note": "Besluit op afstand uitleesbare meetinrichtingen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11T09:37:15.197+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36576",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0036646",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0036646",
+   "note": "Besluit factuur, verbruiks- en indicatief kostenoverzicht energie"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-11T09:37:15.197+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35101",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2025-02-03",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D04291&did=2025D04291",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-02-03",
+  "source": "tweede-kamer",
+  "source_modified": "2025-02-04T09:07:27.59+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35101",
+  "field": "status",
+  "old": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2025-02-03",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-02-03",
+  "source": "tweede-kamer",
+  "source_modified": "2025-02-04T09:07:27.59+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35691",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2026-10-29",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D53986&did=2026D53986",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-29",
+  "source": "tweede-kamer",
+  "source_modified": "2026-10-29T13:21:26.86+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35691",
+  "field": "status",
+  "old": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2026-10-29",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-10-29",
+  "source": "tweede-kamer",
+  "source_modified": "2026-10-29T13:21:26.86+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36484",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2025-11-11",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-10-09T11:19:10.79+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36932",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-19",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-08T13:04:59.093+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36178",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-09-30",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-07-13T12:26:21.207+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36648",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2025-06-13",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-04-24T09:55:46.69+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36816",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0052739",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0052739",
+   "note": "Archiefwet 2026"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2025-12-17T10:44:07.4+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36489",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-06-30",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-06-03T13:30:35.167+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35247",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2025-03-13",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D10817&did=2025D10817",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-13",
+  "source": "tweede-kamer",
+  "source_modified": "2025-03-25T17:16:16.617+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35247",
+  "field": "status",
+  "old": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2025-03-13",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-03-13",
+  "source": "tweede-kamer",
+  "source_modified": "2025-03-25T17:16:16.617+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36791",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-12",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-01T13:42:17.273+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36938",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-11",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:41:51.513+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36920",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-19",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-08T13:07:51.673+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-27653",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2026-05-22",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D24342&did=2026D24342",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-22",
+  "source": "tweede-kamer",
+  "source_modified": "2026-05-22T14:57:17.247+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-27653",
+  "field": "status",
+  "old": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2026-05-22",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-22",
+  "source": "tweede-kamer",
+  "source_modified": "2026-05-22T14:57:17.247+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36922",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-05",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:59:12.65+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37024",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-486.html",
+   "note": "Betreft BWBR0004770, BWBR0005537, BWBR0053701"
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:43:13.21+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37024",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2030-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-486.html",
+   "note": "Betreft BWBR0053701"
+  },
+  "cause": "normalisatie",
+  "date": "2030-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:43:13.21+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37024",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0004770",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004770",
+   "note": "Invorderingswet 1990"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:43:13.21+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37024",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0005537",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005537",
+   "note": "Algemene wet bestuursrecht"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:43:13.21+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37024",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:43:13.21+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-37025",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17T10:41:00.937+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36847",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-16",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-25T10:03:28.537+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36546",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-10-09T11:18:10.61+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35825",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2026-01-13",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D00999&did=2026D00999",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-13",
+  "source": "tweede-kamer",
+  "source_modified": "2026-01-13T18:01:13.993+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35825",
+  "field": "status",
+  "old": {
+   "phase": "in behandeling bij de Tweede Kamer",
+   "date": "2021-05-11",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2026-01-13",
+   "source": "tweede-kamer",
+   "uncertainty": "De Tweede Kamer markeert dit voorstel nog niet als afgedaan."
+  },
+  "cause": "normalisatie",
+  "date": "2026-01-13",
+  "source": "tweede-kamer",
+  "source_modified": "2026-01-13T18:01:13.993+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36882",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-07-01",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-07-01T12:29:41.573+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36621",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-07-07",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-07-01T12:34:57.987+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36785",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-05",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-29T09:55:09.187+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36836",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-08-26",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-08-06T12:26:12.43+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36831",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2026-05-13",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D22111&did=2026D22111",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-13",
+  "source": "tweede-kamer",
+  "source_modified": "2026-11-27T10:33:58.497+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36831",
+  "field": "status",
+  "old": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2026-05-13",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-05-13",
+  "source": "tweede-kamer",
+  "source_modified": "2026-11-27T10:33:58.497+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36901",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-12",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-25T09:51:33.66+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36792",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-02-12",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-02-05T10:13:39.733+01:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35384",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2025-01-24",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D02749&did=2025D02749",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-24",
+  "source": "tweede-kamer",
+  "source_modified": "2025-04-02T09:58:55.723+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-35384",
+  "field": "status",
+  "old": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2025-01-24",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-01-24",
+  "source": "tweede-kamer",
+  "source_modified": "2025-04-02T09:58:55.723+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36032",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "ingetrokken",
+   "label": "Brief over intrekking gepubliceerd",
+   "date": "2025-04-23",
+   "date_status": "vastgesteld",
+   "source": "tweede-kamer",
+   "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D18454&did=2025D18454",
+   "note": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-23",
+  "source": "tweede-kamer",
+  "source_modified": "2025-04-23T12:42:42.723+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36032",
+  "field": "status",
+  "old": {
+   "phase": "beëindigd, reden onbekend",
+   "date": null,
+   "source": "tweede-kamer",
+   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+  },
+  "new": {
+   "phase": "ingetrokken",
+   "date": "2025-04-23",
+   "source": "tweede-kamer",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2025-04-23",
+  "source": "tweede-kamer",
+  "source_modified": "2025-04-23T12:42:42.723+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-36865",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-09-11",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-08-06T13:31:06.997+02:00"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2025-220",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2025-09-05",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-09-05"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2025-357",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-11-14"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2025-417",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2025-12-09"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-165",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-06-30",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-06-30"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-171",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0017017",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0017017",
+   "note": "Wet kinderopvang"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-07-01"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-171",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-07-01",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-07-01"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-200",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-07-15",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-07-15"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-201",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-07-15",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-07-15"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-254",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-09-04",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-04"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-256",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-09-10",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-264",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-09-17",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-17"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-267",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-09-18",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-18"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-277",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-09-23",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-23"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-279",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-09-24",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-24"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-288",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-09-30",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-30"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-290",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-10-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-09-28"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-302",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-06",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-06"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-303",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-303.html",
+   "note": "Betreft BWBR0053170"
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-06"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-303",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0052739",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0052739",
+   "note": "Archiefwet 2026"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-06"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-303",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-06",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-06"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-307",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-08",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-08"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-308",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-08",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-08"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-313",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-13",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-13"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-321",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0052739",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0052739",
+   "note": "Archiefwet 2026"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-16"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-321",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-16",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-16"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-338",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-10-29",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-28"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-339",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-28",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-28"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-341",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding, datum nog niet bekend",
+   "date": null,
+   "date_status": "onbekend",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-341.html",
+   "note": "Betreft BWBR0051730"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-341",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0019468",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0019468",
+   "note": "Wet toezicht accountantsorganisaties"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-341",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0032573",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0032573",
+   "note": "Wet op het accountantsberoep"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-341",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0051730",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0051730",
+   "note": "Wijzigingswet accountancysector"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-341",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0051730",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0051730",
+   "note": "Wijzigingswet accountancysector"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-341",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-29",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-344",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-29",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-29"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-345",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-29",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-11-04"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-356",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-10-30",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-10-30"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-366",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-03",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-11-03"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-383",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-16",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-11-16"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-391",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-19",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-11-19"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-396",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-11-24",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-29"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-399",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-23",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-11-23"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-401",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-24",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-11-24"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-407",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-11-26",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-11-25"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-41",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-07-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-02-20"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-415",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-11-26",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-11-26"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-417",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-11-27",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-11-26"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-431",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-02",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-02"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-433",
+  "field": "status",
+  "old": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2026-12-03",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-02"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002226",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002226",
+   "note": "Successiewet 1956"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002320",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002320",
+   "note": "Algemene wet inzake rijksbelastingen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002471",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002471",
+   "note": "Wet op de loonbelasting 1964"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002515",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002515",
+   "note": "Wet op de dividendbelasting 1965"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002672",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002672",
+   "note": "Wet op de vennootschapsbelasting 1969"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0002740",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0002740",
+   "note": "Wet op belastingen van rechtsverkeer"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004770",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004770",
+   "note": "Invorderingswet 1990"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005802",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005802",
+   "note": "Wet op de verbruiksbelasting van alcoholvrije dranken"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0007168",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0007168",
+   "note": "Wet belastingen op milieugrondslag"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0011353",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0011353",
+   "note": "Wet inkomstenbelasting 2001"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0023746",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0023746",
+   "note": "Algemene douanewet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0029244",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0029244",
+   "note": "Belastingwet BES"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0042952",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0042952",
+   "note": "Wet bronbelasting 2021"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0049148",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0049148",
+   "note": "Belastingplan 2024"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-437",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-07",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-07"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-441",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-10",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-443",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0001903",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0001903",
+   "note": "Wetboek van Strafvordering"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-09"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-443",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0004581",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0004581",
+   "note": "Wet administratiefrechtelijke handhaving verkeersvoorschriften"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-09"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-443",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-09",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-09"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-445",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-10",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-447",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-10",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2027-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-448.html",
+   "note": "Betreft BWBR0022735, BWBR0030605, BWBR0035712, BWBR0036646, BWBR0038456, BWBR0041278, BWBR0041297, BWBR0041330, BWBR0043850"
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "events",
+  "old": null,
+  "new": {
+   "kind": "in-werking",
+   "label": "Inwerkingtreding",
+   "date": "2028-01-01",
+   "date_status": "vastgesteld",
+   "source": "bwb",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-448.html",
+   "note": "Betreft BWBR0041297"
+  },
+  "cause": "normalisatie",
+  "date": "2028-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "trekt-in",
+   "target": "BWBR0030605",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0030605",
+   "note": "Besluit op afstand uitleesbare meetinrichtingen"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "trekt-in",
+   "target": "BWBR0036646",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0036646",
+   "note": "Besluit factuur, verbruiks- en indicatief kostenoverzicht energie"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0022735",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0022735",
+   "note": "Besluit stimulering duurzame energieproductie en klimaattransitie"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0035712",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0035712",
+   "note": "Besluit doorberekening kosten ACM"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0038456",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0038456",
+   "note": "Besluit energieprestatievergoeding huur"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0041278",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041278",
+   "note": "Omgevingsbesluit"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0041297",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041297",
+   "note": "Besluit bouwwerken leefomgeving"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0041330",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0041330",
+   "note": "Besluit activiteiten leefomgeving"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "wijzigt",
+   "target": "BWBR0043850",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0043850",
+   "note": "Besluit gemeentelijke schuldhulpverlening"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-448",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-10",
+   "source": "officiele-publicaties",
+   "uncertainty": "De ingangsdatum is nog niet bekend."
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-10"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-450",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0005555",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0005555",
+   "note": "Wet luchtvaart"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-11"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-450",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-11",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-11"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-463",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-16",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-465",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-16",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-466",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-16",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-16"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-474",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0037885",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0037885",
+   "note": "Omgevingswet"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-17"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-474",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-17",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-17"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-480",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-18",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-18"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-482",
+  "field": "relations",
+  "old": null,
+  "new": {
+   "kind": "grondslag",
+   "target": "BWBR0003245",
+   "source": "bwb",
+   "url": "https://wetten.overheid.nl/BWBR0003245",
+   "note": "Wet milieubeheer"
+  },
+  "cause": "normalisatie",
+  "date": null,
+  "source": "bwb",
+  "source_modified": "2026-12-18"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-482",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-18",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-18"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-492",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-12-21",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-12-21"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-70",
+  "field": "status",
+  "old": {
+   "phase": "gepubliceerd",
+   "date": "2026-04-01",
+   "source": "officiele-publicaties",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2027-01-01",
+  "source": "bwb",
+  "source_modified": "2026-04-01"
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "eu-2025-0253-nle",
+  "field": "status",
+  "old": {
+   "phase": "in werking",
+   "date": "2025-12-03",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "niet meer geldig",
+   "date": "2026-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-31",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "eu-2025-0285-nle",
+  "field": "status",
+  "old": {
+   "phase": "in werking",
+   "date": "2026-01-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "niet meer geldig",
+   "date": "2026-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-31",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "eu-2026-0069-nle",
+  "field": "status",
+  "old": {
+   "phase": "in werking",
+   "date": "2026-03-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "niet meer geldig",
+   "date": "2026-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-31",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "eu-32026R1547",
+  "field": "status",
+  "old": {
+   "phase": "in werking",
+   "date": "2026-07-03",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "new": {
+   "phase": "niet meer geldig",
+   "date": "2026-12-31",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "cause": "normalisatie",
+  "date": "2026-12-31",
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "eu-32026R2814",
+  "field": "dossier",
+  "old": null,
+  "new": "Verordening (EU) 2026/2814 van de Commissie van 16 december 2026 waarbij bepaalde categorieën steun op grond van de artikelen 107 en 108 van het Verdrag betreffende de werking van de Europese Unie met de interne markt verenigbaar worden verklaard en tot wijziging van Verordening (EU) 2022/2472, Verordening (EU) 2022/2473 en Verordening (EU) 2026/562",
+  "cause": "normalisatie",
+  "date": null,
+  "source": "eu-cellar",
+  "source_modified": null
+ },
+ {
+  "discovered": "2027-01-01",
+  "dossier": "nl-stb-2026-485",
+  "field": "dossier",
+  "old": "Wet van 16 december 2026, houdende wijziging van enkele belastingwetten en enige andere wetten (Overige fiscale maatregelen 2027)",
+  "new": "nl-37023",
+  "cause": "normalisatie",
+  "date": null,
+  "source": "officiele-publicaties",
+  "source_modified": "2026-12-21"
+ }
+]

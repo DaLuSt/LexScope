@@ -161,7 +161,8 @@
    "BWBR0021777",
    "BWBR0036795",
    "BWBR0045754",
-   "BWBR0049817"
+   "BWBR0049817",
+   "BWBR0052739"
   ],
   "stb-2024-210": [
    "BWBR0024067"
@@ -760,7 +761,8 @@
    "BWBR0005290",
    "BWBR0009810",
    "BWBR0014315",
-   "BWBR0048028"
+   "BWBR0048028",
+   "BWBR0051108"
   ],
   "stb-2025-157": [],
   "stb-2025-158": [
@@ -1610,7 +1612,8 @@
   "stb-2025-341": [
    "BWBR0019468",
    "BWBR0024238",
-   "BWBR0032573"
+   "BWBR0032573",
+   "BWBR0051730"
   ],
   "stb-2025-342": [],
   "stb-2025-343": [],
@@ -2308,7 +2311,8 @@
    "BWBR0052047"
   ],
   "stb-2025-446": [
-   "BWBR0007168"
+   "BWBR0007168",
+   "BWBR0052126"
   ],
   "stb-2025-447": [
    "BWBR0002320",
@@ -2317,7 +2321,8 @@
    "BWBR0005555",
    "BWBR0005645",
    "BWBR0025458",
-   "BWBR0052045"
+   "BWBR0052045",
+   "BWBR0052739"
   ],
   "stb-2025-448": [
    "BWBR0049111",
@@ -2908,7 +2913,8 @@
    "BWBR0040940",
    "BWBR0042840",
    "BWBR0045430",
-   "BWBR0045754"
+   "BWBR0045754",
+   "BWBR0052739"
   ],
   "stb-2026-15": [
    "BWBR0017843"
@@ -2972,6 +2978,7 @@
   ],
   "stb-2026-159": [
    "BWBR0002638",
+   "BWBR0004770",
    "BWBR0005537",
    "BWBR0009616",
    "BWBR0016131",
@@ -3047,7 +3054,8 @@
    "BWBR0035917"
   ],
   "stb-2026-171": [
-   "BWBR0027961"
+   "BWBR0027961",
+   "BWBR0052832"
   ],
   "stb-2026-172": [
    "BWBR0002471",
@@ -3151,7 +3159,8 @@
    "BWBR0005537",
    "BWBR0009508",
    "BWBR0020368",
-   "BWBR0041548"
+   "BWBR0041548",
+   "BWBR0052959"
   ],
   "stb-2026-183": [],
   "stb-2026-184": [
@@ -3693,12 +3702,14 @@
   "stb-2026-294": [
    "BWBR0001854",
    "BWBR0001903",
-   "BWBR0028570"
+   "BWBR0028570",
+   "BWBR0053147"
   ],
   "stb-2026-295": [
    "BWBR0001854",
    "BWBR0001903",
-   "BWBR0028570"
+   "BWBR0028570",
+   "BWBR0053147"
   ],
   "stb-2026-296": [],
   "stb-2026-297": [
@@ -3724,12 +3735,15 @@
    "BWBR0007648",
    "BWBR0024841"
   ],
-  "stb-2026-303": [],
+  "stb-2026-303": [
+   "BWBR0053170"
+  ],
   "stb-2026-304": [
    "BWBR0003420",
    "BWBR0003549",
    "BWBR0030280",
-   "BWBR0044212"
+   "BWBR0044212",
+   "BWBR0053168"
   ],
   "stb-2026-305": [
    "BWBR0035917"
@@ -3809,7 +3823,8 @@
    "BWBR0053236"
   ],
   "stb-2026-321": [
-   "BWBR0007748"
+   "BWBR0007748",
+   "BWBR0053211"
   ],
   "stb-2026-322": [
    "BWBR0002402"
@@ -3822,7 +3837,8 @@
    "BWBR0017017",
    "BWBR0018451",
    "BWBR0018472",
-   "BWBR0022751"
+   "BWBR0022751",
+   "BWBR0053213"
   ],
   "stb-2026-327": [
    "BWBR0002629"
@@ -3857,7 +3873,8 @@
    "BWBR0029236",
    "BWBR0029244",
    "BWBR0029281",
-   "BWBR0029283"
+   "BWBR0029283",
+   "BWBR0053244"
   ],
   "stb-2026-335": [
    "BWBR0003404",
@@ -3914,7 +3931,11 @@
    "BWBR0034671",
    "BWBR0039808",
    "BWBR0039810",
-   "BWBR0047744"
+   "BWBR0047744",
+   "BWBR0051730",
+   "BWBR0052116",
+   "BWBR0053228",
+   "BWBR0053330"
   ],
   "stb-2026-342": [
    "BWBR0013130",
@@ -4068,7 +4089,19 @@
    "BWBR0045393",
    "BWBR0045430",
    "BWBR0045754",
-   "BWBR0051899"
+   "BWBR0051899",
+   "BWBR0052136",
+   "BWBR0052138",
+   "BWBR0052140",
+   "BWBR0052144",
+   "BWBR0052145",
+   "BWBR0052146",
+   "BWBR0052149",
+   "BWBR0052150",
+   "BWBR0052739",
+   "BWBR0053170",
+   "BWBR0053211",
+   "BWBR0053431"
   ],
   "stb-2026-376": [
    "BWBR0002320",
@@ -4079,11 +4112,13 @@
    "BWBR0002740",
    "BWBR0003245",
    "BWBR0004770",
+   "BWBR0005108",
    "BWBR0005251",
    "BWBR0005416",
    "BWBR0005537",
    "BWBR0005645",
    "BWBR0006324",
+   "BWBR0007119",
    "BWBR0007168",
    "BWBR0007746",
    "BWBR0008659",
@@ -4097,7 +4132,8 @@
    "BWBR0022751",
    "BWBR0023746",
    "BWBR0038927",
-   "BWBR0049148"
+   "BWBR0049148",
+   "BWBR0053675"
   ],
   "stb-2026-377": [],
   "stb-2026-378": [],
@@ -4153,7 +4189,8 @@
    "BWBR0017321"
   ],
   "stb-2026-392": [
-   "BWBR0020368"
+   "BWBR0020368",
+   "BWBR0052959"
   ],
   "stb-2026-393": [],
   "stb-2026-394": [],
@@ -4181,7 +4218,9 @@
   "stb-2026-398": [
    "BWBR0053469"
   ],
-  "stb-2026-399": [],
+  "stb-2026-399": [
+   "BWBR0019070"
+  ],
   "stb-2026-4": [
    "BWBR0011470",
    "BWBR0052169"
@@ -4214,7 +4253,8 @@
    "BWBR0005108",
    "BWBR0005416",
    "BWBR0005645",
-   "BWBR0028142"
+   "BWBR0028142",
+   "BWBR0053456"
   ],
   "stb-2026-41": [
    "BWBR0036578",
@@ -4362,7 +4402,8 @@
    "BWBR0024235",
    "BWBR0029674",
    "BWBR0043680",
-   "BWBR0050400"
+   "BWBR0050400",
+   "BWBR0053545"
   ],
   "stb-2026-438": [],
   "stb-2026-439": [],
@@ -4381,7 +4422,8 @@
   ],
   "stb-2026-443": [
    "BWBR0004581",
-   "BWBR0022233"
+   "BWBR0022233",
+   "BWBR0053542"
   ],
   "stb-2026-444": [],
   "stb-2026-445": [
@@ -4398,17 +4440,27 @@
   "stb-2026-447": [
    "BWBR0047640"
   ],
-  "stb-2026-448": [],
+  "stb-2026-448": [
+   "BWBR0022735",
+   "BWBR0035712",
+   "BWBR0036646",
+   "BWBR0041278",
+   "BWBR0041297",
+   "BWBR0041330",
+   "BWBR0043850"
+  ],
   "stb-2026-449": [],
   "stb-2026-45": [],
   "stb-2026-450": [
-   "BWBR0010215"
+   "BWBR0010215",
+   "BWBR0053564"
   ],
   "stb-2026-451": [
    "BWBR0003420",
    "BWBR0003549",
    "BWBR0030280",
-   "BWBR0044212"
+   "BWBR0044212",
+   "BWBR0053168"
   ],
   "stb-2026-452": [],
   "stb-2026-453": [],
@@ -4464,14 +4516,16 @@
    "BWBR0053236"
   ],
   "stb-2026-474": [
-   "BWBR0041297"
+   "BWBR0041297",
+   "BWBR0053654"
   ],
   "stb-2026-475": [
    "BWBR0003740",
    "BWBR0005108",
    "BWBR0005416",
    "BWBR0005645",
-   "BWBR0028142"
+   "BWBR0028142",
+   "BWBR0053456"
   ],
   "stb-2026-476": [
    "BWBR0013707",
@@ -4486,20 +4540,30 @@
    "BWBR0005416",
    "BWBR0005537",
    "BWBR0005645",
+   "BWBR0022735",
    "BWBR0029672",
    "BWBR0033729",
    "BWBR0033862",
    "BWBR0033940",
+   "BWBR0035712",
+   "BWBR0036646",
    "BWBR0037885",
+   "BWBR0041278",
+   "BWBR0041297",
+   "BWBR0041330",
+   "BWBR0043850",
    "BWBR0044454",
    "BWBR0050714",
    "BWBR0051941",
    "BWBR0052212",
+   "BWBR0053520",
+   "BWBR0053523",
    "BWBR0053550"
   ],
   "stb-2026-478": [
    "BWBR0002063",
-   "BWBR0003245"
+   "BWBR0003245",
+   "BWBR0053629"
   ],
   "stb-2026-479": [
    "BWBR0002628",
@@ -4521,16 +4585,26 @@
    "BWBR0042639"
   ],
   "stb-2026-482": [
-   "BWBR0022735"
+   "BWBR0022735",
+   "BWBR0053635"
   ],
   "stb-2026-483": [],
   "stb-2026-484": [
+   "BWBR0002226",
    "BWBR0002471",
+   "BWBR0002740",
+   "BWBR0003245",
    "BWBR0005251",
-   "BWBR0007168"
+   "BWBR0007168",
+   "BWBR0053702"
   ],
-  "stb-2026-485": [],
-  "stb-2026-486": [],
+  "stb-2026-485": [
+   "BWBR0053675"
+  ],
+  "stb-2026-486": [
+   "BWBR0004770",
+   "BWBR0053701"
+  ],
   "stb-2026-487": [
    "BWBR0049111"
   ],
@@ -4540,8 +4614,13 @@
    "BWBR0001903",
    "BWBR0052405"
   ],
-  "stb-2026-490": [],
-  "stb-2026-491": [],
+  "stb-2026-490": [
+   "BWBR0053675"
+  ],
+  "stb-2026-491": [
+   "BWBR0004770",
+   "BWBR0053701"
+  ],
   "stb-2026-492": [
    "BWBR0002473",
    "BWBR0002489",
@@ -4555,7 +4634,9 @@
   "stb-2026-493": [
    "BWBR0002063",
    "BWBR0003245",
-   "BWBR0022735"
+   "BWBR0022735",
+   "BWBR0053629",
+   "BWBR0053635"
   ],
   "stb-2026-494": [],
   "stb-2026-495": [],
@@ -4704,7 +4785,8 @@
    "BWBR0014315",
    "BWBR0014932",
    "BWBR0015386",
-   "BWBR0048028"
+   "BWBR0048028",
+   "BWBR0051108"
   ],
   "stb-2026-83": [
    "BWBR0003245",
@@ -6143,6 +6225,28 @@
      "36813"
     ],
     "juncto": true
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "nieuw",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
    }
   ],
   "BWBR0002227": [
@@ -6940,6 +7044,41 @@
     ],
     "dossiers": [
      "37022"
+    ],
+    "juncto": true
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
+   },
+   {
+    "publication": "stb-2026-485",
+    "date": "2027-01-01",
+    "change": "nieuw",
+    "commencement": [
+     "stb-2025-444"
+    ],
+    "dossiers": [
+     "37023"
+    ],
+    "juncto": true
+   },
+   {
+    "publication": "stb-2026-485",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2025-444"
+    ],
+    "dossiers": [
+     "37023"
     ],
     "juncto": true
    }
@@ -7762,6 +7901,17 @@
     "dossiers": [
      "36938"
     ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
    }
   ],
   "BWBR0002755": [
@@ -8122,6 +8272,17 @@
     ],
     "dossiers": [
      "36947"
+    ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
     ]
    },
    {
@@ -10282,6 +10443,17 @@
     "dossiers": [
      "36938"
     ]
+   },
+   {
+    "publication": "stb-2026-486",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-491"
+    ],
+    "dossiers": [
+     "37024"
+    ]
    }
   ],
   "BWBR0004772": [
@@ -10918,6 +11090,28 @@
    {
     "publication": "stb-2026-484",
     "date": "2027-01-01",
+    "change": "nieuw",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "vervallen",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
     "change": "wijziging",
     "commencement": [
      "stb-2024-434",
@@ -10927,6 +11121,17 @@
      "37022"
     ],
     "juncto": true
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
    },
    {
     "publication": "stb-2026-83",
@@ -11950,6 +12155,17 @@
     ],
     "dossiers": [
      "36967"
+    ]
+   },
+   {
+    "publication": "stb-2026-486",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-491"
+    ],
+    "dossiers": [
+     "37024"
     ]
    },
    {
@@ -13602,6 +13818,17 @@
      "37022"
     ],
     "juncto": true
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
    },
    {
     "publication": "stb-2026-94",
@@ -16369,6 +16596,29 @@
     ],
     "dossiers": [
      "36938"
+    ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2025-444"
+    ],
+    "dossiers": [
+     "37022"
+    ],
+    "juncto": true
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
     ]
    }
   ],
@@ -22787,6 +23037,15 @@
     "dossiers": []
    },
    {
+    "publication": "stb-2026-448",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-477"
+    ],
+    "dossiers": []
+   },
+   {
     "publication": "stb-2026-482",
     "date": "2027-01-01",
     "change": "wijziging",
@@ -26479,6 +26738,24 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-10",
+    "date": null,
+    "change": "wijziging",
+    "commencement": [],
+    "dossiers": [
+     "36576"
+    ]
+   },
+   {
+    "publication": "stb-2026-448",
+    "date": "2027-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-477"
+    ],
+    "dossiers": []
    }
   ],
   "BWBR0030733": [
@@ -28200,6 +28477,15 @@
      "stb-2025-348"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-448",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-477"
+    ],
+    "dossiers": []
    }
   ],
   "BWBR0035733": [
@@ -28644,6 +28930,24 @@
     "change": "wijziging",
     "commencement": [
      "stb-2025-348"
+    ],
+    "dossiers": []
+   },
+   {
+    "publication": "stb-2026-10",
+    "date": null,
+    "change": "wijziging",
+    "commencement": [],
+    "dossiers": [
+     "36576"
+    ]
+   },
+   {
+    "publication": "stb-2026-448",
+    "date": "2027-01-01",
+    "change": "intrekking-regeling",
+    "commencement": [
+     "stb-2026-477"
     ],
     "dossiers": []
    }
@@ -29659,6 +29963,15 @@
      "stb-2026-401"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-448",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-477"
+    ],
+    "dossiers": []
    }
   ],
   "BWBR0038616": [
@@ -30584,6 +30897,15 @@
      "stb-2026-426"
     ],
     "dossiers": []
+   },
+   {
+    "publication": "stb-2026-448",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-477"
+    ],
+    "dossiers": []
    }
   ],
   "BWBR0041297": [
@@ -30795,6 +31117,24 @@
     "change": "wijziging",
     "commencement": [
      "stb-2026-426"
+    ],
+    "dossiers": []
+   },
+   {
+    "publication": "stb-2026-448",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-477"
+    ],
+    "dossiers": []
+   },
+   {
+    "publication": "stb-2026-448",
+    "date": "2028-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-103"
     ],
     "dossiers": []
    },
@@ -31407,6 +31747,15 @@
     "change": "wijziging",
     "commencement": [
      "stb-2026-426"
+    ],
+    "dossiers": []
+   },
+   {
+    "publication": "stb-2026-448",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-477"
     ],
     "dossiers": []
    },
@@ -32611,6 +32960,15 @@
     "change": "wijziging",
     "commencement": [
      "stb-2025-348"
+    ],
+    "dossiers": []
+   },
+   {
+    "publication": "stb-2026-448",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-477"
     ],
     "dossiers": []
    }
@@ -36360,6 +36718,19 @@
     ]
    }
   ],
+  "BWBR0051108": [
+   {
+    "publication": "stb-2025-156",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-82"
+    ],
+    "dossiers": [
+     "36648"
+    ]
+   }
+  ],
   "BWBR0051117": [
    {
     "publication": "stb-2025-158",
@@ -37098,6 +37469,26 @@
     ]
    }
   ],
+  "BWBR0051730": [
+   {
+    "publication": "stb-2025-341",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-341"
+    ],
+    "dossiers": [
+     "36484"
+    ]
+   },
+   {
+    "publication": "stb-2026-341",
+    "date": null,
+    "change": "wijziging",
+    "commencement": [],
+    "dossiers": []
+   }
+  ],
   "BWBR0051735": [
    {
     "publication": "stb-2025-340",
@@ -37672,6 +38063,19 @@
     "dossiers": []
    }
   ],
+  "BWBR0052126": [
+   {
+    "publication": "stb-2025-446",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2025-446"
+    ],
+    "dossiers": [
+     "36815"
+    ]
+   }
+  ],
   "BWBR0052128": [
    {
     "publication": "stb-2025-449",
@@ -38181,6 +38585,63 @@
     ]
    }
   ],
+  "BWBR0052739": [
+   {
+    "publication": "stb-2024-164",
+    "date": "2027-01-01",
+    "change": "nieuw",
+    "commencement": [
+     "stb-2026-375"
+    ],
+    "dossiers": [
+     "36382"
+    ]
+   },
+   {
+    "publication": "stb-2024-164",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-375"
+    ],
+    "dossiers": [
+     "36382"
+    ]
+   },
+   {
+    "publication": "stb-2025-447",
+    "date": "2027-01-01",
+    "change": "nieuw",
+    "commencement": [
+     "stb-2026-375"
+    ],
+    "dossiers": [
+     "36816"
+    ]
+   },
+   {
+    "publication": "stb-2025-447",
+    "date": "2027-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-375"
+    ],
+    "dossiers": [
+     "36816"
+    ]
+   },
+   {
+    "publication": "stb-2026-149",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-375"
+    ],
+    "dossiers": [
+     "35968"
+    ]
+   }
+  ],
   "BWBR0052747": [
    {
     "publication": "stb-2026-160",
@@ -38332,6 +38793,17 @@
     "change": "nieuwe-regeling",
     "commencement": [
      "stb-2026-186"
+    ],
+    "dossiers": []
+   }
+  ],
+  "BWBR0052832": [
+   {
+    "publication": "stb-2026-171",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-171"
     ],
     "dossiers": []
    }
@@ -38781,6 +39253,37 @@
     ]
    }
   ],
+  "BWBR0052959": [
+   {
+    "publication": "stb-2026-182",
+    "date": null,
+    "change": "nieuwe-regeling",
+    "commencement": [],
+    "dossiers": [
+     "36711"
+    ]
+   },
+   {
+    "publication": "stb-2026-182",
+    "date": null,
+    "change": "wijziging",
+    "commencement": [],
+    "dossiers": [
+     "36711"
+    ]
+   },
+   {
+    "publication": "stb-2026-182",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-392"
+    ],
+    "dossiers": [
+     "36711"
+    ]
+   }
+  ],
   "BWBR0052969": [
    {
     "publication": "stb-2026-215",
@@ -38995,6 +39498,19 @@
     "dossiers": []
    }
   ],
+  "BWBR0053147": [
+   {
+    "publication": "stb-2026-294",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-295"
+    ],
+    "dossiers": [
+     "36178"
+    ]
+   }
+  ],
   "BWBR0053159": [
    {
     "publication": "stb-2026-287",
@@ -39002,6 +39518,30 @@
     "change": "nieuwe-regeling",
     "commencement": [
      "stb-2026-287"
+    ],
+    "dossiers": []
+   }
+  ],
+  "BWBR0053168": [
+   {
+    "publication": "stb-2026-304",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-451"
+    ],
+    "dossiers": [
+     "36692"
+    ]
+   }
+  ],
+  "BWBR0053170": [
+   {
+    "publication": "stb-2026-303",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-375"
     ],
     "dossiers": []
    }
@@ -39046,6 +39586,30 @@
      "stb-2026-319"
     ],
     "dossiers": []
+   }
+  ],
+  "BWBR0053211": [
+   {
+    "publication": "stb-2026-321",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-375"
+    ],
+    "dossiers": []
+   }
+  ],
+  "BWBR0053213": [
+   {
+    "publication": "stb-2026-326",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-326"
+    ],
+    "dossiers": [
+     "36932"
+    ]
    }
   ],
   "BWBR0053231": [
@@ -39212,6 +39776,19 @@
     "dossiers": []
    }
   ],
+  "BWBR0053244": [
+   {
+    "publication": "stb-2026-334",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-334"
+    ],
+    "dossiers": [
+     "36939"
+    ]
+   }
+  ],
   "BWBR0053246": [
    {
     "publication": "stb-2026-335",
@@ -39332,6 +39909,17 @@
     "dossiers": []
    }
   ],
+  "BWBR0053330": [
+   {
+    "publication": "stb-2026-341",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-341"
+    ],
+    "dossiers": []
+   }
+  ],
   "BWBR0053359": [
    {
     "publication": "stb-2026-379",
@@ -39352,6 +39940,19 @@
      "stb-2026-389"
     ],
     "dossiers": []
+   }
+  ],
+  "BWBR0053456": [
+   {
+    "publication": "stb-2026-409",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-475"
+    ],
+    "dossiers": [
+     "36558"
+    ]
    }
   ],
   "BWBR0053469": [
@@ -39396,6 +39997,39 @@
     "dossiers": []
    }
   ],
+  "BWBR0053542": [
+   {
+    "publication": "stb-2026-443",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-443"
+    ],
+    "dossiers": []
+   }
+  ],
+  "BWBR0053545": [
+   {
+    "publication": "stb-2026-437",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-437"
+    ],
+    "dossiers": []
+   }
+  ],
+  "BWBR0053564": [
+   {
+    "publication": "stb-2026-450",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-450"
+    ],
+    "dossiers": []
+   }
+  ],
   "BWBR0053565": [
    {
     "publication": "stb-2026-446",
@@ -39420,6 +40054,41 @@
     "dossiers": []
    }
   ],
+  "BWBR0053629": [
+   {
+    "publication": "stb-2026-478",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-493"
+    ],
+    "dossiers": [
+     "36947"
+    ]
+   }
+  ],
+  "BWBR0053635": [
+   {
+    "publication": "stb-2026-482",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-493"
+    ],
+    "dossiers": []
+   }
+  ],
+  "BWBR0053654": [
+   {
+    "publication": "stb-2026-474",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-474"
+    ],
+    "dossiers": []
+   }
+  ],
   "BWBR0053659": [
    {
     "publication": "stb-2026-476",
@@ -39436,6 +40105,155 @@
      "stb-2026-476"
     ],
     "dossiers": []
+   }
+  ],
+  "BWBR0053675": [
+   {
+    "publication": "stb-2026-485",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-376"
+    ],
+    "dossiers": [
+     "37023"
+    ]
+   },
+   {
+    "publication": "stb-2026-485",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-485"
+    ],
+    "dossiers": [
+     "37023"
+    ]
+   },
+   {
+    "publication": "stb-2026-485",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-490"
+    ],
+    "dossiers": [
+     "37023"
+    ]
+   },
+   {
+    "publication": "stb-2026-485",
+    "date": "2028-01-01",
+    "change": "vervallen",
+    "commencement": [
+     "stb-2026-485"
+    ],
+    "dossiers": [
+     "37023"
+    ]
+   },
+   {
+    "publication": "stb-2026-485",
+    "date": "2028-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-485"
+    ],
+    "dossiers": [
+     "37023"
+    ]
+   },
+   {
+    "publication": "stb-2026-485",
+    "date": "2030-01-01",
+    "change": "vervallen",
+    "commencement": [
+     "stb-2026-485"
+    ],
+    "dossiers": [
+     "37023"
+    ]
+   },
+   {
+    "publication": "stb-2026-485",
+    "date": "2030-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-485"
+    ],
+    "dossiers": [
+     "37023"
+    ]
+   }
+  ],
+  "BWBR0053701": [
+   {
+    "publication": "stb-2026-486",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-491"
+    ],
+    "dossiers": [
+     "37024"
+    ]
+   },
+   {
+    "publication": "stb-2026-486",
+    "date": "2030-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-486"
+    ],
+    "dossiers": [
+     "37024"
+    ]
+   }
+  ],
+  "BWBR0053702": [
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-01-01",
+    "change": "nieuwe-regeling",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2027-04-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2028-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
+   },
+   {
+    "publication": "stb-2026-484",
+    "date": "2029-01-01",
+    "change": "wijziging",
+    "commencement": [
+     "stb-2026-484"
+    ],
+    "dossiers": [
+     "37022"
+    ]
    }
   ]
  },
@@ -42089,7 +42907,7 @@
    "status": "officieel"
   },
   "BWBR0043252": {
-   "text": "Tijdelijke wet Groningen",
+   "text": "Wet Groningen",
    "status": "officieel"
   },
   "BWBR0043371": {
@@ -42720,6 +43538,10 @@
    "text": "Verzamelwet VWS 2024",
    "status": "officieel"
   },
+  "BWBR0051108": {
+   "text": "Wijzigingswet Boek 7 Burgerlijk Wetboek, enz. (modernisering van het systeem van servicekosten)",
+   "status": "redactioneel"
+  },
   "BWBR0051117": {
    "text": "Wijzigingsbesluit verlenging tijdelijke overbruggingsregeling windturbineparken",
    "status": "officieel"
@@ -42860,6 +43682,10 @@
    "text": "Wet behoud verlaagd btw-tarief op cultuur, media en sport",
    "status": "officieel"
   },
+  "BWBR0051730": {
+   "text": "Wijzigingswet accountancysector",
+   "status": "officieel"
+  },
   "BWBR0051735": {
    "text": "Implementatiebesluit verordening instantovermakingen in euro’s",
    "status": "officieel"
@@ -42979,6 +43805,10 @@
   "BWBR0052113": {
    "text": "Besluit houdende toekenning vaandel aan het Korps Communicatie en Engagement Prinses Ariane",
    "status": "redactioneel"
+  },
+  "BWBR0052126": {
+   "text": "Wet differentiatie vliegbelasting",
+   "status": "officieel"
   },
   "BWBR0052128": {
    "text": "Wet implementatie EU-richtlijn gegevensuitwisseling minimumbelasting",
@@ -43120,6 +43950,10 @@
    "text": "Implementatiewet richtlijn betere duurzaamheidsinformatie voor consumenten",
    "status": "officieel"
   },
+  "BWBR0052739": {
+   "text": "Archiefwet 2026",
+   "status": "officieel"
+  },
   "BWBR0052747": {
    "text": "Verzamelbesluit Omgevingswet LVVN en KGG 2026",
    "status": "officieel"
@@ -43151,6 +43985,10 @@
   "BWBR0052822": {
    "text": "Wijzigingsbesluit Besluit activiteiten leefomgeving enz. (bescherming wolf en goudjakhals)",
    "status": "redactioneel"
+  },
+  "BWBR0052832": {
+   "text": "Besluit beroepskrachten in opleiding in de voorschoolse educatie en interactief voorlezen",
+   "status": "officieel"
   },
   "BWBR0052842": {
    "text": "Wijzigingsbesluit deeltijdverlof militairen",
@@ -43224,6 +44062,10 @@
    "text": "Wet op de Nederlandse identiteitskaart",
    "status": "officieel"
   },
+  "BWBR0052959": {
+   "text": "Wet chartaal betalingsverkeer en aanpassing van het toepassingsbereik van het bonusplafond",
+   "status": "officieel"
+  },
   "BWBR0052969": {
    "text": "Implementatiewet herziening MiFID II 2026",
    "status": "officieel"
@@ -43272,8 +44114,20 @@
    "text": "Implementatiebesluit herziening MiFID II en MiFIR 2026",
    "status": "officieel"
   },
+  "BWBR0053147": {
+   "text": "Wet strafbaarstelling conversiehandelingen",
+   "status": "officieel"
+  },
   "BWBR0053159": {
    "text": "Implementatiebesluit richtlijn noteringen en benchmarks",
+   "status": "officieel"
+  },
+  "BWBR0053168": {
+   "text": "Wet planmatige aanpak onderwijshuisvesting",
+   "status": "officieel"
+  },
+  "BWBR0053170": {
+   "text": "Besluit diploma’s archivarissen",
    "status": "officieel"
   },
   "BWBR0053175": {
@@ -43282,6 +44136,14 @@
   },
   "BWBR0053204": {
    "text": "Wijzigingsbesluit EU-verordeningen Wft 2026",
+   "status": "officieel"
+  },
+  "BWBR0053211": {
+   "text": "Archiefbesluit 2026",
+   "status": "officieel"
+  },
+  "BWBR0053213": {
+   "text": "Wet vereenvoudiging partnerbegrip toeslagen",
    "status": "officieel"
   },
   "BWBR0053231": {
@@ -43298,6 +44160,10 @@
   },
   "BWBR0053237": {
    "text": "Wijzigingsbesluit toegang UBO-registers voor bestuursorganen en rechtspersonen met een overheidstaak",
+   "status": "officieel"
+  },
+  "BWBR0053244": {
+   "text": "Fiscale verzamelwet BES eilanden 2027",
    "status": "officieel"
   },
   "BWBR0053246": {
@@ -43324,12 +44190,20 @@
    "text": "Besluit vaststelling bestanddelen beeldenaar munten van vijf en tien euro met thema Eise Eisinga Planetarium in de serie UNESCO Werelderfgoed",
    "status": "redactioneel"
   },
+  "BWBR0053330": {
+   "text": "Wijzigingsbesluit accountancysector",
+   "status": "officieel"
+  },
   "BWBR0053359": {
    "text": "Besluit Kruis voor Moedig en Beleidvol Optreden (2026)",
    "status": "officieel"
   },
   "BWBR0053412": {
    "text": "Wijzigingsbesluit tweede verlenging tijdelijke overbruggingsregeling windturbineparken",
+   "status": "officieel"
+  },
+  "BWBR0053456": {
+   "text": "Wet digitaal vergaderen decentrale overheden",
    "status": "officieel"
   },
   "BWBR0053469": {
@@ -43344,6 +44218,18 @@
    "text": "Wijzigingsbesluit toegang UBO-registers voor natuurlijke personen en rechtspersonen met een legitiem belang",
    "status": "officieel"
   },
+  "BWBR0053542": {
+   "text": "Wijzigingsbesluit Wet administratiefrechtelijke handhaving verkeersvoorschriften en Besluit OM-afdoening (jaarlijkse indexering tarieven)",
+   "status": "officieel"
+  },
+  "BWBR0053545": {
+   "text": "Fiscaal verzamelbesluit 2026",
+   "status": "officieel"
+  },
+  "BWBR0053564": {
+   "text": "Wijzigingsbesluit beperkingen burgerluchtverkeer Waddenzee 2027",
+   "status": "officieel"
+  },
   "BWBR0053565": {
    "text": "Reparatiewet OCW 2026",
    "status": "officieel"
@@ -43352,8 +44238,32 @@
    "text": "Verzamelbesluit Omgevingswet 2026",
    "status": "officieel"
   },
+  "BWBR0053629": {
+   "text": "Wet bijmengverplichting groen gas",
+   "status": "officieel"
+  },
+  "BWBR0053635": {
+   "text": "Besluit bijmengverplichting groen gas",
+   "status": "officieel"
+  },
+  "BWBR0053654": {
+   "text": "Verzamelbesluit bouwwerken leefomgeving 2026",
+   "status": "officieel"
+  },
   "BWBR0053659": {
    "text": "Besluit uitvoering EU-verordening overbrenging van afvalstoffen en aanvullende implementatie Kaderrichtlijn afvalstoffen",
+   "status": "officieel"
+  },
+  "BWBR0053675": {
+   "text": "Overige fiscale maatregelen 2027",
+   "status": "officieel"
+  },
+  "BWBR0053701": {
+   "text": "Wet fiscale stimulering start-ups en scale-ups",
+   "status": "officieel"
+  },
+  "BWBR0053702": {
+   "text": "Belastingplan 2027",
    "status": "officieel"
   }
  },
@@ -44072,6 +44982,15 @@
     "stb-2026-186"
    ]
   },
+  "BWBR0052832": {
+   "visible": "2027-01-01",
+   "laws": {
+    "BWBR0017017": "Wet kinderopvang"
+   },
+   "publications": [
+    "stb-2026-171"
+   ]
+  },
   "BWBR0052842": {
    "visible": "2026-07-16",
    "laws": {
@@ -44246,6 +45165,15 @@
     "stb-2026-287"
    ]
   },
+  "BWBR0053170": {
+   "visible": "2027-01-01",
+   "laws": {
+    "BWBR0052739": "Archiefwet 2026"
+   },
+   "publications": [
+    "stb-2026-303"
+   ]
+  },
   "BWBR0053204": {
    "visible": "2026-10-16",
    "laws": {
@@ -44253,6 +45181,15 @@
    },
    "publications": [
     "stb-2026-319"
+   ]
+  },
+  "BWBR0053211": {
+   "visible": "2027-01-01",
+   "laws": {
+    "BWBR0052739": "Archiefwet 2026"
+   },
+   "publications": [
+    "stb-2026-321"
    ]
   },
   "BWBR0053237": {
@@ -44303,6 +45240,17 @@
     "stb-2026-371"
    ]
   },
+  "BWBR0053330": {
+   "visible": "2027-01-01",
+   "laws": {
+    "BWBR0032573": "Wet op het accountantsberoep",
+    "BWBR0019468": "Wet toezicht accountantsorganisaties",
+    "BWBR0051730": "Wijzigingswet accountancysector"
+   },
+   "publications": [
+    "stb-2026-341"
+   ]
+  },
   "BWBR0053412": {
    "visible": "2026-11-20",
    "laws": {
@@ -44332,6 +45280,47 @@
     "stb-2026-440"
    ]
   },
+  "BWBR0053542": {
+   "visible": "2027-01-01",
+   "laws": {
+    "BWBR0004581": "Wet administratiefrechtelijke handhaving verkeersvoorschriften",
+    "BWBR0001903": "Wetboek van Strafvordering"
+   },
+   "publications": [
+    "stb-2026-443"
+   ]
+  },
+  "BWBR0053545": {
+   "visible": "2027-01-01",
+   "laws": {
+    "BWBR0011353": "Wet inkomstenbelasting 2001",
+    "BWBR0002471": "Wet op de loonbelasting 1964",
+    "BWBR0002226": "Successiewet 1956",
+    "BWBR0002672": "Wet op de vennootschapsbelasting 1969",
+    "BWBR0002515": "Wet op de dividendbelasting 1965",
+    "BWBR0042952": "Wet bronbelasting 2021",
+    "BWBR0002740": "Wet op belastingen van rechtsverkeer",
+    "BWBR0007168": "Wet belastingen op milieugrondslag",
+    "BWBR0023746": "Algemene douanewet",
+    "BWBR0002320": "Algemene wet inzake rijksbelastingen",
+    "BWBR0004770": "Invorderingswet 1990",
+    "BWBR0005802": "Wet op de verbruiksbelasting van alcoholvrije dranken",
+    "BWBR0029244": "Belastingwet BES",
+    "BWBR0049148": "Belastingplan 2024"
+   },
+   "publications": [
+    "stb-2026-437"
+   ]
+  },
+  "BWBR0053564": {
+   "visible": "2027-01-01",
+   "laws": {
+    "BWBR0005555": "Wet luchtvaart"
+   },
+   "publications": [
+    "stb-2026-450"
+   ]
+  },
   "BWBR0053592": {
    "visible": "2026-12-02",
    "laws": {
@@ -44341,6 +45330,24 @@
    },
    "publications": [
     "stb-2026-426"
+   ]
+  },
+  "BWBR0053635": {
+   "visible": "2027-01-01",
+   "laws": {
+    "BWBR0003245": "Wet milieubeheer"
+   },
+   "publications": [
+    "stb-2026-482"
+   ]
+  },
+  "BWBR0053654": {
+   "visible": "2027-01-01",
+   "laws": {
+    "BWBR0037885": "Omgevingswet"
+   },
+   "publications": [
+    "stb-2026-474"
    ]
   },
   "BWBR0053659": {

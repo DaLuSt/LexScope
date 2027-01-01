@@ -376,10 +376,10 @@
    "Vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur "
   ],
   "status": {
-   "phase": "beëindigd, reden onbekend",
-   "date": null,
+   "phase": "ingetrokken",
+   "date": "2025-03-13",
    "source": "tweede-kamer",
-   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -421,6 +421,16 @@
     "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2019A03640",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ingetrokken",
+    "label": "Brief over intrekking gepubliceerd",
+    "date": "2025-03-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D10817&did=2025D10817",
+    "note": "",
+    "discovered": "2027-01-01"
    }
   ],
   "documents": [
@@ -515,7 +525,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {

@@ -3199,8 +3199,8 @@
    "Europese Commissie"
   ],
   "status": {
-   "phase": "in werking",
-   "date": "2026-03-31",
+   "phase": "niet meer geldig",
+   "date": "2026-12-31",
    "source": "eu-cellar",
    "uncertainty": ""
   },
@@ -3323,7 +3323,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -23956,8 +23956,8 @@
    "Raad van de Europese Unie"
   ],
   "status": {
-   "phase": "in werking",
-   "date": "2026-07-03",
+   "phase": "niet meer geldig",
+   "date": "2026-12-31",
    "source": "eu-cellar",
    "uncertainty": ""
   },
@@ -24048,7 +24048,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -28925,6 +28925,130 @@
   "quality_notes": [],
   "first_fetched": "2026-12-25",
   "last_changed": "2026-12-25",
+  "missing_checks": 0
+ },
+ {
+  "id": "eu-32026R2814",
+  "origin": "eu",
+  "kind": "verordening",
+  "title": "Verordening (EU) 2026/2814 van de Commissie van 16 december 2026 waarbij bepaalde categorieën steun op grond van de artikelen 107 en 108 van het Verdrag betreffende de werking van de Europese Unie met de interne markt verenigbaar worden verklaard en tot wijziging van Verordening (EU) 2022/2472, Verordening (EU) 2022/2473 en Verordening (EU) 2026/562",
+  "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2814",
+  "language": "nl",
+  "alternative_titles": [],
+  "identifiers": {
+   "celex": [
+    "32026R2814"
+   ]
+  },
+  "subjects": [
+   "Groepsvrijstellingsverordeningen",
+   "Steunmaatregelen van de lidstaten"
+  ],
+  "eurovoc": [
+   "3299",
+   "5283",
+   "5494",
+   "5541",
+   "889"
+  ],
+  "responsible": [
+   "Directoraat-generaal Concurrentie"
+  ],
+  "institutions": [
+   "Directoraat-generaal Concurrentie",
+   "Europese Commissie"
+  ],
+  "status": {
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "eu-cellar",
+   "uncertainty": ""
+  },
+  "events": [
+   {
+    "kind": "vastgesteld",
+    "label": "Datum van de handeling",
+    "date": "2026-12-16",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2814",
+    "note": "",
+    "discovered": "2027-01-01"
+   },
+   {
+    "kind": "gepubliceerd",
+    "label": "Gepubliceerd in het Publicatieblad",
+    "date": "2026-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2814",
+    "note": "",
+    "discovered": "2027-01-01"
+   },
+   {
+    "kind": "in-werking",
+    "label": "Inwerkingtreding",
+    "date": "2027-01-01",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2814",
+    "note": "",
+    "discovered": "2027-01-01"
+   },
+   {
+    "kind": "einde-geldigheid",
+    "label": "Einde van de geldigheid",
+    "date": "2034-12-31",
+    "date_status": "vastgesteld",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2814",
+    "note": "",
+    "discovered": "2027-01-01"
+   }
+  ],
+  "documents": [
+   {
+    "id": "32026R2814",
+    "title": "Verordening (EU) 2026/2814 van de Commissie van 16 december 2026 waarbij bepaalde categorieën steun op grond van de artikelen 107 en 108 van het Verdrag betreffende de werking van de Europese Unie met de interne markt verenigbaar worden verklaard en tot wijziging van Verordening (EU) 2022/2472, Verordening (EU) 2022/2473 en Verordening (EU) 2026/562",
+    "kind": "Vastgestelde verordening",
+    "date": "2026-12-31",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R2814",
+    "language": "nl"
+   }
+  ],
+  "relations": [
+   {
+    "kind": "wijzigt",
+    "target": "32022R2472",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32022R2472",
+    "note": "Verordening (EU) 2022/2472 van de Commissie van 14 december 2022 waarbij bepaalde categorieën steun in de landbouw- en de bosbouwsector en in plattelandsgebieden op grond van de artikelen 107 en 108 van het Verdrag betreffende de werking van de Europese Unie met de interne markt verenigbaar worden verklaard (Voor de EER relevante tekst)"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32022R2473",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32022R2473",
+    "note": "Verordening (EU) 2022/2473 van de Commissie van 14 december 2022 waarbij bepaalde categorieën steun voor ondernemingen die actief zijn in de productie, de verwerking en de afzet van visserij- en aquacultuurproducten, op grond van de artikelen 107 en 108 van het Verdrag betreffende de werking van de Europese Unie met de interne markt verenigbaar worden verklaard"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "32026R0562",
+    "source": "eu-cellar",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R0562",
+    "note": "Verordening (EU) 2026/562 van de Commissie van 16 maart 2026 waarbij bepaalde categorieën steun in de sectoren spoorvervoer, binnenvaart en multimodaal vervoer op grond van de artikelen 93, 107 en 108 van het Verdrag betreffende de werking van de Europese Unie met de interne markt verenigbaar worden verklaard"
+   }
+  ],
+  "transposition_deadlines": [],
+  "sources": [
+   "eu-cellar"
+  ],
+  "source_modified": null,
+  "quality": "in orde",
+  "quality_notes": [],
+  "first_fetched": "2027-01-01",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {

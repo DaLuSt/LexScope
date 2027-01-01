@@ -929,10 +929,10 @@
    "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
   ],
   "status": {
-   "phase": "beëindigd, reden onbekend",
-   "date": null,
+   "phase": "ingetrokken",
+   "date": "2025-06-02",
    "source": "tweede-kamer",
-   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -984,6 +984,16 @@
     "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A00557",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ingetrokken",
+    "label": "Brief over intrekking gepubliceerd",
+    "date": "2025-06-02",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025D25397&did=2025D25397",
+    "note": "",
+    "discovered": "2027-01-01"
    }
   ],
   "documents": [
@@ -1060,7 +1070,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -2681,7 +2691,8 @@
     "BWBR0003420",
     "BWBR0003549",
     "BWBR0030280",
-    "BWBR0044212"
+    "BWBR0044212",
+    "BWBR0053168"
    ]
   },
   "subjects": [
@@ -2697,9 +2708,9 @@
    "Vaste commissie voor Onderwijs, Cultuur en Wetenschap"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-10-06",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -2810,7 +2821,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-304.html",
-    "note": "Betreft BWBR0003420, BWBR0003549, BWBR0030280, BWBR0044212",
+    "note": "Betreft BWBR0003420, BWBR0003549, BWBR0030280, BWBR0044212, BWBR0053168",
     "discovered": "2026-12-25"
    }
   ],
@@ -2973,7 +2984,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -6083,7 +6094,8 @@
     "BWBR0005537",
     "BWBR0009508",
     "BWBR0020368",
-    "BWBR0041548"
+    "BWBR0041548",
+    "BWBR0052959"
    ]
   },
   "subjects": [
@@ -6098,9 +6110,9 @@
    "Vaste commissie voor Financiën"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-07-08",
-   "source": "officiele-publicaties",
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -6201,7 +6213,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-182.html",
-    "note": "Betreft BWBR0020368",
+    "note": "Betreft BWBR0020368, BWBR0052959",
     "discovered": "2026-12-25"
    },
    {
@@ -6211,7 +6223,7 @@
     "date_status": "onbekend",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2026-182.html",
-    "note": "Betreft BWBR0005537, BWBR0009508, BWBR0020368, BWBR0041548",
+    "note": "Betreft BWBR0005537, BWBR0009508, BWBR0020368, BWBR0041548, BWBR0052959",
     "discovered": "2026-12-25"
    }
   ],
@@ -6365,7 +6377,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -22299,9 +22311,9 @@
    "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-11-05",
-   "source": "officiele-publicaties",
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -22677,7 +22689,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -23302,9 +23314,9 @@
    "Vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-10-12",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -23525,7 +23537,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -23562,9 +23574,9 @@
    "Vaste commissie voor Sociale Zaken en Werkgelegenheid"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-02-12",
-   "source": "officiele-publicaties",
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -23780,7 +23792,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -33091,7 +33103,8 @@
     "stb-2025-446"
    ],
    "bwb": [
-    "BWBR0007168"
+    "BWBR0007168",
+    "BWBR0052126"
    ]
   },
   "subjects": [
@@ -33106,9 +33119,9 @@
    "Vaste commissie voor Financiën"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2025-12-23",
-   "source": "officiele-publicaties",
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -33239,7 +33252,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-446.html",
-    "note": "Betreft BWBR0007168",
+    "note": "Betreft BWBR0007168, BWBR0052126",
     "discovered": "2026-12-25"
    },
    {
@@ -33355,7 +33368,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -33385,7 +33398,8 @@
     "BWBR0005555",
     "BWBR0005645",
     "BWBR0025458",
-    "BWBR0052045"
+    "BWBR0052045",
+    "BWBR0052739"
    ]
   },
   "subjects": [
@@ -33543,7 +33557,7 @@
     "date_status": "vastgesteld",
     "source": "bwb",
     "url": "https://zoek.officielebekendmakingen.nl/stb-2025-447.html",
-    "note": "Betreft BWBR0002320",
+    "note": "Betreft BWBR0002320, BWBR0052739",
     "discovered": "2026-12-25"
    },
    {
@@ -33689,6 +33703,13 @@
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0025458",
     "note": "Waterwet"
+   },
+   {
+    "kind": "wijzigt",
+    "target": "BWBR0052739",
+    "source": "bwb",
+    "url": "https://wetten.overheid.nl/BWBR0052739",
+    "note": "Archiefwet 2026"
    }
   ],
   "transposition_deadlines": [],
@@ -39347,10 +39368,10 @@
    "Vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening"
   ],
   "status": {
-   "phase": "beëindigd, reden onbekend",
-   "date": null,
+   "phase": "ingetrokken",
+   "date": "2026-05-13",
    "source": "tweede-kamer",
-   "uncertainty": "Afgedaan volgens de Tweede Kamer, zonder stemuitslag of publicatie."
+   "uncertainty": ""
   },
   "events": [
    {
@@ -39402,6 +39423,16 @@
     "url": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02022",
     "note": "",
     "discovered": "2026-12-25"
+   },
+   {
+    "kind": "ingetrokken",
+    "label": "Brief over intrekking gepubliceerd",
+    "date": "2026-05-13",
+    "date_status": "vastgesteld",
+    "source": "tweede-kamer",
+    "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026D22111&did=2026D22111",
+    "note": "",
+    "discovered": "2027-01-01"
    }
   ],
   "documents": [
@@ -39523,7 +39554,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -40386,8 +40417,8 @@
    "Vaste commissie voor Klimaat en Groene Groei"
   ],
   "status": {
-   "phase": "gedeeltelijk in werking",
-   "date": "2026-08-26",
+   "phase": "in werking",
+   "date": "2027-01-01",
    "source": "bwb",
    "uncertainty": ""
   },
@@ -40684,7 +40715,7 @@
     "target": "BWBR0043252",
     "source": "bwb",
     "url": "https://wetten.overheid.nl/BWBR0043252",
-    "note": "Tijdelijke wet Groningen"
+    "note": "Wet Groningen"
    }
   ],
   "transposition_deadlines": [],
@@ -40697,7 +40728,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -41552,9 +41583,9 @@
    "Vaste commissie voor Klimaat en Groene Groei"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-10-16",
-   "source": "officiele-publicaties",
+   "phase": "gedeeltelijk in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -41790,7 +41821,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -47363,9 +47394,9 @@
    "Vaste commissie voor Infrastructuur en Waterstaat"
   ],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2026-08-21",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -47588,7 +47619,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -48021,8 +48052,8 @@
    "Vaste commissie voor Binnenlandse Zaken"
   ],
   "status": {
-   "phase": "gedeeltelijk in werking",
-   "date": "2026-09-11",
+   "phase": "in werking",
+   "date": "2027-01-01",
    "source": "bwb",
    "uncertainty": ""
   },
@@ -48264,7 +48295,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -56450,9 +56481,9 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gepubliceerd",
-   "date": "2025-09-05",
-   "source": "officiele-publicaties",
+   "phase": "in werking",
+   "date": "2027-01-01",
+   "source": "bwb",
    "uncertainty": ""
   },
   "events": [
@@ -56567,7 +56598,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -63102,8 +63133,8 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gedeeltelijk in werking",
-   "date": "2026-01-01",
+   "phase": "in werking",
+   "date": "2027-01-01",
    "source": "bwb",
    "uncertainty": ""
   },
@@ -63208,7 +63239,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
@@ -65803,8 +65834,8 @@
   ],
   "institutions": [],
   "status": {
-   "phase": "gedeeltelijk in werking",
-   "date": "2026-01-01",
+   "phase": "in werking",
+   "date": "2027-01-01",
    "source": "bwb",
    "uncertainty": ""
   },
@@ -65895,7 +65926,7 @@
   "quality": "in orde",
   "quality_notes": [],
   "first_fetched": "2026-12-25",
-  "last_changed": "2026-12-25",
+  "last_changed": "2027-01-01",
   "missing_checks": 0
  },
  {
